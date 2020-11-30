@@ -1,0 +1,377 @@
+{#
+/**
+ * @file
+ * Maison theme implementation to display a single page.
+ *
+ * The doctype, html, head and body tags are not in this template. Instead they
+ * can be found in the html.html.twig template normally located in the
+ * core/modules/system directory.
+ *
+ * Available variables:
+ *
+ * General utility variables:
+ * - base_path: The base URL path of the Drupal installation. Will usually be
+ *   "/" unless you have installed Drupal in a sub-directory.
+ * - is_front: A flag indicating if the current page is the front page.
+ * - logged_in: A flag indicating if the user is registered and signed in.
+ * - is_admin: A flag indicating if the user has permission to access
+ *   administration pages.
+ *
+ * Site identity:
+ * - front_page: The URL of the front page. Use this instead of base_path when
+ *   linking to the front page. This includes the language domain or prefix.
+ * - logo: The url of the logo image, as defined in theme settings.
+ * - site_name: The name of the site. This is empty when displaying the site
+ *   name has been disabled in the theme settings.
+ * - site_slogan: The slogan of the site. This is empty when displaying the site
+ *   slogan has been disabled in theme settings.
+
+ * Page content (in order of occurrence in the default page.html.twig):
+ * - node: Fully loaded node, if there is an automatically-loaded node
+ *   associated with the page and the node ID is the second argument in the
+ *   page's path (e.g. node/12345 and node/12345/revisions, but not
+ *   comment/reply/12345).
+ *
+ * Regions:
+ * - page.top_header_first
+ * - page.top_header_second
+ * - page.header
+ * - page.banner
+ * - page.content_top
+ * - page.sitebar_first
+ * - page.content
+ * - page.sitebar_second
+ * - page.highlighted
+ * - page.content_bottom
+ * - page.footer_top
+ * - page.footer
+ * - page.footer_first
+ * - page.footer_second
+ * - page.footer_third
+ *
+ * Theme variables:
+ * - navbar_top_attributes: Items for the header region.
+ * - navbar_attributes: Items for the header region.
+ * - content_attributes: Items for the header region.
+ * - sidebar_first_attributes: Items for the highlighted region.
+ * - sidebar_second_attributes: Items for the primary menu region.
+ * - sidebar_collapse: If the sidebar_first will collapse.
+ *
+ * @see template_preprocess_page()
+ * @see bootstrap_barrio_preprocess_page()
+ * @see html.html.twig
+ */
+#}
+<div id="page-wrapper">
+  <div id="page">
+    {% if page.top_header_first or page.top_header_second %}
+      {# top-header #}
+      <div {{ top_header_id ? ('id="' ~ top_header_id ~ '"') | raw : ''}} class="clearfix top-header dark-background">
+        <div class="{{ top_header_layout_container }}">
+          {# top-header__container #}
+          <div class="clearfix container-fluid">
+            {% if top_header_animations == "enabled" %}
+              data-animate-effect="{{ top_header_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.top_header_first %}
+                <div class="col-md-6">
+                  {# top-header-first #}
+                  <div class="clearfix top-header__section top-header-first">
+                    {{ page.top_header_first }}
+                  </div>
+                  {# EOF:top-header-first #}
+                </div>
+              {% endif %}
+              {% if page.top_header_second %}
+                <div class="col-md-6">
+                  {# top-header-second #}
+                  <div class="clearfix top-header__section top-header-second">
+                    {{ page.top_header_second }}
+                  </div>
+                  {# EOF:top-header-second #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.header %}
+    {# header #}
+      <div {{ header_id ? ('id="' ~ header_id ~ '"') | raw : ''}} class="clearfix header">
+        <div class="{{ header_layout_container }}">
+        {# header__container #}
+          <div class="clearfix container">
+            {% if header_animations == "enabled" %}
+              data-animate-effect="{{ header_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.header %}
+                <div class="col-md-12">
+                {# header #}
+                  <div class="clearfix header__section header-content">
+                    {{ page.header }}
+                  </div>
+                  {# EOF:header #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.banner %}
+      {# banner #}
+      <div {{ banner_id ? ('id="' ~ banner_id ~ '"') | raw : ''}} class="clearfix banner">
+        <div class="{{ banner_layout_container }}">
+          {# banner__container #}
+          <div class="clearfix container-fluid">
+            {% if banner_animations == "enabled" %}
+              data-animate-effect="{{ banner_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.banner %}
+                <div class="col-md-12">
+                  {# banner #}
+                  <div class="clearfix banner__section banner-block">
+                    {{ page.banner }}
+                  </div>
+                  {# EOF:header #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.content_top %}
+      {# content_top #}
+      <div {{ content_top_id ? ('id="' ~ content_top_id ~ '"') | raw : ''}} class="clearfix content-top">
+        <div class="{{ content_top_layout_container }}">
+          {# content-top__container #}
+          <div class="clearfix container">
+            {% if content_top_animations == "enabled" %}
+              data-animate-effect="{{ content_top_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.content_top %}
+                <div class="col-md-12">
+                  {# content_top #}
+                  <div class="clearfix content_top__section content-top-content">
+                    {{ page.content_top }}
+                  </div>
+                  {# EOF:header #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.sitebar_first or page.content or page.sitebar_second %}
+      {# content #}
+      <div {{ content_id ? ('id="' ~ content_id ~ '"') | raw : ''}} class="clearfix content">
+        <div class="{{ content_layout_container }}">
+          {# content__container #}
+          <div class="clearfix container">
+            {% if content_animations == "enabled" %}
+              data-animate-effect="{{ content_animation_effect }}"
+            {% endif %}
+            <div class="row">
+{#              {% if page.sitebar_first %}#}
+{#                <div class="">#}
+{#                  #}{# sitebar-first #}
+{#                  <div class="clearfix sitebar-first__section sitebar-first">#}
+{#                    {{ page.sitebar_first }}#}
+{#                  </div>#}
+{#                  #}{# EOF:sitebar-first #}
+{#                </div>#}
+{#              {% endif %}#}
+              {% if page.content %}
+                <div class="col-md-12">
+                  {# content #}
+                  <div class="clearfix content__section content-block">
+                    {{ page.content }}
+                  </div>
+                  {# EOF:content #}
+                </div>
+              {% endif %}
+{#              {% if page.sitebar_second %}#}
+{#                <div class="">#}
+{#                  #}{# sitebar-second #}
+{#                  <div class="clearfix sitebar-second__section sitebar-second">#}
+{#                    {{ page.sitebar_second }}#}
+{#                  </div>#}
+{#                  #}{# EOF:sitebar-second #}
+{#                </div>#}
+{#              {% endif %}#}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.highlighted %}
+      {# highlighted #}
+      <div {{ highlighted_id ? ('id="' ~ highlighted_id ~ '"') | raw : ''}} class="clearfix highlighted">
+        <div class="{{ highlighted_layout_container }}">
+          {# highlighted__container #}
+          <div class="clearfix container-fluid">
+            {% if highlighted_animations == "enabled" %}
+              data-animate-effect="{{ highlighted_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.highlighted %}
+                <div class="col-md-12">
+                  {# highlighted #}
+                  <div class="clearfix highlighted__section highlighted-block">
+                    {{ page.highlighted }}
+                  </div>
+                  {# EOF:highlighted #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.content_bottom %}
+      {# content-bottom #}
+      <div {{ content_bottom_id ? ('id="' ~ content_bottom_id ~ '"') | raw : ''}} class="clearfix content-bottom">
+        <div class="{{ content_bottom_layout_container }}">
+          {# content-bottom__container #}
+          <div class="clearfix container">
+            {% if content_bottom_animations == "enabled" %}
+              data-animate-effect="{{ content_bottom_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.content_bottom %}
+                <div class="col-md-12">
+                  {# content-bottom #}
+                  <div class="clearfix content-bottom__section content-bottom-block">
+                    {{ page.content_bottom }}
+                  </div>
+                  {# EOF:content-bottom #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer_top %}
+      {# footer-top #}
+      <div {{ footer_top_id ? ('id="' ~ footer_top_id ~ '"') | raw : ''}} class="clearfix footer-top dark-background">
+        <div class="{{ footer_top_layout_container }}">
+          {# footer-top__container #}
+          <div class="clearfix container-fluid">
+            {% if footer_top_animations == "enabled" %}
+              data-animate-effect="{{ footer_top_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.footer_top %}
+                <div class="col-md-12">
+                  {# footer-top #}
+                  <div class="clearfix footer-top__section footer-top-block">
+                    {{ page.footer_top }}
+                  </div>
+                  {# EOF:footer-top #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer %}
+      {# footer #}
+      <div {{ footer_top_id ? ('id="' ~ footer_top_id ~ '"') | raw : ''}} class="clearfix footer">
+        <div class="{{ footer_layout_container }}">
+          {# footer__container #}
+          <div class="clearfix container">
+            {% if footer_animations == "enabled" %}
+              data-animate-effect="{{ footer_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.footer %}
+                <div class="col-md-12">
+                  {# footer #}
+                  <div class="clearfix footer__section footer-block">
+                    {{ page.footer }}
+                  </div>
+                  {# EOF:footer #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer_first or page.footer_second or page.footer_third %}
+      {# footer-bottom #}
+      <div {{ footer_bottom_id ? ('id="' ~ footer_bottom_id ~ '"') | raw : ''}} class="clearfix footer-bottom dark-background">
+        <div class="{{ footer_bottom_layout_container }}">
+          {# footer-bottom__container #}
+          <div class="clearfix container-fluid">
+            {% if footer_bottom_animations == "enabled" %}
+              data-animate-effect="{{ footer_bottom_animation_effect }}"
+            {% endif %}
+            <div class="row">
+              {% if page.footer_first %}
+                <div class="col-md-4">
+                  {# footer-first #}
+                  <div class="clearfix footer-first__section footer-first">
+                    {{ page.footer_first }}
+                  </div>
+                  {# EOF:footer-first #}
+                </div>
+              {% endif %}
+              {% if page.footer_second %}
+                <div class="col-md-4">
+                  {# footer-second #}
+                  <div class="clearfix footer-second__section footer-second">
+                    {{ page.footer_second }}
+                  </div>
+                  {# EOF:footer-second #}
+                </div>
+              {% endif %}
+              {% if page.footer_third %}
+                <div class="col-md-4">
+                  {# footer-third #}
+                  <div class="clearfix footer-third__section footer-third">
+                    {{ page.footer_third }}
+                  </div>
+                  {# EOF:footer-third #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+{#    {{ page.top_header_first }}#}
+{#    {{ page.top_header_second }}#}
+{#    {{ page.header }}#}
+{#    {{ page.banner }}#}
+{#    {{ page.content_top }}#}
+{#    {{ page.sitebar_first }}#}
+{#    {{ page.content }}#}
+{#    {{ page.sitebar_second }}#}
+{#    {{ page.highlighted }}#}
+{#    {{ page.content_bottom }}#}
+{#    {{ page.footer_top }}#}
+{#    {{ page.footer }}#}
+{#    {{ page.footer_first }}#}
+{#    {{ page.footer_second }}#}
+{#    {{ page.footer_third }}#}
+  </div>
+</div>

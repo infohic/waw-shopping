@@ -1,0 +1,20 @@
+diff --git a/facets.module b/facets.module
+index 3b0cd85..2430189 100644
+--- a/facets.module
++++ b/facets.module
+@@ -328,11 +328,13 @@ function facets_system_breadcrumb_alter(Breadcrumb &$breadcrumb, RouteMatchInter
+       // Because we can't get the desired display value trough a url processor
+       // method we iterate each result url and remove the facet params that
+       // haven't been used on previous crumbs.
+-      foreach ($facet_results as $res) {
++      foreach ($facet_results as $key => $res) {
+         $facet_used_result[$facet_id][] = $res->getRawValue();
+         $facet_crumb_items[] = $res->getDisplayValue();
++        if (!is_string($facet_crumb_items[$key])) {
++          $facet_crumb_items[$key] = $res->getdisplayValue()["#commerce_product_attribute_value"]->getName();
++        }
+       }
+-
+       sort($facet_crumb_items);
+ 
+       $facet_url = $facets_url_generator->getUrl($facet_used_result, FALSE);
