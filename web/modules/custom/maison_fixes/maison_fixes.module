@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * Implements hook_form_alter().
+ */
+function maison_fixes_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  if ($form_id == 'simplenews_subscriptions_block_frontpage_subscription') {
+    $form['group'] = array(
+      '#type' => 'fieldset',
+      '#title' => '',
+      '#collapsible' => FALSE,
+      '#collapsed' => FALSE,
+    );
+    $form['group']['mail'] = $form["mail"];
+    $form['group']['actions'] = $form["actions"];
+    unset($form["mail"]);
+    unset($form["actions"]);
+    $form['message']['#weight'] = -1;
+  }
+}
