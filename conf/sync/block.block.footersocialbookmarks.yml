@@ -5,9 +5,13 @@ dependencies:
   content:
     - 'block_content:basic:90ce96d6-8d33-4ea6-afa1-46468c73a3f4'
   module:
+    - block_classes
     - block_content
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: footer-social-bookmarks
 id: footersocialbookmarks
 theme: maison
 region: footer_first
