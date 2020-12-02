@@ -3,7 +3,7 @@
 /**
  * Implements hook_form_alter().
  */
-function maison_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function maison_fixes_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
 {
   if ($form_id == 'simplenews_subscriptions_block_frontpage_subscription') {
     $form['message']['#weight'] = -1;
