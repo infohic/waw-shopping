@@ -1,0 +1,22 @@
+uuid: f88c0d75-2450-4620-9279-e7d3155bbf10
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - maison
+_core:
+  default_config_hash: fNNLN48MSGSLiqwIFywCuxH2Dk_IxDbaP0kYhg_IPrg
+id: maison_content
+theme: maison
+region: content
+weight: -2
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  provider: system
+  label_display: '0'
+visibility: {  }

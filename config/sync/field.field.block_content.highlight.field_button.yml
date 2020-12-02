@@ -1,0 +1,23 @@
+uuid: a907145c-b4ae-4447-9489-c862e09d86a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.highlight
+    - field.storage.block_content.field_button
+  module:
+    - link
+id: block_content.highlight.field_button
+field_name: field_button
+entity_type: block_content
+bundle: highlight
+label: Button
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 2
+field_type: link

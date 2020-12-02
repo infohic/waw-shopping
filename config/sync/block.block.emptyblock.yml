@@ -1,0 +1,30 @@
+uuid: e6fc8560-d7c9-4584-9295-5789c5da09f4
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:872d0d19-7b65-4ce0-b7ee-2bb91a7bdd66'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: emptyblock
+theme: maison
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:872d0d19-7b65-4ce0-b7ee-2bb91a7bdd66'
+settings:
+  id: 'block_content:872d0d19-7b65-4ce0-b7ee-2bb91a7bdd66'
+  label: 'Empty block'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false

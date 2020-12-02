@@ -1,0 +1,25 @@
+uuid: e68b6ca3-06c7-458d-b483-90fdd5122cd0
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.slider
+  module:
+    - views
+  theme:
+    - maison
+id: views_block__slider_block_1
+theme: maison
+region: banner
+weight: -10
+provider: null
+plugin: 'views_block:slider-block_1'
+settings:
+  id: 'views_block:slider-block_1'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+  items_per_page: '5'
+  context_mapping: {  }
+visibility: {  }

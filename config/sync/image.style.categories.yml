@@ -1,0 +1,15 @@
+uuid: 73bee6fb-e478-4c93-9a38-e606925e9a27
+langcode: en
+status: true
+dependencies: {  }
+name: categories
+label: 'Categories 410x410'
+effects:
+  6461f3a1-fa71-473f-9f70-7ffdc8f819a5:
+    uuid: 6461f3a1-fa71-473f-9f70-7ffdc8f819a5
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 410
+      height: 410
+      anchor: center-center

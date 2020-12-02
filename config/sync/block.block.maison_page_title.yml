@@ -1,0 +1,20 @@
+uuid: bea07a80-5958-4cc1-bae8-ff078936debe
+langcode: en
+status: true
+dependencies:
+  theme:
+    - maison
+_core:
+  default_config_hash: 1TQP4b3ZnlzvIH9bj6cpCz_SyUHdJjLQkZnHpikjjhw
+id: maison_page_title
+theme: maison
+region: content
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  provider: core
+  label_display: '0'
+visibility: {  }

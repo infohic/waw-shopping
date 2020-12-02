@@ -1,0 +1,29 @@
+uuid: 43f8904d-6dca-4324-ae5d-7e9155784ae9
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:1b449890-db1d-4a5d-9715-82960edfd21e'
+  module:
+    - block_classes
+    - block_content
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: right-header-menu
+id: socialbookmarks
+theme: maison
+region: top_header_second
+weight: 0
+provider: null
+plugin: 'block_content:1b449890-db1d-4a5d-9715-82960edfd21e'
+settings:
+  id: 'block_content:1b449890-db1d-4a5d-9715-82960edfd21e'
+  label: 'Social Bookmarks'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

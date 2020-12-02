@@ -1,0 +1,25 @@
+uuid: f387b4e3-56f1-4ee2-b088-c3c42477efdc
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:90ce96d6-8d33-4ea6-afa1-46468c73a3f4'
+  module:
+    - block_content
+  theme:
+    - maison
+id: footersocialbookmarks
+theme: maison
+region: footer_first
+weight: 0
+provider: null
+plugin: 'block_content:90ce96d6-8d33-4ea6-afa1-46468c73a3f4'
+settings:
+  id: 'block_content:90ce96d6-8d33-4ea6-afa1-46468c73a3f4'
+  label: 'Footer Social Bookmarks'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

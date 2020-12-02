@@ -1,0 +1,23 @@
+uuid: 433086b8-c13b-4c37-928d-e1882921aee2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_display_on_homepage
+    - taxonomy.vocabulary.categories
+id: taxonomy_term.categories.field_display_on_homepage
+field_name: field_display_on_homepage
+entity_type: taxonomy_term
+bundle: categories
+label: 'Display on homepage'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

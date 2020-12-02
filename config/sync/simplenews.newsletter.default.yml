@@ -1,0 +1,20 @@
+uuid: d6c951ba-4a72-4d92-afe8-23e4d6d0f708
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: wUmchtQ3Bj3srSvNnA9Ey2UBgRpUvuDDN1FLH44VH4c
+name: 'Default newsletter'
+id: default
+description: 'This is an example newsletter. Change it.'
+format: plain
+priority: 0
+receipt: true
+from_name: 'Maison Du Mec'
+subject: '[[simplenews-newsletter:name]] [node:title]'
+from_address: admin@be.du
+hyperlinks: false
+allowed_handlers: {  }
+new_account: none
+opt_inout: double
+weight: 0

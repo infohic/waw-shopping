@@ -1,0 +1,30 @@
+uuid: 5f619d7a-15d0-4278-bb3a-3b940e95f3cc
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:highlight:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: ad
+theme: maison
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
+settings:
+  id: 'block_content:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
+  label: Ad
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false

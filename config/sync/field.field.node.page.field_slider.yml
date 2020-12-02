@@ -1,0 +1,31 @@
+uuid: 4685d8cc-c22f-431d-8c1e-762556c42672
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_slider
+    - node.type.page
+    - paragraphs.paragraphs_type.slide
+  module:
+    - entity_reference_revisions
+id: node.page.field_slider
+field_name: field_slider
+entity_type: node
+bundle: page
+label: Slider
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles:
+      slide: slide
+    target_bundles_drag_drop:
+      slide:
+        enabled: true
+        weight: 2
+field_type: entity_reference_revisions

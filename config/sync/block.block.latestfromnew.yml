@@ -1,0 +1,30 @@
+uuid: 8157bb26-e69f-4acf-93a2-a4c03d66a92b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: latestfromnew
+theme: maison
+region: content_bottom
+weight: -11
+provider: null
+plugin: 'block_content:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
+settings:
+  id: 'block_content:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
+  label: '# Latest from new'
+  provider: block_content
+  label_display: visible
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false

@@ -1,0 +1,10 @@
+uuid: 55cbf65f-3ace-43f4-8de3-9f43df2d1a23
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+id: comment.token
+label: Token
+targetEntityType: comment
+cache: true

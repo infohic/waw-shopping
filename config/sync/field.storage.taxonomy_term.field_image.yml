@@ -1,0 +1,30 @@
+uuid: a21efdf6-1f11-4123-94bf-d945a4ce51f1
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - taxonomy
+id: taxonomy_term.field_image
+field_name: field_image
+entity_type: taxonomy_term
+type: image
+settings:
+  uri_scheme: public
+  default_image:
+    uuid: 51407e8c-a8e3-4530-a7a1-8e5ea2b8bd84
+    alt: noimage
+    title: ''
+    width: 240
+    height: 240
+  target_type: file
+  display_field: false
+  display_default: false
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

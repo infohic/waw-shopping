@@ -1,0 +1,25 @@
+uuid: bb163661-e0d9-413f-8453-145270f8e5c9
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:04dcb509-3edc-4131-bc98-67e8ec5e5241'
+  module:
+    - block_content
+  theme:
+    - maison
+id: footerdescription
+theme: maison
+region: footer_first
+weight: -7
+provider: null
+plugin: 'block_content:04dcb509-3edc-4131-bc98-67e8ec5e5241'
+settings:
+  id: 'block_content:04dcb509-3edc-4131-bc98-67e8ec5e5241'
+  label: 'Footer description'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

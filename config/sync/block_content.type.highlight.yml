@@ -1,0 +1,8 @@
+uuid: 73868fe4-e489-4d36-a601-521b5d66d048
+langcode: en
+status: true
+dependencies: {  }
+id: highlight
+label: Highlight
+revision: 0
+description: 'Banner inside page'

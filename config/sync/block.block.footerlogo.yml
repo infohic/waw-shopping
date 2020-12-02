@@ -1,0 +1,25 @@
+uuid: 4d205d6a-8ff1-467b-90d0-9e02946d1b84
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:dfbd2dd5-b526-47a7-a263-d24da096938c'
+  module:
+    - block_content
+  theme:
+    - maison
+id: footerlogo
+theme: maison
+region: footer_first
+weight: -8
+provider: null
+plugin: 'block_content:dfbd2dd5-b526-47a7-a263-d24da096938c'
+settings:
+  id: 'block_content:dfbd2dd5-b526-47a7-a263-d24da096938c'
+  label: 'Footer logo'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

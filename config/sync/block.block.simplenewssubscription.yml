@@ -1,0 +1,24 @@
+uuid: 398ddaeb-0053-46fc-9322-75fa25a56925
+langcode: en
+status: true
+dependencies:
+  module:
+    - simplenews
+  theme:
+    - maison
+id: simplenewssubscription
+theme: maison
+region: footer_top
+weight: 0
+provider: null
+plugin: simplenews_subscription_block
+settings:
+  id: simplenews_subscription_block
+  label: '# Subscribe for new letter'
+  provider: simplenews
+  label_display: visible
+  newsletters:
+    default: default
+  message: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem '
+  unique_id: frontpage_subscription
+visibility: {  }

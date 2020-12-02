@@ -1,0 +1,15 @@
+uuid: 79dc012f-bdd9-490f-b8f2-37a174aa28b7
+langcode: en
+status: true
+dependencies: {  }
+name: articles
+label: 'Articles 410x300'
+effects:
+  63bfd70e-573a-492b-a440-bc66509c113c:
+    uuid: 63bfd70e-573a-492b-a440-bc66509c113c
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 410
+      height: 300
+      anchor: center-center

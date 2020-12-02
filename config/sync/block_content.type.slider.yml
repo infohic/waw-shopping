@@ -1,0 +1,8 @@
+uuid: 022cad1d-afb9-4646-9f3b-99aab9f474e0
+langcode: en
+status: true
+dependencies: {  }
+id: slider
+label: Slider
+revision: 0
+description: 'Block with slides'
