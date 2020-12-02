@@ -1,0 +1,54 @@
+.top-footer-form {
+  .form-item-message {
+    color: #ebebeb;
+    font-weight: bold;
+    max-width: 500px;
+    margin: 30px auto 50px auto;
+    line-height: 30px;
+  }
+}
+
+.footer-logo {
+  img {
+    width: 19vw;
+  }
+}
+.footer-description {
+  line-height: 30px;
+  color: #ebebeb;
+  font-weight: bold;
+  margin: 40px 0 40px 0.9rem;
+}
+.footer-social-bookmarks {
+  margin-left: 0.9rem;
+  .field--name-body {
+    ul {
+      display: flex;
+      padding: 0;
+      li {
+        list-style-type: none;
+        margin: 0 1.3rem;
+        a {
+          font-weight: bold;
+          text-transform: uppercase;
+        }
+      }
+      li:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+}
+.footer-info-block {
+  h2 {
+    margin: 40px 0;
+  }
+  .field--name-body {
+    p {
+      line-height: 30px;
+      color: #ebebeb;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
