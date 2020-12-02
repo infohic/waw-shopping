@@ -84,6 +84,18 @@
                     "type": "zip"
                 }
             }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "fortawesome/font-awesome",
+                "version": "5.15.1",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/FortAwesome/Font-Awesome/archive/master.zip",
+                    "type": "zip"
+                }
+            }
         }
     ],
     "require": {
@@ -93,13 +105,14 @@
         "composer/installers": "^1.9",
         "cweagans/composer-patches": "^1.7",
         "drupal/admin_toolbar": "^2.4",
+        "drupal/block_classes": "^1.0",
         "drupal/ckeditor_font": "^1.1",
         "drupal/colorbutton": "^1.2",
         "drupal/commerce": "^2.21",
+        "drupal/core": "^9.0.5",
         "drupal/core-composer-scaffold": "^9",
         "drupal/core-project-message": "^9",
         "drupal/core-recommended": "^9",
-        "drupal/core": "^9.0.5",
         "drupal/entity_reference_revisions": "^1.8",
         "drupal/facets": "^1.6",
         "drupal/field_group": "^3.1",
@@ -108,6 +121,7 @@
         "drupal/simple_instagram_feed": "^3.9",
         "drupal/simplenews": "^2.0@beta",
         "drush/drush": "^10.3",
+        "fortawesome/font-awesome": "^5.15",
         "harvesthq/chosen": "^1.8",
         "jsanahuja/jqueryinstagramfeed": "^1.4",
         "kenwheeler/slick": "^1.6"

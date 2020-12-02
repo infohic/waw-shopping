@@ -1,0 +1,31 @@
+.top-header {
+  color: #ebebeb;
+  font-weight: 500;
+  p,
+  a {
+    font-size: 12px;
+    line-height: 24px;
+  }
+  p {
+    margin: 1rem 0;
+  }
+  .region-top-header-first,
+  .region-top-header-second {
+    .field--name-body {
+      display: flex;
+    }
+  }
+  .region-top-header-first {
+    p {
+      padding: 0 2rem;
+    }
+  }
+}
+
+.region-header {
+  margin-top: 100px;
+}
+
+.region-banner {
+
+}

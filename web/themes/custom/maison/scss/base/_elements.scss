@@ -1,0 +1,25 @@
+body {
+  font-family: Raleway;
+  color: #000000;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+h1 {
+  font-size: 60px;
+  letter-spacing: 18px;
+}
+a {
+  color: #000000;
+}
+img {
+  width: 100%;
+  height: auto;
+}
+.dark-background {
+  background: #000000;
+  color: #ffffff;
+  a {
+    color: #ffffff;
+  }
+}

@@ -1,0 +1,55 @@
+.right-header-menu {
+  .field--name-body {
+    margin-right: 6rem;
+    p {
+      margin-left: auto;
+      font-weight: 700;
+    }
+    ul {
+      font-family: FontAwesome;
+      display: flex;
+      margin: 1rem 0;
+      padding: 0 0 0 1rem;
+      li {
+        list-style-type: none;
+        margin: 0 0.8rem;
+        a:hover {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}
+.logo-img {
+  text-align: center;
+  img {
+    width: 30vw;
+  }
+}
+.menu--main,
+.menu--account {
+  margin-top: 60px;
+  padding: 0;
+  ul {
+    display: flex;
+    font-weight: bold;
+    text-transform: uppercase;
+    li {
+      margin: 0 1rem;
+      a {
+        font-size: 16px;
+        &:hover {
+          text-decoration: none;
+          border-bottom: 1px solid #111111;
+        }
+      }
+    }
+  }
+}
+.menu--main {
+  ul {
+    li:first-child {
+      margin-left: auto;
+    }
+  }
+}

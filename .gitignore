@@ -41,8 +41,8 @@ web/sites/simpletest
 web/libraries
 
 # Node modules
-web/themes/maison/node_modules
-web/themes/maison/npm-debug.log
+web/themes/custom/maison/node_modules
+web/themes/custom/maison/npm-debug.log
 
 # Ignore drupal core (if not versioning drupal sources)
 vendor
