@@ -27,7 +27,7 @@
       padding: 0;
       li {
         list-style-type: none;
-        margin: 0 1.3rem;
+        margin: 0 0.9rem;
         a {
           font-weight: bold;
           text-transform: uppercase;
@@ -40,15 +40,24 @@
   }
 }
 .footer-info-block {
-  h2 {
-    margin: 40px 0;
-  }
   .field--name-body {
     p {
-      line-height: 30px;
       color: #ebebeb;
       font-weight: bold;
       margin-bottom: 0.5rem;
+      i {
+        line-height: 30px;
+      }
+      .fa:before {
+        font-family: FontAwesome;
+        color: #fff;
+        margin-right: 1rem;
+      }
     }
+  }
+}
+.instagram_gallery {
+  a {
+    padding: 0.4%;
   }
 }
