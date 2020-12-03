@@ -9,9 +9,16 @@ dependencies:
     - image.style.thumbnail
     - paragraphs.paragraphs_type.slide
   module:
+    - field_layout
     - image
+    - layout_discovery
     - link
     - text
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 id: paragraph.slide.default
 targetEntityType: paragraph
 bundle: slide

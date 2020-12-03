@@ -1,0 +1,8 @@
+uuid: d1373a4a-cd91-4a23-88f7-327e839dfbe1
+langcode: en
+status: true
+dependencies: {  }
+name: 'Product tags'
+vid: product_tags
+description: ''
+weight: 0

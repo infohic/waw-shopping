@@ -202,7 +202,10 @@ display:
       display_description: ''
       style:
         type: default
-        options: {  }
+        options:
+          grouping: {  }
+          row_class: col-md-4
+          default_row_class: true
       row:
         type: fields
         options:

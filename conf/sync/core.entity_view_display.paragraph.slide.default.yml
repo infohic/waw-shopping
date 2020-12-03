@@ -10,7 +10,9 @@ dependencies:
   module:
     - field_formatter_class
     - field_group
+    - field_layout
     - image
+    - layout_discovery
     - link
     - text
 third_party_settings:
@@ -34,6 +36,10 @@ third_party_settings:
         effect: none
         speed: fast
       label: 'Slider content'
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 id: paragraph.slide.default
 targetEntityType: paragraph
 bundle: slide
