@@ -29,7 +29,7 @@ global-styling:
     js/global.js: {}
   css:
     component:
-      css/style.min.css: {}
+      css/style.css: {}
 
 slick:
   remote: http://kenwheeler.github.io/slick/
