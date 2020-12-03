@@ -1,0 +1,15 @@
+uuid: 085f5bb2-79cc-4932-8cd7-dd77975940b2
+langcode: en
+status: true
+dependencies: {  }
+name: products
+label: 'Products 300x300'
+effects:
+  409654a4-527c-41a5-a942-ac9c39addb89:
+    uuid: 409654a4-527c-41a5-a942-ac9c39addb89
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 300
+      height: 300
+      anchor: center-center

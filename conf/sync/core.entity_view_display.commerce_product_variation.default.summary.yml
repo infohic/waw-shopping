@@ -5,6 +5,10 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.default
     - core.entity_view_mode.commerce_product_variation.summary
+    - field.field.commerce_product_variation.default.attribute_color
+    - field.field.commerce_product_variation.default.attribute_size
+    - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_image
   enforced:
     module:
       - commerce_checkout
@@ -43,5 +47,10 @@ content:
     third_party_settings: {  }
     region: content
 hidden:
+  attribute_color: true
+  attribute_size: true
+  field_category: true
+  field_image: true
   price: true
+  search_api_excerpt: true
   sku: true

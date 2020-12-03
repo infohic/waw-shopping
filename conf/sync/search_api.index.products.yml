@@ -1,0 +1,110 @@
+uuid: c88910fa-3e42-44c2-a700-aa9bcd3f8b9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.attribute_color
+    - field.storage.commerce_product_variation.field_image
+    - field.storage.commerce_product_variation.attribute_size
+    - search_api.server.shop
+  module:
+    - commerce_product
+    - search_api
+id: products
+name: Products
+description: ''
+read_only: false
+field_settings:
+  attribute_color:
+    label: Color
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: attribute_color
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_color
+  attribute_size:
+    label: Size
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: attribute_size
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_size
+  currency_code:
+    label: 'Price » Currency code'
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: 'price:currency_code'
+    type: string
+    dependencies:
+      module:
+        - commerce_product
+  field_category:
+    label: Category
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: field_category
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_category
+  field_image:
+    label: Image
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: field_image
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_image
+  number:
+    label: 'Price » Number'
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: 'price:number'
+    type: decimal
+    dependencies:
+      module:
+        - commerce_product
+  sku:
+    label: SKU
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: sku
+    type: string
+    dependencies:
+      module:
+        - commerce_product
+  status:
+    label: Published
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: status
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
+  title:
+    label: Title
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: title
+    type: text
+    dependencies:
+      module:
+        - commerce_product
+datasource_settings:
+  'entity:commerce_product_variation':
+    bundles:
+      default: true
+      selected: {  }
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  language_with_fallback: {  }
+  rendered_item: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  index_directly: true
+  cron_limit: 50
+server: shop

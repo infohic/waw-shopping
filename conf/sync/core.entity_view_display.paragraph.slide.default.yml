@@ -8,6 +8,7 @@ dependencies:
     - field.field.paragraph.slide.field_slide_text
     - paragraphs.paragraphs_type.slide
   module:
+    - field_formatter_class
     - field_group
     - image
     - link
@@ -54,9 +55,11 @@ content:
       trim_length: 80
       url_only: false
       url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
+      rel: '0'
+      target: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: 'button button-red'
     type: link
     region: content
   field_slide_text:
