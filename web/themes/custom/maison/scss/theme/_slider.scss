@@ -16,4 +16,50 @@
     transform: translate(-50%, -50%);
     color: #ffffff;
   }
+  .button {
+    margin-top: 50px;
+  }
+}
+.slick-arrow {
+  width: 25px;
+  height: 60px;
+  border: 2px solid #ebebeb;
+  position: absolute;
+  z-index: 1;
+}
+.prev-arrow {
+  top: 50%;
+  left: 5%;
+  transform: translate(-50%, -50%);
+}
+.next-arrow {
+  top: 50%;
+  right: 5%;
+  transform: translate(-50%, -50%);
+}
+.slick-dots {
+  position: absolute;
+  left: 50%;
+  top: 95%;
+  transform: translate(-50%, -50%);
+  li {
+    margin: 0 10px;
+    button {
+      &:before {
+        content: '';
+        border: 2px solid #ffffff;
+        opacity: 1;
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+  li.slick-active {
+    button {
+      &:before {
+        background: #ffffff;
+        opacity: 1;
+      }
+    }
+  }
 }

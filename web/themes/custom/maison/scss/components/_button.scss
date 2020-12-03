@@ -3,10 +3,24 @@
   text-decoration: none;
   padding: 1rem 1.5rem;
   font-weight: bold;
+  a {
+    &:hover {
+      text-decoration: none;
+      color: #ffffff;
+    }
+  }
 }
 .button-red {
   background-color: #ff4747;
+  display: inline-block;
+  a {
+    color: #ffffff;
+  }
 }
 .button-black {
   background-color: #000000;
+  display: inline-block;
+  a {
+    color: #ffffff;
+  }
 }

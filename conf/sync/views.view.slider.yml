@@ -203,7 +203,7 @@ display:
           entity_field: nid
           plugin_id: node_nid
       display_extenders: {  }
-      css_class: slider
+      css_class: 'slider container-fluid '
       group_by: false
     cache_metadata:
       max-age: -1

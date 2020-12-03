@@ -24,12 +24,13 @@
       $(context).find('.slider .view-content').slick({
         slidesToShow: 1,
         slidesToScroll: 1,
-        arrows: false,
+        arrows: true,
         fade: false,
         adaptiveHeight: false,
         infinite: true,
-        prevArrow: '<i class="fa fa-chevron-left navigate-arrow s-prev"></i>',
-        nextArrow: '<i class="fa fa-chevron-right navigate-arrow s-next"></i>',
+        prevArrow: '<div class="prev-arrow"></div>',
+        nextArrow: '<div class="next-arrow"></div>',
+        dots: true,
         useTransform: true,
         speed: 400,
         cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
@@ -37,8 +38,6 @@
           breakpoint: 992,
           settings: {
             adaptiveHeight: true,
-            dots: false,
-            arrows: true,
           }
         }]
       });

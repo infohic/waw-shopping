@@ -1,0 +1,14 @@
+.view-id-categories {
+  .views-field-name {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    h2 {
+      &:hover {
+        border-bottom: 1px solid #ffffff;
+      }
+    }
+  }
+}
