@@ -66,12 +66,16 @@ display:
             next: ››
       style:
         type: default
+        options:
+          grouping: {  }
+          row_class: col-md-4
+          default_row_class: true
       row:
         type: fields
       fields:
-        field_image:
-          id: field_image
-          table: search_api_index_products
+        field_image_1:
+          id: field_image_1
+          table: search_api_datasource_products_entity_commerce_product_variation
           field: field_image
           relationship: none
           group_type: group
@@ -139,10 +143,11 @@ display:
             use_highlighting: false
             multi_type: separator
             multi_separator: ', '
+          entity_type: commerce_product_variation
           plugin_id: search_api_field
-        title:
-          id: title
-          table: search_api_index_products
+        title_1:
+          id: title_1
+          table: search_api_datasource_products_entity_commerce_product_variation
           field: title
           relationship: none
           group_type: group
@@ -202,13 +207,14 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-          field_rendering: false
+          field_rendering: true
           fallback_handler: search_api
           fallback_options:
-            link_to_item: true
+            link_to_item: false
             use_highlighting: false
             multi_type: separator
             multi_separator: ', '
+          entity_type: commerce_product_variation
           plugin_id: search_api_field
         price:
           id: price
@@ -366,7 +372,19 @@ display:
           fields:
             - title
           plugin_id: search_api_fulltext
-      sorts: {  }
+      sorts:
+        number:
+          id: number
+          table: search_api_index_products
+          field: number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          order: DESC
+          exposed: true
+          expose:
+            label: 'Sort by price: high to low'
+          plugin_id: search_api
       title: Shop
       header: {  }
       footer: {  }
@@ -381,6 +399,8 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - 'url.query_args:sort_by'
+        - 'url.query_args:sort_order'
       tags:
         - 'config:field.storage.commerce_product_variation.field_image'
         - 'config:search_api.index.products'
@@ -400,6 +420,8 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - 'url.query_args:sort_by'
+        - 'url.query_args:sort_order'
       tags:
         - 'config:field.storage.commerce_product_variation.field_image'
         - 'config:search_api.index.products'

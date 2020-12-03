@@ -9,6 +9,14 @@ dependencies:
       - commerce_product
   module:
     - commerce_price
+    - field_formatter_class
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 _core:
   default_config_hash: a-MK2hTebnM3YwCg08ZKg7ItNkBUOsu3am_y0HIjTw8
 id: commerce_order_item.default.default
@@ -41,9 +49,11 @@ content:
     settings:
       thousand_separator: ''
       decimal_separator: .
-      scale: 2
-      prefix_suffix: true
-    third_party_settings: {  }
+      scale: 0
+      prefix_suffix: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     label: above
     region: content
   total_price:
@@ -66,3 +76,4 @@ content:
     region: content
 hidden:
   adjustments: true
+  search_api_excerpt: true

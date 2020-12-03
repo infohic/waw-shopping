@@ -9,9 +9,16 @@ dependencies:
     - field.field.block_content.highlight.field_image
     - image.style.thumbnail
   module:
+    - field_layout
     - image
+    - layout_discovery
     - link
     - text
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 id: block_content.highlight.default
 targetEntityType: block_content
 bundle: highlight

@@ -4,6 +4,14 @@ status: true
 dependencies:
   config:
     - commerce_wishlist.commerce_wishlist_type.default
+  module:
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 _core:
   default_config_hash: LKrm4hc-p8gGRBE2JmEu90N2755Px__LfEE7PYuvQ5Q
 id: commerce_wishlist.default.default

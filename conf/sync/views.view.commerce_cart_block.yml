@@ -137,7 +137,7 @@ display:
             thousand_separator: ''
             prefix_suffix: false
             decimal_separator: .
-            scale: 0
+            scale: 2
           group_column: value
           group_columns: {  }
           group_rows: true

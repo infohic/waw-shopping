@@ -7,6 +7,13 @@ dependencies:
     - field.field.commerce_product_attribute_value.color.field_color
   module:
     - color_field
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
 id: commerce_product_attribute_value.color.default
 targetEntityType: commerce_product_attribute_value
 bundle: color

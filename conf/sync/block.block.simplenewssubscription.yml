@@ -5,6 +5,7 @@ dependencies:
   module:
     - block_classes
     - simplenews
+    - system
   theme:
     - maison
 third_party_settings:
@@ -23,6 +24,10 @@ settings:
   label_display: visible
   newsletters:
     default: default
-  message: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem '
+  message: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium remque laudantium, totam rem'
   unique_id: frontpage_subscription
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
