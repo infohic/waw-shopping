@@ -1,8 +1,10 @@
-.button {
+.button,
+.field--name-field-button {
   color: #ffffff;
   text-decoration: none;
   padding: 1rem 1.5rem;
   font-weight: bold;
+  text-transform:  uppercase;
   a {
     &:hover {
       text-decoration: none;

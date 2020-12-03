@@ -6,6 +6,12 @@
     margin: 30px auto 50px auto;
     line-height: 30px;
   }
+  .field--type-email {
+    label,
+    .description {
+      display: none;
+    }
+  }
 }
 
 .footer-logo {

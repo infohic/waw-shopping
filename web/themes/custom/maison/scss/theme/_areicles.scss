@@ -1,0 +1,22 @@
+.articles-title {
+  text-align: center;
+  .field--name-body {
+    line-height: 30px;
+    color: #777777;
+    font-weight: bold;
+    max-width: 550px;
+    margin: auto;
+  }
+}
+.articles-content {
+  margin-top: 60px;
+  .views-field-title,
+  .views-field-created {
+    margin-top: 20px;
+  }
+  .views-field-created {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #777777;
+  }
+}

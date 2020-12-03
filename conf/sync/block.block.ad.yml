@@ -5,10 +5,14 @@ dependencies:
   content:
     - 'block_content:highlight:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
   module:
+    - block_classes
     - block_content
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: home-highlighted
 id: ad
 theme: maison
 region: highlighted

@@ -53,3 +53,23 @@
     }
   }
 }
+.block-commerce-wishlist,
+.block-commerce-cart {
+  margin-top: 60px;
+  padding: 0 20px;
+  position: relative;
+  .wishlist-block__count,
+  .cart-block--summary__count {
+    border: 1px solid #ff4747;
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    background: #ff4747;
+    z-index: 1;
+    border-radius: 100%;
+    text-align: center;
+    top: 10px;
+    right: 13px;
+    color: #ffffff;
+  }
+}

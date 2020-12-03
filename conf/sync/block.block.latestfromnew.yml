@@ -5,10 +5,14 @@ dependencies:
   content:
     - 'block_content:basic:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
   module:
+    - block_classes
     - block_content
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: articles-title
 id: latestfromnew
 theme: maison
 region: content_bottom

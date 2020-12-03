@@ -25,20 +25,30 @@
   }
 }
 
-.region-header {
+.header {
   margin-top: 100px;
 }
 
-.region-banner {
-  .contextual-region {
-    margin-top: 40px;
+.banner {
+  margin-top: 40px;
+}
+
+.highlighted {
+  margin-top: 100px;
+}
+
+.content-bottom {
+  margin-top: 100px;
+}
+
+.footer-top {
+  margin-top: 140px;
+  .region-footer-top {
+    text-align: center;
+    padding: 100px 0 130px 0;
   }
 }
 
-.region-footer-top {
-  text-align: center;
-  padding: 100px 0 130px 0;
-}
 .footer {
   height: 200px;
 }
