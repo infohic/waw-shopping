@@ -1,0 +1,7 @@
+uuid: 0f27af6e-8d0a-4d33-9048-65455bc89e98
+langcode: en
+status: true
+dependencies: {  }
+id: color
+label: Color
+elementType: select
