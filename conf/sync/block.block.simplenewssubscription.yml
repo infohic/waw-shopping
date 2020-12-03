@@ -3,9 +3,13 @@ langcode: en
 status: true
 dependencies:
   module:
+    - block_classes
     - simplenews
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: top-footer-form
 id: simplenewssubscription
 theme: maison
 region: footer_top

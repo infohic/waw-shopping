@@ -23,14 +23,14 @@
 .logo-img {
   text-align: center;
   img {
-    width: 30vw;
+    width: 25vw;
   }
 }
 .menu--main,
 .menu--account {
   margin-top: 60px;
   padding: 0;
-  ul {
+  ul.menu {
     display: flex;
     font-weight: bold;
     text-transform: uppercase;
