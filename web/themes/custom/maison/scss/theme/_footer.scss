@@ -6,6 +6,16 @@
     margin: 30px auto 50px auto;
     line-height: 30px;
   }
+  .submit-on-input {
+    position: relative;
+    .field--type-email + .form-actions {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(171%, -50%);
+      margin: 0;
+    }
+  }
   .field--type-email {
     label,
     .description {
