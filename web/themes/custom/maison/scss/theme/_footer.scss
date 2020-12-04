@@ -11,6 +11,9 @@
     .description {
       display: none;
     }
+    input.form-email {
+      background: #000000;
+    }
   }
 }
 
@@ -65,5 +68,15 @@
 .instagram_gallery {
   a {
     padding: 0.4%;
+  }
+}
+
+@media (max-width: 992px) {
+  .top-footer-form {
+    .field--type-email {
+      input.form-email {
+        width: 100%;
+      }
+    }
   }
 }

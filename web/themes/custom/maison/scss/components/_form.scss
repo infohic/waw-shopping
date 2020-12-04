@@ -1,3 +1,10 @@
+form label {
+  color: #777777;
+  font-weight: bold;
+  &:after {
+    color: #777777;
+  }
+}
 input.button {
   background: #ffffff;
   color: #111111;
@@ -7,13 +14,16 @@ input.button {
   text-transform:  uppercase;
   border: none;
 }
-input.form-email {
-  background: #000000;
+input.form-email,
+input.form-text {
   border: 2px solid #ebebeb;
   padding: 20px;
   &::placeholder {
     color: #ebebeb;
     font-size: 14px;
     line-height: 24px;
+  }
+  &:focus {
+    border: 2px solid #ebebeb;
   }
 }
