@@ -60,16 +60,20 @@
   position: relative;
   .wishlist-block__count,
   .cart-block--summary__count {
-    border: 1px solid #ff4747;
-    width: 15px;
-    height: 15px;
+    border: none;
+    width: 16px;
+    height: 16px;
     position: absolute;
     background: #ff4747;
     z-index: 1;
     border-radius: 100%;
     text-align: center;
-    top: 10px;
-    right: 13px;
+    top: 9px;
+    right: 12px;
     color: #ffffff;
+    display: block;
+    line-height: 16px;
+    font-size: 12px;
+    font-weight: 600;
   }
 }

@@ -2,6 +2,11 @@
   padding: 0 60px;
   .views-row {
     padding: 0 20px;
+    &:hover {
+      h2 {
+        border-bottom: 1px solid #ffffff;
+      }
+    }
   }
   .views-field-name {
     position: absolute;
@@ -9,10 +14,14 @@
     top: 50%;
     transform: translate(-50%, -50%);
     color: #ffffff;
+    width: 100%;
+    padding: 0 2.5rem;
+    text-align: center;
     h2 {
-      &:hover {
-        border-bottom: 1px solid #ffffff;
-      }
+      display: inline-block;
+    }
+    &:hover {
+      cursor: pointer;
     }
   }
 }

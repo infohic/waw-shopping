@@ -13,7 +13,7 @@ h1 {
 }
 h2 {
   text-transform:  uppercase;
-  font-size: 24px;
+  font-size: 20px;
   letter-spacing: 2px;
   font-weight: bold;
 }
@@ -26,7 +26,7 @@ a {
     color: #111111;
   }
 }
-.is-active {
+.menu .is-active {
   font-size: 16px;
   border-bottom: 1px solid #111111;
   &:hover {
