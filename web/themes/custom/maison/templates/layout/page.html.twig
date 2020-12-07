@@ -113,6 +113,34 @@
       </div>
     {% endif %}
 
+    {% if page.mobile_menu %}
+      {# mobile_menu #}
+      <div class="clearfix mobile-menu">
+        {# mobile__menu #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.mobile_menu %}
+              <div class="col-md-12">
+                {# mobile_menu #}
+                <div class="clearfix mobile-menu__section mobile-menu-content">
+                  {{ page.mobile_menu }}
+                  <div class="burger-menu">
+                    <a class="burger-icon">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </a>
+                  </div>
+                </div>
+                {# EOF:header #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
     {% if page.banner %}
       {# banner #}
       <div class="clearfix banner">
@@ -278,7 +306,7 @@
         <div class="clearfix container">
           <div class="row">
             {% if page.footer_first %}
-              <div class="col-md-4">
+              <div class="col-md-4 footer-first-container">
                 {# footer-first #}
                 <div class="clearfix footer-first__section footer-first">
                   {{ page.footer_first }}
@@ -287,7 +315,7 @@
               </div>
             {% endif %}
             {% if page.footer_second %}
-              <div class="col-md-4">
+              <div class="col-md-4 footer-second-container">
                 {# footer-second #}
                 <div class="clearfix footer-second__section footer-second">
                   {{ page.footer_second }}
@@ -296,7 +324,7 @@
               </div>
             {% endif %}
             {% if page.footer_third %}
-              <div class="col-md-4">
+              <div class="col-md-4 footer-third-container">
                 {# footer-third #}
                 <div class="clearfix footer-third__section footer-third">
                   {{ page.footer_third }}

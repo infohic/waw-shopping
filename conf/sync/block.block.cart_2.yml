@@ -1,0 +1,21 @@
+uuid: 63b3bf89-26e5-4fbc-bca5-dfffb66afad6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_cart
+  theme:
+    - maison
+id: cart_2
+theme: maison
+region: top_header_second
+weight: -11
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: Cart
+  provider: commerce_cart
+  label_display: '0'
+  dropdown: true
+visibility: {  }

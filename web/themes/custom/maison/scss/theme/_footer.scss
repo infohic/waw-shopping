@@ -13,6 +13,7 @@
       top: 50%;
       left: 50%;
       transform: translate(171%, -50%);
+      -moz-transform: translate(191%, -50%);
       margin: 0;
     }
   }
@@ -87,6 +88,20 @@
       input.form-email {
         width: 100%;
       }
+    }
+    .submit-on-input {
+      .field--type-email + .form-actions {
+        right: 0.7%;
+        left: auto;
+        transform: translate(0%, -50%);
+        -moz-transform: translate(-2%, -50%);
+      }
+    }
+  }
+
+  .footer-logo {
+    img {
+      width: 36vw;
     }
   }
 }

@@ -1,0 +1,20 @@
+uuid: f5015f51-bc1c-466e-a694-b7b88e9399d5
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_wishlist
+  theme:
+    - maison
+id: wishlist_2
+theme: maison
+region: top_header_second
+weight: -12
+provider: null
+plugin: commerce_wishlist
+settings:
+  id: commerce_wishlist
+  label: Wishlist
+  provider: commerce_wishlist
+  label_display: '0'
+visibility: {  }

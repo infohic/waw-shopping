@@ -21,3 +21,21 @@
     text-transform:  uppercase;
   }
 }
+
+@media (max-width: 992px) {
+  .articles-content {
+    .views-field-field-image{
+      img {
+        margin: auto;
+      }
+    }
+  }
+}
+@media (max-width: 768px) {
+  .articles-content {
+    .views-field-title,
+    .views-field-created {
+      margin-left: 3rem;
+    }
+  }
+}
