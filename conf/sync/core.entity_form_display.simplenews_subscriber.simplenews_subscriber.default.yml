@@ -3,14 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
-    - field_layout
-    - layout_discovery
     - simplenews
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 _core:
   default_config_hash: 2Nvy8pq5vcEXAV16jh_aQ93MsG3CNQG45VcpztHiT7o
 id: simplenews_subscriber.simplenews_subscriber.default

@@ -1,0 +1,47 @@
+uuid: b3463a54-bb11-4384-a1b3-e69125f2ae61
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.site_setting_entity.texts.field_front_featured_descript
+    - site_settings.site_setting_entity_type.texts
+  module:
+    - text
+    - user
+id: site_setting_entity.texts.default
+targetEntityType: site_setting_entity
+bundle: texts
+mode: default
+content:
+  field_front_featured_descript:
+    weight: 1
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    type: text_default
+    region: content
+  fieldset:
+    label: above
+    type: string
+    weight: -4
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  name:
+    label: above
+    type: string
+    weight: -4
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  user_id:
+    label: hidden
+    type: author
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  search_api_excerpt: true

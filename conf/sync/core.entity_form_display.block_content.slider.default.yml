@@ -6,14 +6,7 @@ dependencies:
     - block_content.type.slider
     - field.field.block_content.slider.field_slider
   module:
-    - field_layout
-    - layout_discovery
     - paragraphs
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 id: block_content.slider.default
 targetEntityType: block_content
 bundle: slider

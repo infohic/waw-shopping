@@ -6,23 +6,24 @@ dependencies:
     - commerce_product.commerce_product_variation_type.default
     - core.entity_view_mode.commerce_product_variation.summary
     - field.field.commerce_product_variation.default.attribute_color
+    - field.field.commerce_product_variation.default.attribute_material
+    - field.field.commerce_product_variation.default.attribute_occasion
     - field.field.commerce_product_variation.default.attribute_size
+    - field.field.commerce_product_variation.default.attribute_style
+    - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_category
     - field.field.commerce_product_variation.default.field_featured
+    - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_tags
+    - image.style.products
   enforced:
     module:
       - commerce_checkout
   module:
     - commerce_price
-    - field_layout
-    - layout_discovery
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
+    - field_formatter_class
+    - image
 _core:
   default_config_hash: jmDRQILFIWJUS3jS-qLF10aGc1IXnvFEBizwJl94FfU
 id: commerce_product_variation.default.summary
@@ -30,38 +31,69 @@ targetEntityType: commerce_product_variation
 bundle: default
 mode: summary
 content:
-  list_price:
-    label: above
-    type: commerce_price_default
-    weight: -1
+  add_to_cart_link:
+    weight: 3
     region: content
+    settings: {  }
+    third_party_settings: {  }
+  add_to_wishlist_link:
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_hot:
+    type: boolean
+    weight: 4
+    region: content
+    label: hidden
+    settings:
+      format: custom
+      format_custom_true: 'H O T'
+      format_custom_false: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  field_image:
+    type: image
+    weight: 0
+    region: content
+    label: hidden
+    settings:
+      image_style: products
+      image_link: content
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  price:
+    type: commerce_price_default
+    weight: 1
+    region: content
+    label: hidden
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-  product_id:
-    type: entity_reference_label
-    weight: 0
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    region: content
   title:
-    label: hidden
     type: string
-    weight: -5
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
+    weight: 5
     region: content
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings:
+      field_formatter_class:
+        class: ''
 hidden:
   attribute_color: true
+  attribute_material: true
+  attribute_occasion: true
   attribute_size: true
+  attribute_style: true
+  field_ad: true
   field_category: true
   field_featured: true
-  field_image: true
   field_tags: true
-  price: true
+  list_price: true
+  product_id: true
   search_api_excerpt: true
   sku: true

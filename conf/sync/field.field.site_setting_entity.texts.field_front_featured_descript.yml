@@ -1,0 +1,21 @@
+uuid: 275d6e6f-c87f-42e0-af5d-e98c61fbdc56
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.site_setting_entity.field_front_featured_descript
+    - site_settings.site_setting_entity_type.texts
+  module:
+    - text
+id: site_setting_entity.texts.field_front_featured_descript
+field_name: field_front_featured_descript
+entity_type: site_setting_entity
+bundle: texts
+label: 'Featured Products description'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

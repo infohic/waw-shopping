@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\views\ViewExecutable;
+
 /**
  * Implements hook_form_alter().
  */
@@ -16,5 +18,15 @@ function maison_fixes_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
     unset($form["mail"]);
     unset($form["actions"]);
     $form['message']['#weight'] = -1;
+  }
+}
+
+function maison_fixes_views_pre_render(ViewExecutable $view) {
+
+  if ($view->id() == 'products' && $view->current_display == 'block_1') {
+    $site_settings = \Drupal::service('site_settings.loader');
+    $my_value = $site_settings->loadByFieldset('texts');
+    $view->header["area"]->options["content"]["value"] = $my_value["texts"]["value"];
+
   }
 }

@@ -11,7 +11,7 @@ field_name: field_category
 entity_type: commerce_product_variation
 bundle: default
 label: Category
-description: ''
+description: 'Manage categories <a href="/admin/structure/taxonomy/manage/categories/overview">here</a>'
 required: true
 translatable: false
 default_value: {  }

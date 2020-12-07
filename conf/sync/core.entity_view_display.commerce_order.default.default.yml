@@ -6,15 +6,8 @@ dependencies:
     - commerce_order.commerce_order_type.default
   module:
     - commerce_order
-    - field_layout
-    - layout_discovery
     - state_machine
     - user
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 _core:
   default_config_hash: evnV-nUZotGAM4kgVWKzCtGRJQMstQX5RxlGG7kx3fg
 id: commerce_order.default.default

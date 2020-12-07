@@ -9,9 +9,7 @@ dependencies:
     - field.field.block_content.highlight.field_image
   module:
     - field_group
-    - field_layout
     - image
-    - layout_discovery
     - link
     - text
 third_party_settings:
@@ -35,10 +33,6 @@ third_party_settings:
         id: ''
         classes: banner-text
       label: 'Banner text'
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 id: block_content.highlight.default
 targetEntityType: block_content
 bundle: highlight

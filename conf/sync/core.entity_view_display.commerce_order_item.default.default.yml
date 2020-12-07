@@ -10,13 +10,6 @@ dependencies:
   module:
     - commerce_price
     - field_formatter_class
-    - field_layout
-    - layout_discovery
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 _core:
   default_config_hash: a-MK2hTebnM3YwCg08ZKg7ItNkBUOsu3am_y0HIjTw8
 id: commerce_order_item.default.default

@@ -8,15 +8,8 @@ dependencies:
     - field.field.node.simplenews_issue.simplenews_issue
     - node.type.simplenews_issue
   module:
-    - field_layout
-    - layout_discovery
     - text
     - user
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 _core:
   default_config_hash: k7huXut68pdao0qGHWeETfwtQudI0SZ260TyVyGTOFg
 id: node.simplenews_issue.email_html
