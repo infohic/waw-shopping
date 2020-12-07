@@ -9,13 +9,6 @@ dependencies:
       - commerce_product
   module:
     - commerce_order
-    - field_layout
-    - layout_discovery
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 _core:
   default_config_hash: OLyelsZyDDqQPIGVz4oz8VpJvddm6C0heZtFpIHjEcI
 id: commerce_order_item.default.default

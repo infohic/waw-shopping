@@ -1,0 +1,8 @@
+uuid: 336d1946-d351-4b54-8d35-19777574854c
+langcode: en
+status: true
+dependencies: {  }
+id: texts
+label: Texts
+fieldset: Texts
+multiple: false

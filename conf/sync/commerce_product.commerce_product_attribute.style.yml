@@ -1,0 +1,7 @@
+uuid: 981113e4-718c-4bae-ad3b-ce278a82e8f2
+langcode: en
+status: true
+dependencies: {  }
+id: style
+label: Style
+elementType: select

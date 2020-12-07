@@ -1,0 +1,23 @@
+uuid: cb763355-3ce0-4dc0-a5c7-92c7d63f1e10
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - field.storage.commerce_product_variation.field_hot
+id: commerce_product_variation.default.field_hot
+field_name: field_hot
+entity_type: commerce_product_variation
+bundle: default
+label: Hot
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

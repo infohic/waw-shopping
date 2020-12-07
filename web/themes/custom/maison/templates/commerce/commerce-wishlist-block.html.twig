@@ -17,6 +17,8 @@
     <span class="wishlist-block--summary__icon">
       <img src="/themes/custom/maison/images/wishlist.png" alt="Shopping cart">
     </span>
-    <span class="wishlist-block__count">{{ count_text }}</span>
+    {% if count %}
+      <span class="wishlist-block__count">{{ count_text }}</span>
+    {% endif %}
   </a>
 </div>

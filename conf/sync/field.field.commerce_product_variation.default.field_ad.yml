@@ -1,0 +1,23 @@
+uuid: ee965f58-846b-4cf6-836a-d8c61312fdfa
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - field.storage.commerce_product_variation.field_ad
+id: commerce_product_variation.default.field_ad
+field_name: field_ad
+entity_type: commerce_product_variation
+bundle: default
+label: Ad
+description: 'If display product in ad block.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

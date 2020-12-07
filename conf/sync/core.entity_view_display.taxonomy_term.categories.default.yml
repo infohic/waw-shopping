@@ -7,15 +7,8 @@ dependencies:
     - field.field.taxonomy_term.categories.field_image
     - taxonomy.vocabulary.categories
   module:
-    - field_layout
     - image
-    - layout_discovery
     - text
-third_party_settings:
-  field_layout:
-    id: layout_onecol
-    settings:
-      label: ''
 id: taxonomy_term.categories.default
 targetEntityType: taxonomy_term
 bundle: categories

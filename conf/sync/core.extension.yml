@@ -14,18 +14,23 @@ module:
   colorbutton: 0
   comment: 0
   commerce: 0
+  commerce_add_to_cart_link: 0
+  commerce_add_to_wishlist_link: 0
   commerce_cart: 0
   commerce_checkout: 0
+  commerce_log: 0
   commerce_number_pattern: 0
   commerce_order: 0
   commerce_payment: 0
   commerce_price: 0
   commerce_product: 0
+  commerce_promotion: 0
   commerce_store: 0
   commerce_wishlist: 0
   config: 0
   contact: 0
   contextual: 0
+  ctools: 0
   datetime: 0
   dblog: 0
   dynamic_page_cache: 0
@@ -36,7 +41,6 @@ module:
   field: 0
   field_formatter_class: 0
   field_group: 0
-  field_layout: 0
   field_ui: 0
   file: 0
   filter: 0
@@ -57,10 +61,12 @@ module:
   profile: 0
   search: 0
   search_api: 0
+  search_api_autocomplete: 0
   search_api_db: 0
   shortcut: 0
   simple_instagram_feed: 0
   simplenews: 0
+  site_settings: 0
   state_machine: 0
   system: 0
   taxonomy: 0
@@ -70,6 +76,7 @@ module:
   update: 0
   user: 0
   views_ui: 0
+  pathauto: 1
   views: 10
   paragraphs: 11
   standard: 1000
