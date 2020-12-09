@@ -5,9 +5,13 @@ dependencies:
   config:
     - views.view.shop
   module:
+    - block_classes
     - views
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: search
 id: exposedformshoppage_1
 theme: maison
 region: header
