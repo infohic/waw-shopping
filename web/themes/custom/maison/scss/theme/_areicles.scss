@@ -21,3 +21,13 @@
     text-transform:  uppercase;
   }
 }
+
+@media (max-width: 992px) {
+  .articles-content {
+    .views-field-field-image{
+      img {
+        width: 100%;
+      }
+    }
+  }
+}

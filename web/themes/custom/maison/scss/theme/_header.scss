@@ -77,3 +77,40 @@
     font-weight: 600;
   }
 }
+.search {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .block-commerce-wishlist,
+  .block-commerce-cart {
+    margin: 1rem 0;
+    img {
+      filter: invert(100%);
+    }
+  }
+  .block-commerce-wishlist {
+    margin-left: auto;
+  }
+
+  .header-content {
+    display: flex;
+    .block-commerce-wishlist,
+    .block-commerce-cart,
+    .menu--account,
+    .menu--main {
+      display: none;
+    }
+    .region-header {
+      width: 100%;
+      position: relative;
+    }
+  }
+
+  .logo-img {
+    padding: 0;
+    img {
+      width: 63vw;
+    }
+  }
+}
