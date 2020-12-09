@@ -1,0 +1,6 @@
+name: 'Custom user functionallity'
+type: module
+description: 'This module extend core user module'
+version: '9.x-1.0'
+package: 'Custom'
+core_version_requirement: ^8.8 || ^9

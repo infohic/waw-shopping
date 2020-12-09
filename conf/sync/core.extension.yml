@@ -50,6 +50,7 @@ module:
   layout_discovery: 0
   link: 0
   maison_fixes: 0
+  maison_user: 0
   menu_link_content: 0
   menu_ui: 0
   node: 0

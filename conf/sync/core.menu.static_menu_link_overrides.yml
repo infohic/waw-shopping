@@ -11,5 +11,23 @@ definitions:
     parent: ''
     expanded: false
     enabled: true
+  user__page:
+    weight: -50
+    parent: maison_user.user
+    menu_name: account
+    enabled: true
+    expanded: false
+  user__logout:
+    weight: -49
+    parent: maison_user.user
+    menu_name: account
+    expanded: false
+    enabled: true
+  maison_user__user:
+    menu_name: account
+    parent: ''
+    weight: -100
+    expanded: true
+    enabled: true
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ

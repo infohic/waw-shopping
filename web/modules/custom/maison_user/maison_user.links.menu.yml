@@ -1,0 +1,7 @@
+maison_user.user:
+  title: 'User'
+  weight: -100
+  parent: account
+  menu_name: account
+  route_name: user.page
+  class: Drupal\maison_user\Plugin\Menu\ParentUserLink

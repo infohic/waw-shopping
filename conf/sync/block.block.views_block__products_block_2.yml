@@ -1,0 +1,29 @@
+uuid: 135168e3-a72e-4fb2-85cb-2db4d167ca18
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.products
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: views_block__products_block_2
+theme: maison
+region: content_bottom
+weight: -13
+provider: null
+plugin: 'views_block:products-block_2'
+settings:
+  id: 'views_block:products-block_2'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
