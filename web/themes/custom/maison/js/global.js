@@ -64,6 +64,19 @@
           speed: 400,
           cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
         });
+
+        $(context).find('.view-id-categories .view-content').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          fade: false,
+          adaptiveHeight: false,
+          infinite: true,
+          dots: false,
+          useTransform: true,
+          speed: 400,
+          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        });
       }
     }
   };

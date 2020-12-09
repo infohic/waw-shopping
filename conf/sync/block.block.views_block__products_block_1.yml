@@ -5,10 +5,14 @@ dependencies:
   config:
     - views.view.products
   module:
+    - block_classes
     - system
     - views
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: products
 id: views_block__products_block_1
 theme: maison
 region: content_top
