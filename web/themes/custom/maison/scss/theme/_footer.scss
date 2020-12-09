@@ -91,8 +91,9 @@
     }
     .submit-on-input {
       .field--type-email + .form-actions {
-        right: 0.7%;
         left: auto;
+        right: 0;
+        margin-right: 5px;
         transform: translate(0%, -50%);
         -moz-transform: translate(-2%, -50%);
       }
