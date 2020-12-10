@@ -25,7 +25,9 @@
   }
   .region-top-header-second {
     .block-commerce-wishlist,
-    .block-commerce-cart {
+    .block-commerce-cart,
+    .menu--account,
+    .search {
       display: none;
     }
   }
@@ -83,10 +85,16 @@
     .region-top-header-second {
       display: flex;
       .block-commerce-wishlist,
-      .block-commerce-cart {
+      .block-commerce-cart,
+      .menu--account,
+      .search {
         display: block;
       }
     }
+  }
+
+  .header {
+    margin-top: 0;
   }
 
   .header,
@@ -105,11 +113,8 @@
     margin-top: 70px;
   }
 
-  .footer {
-    height: 60px;
-  }
-
   .footer-bottom {
+    margin-top: 60px;
     padding: 30px 0;
     .footer-first-container {
       margin: auto;

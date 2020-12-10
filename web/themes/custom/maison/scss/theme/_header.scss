@@ -53,6 +53,54 @@
     }
   }
 }
+.menu--account ul.menu {
+  .menu-item--expanded {
+    list-style: none;
+    position: relative;
+    a {
+      font-size: 0;
+      &::before {
+        content: url(/themes/custom/maison/images/user.png);
+        object-fit: cover;
+        height: 19px;
+        width: 19px;
+        display: block;
+      }
+    }
+    ul {
+      display: none;
+      li {
+        a {
+          font-size: 16px;
+          &::before {
+            content: none;
+          }
+        }
+      }
+    }
+    a:hover {
+      &+ ul {
+        display: inline-block;
+        border-radius: 10px;
+        background: #fff;
+        -webkit-box-shadow: 0 5px 20px #eeeef3;
+        box-shadow: 0 5px 20px #eeeef3;
+        list-style-type: none;
+        grid-template-columns: 1fr 1fr;
+        position: absolute;
+        z-index: 500;
+        top: 30px;
+        left: -65px;
+        margin: 0;
+        width: 8vw;
+        text-align: center;
+        li {
+          margin: 1rem;
+        }
+      }
+    }
+  }
+}
 .block-commerce-wishlist,
 .block-commerce-cart {
   margin-top: 60px;
@@ -78,12 +126,53 @@
   }
 }
 .search {
-  display: none;
+  margin-top: 60px;
+  padding: 0 20px;
+  &:before {
+    content: url(/themes/custom/maison/images/search.png);
+  }
+  form {
+    position: absolute;
+    transform: translate(-109%, -10%);
+    .form-text {
+      width: 500px;
+    }
+  }
+  .form-type-textfield {
+    display: none;
+  }
+  .form-actions {
+    display: none;
+    margin: 0;
+    .button {
+      background-image: url(/themes/custom/maison/images/search.png);
+      background-repeat: no-repeat;
+      font-size: 0;
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+}
+.search.active {
+  .form-type-textfield,
+  .form-actions {
+    display: block;
+  }
+  .form-actions {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translate(0%, -50%);
+    input {
+      padding: 10px;
+    }
+  }
 }
 
 @media (max-width: 992px) {
   .block-commerce-wishlist,
-  .block-commerce-cart {
+  .block-commerce-cart  {
     margin: 1rem 0;
     img {
       filter: invert(100%);
@@ -95,6 +184,7 @@
 
   .header-content {
     display: flex;
+    .search,
     .block-commerce-wishlist,
     .block-commerce-cart,
     .menu--account,

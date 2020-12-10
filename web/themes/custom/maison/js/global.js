@@ -18,6 +18,11 @@
         $('.region-header .menu--main').addClass('col-md-4');
         $('.region-header .menu--account').addClass('col-md-4');
       }
+      $(document).ready(function(){
+        $('.search').click(function(){
+          $('.search').toggleClass('active');
+        });
+      });
 
       //bottom product slider
       $(context).find('.slider .view-content').slick({
