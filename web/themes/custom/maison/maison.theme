@@ -1,5 +1,13 @@
 <?php
 
+use Drupal\Core\Theme\ThemeSettings;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Template\Attribute;
+use Drupal\file\Entity\File;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Url;
+
 /**
  * Implements hook_preprocess_HOOK().
  */
@@ -15,4 +23,41 @@ function maison_preprocess_commerce_cart_block(&$variables)
 function maison_preprocess_commerce_wishlist_block(&$variables)
 {
   $variables["count_text"] = $variables["count"];
+}
+
+function maison_preprocess_page(&$variables) {
+  $top_header_first = $variables['page']['top_header_first'];
+  $top_header_second = $variables['page']['top_header_second'];
+  $header = $variables['page']['header'];
+  $mobile_menu = $variables['page']['mobile_menu'];
+  $banner = $variables['page']['banner'];
+  $content_top = $variables['page']['content_top'];
+  $sitebar_first = $variables['page']['sitebar_first'];
+  $content = $variables['page']['content'];
+  $sitebar_second = $variables['page']['sitebar_second'];
+  $highlighted = $variables['page']['highlighted'];
+  $content_bottom = $variables['page']['content_bottom'];
+  $footer_top = $variables['page']['footer_top'];
+  $footer = $variables['page']['footer'];
+  $footer_first = $variables['page']['footer_first'];
+  $footer_second = $variables['page']['footer_second'];
+  $footer_third = $variables['page']['footer_third'];
+
+  if($sitebar_first && $sitebar_second) {
+      $variables['main_grid_class'] = 'col-md-6';
+      $variables['sidebar_first_grid_class'] = 'col-md-3';
+      $variables['sidebar_second_grid_class'] = 'col-md-3';
+    } elseif ($sitebar_first && !$sitebar_second) {
+      $variables['main_grid_class'] = 'col-md-9';
+      $variables['sidebar_first_grid_class'] = 'col-md-3 fix-sidebar-first';
+      $variables['sidebar_second_grid_class'] = '';
+    } elseif (!$sitebar_first && $sitebar_second) {
+      $variables['main_grid_class'] = 'col-md-9';
+      $variables['sidebar_first_grid_class'] = '';
+      $variables['sidebar_second_grid_class'] = 'col-md-3 fix-sidebar-second';
+    } else {
+      $variables['main_grid_class'] = 'col-md-12';
+      $variables['sidebar_first_grid_class'] = '';
+      $variables['sidebar_second_grid_class'] = '';
+    }
 }

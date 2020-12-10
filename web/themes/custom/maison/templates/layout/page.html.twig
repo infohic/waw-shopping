@@ -187,17 +187,17 @@
         {# content__container #}
         <div class="clearfix container">
           <div class="row">
-{#              {% if page.sitebar_first %}#}
-{#                <div class="">#}
-{#                  #}{# sitebar-first #}
-{#                  <div class="clearfix sitebar-first__section sitebar-first">#}
-{#                    {{ page.sitebar_first }}#}
-{#                  </div>#}
-{#                  #}{# EOF:sitebar-first #}
-{#                </div>#}
-{#              {% endif %}#}
+            {% if page.sitebar_first %}
+              <div class="{{ sidebar_first_grid_class }}">
+              {# sitebar-first #}
+                <div class="clearfix sitebar-first__section sitebar-first">
+                  {{ page.sitebar_first }}
+                </div>
+                {# EOF:sitebar-first #}
+              </div>
+            {% endif %}
             {% if page.content %}
-              <div class="col-md-12">
+              <div class="{{ main_grid_class }}">
                 {# content #}
                 <div class="clearfix content__section content-block">
                   {{ page.content }}
@@ -205,15 +205,15 @@
                 {# EOF:content #}
               </div>
             {% endif %}
-{#              {% if page.sitebar_second %}#}
-{#                <div class="">#}
-{#                  #}{# sitebar-second #}
-{#                  <div class="clearfix sitebar-second__section sitebar-second">#}
-{#                    {{ page.sitebar_second }}#}
-{#                  </div>#}
-{#                  #}{# EOF:sitebar-second #}
-{#                </div>#}
-{#              {% endif %}#}
+            {% if page.sitebar_second %}
+              <div class="{{ sidebar_second_grid_class }}">
+              {# sitebar-second #}
+                <div class="clearfix sitebar-second__section sitebar-second">
+                  {{ page.sitebar_second }}
+                </div>
+                {# EOF:sitebar-second #}
+              </div>
+            {% endif %}
           </div>
         </div>
       </div>
