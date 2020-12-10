@@ -20,7 +20,7 @@
       }
       $(document).ready(function(){
         $('.search').click(function(){
-          $('.search').toggleClass('active');
+          $('.search form').addClass('active');
         });
       });
 
@@ -35,6 +35,27 @@
         prevArrow: '<div class="prev-arrow"></div>',
         nextArrow: '<div class="next-arrow"></div>',
         dots: true,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [{
+          breakpoint: 992,
+          settings: {
+            adaptiveHeight: true,
+          }
+        }]
+      });
+
+      $(context).find('.product-full .view-content').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        fade: false,
+        adaptiveHeight: false,
+        infinite: true,
+        prevArrow: '<div class="prev-arrow"></div>',
+        nextArrow: '<div class="next-arrow"></div>',
+        dots: false,
         useTransform: true,
         speed: 400,
         cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',

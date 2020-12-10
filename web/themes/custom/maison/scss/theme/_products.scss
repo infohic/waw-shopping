@@ -82,7 +82,7 @@
     font-weight: bold;
     background: #000000;
     display: inline-block;
-    padding: 5px 20px;
+    padding: 1px 10px;
   }
   .field--name-field-hot {
     display: inline-block;
@@ -94,10 +94,10 @@
     color: #ffffff;
     font-size: 11px;
     letter-spacing: 0;
-    padding: 3px;
+    padding: 6px;
     font-weight: bold;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -131,11 +131,23 @@
       font-weight: bold;
       background: #000000;
       display: inline-block;
-      padding: 5px 20px;
+      padding: 1px 10px;
     }
   }
   .views-field-commerce-add-to-cart-link {
     margin-top: 55px;
+  }
+  .prev-arrow {
+    left: -5%;
+    &:hover {
+      background: #000000;
+    }
+  }
+  .next-arrow {
+    right: -5%;
+    &:hover {
+      background: #000000;
+    }
   }
 }
 .articles-title {
@@ -198,11 +210,22 @@
   }
 
   .product-full {
+    .prev-arrow,
+    .next-arrow {
+      display: none;
+    }
     .views-field-field-image {
+      float: none;
       img {
         width: 100vw;
         height: 700px;
       }
+    }
+    .views-field-title,
+    .views-field-price__number,
+    .views-field-body,
+    .views-field-commerce-add-to-cart-link {
+      padding-left: 0;
     }
     .views-field-title {
       margin: 0 0 0 60px;
