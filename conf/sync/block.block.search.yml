@@ -1,0 +1,28 @@
+uuid: e0b543f1-3e62-4bc2-b4e0-8b455df72943
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: search
+theme: maison
+region: sitebar_first
+weight: -20
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_1'
+settings:
+  id: 'views_exposed_filter_block:shop-page_1'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

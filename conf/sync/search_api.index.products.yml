@@ -3,10 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.commerce_product_variation.field_category
     - field.storage.commerce_product_variation.attribute_color
-    - field.storage.commerce_product_variation.field_image
+    - field.storage.commerce_product_variation.attribute_material
+    - field.storage.commerce_product_variation.attribute_occasion
     - field.storage.commerce_product_variation.attribute_size
+    - field.storage.commerce_product_variation.attribute_style
+    - field.storage.commerce_product.body
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.field_tags
     - search_api.server.shop
   module:
     - commerce_product
@@ -24,6 +28,22 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product_variation.attribute_color
+  attribute_material:
+    label: Material
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: attribute_material
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_material
+  attribute_occasion:
+    label: Occasion
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: attribute_occasion
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_occasion
   attribute_size:
     label: Size
     datasource_id: 'entity:commerce_product_variation'
@@ -32,6 +52,24 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product_variation.attribute_size
+  attribute_style:
+    label: Style
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: attribute_style
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_style
+  body:
+    label: 'Product » Product » Body'
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: 'product_id:entity:body'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.body
+      module:
+        - commerce_product
   currency_code:
     label: 'Price » Currency code'
     datasource_id: 'entity:commerce_product_variation'
@@ -48,14 +86,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product_variation.field_category
-  field_image:
-    label: Image
+  field_tags:
+    label: Tags
     datasource_id: 'entity:commerce_product_variation'
-    property_path: field_image
+    property_path: field_tags
     type: integer
     dependencies:
       config:
-        - field.storage.commerce_product_variation.field_image
+        - field.storage.commerce_product_variation.field_tags
   number:
     label: 'Price » Number'
     datasource_id: 'entity:commerce_product_variation'
@@ -99,8 +137,141 @@ datasource_settings:
 processor_settings:
   add_url: {  }
   aggregated_field: {  }
+  entity_status: {  }
+  html_filter:
+    all_fields: false
+    fields:
+      - body
+      - currency_code
+      - sku
+      - title
+    title: true
+    alt: true
+    tags:
+      b: 2
+      em: 1
+      h1: 5
+      h2: 3
+      h3: 2
+      strong: 2
+      u: 1
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+  ignore_character:
+    all_fields: false
+    fields:
+      - body
+      - currency_code
+      - sku
+      - title
+    ignorable: '[''¿¡!?,.:;]'
+    ignorable_classes:
+      - Pc
+      - Pd
+      - Pe
+      - Pf
+      - Pi
+      - Po
+      - Ps
+    weights:
+      preprocess_index: -10
+      preprocess_query: -10
+  ignorecase:
+    all_fields: false
+    fields:
+      - body
+      - currency_code
+      - sku
+      - title
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
   language_with_fallback: {  }
   rendered_item: {  }
+  stemmer:
+    all_fields: false
+    fields:
+      - body
+      - title
+    exceptions:
+      mexican: mexic
+      texan: texa
+    weights:
+      preprocess_index: 0
+      preprocess_query: 0
+  stopwords:
+    all_fields: false
+    fields:
+      - body
+      - title
+    stopwords:
+      - a
+      - an
+      - and
+      - are
+      - as
+      - at
+      - be
+      - but
+      - by
+      - for
+      - if
+      - in
+      - into
+      - is
+      - it
+      - 'no'
+      - not
+      - of
+      - 'on'
+      - or
+      - s
+      - such
+      - t
+      - that
+      - the
+      - their
+      - then
+      - there
+      - these
+      - they
+      - this
+      - to
+      - was
+      - will
+      - with
+    weights:
+      preprocess_index: -5
+      preprocess_query: -2
+  tokenizer:
+    all_fields: false
+    fields:
+      - body
+      - title
+    ignored: ._-
+    spaces: ''
+    overlap_cjk: 1
+    minimum_word_size: '3'
+    weights:
+      preprocess_index: -6
+      preprocess_query: -6
+  transliteration:
+    all_fields: false
+    fields:
+      - body
+      - currency_code
+      - sku
+      - title
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+  type_boost:
+    boosts:
+      'entity:commerce_product_variation':
+        datasource_boost: !!float 1
+    weights:
+      preprocess_index: 0
 tracker_settings:
   default:
     indexing_order: fifo

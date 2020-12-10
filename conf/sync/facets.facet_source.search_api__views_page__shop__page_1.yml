@@ -1,0 +1,9 @@
+uuid: e8cf4e37-9317-4c2c-8447-fd7fe774f38d
+langcode: en
+status: true
+dependencies: {  }
+id: search_api__views_page__shop__page_1
+name: 'search_api:views_page__shop__page_1'
+filter_key: null
+url_processor: query_string
+breadcrumb: {  }

@@ -7,27 +7,26 @@ dependencies:
     - field.field.commerce_product_attribute_value.color.field_color
   module:
     - color_field
+    - field_formatter_class
 id: commerce_product_attribute_value.color.default
 targetEntityType: commerce_product_attribute_value
 bundle: color
 mode: default
 content:
   field_color:
-    weight: -4
-    label: above
-    settings:
-      format: hex
-      opacity: true
-    third_party_settings: {  }
-    type: color_field_formatter_text
-    region: content
-  name:
+    weight: 0
     label: hidden
-    type: string
-    weight: -5
-    region: content
     settings:
-      link_to_entity: false
-    third_party_settings: {  }
+      shape: square
+      width: '26'
+      height: '26'
+      data_attribute: false
+      opacity: true
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    type: color_field_formatter_swatch
+    region: content
 hidden:
+  name: true
   search_api_excerpt: true

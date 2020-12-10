@@ -96,6 +96,18 @@
                     "type": "zip"
                 }
             }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "facets/jquery-ui-slider-pips",
+                "version": "1.11",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/simeydotme/jQuery-ui-Slider-Pips/archive/v1.11.3.zip",
+                    "type": "zip"
+                }
+            }
         }
     ],
     "require": {
@@ -120,6 +132,7 @@
         "drupal/core-recommended": "^9",
         "drupal/entity_reference_revisions": "^1.8",
         "drupal/facets": "^1.6",
+        "drupal/facets_view_mode_processor": "^1.0",
         "drupal/field_formatter_class": "^1.4",
         "drupal/field_group": "^3.1",
         "drupal/paragraphs": "^1.12",
@@ -130,6 +143,7 @@
         "drupal/simplenews": "^2.0@beta",
         "drupal/site_settings": "^1.19",
         "drush/drush": "^10.3",
+        "facets/jquery-ui-slider-pips": "^1.11",
         "fortawesome/font-awesome": "^5.15",
         "harvesthq/chosen": "^1.8",
         "jsanahuja/jqueryinstagramfeed": "^1.4",

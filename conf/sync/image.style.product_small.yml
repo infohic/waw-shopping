@@ -1,0 +1,15 @@
+uuid: 077e38ab-a1c8-473a-8f31-184cf2c7c9a6
+langcode: en
+status: true
+dependencies: {  }
+name: product_small
+label: 'Product small 111x111'
+effects:
+  4e148a65-37a4-4034-82ce-37ec130e24f8:
+    uuid: 4e148a65-37a4-4034-82ce-37ec130e24f8
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 111
+      height: 111
+      anchor: center-center

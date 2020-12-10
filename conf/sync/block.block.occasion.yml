@@ -1,0 +1,28 @@
+uuid: 40cedada-dd48-4d07-8d2b-7b1d8cac63e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.occasion
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: occasion
+theme: maison
+region: sitebar_first
+weight: -14
+provider: null
+plugin: 'facet_block:occasion'
+settings:
+  id: 'facet_block:occasion'
+  label: '# Occasion'
+  provider: facets
+  label_display: visible
+  block_id: occasion
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

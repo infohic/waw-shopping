@@ -3,10 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.commerce_product_variation.summary
+    - core.entity_view_mode.commerce_product_variation.small_featured
     - field.storage.commerce_product.body
     - field.storage.commerce_product_variation.field_image
-    - image.style.product_big
   module:
     - commerce_add_to_cart_link
     - commerce_price
@@ -56,19 +55,19 @@ display:
       pager:
         type: some
         options:
-          items_per_page: 8
+          items_per_page: 4
           offset: 0
       style:
         type: default
         options:
-          row_class: 'col-md-3 col-sm-6 col-6'
+          row_class: col-12
           default_row_class: true
           uses_fields: false
       row:
         type: 'entity:commerce_product_variation'
         options:
           relationship: none
-          view_mode: summary
+          view_mode: small_featured
       fields:
         title:
           table: commerce_product_variation_field_data
@@ -201,7 +200,7 @@ display:
   block_1:
     display_plugin: block
     id: block_1
-    display_title: '# Featured products'
+    display_title: 'Front Featured products'
     position: 1
     display_options:
       display_extenders: {  }
@@ -380,7 +379,7 @@ display:
           click_sort_column: target_id
           type: image
           settings:
-            image_style: product_big
+            image_style: ''
             image_link: content
           group_column: ''
           group_columns: {  }
@@ -718,4 +717,104 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_product.body'
+        - 'config:field.storage.commerce_product_variation.field_image'
+  block_3:
+    display_plugin: block
+    id: block_3
+    display_title: 'Shop Featured products'
+    position: 1
+    display_options:
+      display_extenders: {  }
+      display_description: ''
+      block_description: '# Featured products'
+      allow:
+        items_per_page: true
+      block_hide_empty: true
+      filters:
+        status:
+          value: '1'
+          table: commerce_product_variation_field_data
+          field: status
+          plugin_id: boolean
+          entity_type: commerce_product_variation
+          entity_field: status
+          id: status
+          expose:
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+          group: 1
+        field_featured_value:
+          id: field_featured_value
+          table: commerce_product_variation__field_featured
+          field: field_featured_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          plugin_id: boolean
+      defaults:
+        filters: false
+        filter_groups: false
+        sorts: false
+        css_class: false
+        title: false
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      sorts:
+        created:
+          id: created
+          table: commerce_product_variation_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          order: DESC
+          exposed: false
+          expose:
+            label: ''
+          granularity: second
+          entity_type: commerce_product_variation
+          entity_field: created
+          plugin_id: date
+      css_class: products
+      title: '# Featured products'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
         - 'config:field.storage.commerce_product_variation.field_image'

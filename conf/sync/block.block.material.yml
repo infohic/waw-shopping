@@ -1,0 +1,28 @@
+uuid: 1c63fba5-dbfb-4c29-b2bc-35b0a31f85a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.material
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: material
+theme: maison
+region: sitebar_first
+weight: -15
+provider: null
+plugin: 'facet_block:material'
+settings:
+  id: 'facet_block:material'
+  label: '# Material'
+  provider: facets
+  label_display: visible
+  block_id: material
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

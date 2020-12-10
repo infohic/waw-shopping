@@ -1,0 +1,25 @@
+uuid: abbd38c6-61c6-4b66-97ba-5899700837ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.products
+    - views.view.shop
+  module:
+    - views
+    - search_api_autocomplete
+id: shop
+label: Shop
+index_id: products
+suggester_settings:
+  live_results:
+    fields: {  }
+    view_modes: {  }
+suggester_weights: {  }
+suggester_limits: {  }
+search_settings:
+  'views:shop':
+    displays:
+      default: true
+      selected: {  }
+options: {  }

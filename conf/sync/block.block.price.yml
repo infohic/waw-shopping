@@ -1,0 +1,28 @@
+uuid: b31e026c-f051-4889-a944-dc3d10c5ba46
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.price
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: price
+theme: maison
+region: sitebar_first
+weight: -18
+provider: null
+plugin: 'facet_block:price'
+settings:
+  id: 'facet_block:price'
+  label: '# Price'
+  provider: facets
+  label_display: visible
+  block_id: price
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

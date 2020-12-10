@@ -1,0 +1,75 @@
+uuid: b4d19b50-7ba2-4681-b667-90dbafd50b54
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - core.entity_view_mode.commerce_product_variation.small_featured
+    - field.field.commerce_product_variation.default.attribute_color
+    - field.field.commerce_product_variation.default.attribute_material
+    - field.field.commerce_product_variation.default.attribute_occasion
+    - field.field.commerce_product_variation.default.attribute_size
+    - field.field.commerce_product_variation.default.attribute_style
+    - field.field.commerce_product_variation.default.field_ad
+    - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_featured
+    - field.field.commerce_product_variation.default.field_hot
+    - field.field.commerce_product_variation.default.field_image
+    - field.field.commerce_product_variation.default.field_tags
+    - image.style.product_small
+  module:
+    - commerce_price
+    - field_formatter_class
+    - image
+id: commerce_product_variation.default.small_featured
+targetEntityType: commerce_product_variation
+bundle: default
+mode: small_featured
+content:
+  field_image:
+    type: image
+    weight: 0
+    region: content
+    label: hidden
+    settings:
+      image_style: product_small
+      image_link: content
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  price:
+    type: commerce_price_default
+    weight: 2
+    region: content
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+  title:
+    type: string
+    weight: 1
+    region: content
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_color: true
+  attribute_material: true
+  attribute_occasion: true
+  attribute_size: true
+  attribute_style: true
+  field_ad: true
+  field_category: true
+  field_featured: true
+  field_hot: true
+  field_tags: true
+  list_price: true
+  product_id: true
+  search_api_excerpt: true
+  sku: true

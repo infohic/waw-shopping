@@ -1,0 +1,10 @@
+uuid: 8b6fc53b-c0eb-4483-a440-4ba36352521b
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.small_featured
+label: 'Small Featured'
+targetEntityType: commerce_product_variation
+cache: true

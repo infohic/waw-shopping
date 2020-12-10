@@ -1,0 +1,28 @@
+uuid: cca459bf-b8f4-4fdf-9d42-71d64e8ed561
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.category
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: category
+theme: maison
+region: sitebar_first
+weight: -19
+provider: null
+plugin: 'facet_block:category'
+settings:
+  id: 'facet_block:category'
+  label: '# Categories'
+  provider: facets
+  label_display: visible
+  block_id: category
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

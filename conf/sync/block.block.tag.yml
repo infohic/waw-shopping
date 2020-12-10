@@ -1,0 +1,28 @@
+uuid: ed931f77-3b9c-4159-ab01-a307065543e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.tag
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: tag
+theme: maison
+region: sitebar_first
+weight: -11
+provider: null
+plugin: 'facet_block:tag'
+settings:
+  id: 'facet_block:tag'
+  label: '# Tag'
+  provider: facets
+  label_display: visible
+  block_id: tag
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

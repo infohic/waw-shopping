@@ -1,0 +1,28 @@
+uuid: b43f88cb-18e7-4706-9289-0be44e5a7b3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.style
+  module:
+    - facets
+    - system
+  theme:
+    - maison
+id: style
+theme: maison
+region: sitebar_first
+weight: -13
+provider: null
+plugin: 'facet_block:style'
+settings:
+  id: 'facet_block:style'
+  label: '# Style'
+  provider: facets
+  label_display: visible
+  block_id: style
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false
