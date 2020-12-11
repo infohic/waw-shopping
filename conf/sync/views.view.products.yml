@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.commerce_product_variation.small_featured
+    - core.entity_view_mode.commerce_product_variation.summary
     - field.storage.commerce_product.body
     - field.storage.commerce_product_variation.field_image
   module:
@@ -55,7 +56,7 @@ display:
       pager:
         type: some
         options:
-          items_per_page: 4
+          items_per_page: 8
           offset: 0
       style:
         type: default
@@ -266,6 +267,8 @@ display:
         filter_groups: false
         sorts: false
         css_class: false
+        style: false
+        row: false
       filter_groups:
         operator: AND
         groups:
@@ -287,6 +290,17 @@ display:
           entity_field: created
           plugin_id: date
       css_class: products
+      style:
+        type: default
+        options:
+          row_class: 'col-6 col-md-3'
+          default_row_class: true
+          uses_fields: false
+      row:
+        type: 'entity:commerce_product_variation'
+        options:
+          relationship: none
+          view_mode: summary
     cache_metadata:
       max-age: -1
       contexts:
