@@ -1,0 +1,85 @@
+.search-facet {
+  .form-type-search-api-autocomplete {
+    margin: 0;
+  }
+  input.form-text {
+    background-image: none;
+  }
+  .form-actions {
+    margin: 0;
+    position: absolute;
+    top: 35%;
+    right: 25%;
+    .button {
+      background-image: url(/themes/custom/maison/images/search.png);
+      background-repeat: no-repeat;
+      font-size: 0;
+      padding: 10px;
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+}
+.categories-facet {
+  margin-top: 50px;
+
+}
+.price-facet {
+
+}
+.color-facet {
+  ul {
+    display: inline-block;
+    li {
+      float: left;
+      margin-right: 11px;
+    }
+  }
+  input {
+    margin: 0;
+    width: 26px;
+    height: 26px;
+    position: absolute;
+  }
+  label {
+    position: relative;
+    z-index: 1;
+  }
+}
+.size-facet {
+
+}
+.products-facet {
+  .products {
+    text-align: left;
+  }
+  .views-row {
+    margin: 0 0 20px 0;
+  }
+  .field--name-field-image {
+    float: left;
+    margin: 0 15px 0 0;
+  }
+  .field--name-title {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: bold;
+  }
+}
+.tag-facet {
+  ul {
+    display: inline-block;
+    li {
+      float: left;
+      margin-right: 11px;
+    }
+  }
+  input {
+    display: none;
+  }
+  label {
+    border: 2px solid #777777;
+    padding: 0px 8px;
+  }
+}

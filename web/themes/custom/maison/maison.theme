@@ -48,13 +48,13 @@ function maison_preprocess_page(&$variables) {
       $variables['sidebar_first_grid_class'] = 'col-md-3';
       $variables['sidebar_second_grid_class'] = 'col-md-3';
     } elseif ($sitebar_first && !$sitebar_second) {
-      $variables['main_grid_class'] = 'col-md-9';
-      $variables['sidebar_first_grid_class'] = 'col-md-3 fix-sidebar-first';
+      $variables['main_grid_class'] = 'col-md-8 p-0';
+      $variables['sidebar_first_grid_class'] = 'col-md-4 p-0 fix-sidebar-first';
       $variables['sidebar_second_grid_class'] = '';
     } elseif (!$sitebar_first && $sitebar_second) {
-      $variables['main_grid_class'] = 'col-md-9';
+      $variables['main_grid_class'] = 'col-md-8 p-0';
       $variables['sidebar_first_grid_class'] = '';
-      $variables['sidebar_second_grid_class'] = 'col-md-3 fix-sidebar-second';
+      $variables['sidebar_second_grid_class'] = 'col-md-4 p-0 fix-sidebar-second';
     } else {
       $variables['main_grid_class'] = 'col-md-12';
       $variables['sidebar_first_grid_class'] = '';

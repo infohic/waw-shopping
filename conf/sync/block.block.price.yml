@@ -5,10 +5,14 @@ dependencies:
   config:
     - facets.facet.price
   module:
+    - block_classes
     - facets
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: price-facet
 id: price
 theme: maison
 region: sitebar_first

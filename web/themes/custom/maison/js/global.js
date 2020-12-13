@@ -20,7 +20,7 @@
       }
       $(document).ready(function(){
         $('.search').click(function(){
-          $('.search form').addClass('active');
+          $('.search form').toggleClass('active');
         });
       });
 
@@ -53,8 +53,8 @@
         fade: false,
         adaptiveHeight: false,
         infinite: true,
-        prevArrow: '<div class="prev-arrow"></div>',
-        nextArrow: '<div class="next-arrow"></div>',
+        prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
+        nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
         dots: false,
         useTransform: true,
         speed: 400,
@@ -63,6 +63,7 @@
           breakpoint: 992,
           settings: {
             adaptiveHeight: true,
+            arrows: false,
           }
         }]
       });
@@ -93,11 +94,14 @@
 
         $(context).find('.view-id-categories .view-content').slick({
           slidesToShow: 1,
+          // centerMode: true,
+          variableWidth: true,
+          infinite: false,
           slidesToScroll: 1,
+          centerPadding: 0,
           arrows: false,
           fade: false,
           adaptiveHeight: false,
-          infinite: true,
           dots: false,
           useTransform: true,
           speed: 400,

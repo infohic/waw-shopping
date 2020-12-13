@@ -94,6 +94,7 @@
     left: -65px;
     margin: 0;
     width: 8vw;
+    color: #000000;
     text-align: center;
     li {
       margin: 1rem;
@@ -132,17 +133,15 @@
   form {
     position: absolute;
     transform: translate(-109%, -10%);
+    display: none;
     .form-text {
       width: 500px;
       padding: 10px;
       margin: 10px 0;
+      background-image: none;
     }
   }
-  .form-type-textfield {
-    display: none;
-  }
   .form-actions {
-    display: none;
     margin: 0;
     .button {
       background-image: url(/themes/custom/maison/images/search.png);
@@ -153,19 +152,16 @@
       }
     }
   }
-}
-form.active {
-  .form-type-textfield,
-  .form-actions {
+  form.active {
     display: block;
-  }
-  .form-actions {
-    position: absolute;
-    top: 50%;
-    right: 25px;
-    transform: translate(0%, -50%);
-    input {
-      padding: 10px;
+    .form-actions {
+      position: absolute;
+      top: 50%;
+      right: 25px;
+      transform: translate(0%, -50%);
+      input {
+        padding: 10px;
+      }
     }
   }
 }
@@ -176,28 +172,49 @@ form.active {
   }
   .block-commerce-wishlist,
   .block-commerce-cart,
-  .search {
+  .search,
+  .menu--account {
     margin: 1rem 0;
     img {
       filter: invert(100%);
     }
   }
   .search {
+    padding-top: 0.3rem;
     &:before {
       filter: invert(100%);
     }
     form {
-      transform: translate(-90%, -10%);
+      transform: translate(-100%, -10%);
+      margin-top: 4px;
+      z-index: 1;
+      color: #000000;
       .form-text {
         width: 300px;
+        background-image: none;
       }
     }
   }
-  .block-commerce-wishlist {
+  .menu--account {
     margin-left: auto;
+    ul.menu {
+      margin: 0;
+      .menu-item--expanded {
+        height: 19px;
+        a:before {
+          filter: invert(100%);
+        }
+      }
+    }
+  }
+  .menu--account ul.menu:hover ul {
+    width: 24vw;
+    a {
+      color: #000000;
+    }
   }
 
-  .header-content {
+    .header-content {
     display: flex;
     .search,
     .block-commerce-wishlist,

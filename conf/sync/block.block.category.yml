@@ -5,10 +5,14 @@ dependencies:
   config:
     - facets.facet.category
   module:
+    - block_classes
     - facets
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: categories-facet
 id: category
 theme: maison
 region: sitebar_first
