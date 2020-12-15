@@ -15,13 +15,16 @@ dependencies:
     - field.field.commerce_product_variation.default.field_featured
     - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
+    - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
+    - image.style.product_small
   enforced:
     module:
       - commerce_product
       - commerce_wishlist
   module:
-    - commerce_price
+    - field_formatter_class
+    - image
 _core:
   default_config_hash: F390KG2hQeO1HmXCYkYYTOIxsBvEL8e_aFbG5DfY1ck
 id: commerce_product_variation.default.wishlist
@@ -29,23 +32,27 @@ targetEntityType: commerce_product_variation
 bundle: default
 mode: wishlist
 content:
-  list_price:
-    label: above
-    type: commerce_price_default
-    weight: -1
-    region: content
-    settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
-  product_id:
-    type: entity_reference_label
+  field_image:
+    type: image
     weight: 0
+    region: content
     label: hidden
     settings:
-      link: true
-    third_party_settings: {  }
+      image_style: product_small
+      image_link: content
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  title:
+    type: string
+    weight: 1
     region: content
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings:
+      field_formatter_class:
+        class: ''
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
@@ -58,9 +65,10 @@ hidden:
   field_category: true
   field_featured: true
   field_hot: true
-  field_image: true
+  field_stock_status: true
   field_tags: true
+  list_price: true
   price: true
+  product_id: true
   search_api_excerpt: true
   sku: true
-  title: true

@@ -15,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_featured
     - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
+    - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
     - image.style.products
   enforced:
@@ -92,6 +93,7 @@ hidden:
   field_ad: true
   field_category: true
   field_featured: true
+  field_stock_status: true
   field_tags: true
   list_price: true
   product_id: true

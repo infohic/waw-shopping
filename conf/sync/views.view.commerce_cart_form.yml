@@ -9,6 +9,7 @@ dependencies:
     - commerce_cart
     - commerce_order
     - commerce_price
+    - commerce_promotion
 _core:
   default_config_hash: 5aCvI0j7w2fKsWcMEiLXM1CWuaKm5ndfOnCATVUMPGM
 id: commerce_cart_form
@@ -84,6 +85,56 @@ display:
           hide_empty: false
           default_field_elements: true
       fields:
+        remove_button:
+          id: remove_button
+          table: commerce_order_item
+          field: remove_button
+          relationship: order_items
+          group_type: group
+          admin_label: ''
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          entity_type: commerce_order_item
+          plugin_id: commerce_order_item_remove_button
         purchased_entity:
           id: purchased_entity
           table: commerce_order_item
@@ -91,7 +142,7 @@ display:
           relationship: order_items
           group_type: group
           admin_label: ''
-          label: Item
+          label: Product
           exclude: false
           alter:
             alter_text: false
@@ -266,56 +317,6 @@ display:
           allow_decimal: false
           entity_type: commerce_order_item
           plugin_id: commerce_order_item_edit_quantity
-        remove_button:
-          id: remove_button
-          table: commerce_order_item
-          field: remove_button
-          relationship: order_items
-          group_type: group
-          admin_label: ''
-          label: Remove
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          entity_type: commerce_order_item
-          plugin_id: commerce_order_item_remove_button
         total_price__number:
           id: total_price__number
           table: commerce_order_item
@@ -409,6 +410,16 @@ display:
           admin_label: ''
           empty: false
           plugin_id: commerce_order_total
+        commerce_coupon_redemption:
+          id: commerce_coupon_redemption
+          table: views
+          field: commerce_coupon_redemption
+          relationship: none
+          group_type: group
+          admin_label: ''
+          empty: false
+          allow_multiple: false
+          plugin_id: commerce_coupon_redemption
       empty: {  }
       relationships:
         order_items:

@@ -802,6 +802,7 @@ display:
         sorts: false
         css_class: false
         title: false
+        pager: false
       filter_groups:
         operator: AND
         groups:
@@ -824,6 +825,11 @@ display:
           plugin_id: date
       css_class: products
       title: '# Featured products'
+      pager:
+        type: some
+        options:
+          items_per_page: 4
+          offset: 0
     cache_metadata:
       max-age: -1
       contexts:
