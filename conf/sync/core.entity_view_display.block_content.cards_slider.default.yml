@@ -1,0 +1,34 @@
+uuid: 2419d64b-6640-4e46-b768-e0a60e597145
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.cards_slider
+    - field.field.block_content.cards_slider.body
+    - field.field.block_content.cards_slider.field_cards
+  module:
+    - entity_reference_revisions
+    - text
+id: block_content.cards_slider.default
+targetEntityType: block_content
+bundle: cards_slider
+mode: default
+content:
+  body:
+    label: hidden
+    type: text_default
+    weight: 0
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+  field_cards:
+    type: entity_reference_revisions_entity_view
+    weight: 1
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    region: content
+hidden:
+  search_api_excerpt: true

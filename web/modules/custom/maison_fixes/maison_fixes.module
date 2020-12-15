@@ -12,11 +12,11 @@ function maison_fixes_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
       '#type' => 'container',
       '#attributes' => ['class' => 'submit-on-input'],
     ];
-    unset($form["mail"]['#group']);
-    $form['group']['mail'] = $form["mail"];
-    $form['group']['actions'] = $form["actions"];
-    unset($form["mail"]);
-    unset($form["actions"]);
+    unset($form['mail']['#group']);
+    $form['group']['mail'] = $form['mail'];
+    $form['group']['actions'] = $form['actions'];
+    unset($form['mail']);
+    unset($form['actions']);
     $form['message']['#weight'] = -1;
   }
 }
@@ -26,8 +26,21 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
   if ($view->id() == 'products' && $view->current_display == 'block_1') {
     $site_settings = \Drupal::service('site_settings.loader');
     $my_value = $site_settings->loadByFieldset('texts');
-    if(isset($my_value["texts"]["value"])) {
-      $view->header["area"]->options["content"]["value"] = $my_value["texts"]["value"];
+    if(isset($my_value['texts']['value'])) {
+      $view->header['area']->options['content']['value'] = $my_value['texts']['value'];
     }
   }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function maison_fixes_form_contact_message_feedback_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  $form['mail']['#placeholder'] = $form['mail']['#title'];
+  unset($form['mail']['#title']);
+  $form['name']['#placeholder'] = $form['name']['#title'];
+  unset($form['name']['#title']);
+  unset($form['actions']['preview']);
+  $form['actions']['submit']['#value'] = t('Send');
 }

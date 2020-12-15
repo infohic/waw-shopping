@@ -3,6 +3,6 @@ langcode: en
 status: true
 dependencies: {  }
 id: slider
-label: Slider
+label: 'Fullwidth Slider'
 revision: 0
 description: 'Block with slides'

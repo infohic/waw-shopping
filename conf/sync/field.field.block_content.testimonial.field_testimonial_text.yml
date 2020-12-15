@@ -1,0 +1,21 @@
+uuid: 0348fa11-3472-4b09-b8bd-231c021bf52f
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.testimonial
+    - field.storage.block_content.field_testimonial_text
+  module:
+    - text
+id: block_content.testimonial.field_testimonial_text
+field_name: field_testimonial_text
+entity_type: block_content
+bundle: testimonial
+label: Testimonial
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

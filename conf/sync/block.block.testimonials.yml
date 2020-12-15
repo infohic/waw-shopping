@@ -1,0 +1,30 @@
+uuid: 9bdd6461-4e18-4e25-88c0-652cddbe7c52
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:testimonial:b0cba863-e040-4f47-871a-9790ba1f8f28'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: testimonials
+theme: maison
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'
+settings:
+  id: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'
+  label: Testimonials
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /about
+    negate: false

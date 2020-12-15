@@ -1,0 +1,50 @@
+uuid: 5105f94d-91bc-4e65-a26a-c13030c0ecd5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.card.field_image
+    - field.field.paragraph.card.field_name
+    - field.field.paragraph.card.field_slide_text
+    - image.style.categories
+    - paragraphs.paragraphs_type.card
+  module:
+    - field_formatter_class
+    - image
+    - text
+id: paragraph.card.default
+targetEntityType: paragraph
+bundle: card
+mode: default
+content:
+  field_image:
+    weight: 0
+    label: hidden
+    settings:
+      image_style: categories
+      image_link: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    type: image
+    region: content
+  field_name:
+    weight: 1
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+  field_slide_text:
+    weight: 2
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    type: text_trimmed
+    region: content
+hidden:
+  search_api_excerpt: true

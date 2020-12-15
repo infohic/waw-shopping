@@ -1,0 +1,8 @@
+uuid: 6342ffb3-c5c6-42bb-8c1c-ceba1c84a4fa
+langcode: en
+status: true
+dependencies: {  }
+id: cards_slider
+label: 'Cards slider'
+revision: 0
+description: 'This is 3 cards inline slider'

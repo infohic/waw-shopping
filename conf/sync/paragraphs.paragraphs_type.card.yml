@@ -1,0 +1,10 @@
+uuid: 038f62c9-84a9-4f71-acba-4dcb21ac1807
+langcode: en
+status: true
+dependencies: {  }
+id: card
+label: Card
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

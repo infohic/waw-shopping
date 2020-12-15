@@ -12,7 +12,7 @@ id: node.page.field_slider
 field_name: field_slider
 entity_type: node
 bundle: page
-label: Slider
+label: 'Fullwidth Slider'
 description: ''
 required: false
 translatable: false
