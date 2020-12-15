@@ -50,7 +50,22 @@
 }
 
 .highlighted {
-  margin-top: 100px;
+  margin-top: 50px;
+}
+
+.region-sitebar-first {
+  ul {
+    padding: 0;
+    li {
+      list-style-type: none;
+    }
+  }
+  span {
+    font-size: 14px;
+    line-height: 30px;
+    color: #777777;
+    font-weight: bold;
+  }
 }
 
 .content-bottom {

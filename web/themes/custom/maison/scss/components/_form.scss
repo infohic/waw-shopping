@@ -27,3 +27,11 @@ input.form-text {
     border: 2px solid #ebebeb;
   }
 }
+input[type="radio"],
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0 10px 5px 0;
+  vertical-align: middle;
+}
+

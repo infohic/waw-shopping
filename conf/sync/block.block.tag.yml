@@ -5,10 +5,14 @@ dependencies:
   config:
     - facets.facet.tag
   module:
+    - block_classes
     - facets
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: tag-facet
 id: tag
 theme: maison
 region: sitebar_first

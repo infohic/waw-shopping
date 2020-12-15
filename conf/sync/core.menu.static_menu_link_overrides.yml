@@ -24,10 +24,10 @@ definitions:
     expanded: false
     enabled: true
   maison_user__user:
+    enabled: true
     menu_name: account
     parent: ''
-    weight: -100
     expanded: true
-    enabled: true
+    weight: -100
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ
