@@ -18,10 +18,8 @@
         $('.region-header .menu--main').addClass('col-md-4');
         $('.region-header .menu--account').addClass('col-md-4');
       }
-      $(document).ready(function(){
-        $('.search').click(function(){
-          $('.search form').toggleClass('active');
-        });
+      $('.search-toggle').click(function () {
+        $('.search form').toggleClass('active');
       });
 
       //bottom product slider

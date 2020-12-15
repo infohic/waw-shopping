@@ -127,7 +127,10 @@
 .search {
   margin-top: 60px;
   padding: 0 20px;
-  &:before {
+  .search-toggle {
+    cursor: pointer;
+  }
+  .search-toggle:before {
     content: url(/themes/custom/maison/images/search.png);
   }
   form {
