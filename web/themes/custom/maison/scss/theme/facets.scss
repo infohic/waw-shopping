@@ -1,3 +1,17 @@
+.categories-facet,
+.price-facet,
+.color-facet,
+.material-facet,
+.occasion-facet,
+.style-facet,
+.size-facet,
+.products-facet,
+.tag-facet {
+  margin-top: 70px;
+  ul {
+    margin-bottom: 0;
+  }
+}
 .search-facet {
   .form-type-search-api-autocomplete {
     margin: 0;
@@ -81,5 +95,19 @@
   label {
     border: 2px solid #777777;
     padding: 0px 8px;
+    &:hover {
+      cursor: pointer;
+      background: #777777;
+      span {
+        color: #ffffff;
+      }
+    }
+  }
+}
+@media (max-width: 1200px) {
+  .search-facet {
+    .form-actions {
+      right: 13%;
+    }
   }
 }

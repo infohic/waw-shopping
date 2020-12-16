@@ -1,0 +1,58 @@
+.view-commerce-cart-form {
+  .field--name-total-price {
+    margin-top: 30px;
+    background: #f4f4f4;
+    display: inline-block;
+    float: right;
+    padding: 40px;
+    width: 500px;
+    .order-total-line {
+      text-align: left;
+    }
+    .order-total-line-label,
+    .order-total-line-value {
+      font-size: 18px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .order-total-line-value {
+      float: right;
+    }
+    .order-total-line__total {
+      padding-top: 40px;
+      .order-total-line-value {
+        color: #ff4747;
+      }
+    }
+  }
+  .form-actions {
+    .button {
+      border: 2px solid #ebebeb;
+      color: #898989;
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 24px;
+      padding: 15px 25px;
+      &:hover {
+        background: #ebebeb;
+        color: #ffffff;
+      }
+    }
+  }
+  .form-wrapper {
+    position: relative;
+    display: inline-block;
+    float: left;
+    .form-text {
+      width: 400px;
+    }
+    //.form-submit {
+    //  position: absolute;
+    //  top: 24%;
+    //  right: 0%;
+    //}
+  }
+}

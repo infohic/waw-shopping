@@ -27,6 +27,7 @@ global-styling:
   version: VERSION
   js:
     js/global.js: {}
+    js/custom/sliders.js: {}
   css:
     component:
       css/style.css: {}

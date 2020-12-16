@@ -184,7 +184,7 @@
   }
   .search {
     padding-top: 0.3rem;
-    &:before {
+    .search-toggle:before {
       filter: invert(100%);
     }
     form {
