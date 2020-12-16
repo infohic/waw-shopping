@@ -316,5 +316,10 @@
     .views-field-body {
       margin: 55px 20px 0 60px;
     }
+    .views-field-field-image {
+      img {
+        height: 400px;
+      }
+    }
   }
 }

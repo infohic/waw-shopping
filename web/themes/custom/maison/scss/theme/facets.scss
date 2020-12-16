@@ -55,6 +55,15 @@
     width: 26px;
     height: 26px;
     position: absolute;
+    &:checked {
+      z-index: 2;
+      padding: 3px;
+      border: none;
+      background: none;
+      &:after {
+        color: #ffffff;
+      }
+    }
   }
   label {
     position: relative;
@@ -79,6 +88,9 @@
     font-size: 18px;
     line-height: 24px;
     font-weight: bold;
+  }
+  .field--name-price {
+    margin-top: 15px;
   }
 }
 .tag-facet {
