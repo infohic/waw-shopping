@@ -11,26 +11,26 @@
 #}
 <div class="wishlist-user-form clearfix">
   {{ form.header }}
-  <div class="wishlist-items">
+  <table class="wishlist-items">
     {% for key, item in form.items if key|first != '#' %}
-      <div class="wishlist-item">
-        <div class="wishlist-item__action_remove">
+      <tbody class="wishlist-item">
+        <td class="wishlist-item__action_remove">
           {{ item.actions.remove }}
-        </div>
-        <div class="wishlist-item__entity">
+        </td>
+        <td class="wishlist-item__entity">
           {{ item.entity }}
-        </div>
-        <div class="wishlist-item__price">
+        </td>
+        <td class="wishlist-item__price">
           {{ item.price }}
-        </div>
-        <div class="wishlist-item__stock">
+        </td>
+        <td class="wishlist-item__stock">
           {{ item.stock_status }}
-        </div>
-        <div class="wishlist-item__actions">
+        </td>
+        <td class="wishlist-item__actions">
           {{ item.actions|without('remove') }}
-        </div>
-      </div>
+        </td>
+      </tbody>
     {% endfor %}
-  </div>
+  </table>
   {{ form|without('header', 'items') }}
 </div>
