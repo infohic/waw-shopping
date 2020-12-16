@@ -1,0 +1,21 @@
+uuid: 88f42d69-8adc-4a68-b7eb-0065df0c7643
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide_text
+    - paragraphs.paragraphs_type.card
+  module:
+    - text
+id: paragraph.card.field_slide_text
+field_name: field_slide_text
+entity_type: paragraph
+bundle: card
+label: 'Slide text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

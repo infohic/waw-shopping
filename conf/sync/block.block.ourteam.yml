@@ -1,0 +1,30 @@
+uuid: 3d621117-5191-4480-8e87-82e8a42e76a1
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:cards_slider:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: ourteam
+theme: maison
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
+settings:
+  id: 'block_content:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
+  label: '# Our Team'
+  provider: block_content
+  label_display: visible
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /about
+    negate: false

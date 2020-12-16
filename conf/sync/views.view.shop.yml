@@ -212,7 +212,17 @@ display:
           plugin_id: search_api_fulltext
       sorts: {  }
       title: Shop
-      header: {  }
+      header:
+        result:
+          id: result
+          table: views
+          field: result
+          relationship: none
+          group_type: group
+          admin_label: ''
+          empty: false
+          content: 'Showing @start - @end of @total products'
+          plugin_id: result
       footer: {  }
       empty:
         area:

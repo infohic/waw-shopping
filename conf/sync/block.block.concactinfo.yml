@@ -1,0 +1,30 @@
+uuid: d317a945-5dba-4773-8cdf-7b3c3107d0d7
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:06def0a1-2382-458c-ac5f-6ada774f6376'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: concactinfo
+theme: maison
+region: sitebar_first
+weight: 0
+provider: null
+plugin: 'block_content:06def0a1-2382-458c-ac5f-6ada774f6376'
+settings:
+  id: 'block_content:06def0a1-2382-458c-ac5f-6ada774f6376'
+  label: 'Concact info'
+  provider: block_content
+  label_display: visible
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /contact
+    negate: false

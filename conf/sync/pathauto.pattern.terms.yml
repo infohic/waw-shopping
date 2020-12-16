@@ -1,0 +1,14 @@
+uuid: 6eb251f3-b4ff-4619-894b-18e28e4d6579
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: terms
+label: Terms
+type: 'canonical_entities:taxonomy_term'
+pattern: '[term:name]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }

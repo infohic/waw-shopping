@@ -1,0 +1,30 @@
+uuid: 38d4937f-ea9c-45bd-a0f3-683f04dc355f
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:highlight:57b35272-79ea-4963-a182-a89d5449bf38'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: concacthighlight
+theme: maison
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:57b35272-79ea-4963-a182-a89d5449bf38'
+settings:
+  id: 'block_content:57b35272-79ea-4963-a182-a89d5449bf38'
+  label: 'Concact highlight'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /contact
+    negate: false

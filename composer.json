@@ -138,11 +138,13 @@
         "drupal/field_group": "^3.1",
         "drupal/paragraphs": "^1.12",
         "drupal/pathauto": "^1.8",
+        "drupal/recreate_block_content": "^2.1",
         "drupal/search_api": "^1.18",
         "drupal/search_api_autocomplete": "^1.4",
         "drupal/simple_instagram_feed": "^3.9",
         "drupal/simplenews": "^2.0@beta",
         "drupal/site_settings": "^1.19",
+        "drupal/views_infinite_scroll": "^1.7",
         "drush/drush": "^10.3",
         "facets/jquery-ui-slider-pips": "^1.11",
         "fortawesome/font-awesome": "^5.15",
@@ -193,6 +195,9 @@
         "patches": {
             "drupal/entity_reference_revisions": {
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
+            },
+            "drupal/facets": {
+                "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch"
             }
         },
         "drupal-core-project-message": {
