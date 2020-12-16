@@ -10,6 +10,9 @@ thead {
   th {
     padding-bottom: 30px;
   }
+  .views-field-purchased-entity {
+    text-align: center;
+  }
 }
 tbody {
   tr {
@@ -20,16 +23,21 @@ tbody {
     }
   }
 }
-td.views-field-remove-button {
+td.views-field-remove-button,
+td.wishlist-item__action_remove {
   input {
     background-image: url(/themes/custom/maison/images/cancel.png);
     background-repeat: no-repeat;
+    background-position: center;
+    font-size: 0;
+    width: 100%;
   }
 }
 td {
   .field--name-field-image {
     display: inline-block;
     float: left;
+    margin-right: 30px;
   }
   .field--name-title {
     font-size: 18px;

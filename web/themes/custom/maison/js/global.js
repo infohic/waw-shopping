@@ -31,6 +31,8 @@
           $('.menu--main').toggleClass('open');
         });
       }
+
+      $('.view-commerce-cart-form .total-container').appendTo( $('.view-commerce-cart-form .field--name-total-price') );
     }
   };
 })(jQuery, Drupal);

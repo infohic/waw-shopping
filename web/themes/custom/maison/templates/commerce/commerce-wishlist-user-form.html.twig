@@ -12,8 +12,18 @@
 <div class="wishlist-user-form clearfix">
   {{ form.header }}
   <table class="wishlist-items">
+    <thead>
+      <tr>
+        <th></th>
+        {{ '<th class="views-field-purchased-entity">PRODUCTS</th>'|trans|raw }}
+        {{ '<th>UNIT PRICE</th>'|trans|raw }}
+        {{ '<th>STOCK STATUS</th>'|trans|raw }}
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
     {% for key, item in form.items if key|first != '#' %}
-      <tbody class="wishlist-item">
+      <tr class="">
         <td class="wishlist-item__action_remove">
           {{ item.actions.remove }}
         </td>
@@ -29,8 +39,9 @@
         <td class="wishlist-item__actions">
           {{ item.actions|without('remove') }}
         </td>
-      </tbody>
+      </tr>
     {% endfor %}
+    </tbody>
   </table>
   {{ form|without('header', 'items') }}
 </div>

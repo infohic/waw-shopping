@@ -20,6 +20,31 @@
     color: #777777;
     text-transform:  uppercase;
   }
+  .prev-arrow {
+    top: 35%;
+    left: 10%;
+  }
+  .next-arrow {
+    top: 35%;
+    right: 10%;
+  }
+  .slick-dots {
+    margin-top: 40px;
+    li {
+      button {
+        &:before {
+          border: 2px solid #000000;
+        }
+      }
+    }
+    li.slick-active {
+      button {
+        &:before {
+          background: #000000;
+        }
+      }
+    }
+  }
 }
 
 @media (max-width: 992px) {

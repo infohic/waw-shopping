@@ -4,10 +4,10 @@
     background: #f4f4f4;
     display: inline-block;
     float: right;
-    padding: 40px;
     width: 500px;
     .order-total-line {
       text-align: left;
+      padding: 40px;
     }
     .order-total-line-label,
     .order-total-line-value {
@@ -22,9 +22,20 @@
       float: right;
     }
     .order-total-line__total {
-      padding-top: 40px;
+      padding-top: 0;
       .order-total-line-value {
         color: #ff4747;
+      }
+    }
+    .total-container {
+      width: 100%;
+      input {
+        width: 100%;
+        background: #111111;
+        font-size: 14px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: bold;
       }
     }
   }
@@ -41,18 +52,31 @@
         color: #ffffff;
       }
     }
+    a.button {
+      padding: 19px 25px;
+    }
   }
   .form-wrapper {
+    margin-top: 30px;
     position: relative;
     display: inline-block;
     float: left;
+    .form-type-textfield {
+      margin: 0;
+      input {
+        margin: 0;
+      }
+    }
     .form-text {
       width: 400px;
     }
-    //.form-submit {
-    //  position: absolute;
-    //  top: 24%;
-    //  right: 0%;
-    //}
+    #edit-coupon-redemption-apply {
+      position: absolute;
+      top: 10%;
+      right: 0;
+    }
+  }
+  .view-edit-quantity-table-column {
+
   }
 }
