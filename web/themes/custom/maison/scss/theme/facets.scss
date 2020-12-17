@@ -1,3 +1,17 @@
+.categories-facet,
+.price-facet,
+.color-facet,
+.material-facet,
+.occasion-facet,
+.style-facet,
+.size-facet,
+.products-facet,
+.tag-facet {
+  margin-top: 70px;
+  ul {
+    margin-bottom: 0;
+  }
+}
 .search-facet {
   .form-type-search-api-autocomplete {
     margin: 0;
@@ -41,6 +55,15 @@
     width: 26px;
     height: 26px;
     position: absolute;
+    &:checked {
+      z-index: 2;
+      padding: 3px;
+      border: none;
+      background: none;
+      &:after {
+        color: #ffffff;
+      }
+    }
   }
   label {
     position: relative;
@@ -66,6 +89,9 @@
     line-height: 24px;
     font-weight: bold;
   }
+  .field--name-price {
+    margin-top: 15px;
+  }
 }
 .tag-facet {
   ul {
@@ -81,5 +107,19 @@
   label {
     border: 2px solid #777777;
     padding: 0px 8px;
+    &:hover {
+      cursor: pointer;
+      background: #777777;
+      span {
+        color: #ffffff;
+      }
+    }
+  }
+}
+@media (max-width: 1200px) {
+  .search-facet {
+    .form-actions {
+      right: 13%;
+    }
   }
 }

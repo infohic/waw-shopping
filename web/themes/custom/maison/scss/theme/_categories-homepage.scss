@@ -19,9 +19,41 @@
     text-align: center;
     h2 {
       display: inline-block;
+      a {
+        color: #ffffff;
+        &:hover {
+          text-decoration: none;
+        }
+        &:before {
+          content: "#";
+        }
+      }
     }
     &:hover {
       cursor: pointer;
+    }
+  }
+  .prev-arrow {
+    left: -10%;
+  }
+  .next-arrow {
+    right: -10%;
+  }
+  .slick-dots {
+    margin-top: 10px;
+    li {
+      button {
+        &:before {
+          border: 2px solid #000000;
+        }
+      }
+    }
+    li.slick-active {
+      button {
+        &:before {
+          background: #000000;
+        }
+      }
     }
   }
 }

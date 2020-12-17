@@ -5,10 +5,14 @@ dependencies:
   config:
     - facets.facet.material
   module:
+    - block_classes
     - facets
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: material-facet
 id: material
 theme: maison
 region: sitebar_first

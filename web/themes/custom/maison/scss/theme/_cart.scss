@@ -1,0 +1,82 @@
+.view-commerce-cart-form {
+  .field--name-total-price {
+    margin-top: 30px;
+    background: #f4f4f4;
+    display: inline-block;
+    float: right;
+    width: 500px;
+    .order-total-line {
+      text-align: left;
+      padding: 40px;
+    }
+    .order-total-line-label,
+    .order-total-line-value {
+      font-size: 18px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .order-total-line-value {
+      float: right;
+    }
+    .order-total-line__total {
+      padding-top: 0;
+      .order-total-line-value {
+        color: #ff4747;
+      }
+    }
+    .total-container {
+      width: 100%;
+      input {
+        width: 100%;
+        background: #111111;
+        font-size: 14px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: bold;
+      }
+    }
+  }
+  .form-actions {
+    .button {
+      border: 2px solid #ebebeb;
+      color: #898989;
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 24px;
+      padding: 15px 25px;
+      &:hover {
+        background: #ebebeb;
+        color: #ffffff;
+      }
+    }
+    a.button {
+      padding: 19px 25px;
+    }
+  }
+  .form-wrapper {
+    margin-top: 30px;
+    position: relative;
+    display: inline-block;
+    float: left;
+    .form-type-textfield {
+      margin: 0;
+      input {
+        margin: 0;
+      }
+    }
+    .form-text {
+      width: 400px;
+    }
+    #edit-coupon-redemption-apply {
+      position: absolute;
+      top: 10%;
+      right: 0;
+    }
+  }
+  .view-edit-quantity-table-column {
+
+  }
+}
