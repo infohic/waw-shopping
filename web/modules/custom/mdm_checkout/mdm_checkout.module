@@ -5,31 +5,33 @@
  *
  * Implements hook_form_FORM_ID_alter().
  */
-function mdm_checkout_form_views_form_commerce_cart_form_default_1_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
 {
-  //Coupon form
-  $form['coupon_redemption']['apply']['#value'] = t('Apply');
-  $form['coupon_redemption']['code']['#placeholder'] = $form['coupon_redemption']['code']['#title'];
-  unset($form['coupon_redemption']['code']['#title']);
-  $form['coupon_redemption']['#weight'] = 2;
+  if (str_contains($form_id, 'views_form_commerce_cart_form')) {
+    //Coupon form
+    $form['coupon_redemption']['apply']['#value'] = t('Apply');
+    $form['coupon_redemption']['code']['#placeholder'] = $form['coupon_redemption']['code']['#title'];
+    unset($form['coupon_redemption']['code']['#title']);
+    $form['coupon_redemption']['#weight'] = 2;
 
-  //Back to shopping link
-  $link_text = t('Back to shopping');
-  $form["actions"]["back_to_shopping"] = [
-    '#type' => 'markup',
-    '#markup' => '<a href="shop" class="button">' . $link_text . '</a>',
-    '#weight' => -1,
-  ];
+    //Back to shopping link
+    $link_text = t('Back to shopping');
+    $form["actions"]["back_to_shopping"] = [
+      '#type' => 'markup',
+      '#markup' => '<a href="shop" class="button">' . $link_text . '</a>',
+      '#weight' => -1,
+    ];
 
-  //checkout submit
-  $form["actions"]["checkout"]["#value"] = t('Proceed to checkout');
-  $form['total_container'] = [
-    '#type' => 'container',
-    '#attributes' => [
-      'class' => 'total-container',
-    ],
-    '#weight' => 1,
-  ];
-  $form['total_container']['actions'] = $form["actions"]["checkout"];
-  unset($form["actions"]["checkout"]);
+    //checkout submit
+    $form["actions"]["checkout"]["#value"] = t('Proceed to checkout');
+    $form['total_container'] = [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => 'total-container',
+      ],
+      '#weight' => 1,
+    ];
+    $form['total_container']['actions'] = $form["actions"]["checkout"];
+    unset($form["actions"]["checkout"]);
+  }
 }
