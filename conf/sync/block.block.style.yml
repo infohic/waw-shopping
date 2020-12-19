@@ -12,7 +12,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: style-facet
+    block_class: 'facet style-facet'
 id: style
 theme: maison
 region: sitebar_first

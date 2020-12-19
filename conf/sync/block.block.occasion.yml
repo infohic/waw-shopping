@@ -12,7 +12,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: occasion-facet
+    block_class: 'facet occasion-facet'
 id: occasion
 theme: maison
 region: sitebar_first

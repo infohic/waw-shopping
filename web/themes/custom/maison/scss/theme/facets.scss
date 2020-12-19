@@ -1,14 +1,11 @@
-.categories-facet,
-.price-facet,
-.color-facet,
-.material-facet,
-.occasion-facet,
-.style-facet,
-.size-facet,
-.products-facet,
-.tag-facet {
-  margin-top: 70px;
-  ul {
+.facet {
+  margin-top: 40px;
+  h2 {
+    font-size: 18px;
+    margin: 0 0 20px 0;
+  }
+  ul,
+  span {
     margin-bottom: 0;
   }
 }
@@ -28,7 +25,8 @@
       background-image: url(/themes/custom/maison/images/search.png);
       background-repeat: no-repeat;
       font-size: 0;
-      padding: 10px;
+      padding: 5px 10px;
+      background-color: #ffffff;
       &:focus {
         outline: none;
       }

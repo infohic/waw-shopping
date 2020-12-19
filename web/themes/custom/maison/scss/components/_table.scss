@@ -1,5 +1,6 @@
 table {
   width: 100%;
+  text-align: center;
 }
 thead {
   font-size: 18px;
@@ -23,43 +24,17 @@ tbody {
     }
   }
 }
-td.views-field-remove-button,
-td.wishlist-item__action_remove {
-  input {
-    background-image: url(/themes/custom/maison/images/cancel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    font-size: 0;
-    width: 100%;
-  }
-}
-td {
-  .field--name-field-image {
-    display: inline-block;
-    float: left;
-    margin-right: 30px;
-  }
-  .field--name-title {
-    font-size: 18px;
+.number-wrapper {
+  border: 2px solid #ebebeb;
+  width: 135px;
+  text-align: center;
+  padding: 15px 0;
+  margin: auto;
+  .plus,
+  .minus {
+    color: #999999;
+    font-weight: 500;
+    font-size: 28px;
     line-height: 24px;
-    color: #111111;
-    font-weight: bold;
-    padding: 43px 0;
-  }
-}
-td.views-field-unit-price__number,
-td.views-field-total-price__number {
-  font-size: 18px;
-  line-height: 24px;
-  color: #111111;
-}
-td.views-field-edit-quantity {
-  input {
-    border: 2px solid #ebebeb;
-    padding: 15px;
-    font-size: 18px;
-    line-height: 24px;
-    color: #111111;
-    text-align: center;
   }
 }
