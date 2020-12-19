@@ -314,7 +314,7 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          allow_decimal: false
+          allow_decimal: true
           entity_type: commerce_order_item
           plugin_id: commerce_order_item_edit_quantity
         total_price__number:
