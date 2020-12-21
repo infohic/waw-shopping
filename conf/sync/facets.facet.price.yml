@@ -24,7 +24,7 @@ widget:
     min_type: search_result
     min_value: !!float 0
     max_type: search_result
-    max_value: !!float 1000
+    max_value: !!float 10
     step: !!float 10
 query_operator: or
 use_hierarchy: false
@@ -37,20 +37,20 @@ processor_configs:
   range_slider:
     processor_id: range_slider
     weights:
-      pre_query: -10
-      post_query: -10
-      build: -10
+      pre_query: 60
+      post_query: 60
+      build: 20
     settings: {  }
   slider:
     processor_id: slider
     weights:
-      post_query: -10
+      post_query: 60
     settings: {  }
   url_processor_handler:
     processor_id: url_processor_handler
     weights:
-      pre_query: -10
-      build: -10
+      pre_query: 50
+      build: 15
     settings: {  }
 empty_behavior:
   behavior: none

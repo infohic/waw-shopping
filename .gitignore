@@ -43,7 +43,7 @@ web/libraries
 # Node modules
 web/themes/custom/maison/node_modules
 web/themes/custom/maison/npm-debug.log
-web/themes/bootstrap
+web/themes/custom/bootstrap
 
 # Ignore drupal core (if not versioning drupal sources)
 vendor
