@@ -11,6 +11,9 @@
       color: #ffffff;
     }
   }
+  &:focus {
+    outline: none;
+  }
 }
 .button-red {
   background-color: #ff4747;

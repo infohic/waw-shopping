@@ -26,15 +26,18 @@ tbody {
 }
 .number-wrapper {
   border: 2px solid #ebebeb;
-  width: 135px;
   text-align: center;
-  padding: 15px 0;
+  padding: 15px 20px;
   margin: auto;
+  display: inline-block;
   .plus,
   .minus {
     color: #999999;
     font-weight: 500;
     font-size: 28px;
     line-height: 24px;
+    &:hover {
+      cursor: pointer;
+    }
   }
 }

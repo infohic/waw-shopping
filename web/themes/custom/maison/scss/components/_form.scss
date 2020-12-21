@@ -8,13 +8,18 @@ form label {
 .views-form {
   width: 100%;
 }
+input {
+  &:focus {
+    outline: none;
+  }
+}
 input.button {
   background: #ffffff;
   color: #111111;
   text-decoration: none;
   padding: 1rem 1.5rem;
   font-weight: bold;
-  text-transform:  uppercase;
+  text-transform: uppercase;
   border: none;
 }
 input.form-email,
@@ -51,6 +56,9 @@ input[type='checkbox'] {
   flex-shrink: 0;
   flex-grow: 0;
   vertical-align: middle;
+  &:focus {
+    outline: none;
+  }
 }
 input[type="radio"] {
   border-radius: 100%;
