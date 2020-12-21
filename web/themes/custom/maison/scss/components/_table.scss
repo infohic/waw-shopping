@@ -41,3 +41,14 @@ tbody {
     }
   }
 }
+@media (max-width: 768px) {
+  thead {
+    display: none;
+  }
+}
+@media (max-width: 576px) {
+  tbody tr td {
+    padding: 25px 0 25px 10px;
+    display: flex;
+  }
+}
