@@ -1,0 +1,23 @@
+uuid: 0894e65b-f5e3-49a3-9752-dfcbf33ddf6e
+langcode: en
+status: true
+dependencies:
+  module:
+    - ctools
+    - taxonomy
+id: categories_term
+label: 'Categories Term'
+type: 'canonical_entities:taxonomy_term'
+pattern: 'categories/[term:name]'
+selection_criteria:
+  d6ec4033-cd19-4e06-a4d7-8c80b34ddbbf:
+    id: 'entity_bundle:taxonomy_term'
+    bundles:
+      categories: categories
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    uuid: d6ec4033-cd19-4e06-a4d7-8c80b34ddbbf
+selection_logic: and
+weight: -5
+relationships: {  }

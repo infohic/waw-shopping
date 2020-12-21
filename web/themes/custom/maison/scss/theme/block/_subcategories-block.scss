@@ -1,0 +1,124 @@
+.block-views-blockcategories-block-2 {
+  .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+
+    .view-content {
+      margin-left: 0;
+      margin-right: 0;
+
+      .views-row {
+        position: relative;
+        padding-left: 0;
+        padding-right: 10px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        flex-grow: 1;
+        flex-basis: auto;
+        flex-shrink: 0;
+
+        img {
+          width: 100%;
+          object-fit: cover;
+        }
+        &:last-child {
+          flex-grow: unset;
+          padding-right: 0;
+        }
+
+      }
+
+      .views-row:hover {
+        .views-field-name {
+          text-shadow: 1px 1px 2px black
+        }
+      }
+
+
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .block-views-blockcategories-block-2 {
+    .container-fluid {
+      .views-row {
+        height: 265px;
+        line-height: 265px;
+        width: 25%;
+
+        img {
+          height: 265px;
+        }
+        &:nth-child(3n) {
+          padding-right: 0;
+        }
+        &:nth-child(4n+1) {
+          width: 50%;
+        }
+
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) and (min-width: 768px) {
+  .block-views-blockcategories-block-2 {
+    .container-fluid {
+      .views-row {
+        height: 162px;
+        line-height: 162px;
+        width: 25%;
+
+        img {
+          height: 162px;
+        }
+        &:nth-child(3n) {
+          padding-right: 0;
+        }
+        &:nth-child(4n+1) {
+          width: 50%;
+        }
+        .views-field-name {
+          padding-right: 10px;
+          padding-left: 0;
+          text-shadow: 1px 1px 2px black;
+
+          .field-content {
+            font-size: 16px;
+          }
+        }
+
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .block-views-blockcategories-block-2 {
+    .container-fluid {
+      .views-row {
+        height: 155px;
+        line-height: 155px;
+        width: 50%;
+
+        img {
+          height: 155px;
+        }
+        &:nth-child(even) {
+          padding-right: 0;
+        }
+
+        .views-field-name {
+          padding-right: 10px;
+          padding-left: 0;
+          text-shadow: 1px 1px 2px black;
+
+          .field-content {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+}

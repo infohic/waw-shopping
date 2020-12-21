@@ -7,6 +7,7 @@ dependencies:
     - field.field.taxonomy_term.categories.field_image
     - taxonomy.vocabulary.categories
   module:
+    - field_formatter_class
     - image
     - text
 id: taxonomy_term.categories.default
@@ -21,24 +22,17 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_display_on_homepage:
-    weight: 2
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    type: boolean
-    region: content
   field_image:
     weight: 1
-    label: above
+    label: hidden
     settings:
       image_style: ''
       image_link: ''
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     type: image
     region: content
 hidden:
+  field_display_on_homepage: true
   search_api_excerpt: true
