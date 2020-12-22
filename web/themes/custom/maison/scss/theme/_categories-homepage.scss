@@ -11,9 +11,10 @@
   .views-field-name {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 40%;
     transform: translate(-50%, -50%);
     color: #ffffff;
+    height: 0;
     width: 100%;
     padding: 0 2.5rem;
     text-align: center;
@@ -25,7 +26,7 @@
           text-decoration: none;
         }
         &:before {
-          content: "#";
+          content: "# ";
         }
       }
     }
