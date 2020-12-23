@@ -45,9 +45,9 @@
   margin-top: 40px;
 }
 
-.content-top {
-  margin-top: 100px;
-}
+//.content-top {
+//  margin-top: 100px;
+//}
 
 .highlighted {
   margin-top: 50px;
@@ -90,6 +90,14 @@
 .footer-second {
   margin: 0 70px;
 }
+.path-shop {
+  .content {
+    .region-sitebar-first,
+    .region-content {
+      margin-top: 100px;
+    }
+  }
+}
 
 @media (max-width: 992px) {
   .top-header {
@@ -124,9 +132,9 @@
     display: block;
   }
 
-  .content-top {
-    margin-top: 70px;
-  }
+  //.content-top {
+  //  margin-top: 70px;
+  //}
 
   .footer-top {
     margin-top: 70px;

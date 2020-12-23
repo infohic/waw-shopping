@@ -23,7 +23,8 @@ input.button {
   border: none;
 }
 input.form-email,
-input.form-text {
+input.form-text,
+.text-full {
   border: 2px solid #ebebeb;
   padding: 20px;
   &::placeholder {
