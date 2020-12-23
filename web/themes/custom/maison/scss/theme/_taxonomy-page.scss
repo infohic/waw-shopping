@@ -1,0 +1,35 @@
+.vocabulary-categories {
+  .field--name-field-image {
+    img {
+      width: 100%;
+      height: 65vh;
+      object-fit: cover;
+    }
+  }
+}
+
+.block-views-blockcategories-block-2 {
+  margin-top: 30px;
+}
+
+@media (max-width: 991px) {
+  .vocabulary-categories {
+    .field--name-field-image {
+      img {
+        height: 38vh;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .vocabulary-categories {
+    .field--name-field-image {
+      img {
+        height: 29vh;
+      }
+    }
+  }
+}
+
+

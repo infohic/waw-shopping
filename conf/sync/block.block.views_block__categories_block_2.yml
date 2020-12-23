@@ -1,0 +1,30 @@
+uuid: f3c23989-ebe1-4c00-a095-b5ea425785a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.categories
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: views_block__categories_block_2
+theme: maison
+region: content
+weight: 0
+provider: null
+plugin: 'views_block:categories-block_2'
+settings:
+  id: 'views_block:categories-block_2'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+  items_per_page: none
+  context_mapping: {  }
+visibility:
+  request_path:
+    id: request_path
+    pages: '/categories/*'
+    negate: false
