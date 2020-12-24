@@ -22,6 +22,7 @@ regions:
   content_bottom: "Content Bottom"
   footer_top: "Footer Top"
   footer: Footer
+  footer_full: "Footer Full"
   footer_first: "Footer First"
   footer_second: "Footer Second"
   footer_third: "Footer Third"

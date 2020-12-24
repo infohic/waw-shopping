@@ -299,6 +299,26 @@
       </div>
     {% endif %}
 
+    {% if page.footer_full %}
+      {# footer-full #}
+      <div class="clearfix footer-full">
+        {# footer-top__container #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.footer_full %}
+              <div class="col-md-12">
+                {# footer-bottom #}
+                <div class="clearfix footer-full__section footer-full-block">
+                  {{ page.footer_full }}
+                </div>
+                {# EOF:footer-full #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
     {% if page.footer_first or page.footer_second or page.footer_third %}
       {# footer-bottom #}
       <div class="clearfix footer-bottom dark-background">

@@ -1,5 +1,10 @@
 .facet {
   margin-top: 40px;
+  label {
+    &:hover {
+      cursor: pointer;
+    }
+  }
   h2 {
     font-size: 18px;
     margin: 0 0 20px 0;
@@ -62,12 +67,16 @@
         display: none;
       }
     }
+    &:hover {
+      cursor: pointer;
+    }
   }
   .ui-slider-pip {
     display: none;
   }
 }
 .color-facet {
+  margin-top: 50px;
   ul {
     display: inline-block;
     li {
