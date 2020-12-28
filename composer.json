@@ -144,6 +144,18 @@
                     "type": "zip"
                 }
             }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "furf/jquery-ui-touch-punch",
+                "version": "1.1.1",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/furf/jquery-ui-touch-punch/archive/master.zip",
+                    "type": "zip"
+                }
+            }
         }
     ],
     "require": {
@@ -188,11 +200,13 @@
         "drupal/simple_instagram_feed": "^3.9",
         "drupal/simplenews": "^2.0@beta",
         "drupal/site_settings": "^1.19",
+        "drupal/term_reference_fancytree": "^2.0@RC",
         "drupal/twig_tweak": "^3.0",
         "drupal/views_infinite_scroll": "^1.7",
         "drush/drush": "^10.3",
         "facets/jquery-ui-slider-pips": "^1.11",
         "fortawesome/font-awesome": "^5.15",
+        "furf/jquery-ui-touch-punch": "^1.1",
         "gjunge/jquery.rateit": "^1.1",
         "harvesthq/chosen": "^1.8",
         "jackmoore/colorbox": "^1.6",

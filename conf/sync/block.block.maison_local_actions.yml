@@ -9,7 +9,7 @@ _core:
 id: maison_local_actions
 theme: maison
 region: content
-weight: -12
+weight: -24
 provider: null
 plugin: local_actions_block
 settings:
