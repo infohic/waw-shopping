@@ -30,6 +30,15 @@ tbody {
   padding: 15px 20px;
   margin: auto;
   display: inline-block;
+  input {
+    border: none;
+    background: none;
+    font-size: 22px;
+    line-height: 24px;
+    color: #111111;
+    text-align: center;
+    width: 74px;
+  }
   .plus,
   .minus {
     color: #999999;
