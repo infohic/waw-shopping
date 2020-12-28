@@ -1,0 +1,5 @@
+name: 'Custom product page'
+type: module
+description: 'Product page custom functionallity'
+core_version_requirement: ^8.8 || ^9
+package: 'Custom'

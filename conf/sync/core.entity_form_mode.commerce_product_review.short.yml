@@ -1,0 +1,10 @@
+uuid: a10bb396-0b2e-4811-9b5f-76227a49ed2a
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product_review
+id: commerce_product_review.short
+label: Short
+targetEntityType: commerce_product_review
+cache: true

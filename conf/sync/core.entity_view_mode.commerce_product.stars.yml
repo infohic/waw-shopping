@@ -1,0 +1,10 @@
+uuid: 5f59839a-f552-43c1-9dbf-1c3adaaa7385
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.stars
+label: Stars
+targetEntityType: commerce_product
+cache: true

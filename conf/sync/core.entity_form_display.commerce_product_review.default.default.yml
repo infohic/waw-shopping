@@ -1,0 +1,68 @@
+uuid: 38cf71fd-917b-4c5b-b853-5857da5bce47
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product_review.commerce_product_review_type.default
+  module:
+    - commerce_product_review
+    - text
+id: commerce_product_review.default.default
+targetEntityType: commerce_product_review
+bundle: default
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  description:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: Comment
+    third_party_settings: {  }
+  published_as:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  rating_value:
+    type: commerce_product_review_star_rating
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 6
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

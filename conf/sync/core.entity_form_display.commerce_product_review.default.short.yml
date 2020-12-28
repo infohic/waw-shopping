@@ -1,0 +1,35 @@
+uuid: c23f1707-5cd0-4413-bc77-f9edb21b4f5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product_review.commerce_product_review_type.default
+    - core.entity_form_mode.commerce_product_review.short
+  module:
+    - commerce_product_review
+    - text
+id: commerce_product_review.default.short
+targetEntityType: commerce_product_review
+bundle: default
+mode: short
+content:
+  description:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: Comment
+    third_party_settings: {  }
+  rating_value:
+    type: commerce_product_review_star_rating
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  published_as: true
+  status: true
+  title: true
+  uid: true

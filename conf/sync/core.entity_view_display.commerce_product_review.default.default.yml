@@ -1,0 +1,56 @@
+uuid: fb0055f8-419f-446b-a7c8-003a5fb504b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product_review.commerce_product_review_type.default
+  module:
+    - commerce_product_review
+    - field_formatter_class
+    - text
+id: commerce_product_review.default.default
+targetEntityType: commerce_product_review
+bundle: default
+mode: default
+content:
+  created:
+    type: timestamp
+    weight: 3
+    region: content
+    label: hidden
+    settings:
+      date_format: html_date
+      custom_date_format: ''
+      timezone: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  description:
+    label: hidden
+    type: text_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  rating_value:
+    type: commerce_product_review_single_rating_stars
+    weight: 1
+    region: content
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_label
+    weight: 0
+    region: content
+    label: hidden
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+hidden:
+  product_id: true
+  published_as: true
+  search_api_excerpt: true
+  title: true

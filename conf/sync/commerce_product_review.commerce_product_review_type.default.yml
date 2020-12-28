@@ -1,0 +1,13 @@
+uuid: f2f1e247-b121-4573-8a54-2b8030950b0a
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: xm1sDPitFuptDZ9ybpmflA1w16Ap2q_Rci4rew8ddmM
+id: default
+label: Default
+description: Comment
+descriptionPlaceholder: Comment
+notificationEmail: ''
+productTypes:
+  default: default

@@ -1,0 +1,41 @@
+{#
+/**
+* @file
+* Default theme implementation to display a block.
+*
+* @see template_preprocess_block()
+*
+* @ingroup themeable
+*/
+#}
+{% set classes = [
+  'clear-both',
+] %}
+<section{{ attributes.addClass(classes) }}>
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    {% if product.body.0 %}
+      <li class="nav-item waves-effect waves-light">
+        <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
+           aria-selected="true">{{ 'Description'|t }}</a>
+      </li>
+    {% endif %}
+    {% if review.display_review %}
+      <li class="nav-item waves-effect waves-light">
+        <a class="nav-link" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review"
+           aria-selected="false">{{ 'Review'|t }}
+          {% if review.count %}<span>({{ review.count }})</span>{% endif %}
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+
+  <div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade active show" id="home" role="tabpanel"
+         aria-labelledby="home-tab">{{ product.body|view('details') }}</div>
+    <div class="tab-pane fade" id="review" role="tabpanel" aria-labelledby="review-tab">
+      {{ review.list }}
+      {{ review.form }}
+    </div>
+  </div>
+
+</section>

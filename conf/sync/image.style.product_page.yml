@@ -1,0 +1,15 @@
+uuid: 89ab883f-e9c1-49f6-9838-89019f9bce30
+langcode: en
+status: true
+dependencies: {  }
+name: product_page
+label: 'Product page 560x560'
+effects:
+  e6187b83-1e37-4179-99a9-f4a124fac68e:
+    uuid: e6187b83-1e37-4179-99a9-f4a124fac68e
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 560
+      height: 560
+      anchor: center-center

@@ -4,14 +4,25 @@ status: true
 dependencies:
   config:
     - block_content.type.testimonial
+    - field.field.block_content.testimonial.field_bg_image
     - field.field.block_content.testimonial.field_testimonial_text
   module:
+    - image
     - text
 id: block_content.testimonial.default
 targetEntityType: block_content
 bundle: testimonial
 mode: default
 content:
+  field_bg_image:
+    weight: 1
+    label: hidden
+    settings:
+      image_style: ''
+      image_link: ''
+    third_party_settings: {  }
+    type: image
+    region: content
   field_testimonial_text:
     weight: 0
     label: hidden

@@ -1,0 +1,15 @@
+uuid: 50551123-350a-45bf-a282-76cb80a008fd
+langcode: en
+status: true
+dependencies: {  }
+name: product_page_small
+label: 'Product page small'
+effects:
+  0d3c9678-41c6-4c3d-9e18-85c9bb78e888:
+    uuid: 0d3c9678-41c6-4c3d-9e18-85c9bb78e888
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 180
+      height: 180
+      anchor: center-center
