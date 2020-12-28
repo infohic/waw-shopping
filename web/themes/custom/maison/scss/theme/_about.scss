@@ -1,4 +1,4 @@
-.about-us {
+.page-node-type-page {
   .node__content {
     margin-top: 200px;
     .field--name-field-image {
@@ -29,89 +29,62 @@
     }
   }
 }
-.block--type-cards-slider {
-  margin-top: 70px;
-  h2 {
-    font-size: 24px;
-    letter-spacing: 2px;
-    line-height: 24px;
-    color: #111111;
-    font-weight: bold;
-    text-align: center;
+.field--name-field-testimonial-text {
+  font-size: 14px;
+  line-height: 30px;
+  color: #777777;
+  font-weight: bold;
+  background: #f8f8f8;
+  .field__item {
+    &:before {
+      content: '"';
+    }
   }
-  .field--name-body {
-    max-width: 550px;
-    font-size: 14px;
-    line-height: 30px;
-    color: #777777;
-    font-weight: bold;
-    text-align: center;
+  p {
+    max-width: 600px;
     margin: auto;
+    padding: 0 20px;
   }
-  .slick-slide {
-    padding: 0 15px;
-  }
-  .field--name-field-cards {
-    margin-top: 50px;
-    .field--name-field-name {
-      font-size: 24px;
-      line-height: 24px;
-      color: #111111;
-      font-weight: bold;
-      text-align: center;
-      margin-top: 30px;
-    }
-    .field--name-field-slide-text {
-      font-size: 14px;
-      line-height: 24px;
-      color: #777777;
-      font-weight: bold;
-      text-align: center;
-      margin-top: 15px;
-    }
-    .prev-arrow {
-      left: -5%;
-      span {
-        transform: rotate(-90deg);
-        display: block;
-        position: relative;
-        top: 18px;
-        font-size: 11px;
-        letter-spacing: 3px;
-        line-height: 36px;
-        color: #999999;
-        font-weight: bold;
-        padding: 0;
-      }
-      &:hover {
-        background: #000000;
-        cursor: pointer;
-        span {
-          color: #ffffff;
+  .slick-dots {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin: 60px auto;
+    transform: translate(0, 0);
+    text-align: left;
+    max-width: 600px;
+    padding: 0 20px;
+    li {
+      margin: 0 10px;
+      button {
+        &:before {
+          content: '';
+          border: 2px solid #bebebe;
         }
       }
     }
-    .next-arrow {
-      right: -5%;
-      span {
-        transform: rotate(90deg);
-        display: block;
-        position: relative;
-        top: 2px;
-        font-size: 11px;
-        letter-spacing: 3px;
-        line-height: 36px;
-        color: #999999;
-        font-weight: bold;
-        padding: 0;
-      }
-      &:hover {
-        background: #000000;
-        cursor: pointer;
-        span {
-          color: #ffffff;
+    li.slick-active {
+      button {
+        &:before {
+          background: #000000;
+          border: 2px solid #000000;
         }
       }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .page-node-type-page {
+    .node__content {
+      .field--name-field-image {
+        margin-right: 0;
+      }
+    }
+  }
+  #block-aboutbackground {
+    img {
+      height: auto;
     }
   }
 }

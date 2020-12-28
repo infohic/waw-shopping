@@ -1,0 +1,9 @@
+.block--type-testimonial {
+  display: flex;
+  margin-top: 90px;
+  .field--name-field-testimonial-text,
+  .field--type-image {
+    width: 50%;
+    margin: 0;
+  }
+}

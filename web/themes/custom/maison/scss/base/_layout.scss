@@ -90,6 +90,12 @@
 .path-user .footer-bottom {
   margin-top: 100px;
 }
+//.container-fluid {
+//  padding: 0;
+//  .col-md-12 {
+//    padding: 0;
+//  }
+//}
 .footer-bottom {
   padding: 100px 0 150px 0;
   .footer-bottom-content {
@@ -145,12 +151,17 @@
     margin-top: 70px;
   }
 
-  .footer-top {
+  .path-frontpage .footer-top {
     margin-top: 70px;
   }
 
-  .footer-bottom {
+  .path-frontpage .footer-bottom,
+  .path-shop .footer-bottom,
+  .path-cart .footer-bottom,
+  .path-user .footer-bottom {
     margin-top: 60px;
+  }
+  .footer-bottom {
     padding: 30px 0;
     .footer-first-container {
       margin: auto;
