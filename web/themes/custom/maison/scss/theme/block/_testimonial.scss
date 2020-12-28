@@ -5,10 +5,12 @@
   .field--type-image {
     width: 50%;
     margin: 0;
+    height: 500px;
   }
   .field--type-image {
     img {
       height: 100%;
+      width: 100%;
       object-fit: cover;
     }
   }
@@ -21,13 +23,11 @@
   background: #f8f8f8;
   .field__item {
     &:before {
-      content: '"';
+      content: url(/themes/custom/maison/images/img.png);
       display: block;
       max-width: 600px;
       margin: auto;
-      padding: 0 20px;
-      font-size: 120px;
-      line-height: 177px;
+      line-height: 137px;
       color: #111111;
     }
   }
@@ -71,6 +71,7 @@
     .field--name-field-testimonial-text,
     .field--type-image {
       width: 100%;
+      height: 100%;
     }
     .field--type-image {
       img {
