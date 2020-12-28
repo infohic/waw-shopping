@@ -4,14 +4,25 @@ status: true
 dependencies:
   config:
     - block_content.type.testimonial
+    - field.field.block_content.testimonial.field_bg_image
     - field.field.block_content.testimonial.field_testimonial_text
+    - image.style.thumbnail
   module:
+    - image
     - text
 id: block_content.testimonial.default
 targetEntityType: block_content
 bundle: testimonial
 mode: default
 content:
+  field_bg_image:
+    weight: 27
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+    type: image_image
+    region: content
   field_testimonial_text:
     weight: 26
     settings:

@@ -1,0 +1,17 @@
+uuid: e37ab1b8-d6c9-40f0-8ab4-6205dc3d33d1
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - commerce_cart
+      - commerce_product
+      - commerce_variation_cart_form
+  module:
+    - commerce_order
+_core:
+  default_config_hash: u--mTnS-vYPf2RaezDnxj9Sl0GFgFSi4fgzVPPlCMM0
+id: commerce_order_item.variation_cart_form
+label: 'Variation cart form'
+targetEntityType: commerce_order_item
+cache: true

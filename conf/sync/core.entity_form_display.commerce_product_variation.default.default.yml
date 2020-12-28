@@ -11,7 +11,9 @@ dependencies:
     - field.field.commerce_product_variation.default.attribute_style
     - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
+    - field.field.commerce_product_variation.default.field_gallery
     - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
@@ -20,6 +22,7 @@ dependencies:
   module:
     - commerce_price
     - image
+    - text
 _core:
   default_config_hash: dDLA40Axom_QFA79EWUpe_bWXWE8I_7MijzPkslbVfA
 id: commerce_product_variation.default.default
@@ -70,12 +73,30 @@ content:
     third_party_settings: {  }
     type: options_select
     region: content
+  field_description:
+    weight: 17
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+    type: text_textarea_with_summary
+    region: content
   field_featured:
     weight: 14
     settings:
       display_label: true
     third_party_settings: {  }
     type: boolean_checkbox
+    region: content
+  field_gallery:
+    weight: 16
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+    type: image_image
     region: content
   field_hot:
     weight: 13
@@ -93,7 +114,7 @@ content:
     type: image_image
     region: content
   field_stock_status:
-    weight: 16
+    weight: 18
     settings: {  }
     third_party_settings: {  }
     type: options_buttons

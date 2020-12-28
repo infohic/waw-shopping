@@ -1,0 +1,25 @@
+uuid: 35cb0d30-33d5-4a56-9e36-3960890394f5
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_product_page
+    - system
+  theme:
+    - maison
+id: productdetails
+theme: maison
+region: content
+weight: 0
+provider: null
+plugin: product_details
+settings:
+  id: product_details
+  label: 'Product details'
+  provider: mdm_product_page
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: "/product/*\r\n!/product/*/*"
+    negate: false

@@ -12,6 +12,7 @@ module:
   ckeditor: 0
   ckeditor_font: 0
   color_field: 0
+  colorbox: 0
   colorbutton: 0
   comment: 0
   commerce: 0
@@ -24,10 +25,13 @@ module:
   commerce_number_pattern: 0
   commerce_order: 0
   commerce_payment: 0
+  commerce_paypal: 0
   commerce_price: 0
   commerce_product: 0
+  commerce_product_review: 0
   commerce_promotion: 0
   commerce_store: 0
+  commerce_variation_cart_form: 0
   commerce_wishlist: 0
   config: 0
   contact: 0
@@ -35,13 +39,13 @@ module:
   ctools: 0
   datetime: 0
   dblog: 0
+  display_field_copy: 0
   dynamic_page_cache: 0
   editor: 0
   entity: 0
   entity_reference_revisions: 0
   facets: 0
   facets_range_widget: 0
-  facets_rest: 0
   facets_view_mode_processor: 0
   field: 0
   field_formatter_class: 0
@@ -60,6 +64,7 @@ module:
   maison_fixes: 0
   maison_user: 0
   mdm_checkout: 0
+  mdm_product_page: 0
   menu_link_content: 0
   menu_ui: 0
   node: 0
@@ -70,13 +75,10 @@ module:
   path_alias: 0
   profile: 0
   recreate_block_content: 0
-  rest: 0
   search: 0
   search_api: 0
   search_api_autocomplete: 0
   search_api_db: 0
-  serialization: 0
-  shortcut: 0
   simple_instagram_feed: 0
   simplenews: 0
   site_settings: 0
@@ -86,11 +88,14 @@ module:
   text: 0
   token: 0
   toolbar: 0
+  twig_tweak: 0
   update: 0
   user: 0
   views_infinite_scroll: 0
   views_ui: 0
+  ds: 1
   pathauto: 1
+  ds_extras: 2
   views: 10
   paragraphs: 11
   standard: 1000

@@ -15,6 +15,7 @@ permissions:
   - 'access shortcuts'
   - 'access site-wide contact form'
   - 'access wishlist'
+  - 'create default commerce_product_review'
   - 'manage own commerce_payment_method'
   - 'post comments'
   - 'search content'
@@ -22,4 +23,5 @@ permissions:
   - 'subscribe to newsletters'
   - 'use text format basic_html'
   - 'view commerce_product'
+  - 'view commerce_product_review'
   - 'view own commerce_order'

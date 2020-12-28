@@ -11,160 +11,214 @@ dependencies:
     - field.field.commerce_product_variation.default.attribute_style
     - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
+    - field.field.commerce_product_variation.default.field_gallery
     - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
+    - image.style.product_big
+    - image.style.product_page
   module:
+    - colorbox
+    - commerce_order
     - commerce_price
-    - image
+    - commerce_variation_cart_form
+    - ds
+    - field_formatter_class
+    - field_group
+    - text
+third_party_settings:
+  ds:
+    layout:
+      id: layout_twocol
+      library: layout_discovery/twocol
+      disable_css: false
+      entity_classes: all_classes
+      settings:
+        label: ''
+    regions:
+      first:
+        - field_image
+        - field_gallery
+      second:
+        - group_h1
+        - title
+        - product_id
+        - price
+        - list_price
+        - 'display_field_copy:commerce_product_variation-product_stars'
+        - field_description
+        - commerce_variation_cart_form
+        - add_to_wishlist_link
+        - sku
+        - field_category
+        - field_tags
+        - 'dynamic_token_field:commerce_product_variation-share'
+    fields:
+      'display_field_copy:commerce_product_variation-product_stars':
+        plugin_id: 'display_field_copy:commerce_product_variation-product_stars'
+        weight: 6
+        label: hidden
+        formatter: entity_reference_entity_view
+        settings:
+          formatter:
+            view_mode: stars
+      'dynamic_token_field:commerce_product_variation-share':
+        plugin_id: 'dynamic_token_field:commerce_product_variation-share'
+        weight: 13
+        label: inline
+        formatter: default
+  field_group:
+    group_h1:
+      children:
+        - product_id
+      parent_name: ''
+      weight: 2
+      format_type: html_element
+      region: second
+      format_settings:
+        id: ''
+        classes: product-title
+        element: h1
+        show_label: false
+        label_element: h3
+        label_element_classes: ''
+        attributes: ''
+        effect: none
+        speed: fast
+      label: h1
+  commerce_variation_cart_form:
+    combine: '1'
 id: commerce_product_variation.default.default
 targetEntityType: commerce_product_variation
 bundle: default
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    weight: 8
-    region: content
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-  attribute_material:
-    type: entity_reference_label
+  add_to_wishlist_link:
     weight: 9
-    region: content
-    label: above
-    settings:
-      link: true
+    region: second
+    settings: {  }
     third_party_settings: {  }
-  attribute_occasion:
-    type: entity_reference_label
-    weight: 10
-    region: content
-    label: above
-    settings:
-      link: true
+  commerce_variation_cart_form:
+    weight: 8
+    region: second
+    settings: {  }
     third_party_settings: {  }
-  attribute_size:
-    type: entity_reference_label
-    weight: 11
-    region: content
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-  attribute_style:
-    type: entity_reference_label
-    weight: 13
-    region: content
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-  field_ad:
-    weight: 14
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    type: boolean
-    region: content
   field_category:
-    weight: 4
-    label: above
+    weight: 11
+    label: inline
     settings:
       link: true
     third_party_settings: {  }
     type: entity_reference_label
-    region: content
-  field_featured:
-    weight: 6
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    type: boolean
-    region: content
-  field_hot:
+    region: second
+  field_description:
     weight: 7
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
-    type: boolean
-    region: content
-  field_image:
-    weight: 3
-    label: above
-    settings:
-      image_style: ''
-      image_link: ''
-    third_party_settings: {  }
-    type: image
-    region: content
-  field_stock_status:
-    weight: 15
+    type: text_default
+    region: second
+  field_gallery:
+    weight: 1
     label: hidden
     settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    type: boolean
-    region: content
-  field_tags:
-    weight: 5
-    label: above
+      colorbox_node_style: product_small
+      colorbox_node_style_first: ''
+      colorbox_image_style: product_big
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    type: colorbox
+    region: first
+  field_image:
+    weight: 0
+    label: hidden
     settings:
-      link: true
-    third_party_settings: {  }
+      colorbox_node_style: product_page
+      colorbox_node_style_first: ''
+      colorbox_image_style: product_big
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    type: colorbox
+    region: first
+  field_tags:
+    weight: 12
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     type: entity_reference_label
-    region: content
+    region: second
   list_price:
-    label: above
+    label: hidden
     type: commerce_price_default
-    weight: 1
-    region: content
+    weight: 5
+    region: second
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
   price:
-    label: above
-    type: commerce_price_default
-    weight: 2
-    region: content
+    label: hidden
+    type: commerce_price_calculated
+    weight: 4
+    region: second
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
+      adjustment_types: {  }
+    third_party_settings: {  }
+  product_id:
+    type: entity_reference_label
+    weight: 3
+    region: second
+    label: hidden
+    settings:
+      link: false
     third_party_settings: {  }
   sku:
     type: string
-    weight: 12
-    region: content
-    label: above
+    weight: 10
+    region: second
+    label: inline
     settings:
       link_to_entity: false
     third_party_settings: {  }
   title:
     type: string
-    weight: 0
-    region: content
-    label: above
+    weight: 3
+    region: second
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
 hidden:
   add_to_cart_link: true
-  add_to_wishlist_link: true
-  product_id: true
+  attribute_color: true
+  attribute_material: true
+  attribute_occasion: true
+  attribute_size: true
+  attribute_style: true
+  field_ad: true
+  field_featured: true
+  field_hot: true
+  field_stock_status: true
   search_api_excerpt: true

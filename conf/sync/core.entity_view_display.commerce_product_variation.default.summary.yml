@@ -12,7 +12,9 @@ dependencies:
     - field.field.commerce_product_variation.default.attribute_style
     - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
+    - field.field.commerce_product_variation.default.field_gallery
     - field.field.commerce_product_variation.default.field_hot
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
@@ -90,9 +92,12 @@ hidden:
   attribute_occasion: true
   attribute_size: true
   attribute_style: true
+  commerce_variation_cart_form: true
   field_ad: true
   field_category: true
+  field_description: true
   field_featured: true
+  field_gallery: true
   field_stock_status: true
   field_tags: true
   list_price: true

@@ -1,0 +1,6 @@
+name: 'Maison custom wishlist'
+type: module
+description: 'Custom for wishlist'
+core_version_requirement: ^8.8 || ^9
+package: Custom
+version: '9.x-1.0'

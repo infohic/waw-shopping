@@ -1,0 +1,10 @@
+uuid: f7b00800-9cf6-4efb-ac63-b7cc49e23b99
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.details
+label: Details
+targetEntityType: commerce_product
+cache: true

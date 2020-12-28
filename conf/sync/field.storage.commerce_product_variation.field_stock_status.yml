@@ -1,15 +1,27 @@
-uuid: 58384f2a-e35d-40e9-9a8c-4db5db7fc8c2
+uuid: d5546bee-d9d5-4ba0-8669-d2dd1ef7fe1d
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - options
 id: commerce_product_variation.field_stock_status
 field_name: field_stock_status
 entity_type: commerce_product_variation
-type: boolean
-settings: {  }
-module: core
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'in stock'
+      label: 'In stock'
+    -
+      value: 'out of stock'
+      label: 'Out of stock'
+    -
+      value: 'coming soon'
+      label: 'Coming soon'
+  allowed_values_function: ''
+module: options
 locked: false
 cardinality: 1
 translatable: true

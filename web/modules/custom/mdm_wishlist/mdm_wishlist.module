@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function mdm_wishlist_preprocess_commerce_wishlist_user_form(&$variables)
+{
+  foreach ($variables["form"]["items"] as $key => $item) {
+    if (isset($item["entity"])) {
+      /** @var \Drupal\commerce_product\Entity\ProductVariation $product_variation */
+      $product_variation = $item["entity"]["#commerce_product_variation"];
+      $variables["form"]["items"][$key]['price'] = [
+          '#type' => 'inline_template',
+          '#template' => '{{ price|commerce_price_format }}',
+          '#context' => ['price' => $product_variation->getPrice()],
+        ];
+      $variables["form"]["items"][$key]['stock_status'] = $product_variation->field_stock_status->view('full');;
+    }
+  }
+}
