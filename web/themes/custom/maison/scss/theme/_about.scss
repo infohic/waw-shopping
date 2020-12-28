@@ -1,0 +1,117 @@
+.about-us {
+  .node__content {
+    margin-top: 200px;
+    .field--name-field-image {
+      float: left;
+      margin-right: 100px;
+    }
+    .field--name-body {
+      display: flow-root;
+      h2 {
+        max-width: 439px;
+        font-size: 24px;
+        letter-spacing: 2px;
+        line-height: 36px;
+        color: #111111;
+        font-weight: bold;
+        margin: 0 0 40px 0;
+      }
+      p {
+        max-width: 652px;
+        font-size: 14px;
+        line-height: 30px;
+        color: #777777;
+        font-weight: bold;
+      }
+      a {
+        margin-top: 60px;
+      }
+    }
+  }
+}
+.block--type-cards-slider {
+  margin-top: 70px;
+  h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    line-height: 24px;
+    color: #111111;
+    font-weight: bold;
+    text-align: center;
+  }
+  .field--name-body {
+    max-width: 550px;
+    font-size: 14px;
+    line-height: 30px;
+    color: #777777;
+    font-weight: bold;
+    text-align: center;
+    margin: auto;
+  }
+  .slick-slide {
+    padding: 0 15px;
+  }
+  .field--name-field-cards {
+    margin-top: 50px;
+    .field--name-field-name {
+      font-size: 24px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .field--name-field-slide-text {
+      font-size: 14px;
+      line-height: 24px;
+      color: #777777;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 15px;
+    }
+    .prev-arrow {
+      left: -5%;
+      span {
+        transform: rotate(-90deg);
+        display: block;
+        position: relative;
+        top: 18px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        line-height: 36px;
+        color: #999999;
+        font-weight: bold;
+        padding: 0;
+      }
+      &:hover {
+        background: #000000;
+        cursor: pointer;
+        span {
+          color: #ffffff;
+        }
+      }
+    }
+    .next-arrow {
+      right: -5%;
+      span {
+        transform: rotate(90deg);
+        display: block;
+        position: relative;
+        top: 2px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        line-height: 36px;
+        color: #999999;
+        font-weight: bold;
+        padding: 0;
+      }
+      &:hover {
+        background: #000000;
+        cursor: pointer;
+        span {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}

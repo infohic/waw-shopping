@@ -45,7 +45,7 @@
   margin-top: 40px;
 }
 
-.content-top {
+.path-frontpage .content-top-content {
   margin-top: 100px;
 }
 
@@ -72,16 +72,25 @@
   margin-top: 100px;
 }
 
-.footer-top {
+.path-frontpage .footer-top {
   margin-top: 140px;
+}
+.footer-top {
   .region-footer-top {
     text-align: center;
     padding: 100px 0 130px 0;
   }
 }
 
-.footer-bottom {
+.path-frontpage .footer-bottom,
+.path-shop .footer-bottom {
   margin-top: 200px;
+}
+.path-cart .footer-bottom,
+.path-user .footer-bottom {
+  margin-top: 100px;
+}
+.footer-bottom {
   padding: 100px 0 150px 0;
   .footer-bottom-content {
     padding: 0 300px;
@@ -89,6 +98,14 @@
 }
 .footer-second {
   margin: 0 70px;
+}
+.path-shop {
+  .content {
+    .region-sitebar-first,
+    .region-content {
+      margin-top: 100px;
+    }
+  }
 }
 
 @media (max-width: 992px) {
@@ -124,7 +141,7 @@
     display: block;
   }
 
-  .content-top {
+  .path-frontpage .content-top-content {
     margin-top: 70px;
   }
 

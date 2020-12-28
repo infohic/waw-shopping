@@ -1,14 +1,16 @@
-.categories-facet,
-.price-facet,
-.color-facet,
-.material-facet,
-.occasion-facet,
-.style-facet,
-.size-facet,
-.products-facet,
-.tag-facet {
-  margin-top: 70px;
-  ul {
+.facet {
+  margin-top: 40px;
+  label {
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  h2 {
+    font-size: 18px;
+    margin: 0 0 20px 0;
+  }
+  ul,
+  span {
     margin-bottom: 0;
   }
 }
@@ -28,7 +30,8 @@
       background-image: url(/themes/custom/maison/images/search.png);
       background-repeat: no-repeat;
       font-size: 0;
-      padding: 10px;
+      padding: 5px 10px;
+      background-color: #ffffff;
       &:focus {
         outline: none;
       }
@@ -40,9 +43,40 @@
 
 }
 .price-facet {
-
+  .facets-widget-range_slider {
+    width: 253px;
+  }
+}
+.facet-slider {
+  height: 2px;
+  .ui-slider-range.ui-widget-header {
+    background: #000000;
+    height: 2px;
+  }
+  .ui-state-default,
+  .ui-state-hover {
+    border: 1px solid #000000;
+    background: #000000;
+    border-radius: 0;
+    width: 8px;
+    height: 8px;
+    .ui-slider-tip {
+      border: none;
+      &:before,
+      &:after {
+        display: none;
+      }
+    }
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  .ui-slider-pip {
+    display: none;
+  }
 }
 .color-facet {
+  margin-top: 50px;
   ul {
     display: inline-block;
     li {

@@ -16,6 +16,10 @@
       -moz-transform: translate(191%, -50%);
       margin: 0;
     }
+    .button {
+      background: #ffffff;
+      color: #000000;
+    }
   }
   .field--type-email {
     label,
@@ -69,8 +73,6 @@
         line-height: 30px;
       }
       .fa:before {
-        font-family: FontAwesome;
-        color: #fff;
         margin-right: 1rem;
       }
     }

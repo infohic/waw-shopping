@@ -69,7 +69,7 @@ display:
         type: default
         options:
           grouping: {  }
-          row_class: col-md-4
+          row_class: 'col-6 col-md-4'
           default_row_class: true
       row:
         type: fields
@@ -221,7 +221,7 @@ display:
           group_type: group
           admin_label: ''
           empty: false
-          content: 'Showing @start - @end of @total products'
+          content: '<span class="view-header-products">Showing @start - @end of @total products</span>'
           plugin_id: result
       footer: {  }
       empty:

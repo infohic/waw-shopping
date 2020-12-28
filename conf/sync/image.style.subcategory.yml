@@ -1,0 +1,15 @@
+uuid: e90d478e-dd20-44ad-8ff2-76c5688f0fff
+langcode: en
+status: true
+dependencies: {  }
+name: subcategory
+label: 'Subcategory (545 x 545)'
+effects:
+  c5c314af-8e64-45e8-bde4-90fee6aca01f:
+    uuid: c5c314af-8e64-45e8-bde4-90fee6aca01f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 545
+      height: 545
+      anchor: center-center

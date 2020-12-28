@@ -7,6 +7,15 @@
     margin-bottom: 50px;
   }
   .view-header {
+    .view-header-products {
+      font-size: 14px;
+      line-height: 24px;
+      color: #777777;
+      font-weight: bold;
+      display: flex;
+      padding: 0 0 40px 0;
+      margin-top: -60px;
+    }
     p {
       max-width: 550px;
       font-size: 14px;
@@ -14,12 +23,12 @@
       color: #777777;
       font-weight: bold;
       text-align: center;
-      margin: auto;
+      margin: 0 auto 50px auto;
     }
   }
   .view-products {
     .views-row {
-      margin: 50px 0;
+      margin: 0 0 50px 0;
     }
   }
   .overlay-wrapper {
@@ -192,6 +201,7 @@
     }
     &:hover {
       background: #000000;
+      cursor: pointer;
       span {
         color: #ffffff;
       }
@@ -213,6 +223,7 @@
     }
     &:hover {
       background: #000000;
+      cursor: pointer;
       span {
         color: #ffffff;
       }

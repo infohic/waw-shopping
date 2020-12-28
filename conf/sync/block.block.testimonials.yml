@@ -11,7 +11,7 @@ dependencies:
     - maison
 id: testimonials
 theme: maison
-region: footer
+region: footer_full
 weight: 0
 provider: null
 plugin: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'

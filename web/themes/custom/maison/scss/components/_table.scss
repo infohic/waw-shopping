@@ -1,5 +1,6 @@
 table {
   width: 100%;
+  text-align: center;
 }
 thead {
   font-size: 18px;
@@ -23,43 +24,31 @@ tbody {
     }
   }
 }
-td.views-field-remove-button,
-td.wishlist-item__action_remove {
-  input {
-    background-image: url(/themes/custom/maison/images/cancel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    font-size: 0;
-    width: 100%;
-  }
-}
-td {
-  .field--name-field-image {
-    display: inline-block;
-    float: left;
-    margin-right: 30px;
-  }
-  .field--name-title {
-    font-size: 18px;
+.number-wrapper {
+  border: 2px solid #ebebeb;
+  text-align: center;
+  padding: 15px 20px;
+  margin: auto;
+  display: inline-block;
+  .plus,
+  .minus {
+    color: #999999;
+    font-weight: 500;
+    font-size: 28px;
     line-height: 24px;
-    color: #111111;
-    font-weight: bold;
-    padding: 43px 0;
+    &:hover {
+      cursor: pointer;
+    }
   }
 }
-td.views-field-unit-price__number,
-td.views-field-total-price__number {
-  font-size: 18px;
-  line-height: 24px;
-  color: #111111;
+@media (max-width: 768px) {
+  thead {
+    display: none;
+  }
 }
-td.views-field-edit-quantity {
-  input {
-    border: 2px solid #ebebeb;
-    padding: 15px;
-    font-size: 18px;
-    line-height: 24px;
-    color: #111111;
-    text-align: center;
+@media (max-width: 576px) {
+  tbody tr td {
+    padding: 25px 0 25px 10px;
+    display: flex;
   }
 }

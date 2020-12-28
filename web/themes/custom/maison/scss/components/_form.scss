@@ -8,32 +8,40 @@ form label {
 .views-form {
   width: 100%;
 }
+input {
+  &:focus {
+    outline: none;
+  }
+}
 input.button {
   background: #ffffff;
   color: #111111;
   text-decoration: none;
   padding: 1rem 1.5rem;
   font-weight: bold;
-  text-transform:  uppercase;
+  text-transform: uppercase;
   border: none;
 }
 input.form-email,
-input.form-text {
+input.form-text,
+.text-full {
   border: 2px solid #ebebeb;
   padding: 20px;
-  &::placeholder {
-    color: #ebebeb;
+  &::placeholder,
+  &:-moz-placeholder {
+    color: #999999;
     font-size: 14px;
     line-height: 24px;
+    font-weight: bold;
   }
   &:focus {
     border: 2px solid #ebebeb;
   }
 }
-input[type="radio"],
-input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
+input[type='radio'],
+input[type='checkbox'] {
+  width: 26px;
+  height: 26px;
   margin: 0 10px 5px 0;
   vertical-align: middle;
   -webkit-appearance: none;
@@ -50,6 +58,12 @@ input[type="checkbox"] {
   flex-shrink: 0;
   flex-grow: 0;
   vertical-align: middle;
+  &:hover {
+    cursor: pointer;
+  }
+  &:focus {
+    outline: none;
+  }
 }
 input[type="radio"] {
   border-radius: 100%;
@@ -62,12 +76,18 @@ input[type='radio']:checked:after{
   position: absolute;
   margin: 4px 0 0 -7px;
 }
-input[type=submit] {
-  //background: #111111;
-  //font-size: 14px;
-  //line-height: 24px;
-  //color: #ffffff;
-  //font-weight: bold;
-  //padding: 1rem 1.5rem;
+input[type='submit'] {
+  background: #111111;
+  font-size: 14px;
+  line-height: 24px;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 1rem 2.5rem;
 }
-
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button  {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  margin: 0;
+}

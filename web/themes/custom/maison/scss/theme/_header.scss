@@ -159,11 +159,12 @@
     display: block;
     .form-actions {
       position: absolute;
-      top: 50%;
+      top: 63%;
       right: 25px;
       transform: translate(0%, -50%);
       input {
         padding: 10px;
+        background-color: transparent;
       }
     }
   }

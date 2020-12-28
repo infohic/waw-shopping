@@ -1,4 +1,5 @@
 .view-commerce-cart-form {
+  margin-top: 90px;
   .field--name-total-price {
     margin-top: 30px;
     background: #f4f4f4;
@@ -43,17 +44,20 @@
     .button {
       border: 2px solid #ebebeb;
       color: #898989;
+      background-color: #ffffff;
       text-decoration: none;
       font-size: 14px;
       line-height: 24px;
-      padding: 15px 25px;
+      padding: 15px 32px;
+
       &:hover {
-        background: #ebebeb;
+        border: 2px solid #000000;
+        background: #000000;
         color: #ffffff;
       }
     }
     a.button {
-      padding: 19px 25px;
+      padding: 19px 41px;
     }
   }
   .form-wrapper {
@@ -72,11 +76,132 @@
     }
     #edit-coupon-redemption-apply {
       position: absolute;
-      top: 10%;
+      top: 4%;
       right: 0;
+      background-color: #ffffff;
+      color: #000000;
+      padding: 1rem;
     }
+  }
+  .total-container {
+    margin: 0;
   }
   .view-edit-quantity-table-column {
 
+  }
+}
+td.views-field-remove-button,
+td.wishlist-item__action_remove {
+  input {
+    background-image: url(/themes/custom/maison/images/cancel.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #ffffff;
+    font-size: 0;
+    width: 100%;
+  }
+}
+td {
+  .field--name-field-image {
+    display: inline-block;
+    float: left;
+    margin-right: 30px;
+  }
+  .field--name-title {
+    font-size: 18px;
+    line-height: 24px;
+    color: #111111;
+    font-weight: bold;
+    padding: 43px 0;
+    text-align: left;
+  }
+}
+td.views-field-unit-price__number,
+td.views-field-total-price__number {
+  font-size: 18px;
+  line-height: 24px;
+  color: #111111;
+}
+td.views-field-edit-quantity {
+  input {
+    border: none;
+    background: none;
+    font-size: 22px;
+    line-height: 24px;
+    color: #111111;
+    text-align: center;
+  }
+}
+
+@media (max-width: 992px) {
+  .view-commerce-cart-form {
+    .field--name-total-price {
+      width: 100%;
+    }
+    .form-wrapper {
+      width: 100%;
+      .form-text {
+        width: 100%;
+      }
+    }
+  }
+  td {
+    .field--name-field-image {
+      float: none;
+      margin-right: 0;
+    }
+    .field--name-title {
+      padding: 20px 0 0 0;
+      text-align: center;
+    }
+  }
+}
+@media (max-width: 768px) {
+  td.views-field-unit-price__number {
+    display: none;
+  }
+}
+@media (max-width: 576px) {
+  td.views-field-remove-button {
+    position: absolute;
+    right: 0;
+    input {
+      background-color: transparent;
+    }
+  }
+  td.views-field-edit-quantity {
+    float: left;
+    padding: 0 0 0 10px;
+  }
+  td.views-field-total-price__number {
+    float: right;
+    padding: 30px;
+  }
+  td {
+    .field--name-title {
+      float: right;
+      margin-left: 20px;
+      padding: 43px 0;
+    }
+  }
+  .view-commerce-cart-form {
+    .form-wrapper {
+      padding: 0 10px;
+    }
+    .total-container {
+      padding: 0;
+    }
+    .form-actions {
+      .button {
+        margin: 0 0 0 10px;
+        float: right;
+        padding: 14px 10px;
+      }
+      a.button {
+        padding: 14px 10px;
+        float: left;
+        margin: 0;
+      }
+    }
   }
 }

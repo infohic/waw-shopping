@@ -31,11 +31,13 @@
   top: 50%;
   left: 5%;
   transform: translate(0%, -50%);
+  cursor: pointer;
 }
 .next-arrow {
   top: 50%;
   right: 5%;
   transform: translate(0%, -50%);
+  cursor: pointer;
 }
 .slick-dots {
   position: absolute;

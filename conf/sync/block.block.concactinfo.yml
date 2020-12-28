@@ -5,10 +5,14 @@ dependencies:
   content:
     - 'block_content:basic:06def0a1-2382-458c-ac5f-6ada774f6376'
   module:
+    - block_classes
     - block_content
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: contact-info
 id: concactinfo
 theme: maison
 region: sitebar_first

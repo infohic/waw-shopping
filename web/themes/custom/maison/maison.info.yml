@@ -15,13 +15,14 @@ regions:
   mobile_menu: "Mobile Menu"
   banner: "Banner"
   content_top: "Content Top"
-  sitebar_first: "Sitebar First"
+  sitebar_first: "Sidebar First"
   content: Content
-  sitebar_second: "Sitebar Second"
+  sitebar_second: "Sidebar Second"
   highlighted: "Highlighted"
   content_bottom: "Content Bottom"
   footer_top: "Footer Top"
   footer: Footer
+  footer_full: "Footer Full"
   footer_first: "Footer First"
   footer_second: "Footer Second"
   footer_third: "Footer Third"

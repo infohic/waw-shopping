@@ -1,4 +1,4 @@
-.home-highlighted {
+.block--type-highlight {
   .field--name-body,
   .field--name-field-button {
     text-align: center;
@@ -13,8 +13,12 @@
     }
   }
   .field--name-field-button {
-    background: #ffffff;
     top: 80%;
+    padding: 0;
+    a {
+      padding: 18px 36px;
+      background: #ffffff;
+    }
     a:hover {
       color: #111111;
     }
@@ -22,7 +26,7 @@
 }
 
 @media (max-width: 992px) {
-  .home-highlighted {
+  .block--type-highlight {
     .field--name-field-image {
       img {
         height: 600px;
