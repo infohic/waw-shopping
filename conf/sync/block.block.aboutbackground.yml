@@ -1,0 +1,30 @@
+uuid: d2d6d771-b0b8-483d-9108-0f6286bfd12f
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:highlight:016ae064-3c60-401b-b03f-a8c40fcfea24'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: aboutbackground
+theme: maison
+region: content_bottom
+weight: 0
+provider: null
+plugin: 'block_content:016ae064-3c60-401b-b03f-a8c40fcfea24'
+settings:
+  id: 'block_content:016ae064-3c60-401b-b03f-a8c40fcfea24'
+  label: 'About background'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /about
+    negate: false
