@@ -23,33 +23,33 @@ configuration:
       double_entry: true
       step: order_information
       weight: 1
+    payment_information:
+      step: order_information
+      weight: 2
     review:
       step: review
-      weight: 3
+      weight: 4
+    payment_process:
+      capture: true
+      step: payment
+      weight: 5
+    paypal_checkout_payment_process:
+      capture: true
+      step: payment
+      weight: 6
     completion_message:
       message:
         value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
         format: plain_text
       step: complete
-      weight: 6
-    order_summary:
-      view: null
-      step: _sidebar
-      weight: 8
+      weight: 7
     completion_register:
       step: complete
-      weight: 7
-    payment_process:
-      capture: true
-      step: payment
-      weight: 4
-    payment_information:
+      weight: 8
+    order_summary:
+      view: null
       step: order_information
-      weight: 2
-    paypal_checkout_payment_process:
-      capture: true
-      step: payment
-      weight: 5
+      weight: 3
     coupon_redemption:
       allow_multiple: false
       step: _disabled
