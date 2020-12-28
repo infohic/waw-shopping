@@ -6,4 +6,83 @@
     width: 50%;
     margin: 0;
   }
+  .field--type-image {
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+.field--name-field-testimonial-text {
+  font-size: 14px;
+  line-height: 30px;
+  color: #777777;
+  font-weight: bold;
+  background: #f8f8f8;
+  .field__item {
+    &:before {
+      content: '"';
+      display: block;
+      max-width: 600px;
+      margin: auto;
+      padding: 0 20px;
+      font-size: 120px;
+      line-height: 177px;
+      color: #111111;
+    }
+  }
+  p {
+    max-width: 600px;
+    margin: auto;
+    padding: 0 20px;
+  }
+  .slick-dots {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin: 60px auto;
+    transform: translate(0, 0);
+    text-align: left;
+    max-width: 600px;
+    padding: 0 20px;
+    li {
+      margin: 0 10px;
+      button {
+        &:before {
+          content: '';
+          border: 2px solid #bebebe;
+        }
+      }
+    }
+    li.slick-active {
+      button {
+        &:before {
+          background: #000000;
+          border: 2px solid #000000;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .block--type-testimonial {
+    display: block;
+    .field--name-field-testimonial-text,
+    .field--type-image {
+      width: 100%;
+    }
+    .field--type-image {
+      img {
+        width: 100vw;
+      }
+    }
+  }
+  .field--name-field-testimonial-text {
+    padding-bottom: 30px;
+    .slick-dots {
+      text-align: center;
+      margin: 30px auto 0 auto;
+    }
+  }
 }

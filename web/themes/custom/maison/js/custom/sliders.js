@@ -93,6 +93,12 @@
         useTransform: true,
         speed: 400,
         cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [{
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1,
+          }
+        }]
       });
 
       if (screen.width < 768) {
