@@ -68,6 +68,8 @@ module:
   maison_user: 0
   mdm_checkout: 0
   mdm_product_page: 0
+  mdm_shop: 0
+  mdm_wishlist: 0
   menu_link_content: 0
   menu_ui: 0
   node: 0

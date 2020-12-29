@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33ea2125e81343328b9eb02c94e3caad",
+    "content-hash": "84db982414de3923b86579679171562b",
     "packages": [
         {
             "name": "CKEditor/font",
@@ -4222,7 +4222,8 @@
                     "dev-8.x-1.x": "1.x-dev"
                 },
                 "patches_applied": {
-                    "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch"
+                    "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch",
+                    "Facete range widget patch": "web/modules/patches/facet-slider.patch"
                 }
             },
             "notification-url": "https://packages.drupal.org/8/downloads",
@@ -5929,6 +5930,15 @@
             "type": "drupal-library"
         },
         {
+            "name": "facets/jquery-ui-touch-punch",
+            "version": "1.11",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/furf/jquery-ui-touch-punch/archive/master.zip"
+            },
+            "type": "drupal-library"
+        },
+        {
             "name": "firebase/php-jwt",
             "version": "v5.2.0",
             "source": {
@@ -5984,15 +5994,6 @@
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/FortAwesome/Font-Awesome/archive/master.zip"
-            },
-            "type": "drupal-library"
-        },
-        {
-            "name": "furf/jquery-ui-touch-punch",
-            "version": "1.1.1",
-            "dist": {
-                "type": "zip",
-                "url": "https://github.com/furf/jquery-ui-touch-punch/archive/master.zip"
             },
             "type": "drupal-library"
         },

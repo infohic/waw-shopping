@@ -144,18 +144,6 @@
                     "type": "zip"
                 }
             }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "furf/jquery-ui-touch-punch",
-                "version": "1.1.1",
-                "type": "drupal-library",
-                "dist": {
-                    "url": "https://github.com/furf/jquery-ui-touch-punch/archive/master.zip",
-                    "type": "zip"
-                }
-            }
         }
     ],
     "require": {
@@ -205,8 +193,8 @@
         "drupal/views_infinite_scroll": "^1.7",
         "drush/drush": "^10.3",
         "facets/jquery-ui-slider-pips": "^1.11",
+        "facets/jquery-ui-touch-punch": "^1.11",
         "fortawesome/font-awesome": "^5.15",
-        "furf/jquery-ui-touch-punch": "^1.1",
         "gjunge/jquery.rateit": "^1.1",
         "harvesthq/chosen": "^1.8",
         "jackmoore/colorbox": "^1.6",
@@ -258,7 +246,8 @@
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
             },
             "drupal/facets": {
-                "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch"
+                "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch",
+                "Facete range widget patch": "web/modules/patches/facet-slider.patch"
             }
         },
         "drupal-core-project-message": {

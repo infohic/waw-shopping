@@ -51,7 +51,7 @@ display:
             general:
               autosubmit: true
               autosubmit_exclude_textfield: false
-              autosubmit_textfield_delay: 500
+              autosubmit_textfield_delay: 3000
               autosubmit_hide: false
               input_required: false
               allow_secondary: false

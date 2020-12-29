@@ -1,0 +1,6 @@
+name: 'Maison custom functionallity for shop page'
+type: module
+description: 'Custom for shop'
+core_version_requirement: ^8.8 || ^9
+package: Custom
+version: '9.x-1.0'

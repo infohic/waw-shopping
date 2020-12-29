@@ -34,10 +34,12 @@
           {{ item.price }}
         </td>
         <td class="wishlist-item__stock">
-          {{ item.stock_status }}
+          <div class="{{ item.stock_class }}">{{ item.stock_status }}</div>
         </td>
         <td class="wishlist-item__actions">
-          {{ item.actions|without('remove') }}
+          {% if item.stock_class != 'red' %}
+            {{ item.actions|without('remove') }}
+          {% endif %}
         </td>
       </tr>
     {% endfor %}

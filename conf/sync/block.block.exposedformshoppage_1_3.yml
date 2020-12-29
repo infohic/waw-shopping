@@ -1,0 +1,28 @@
+uuid: 10125367-253e-45ef-8d79-cafa1000a711
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: exposedformshoppage_1_3
+theme: maison
+region: content
+weight: -22
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_1'
+settings:
+  id: 'views_exposed_filter_block:shop-page_1'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

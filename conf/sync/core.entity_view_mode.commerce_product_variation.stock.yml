@@ -1,0 +1,10 @@
+uuid: a1c1cd7b-4dc7-4a7a-8d12-b31b853b7144
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.stock
+label: 'Stock status'
+targetEntityType: commerce_product_variation
+cache: true

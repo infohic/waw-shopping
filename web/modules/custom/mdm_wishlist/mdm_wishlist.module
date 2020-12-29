@@ -14,7 +14,10 @@ function mdm_wishlist_preprocess_commerce_wishlist_user_form(&$variables)
           '#template' => '{{ price|commerce_price_format }}',
           '#context' => ['price' => $product_variation->getPrice()],
         ];
-      $variables["form"]["items"][$key]['stock_status'] = $product_variation->field_stock_status->view('full');;
+      $stock_value = $product_variation->field_stock_status->value;
+      $stock_class = $stock_value == 'in stock' ? 'green' : 'red';
+      $variables["form"]["items"][$key]['stock_class'] = $stock_class;
+      $variables["form"]["items"][$key]['stock_status'] = $product_variation->field_stock_status->view('stock');
     }
   }
 }
