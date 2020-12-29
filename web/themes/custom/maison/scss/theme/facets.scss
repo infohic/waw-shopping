@@ -89,7 +89,7 @@
     width: 26px;
     height: 26px;
     position: absolute;
-    border: 1px solid #ebebeb;
+    outline: 1px solid #ebebeb;
     &:checked {
       z-index: 2;
       padding: 3px;
@@ -138,6 +138,12 @@
   }
   input {
     display: none;
+  }
+  input[checked="checked"] + label {
+    background: #777777;
+    span {
+      color: #ffffff;
+    }
   }
   label {
     border: 2px solid #777777;
