@@ -4,10 +4,11 @@ status: true
 dependencies:
   config:
     - field.field.user.user.commerce_remote_id
+    - field.field.user.user.field_agree
+    - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
-    - image.style.thumbnail
   module:
-    - image
+    - inline_entity_form
     - path
     - user
 _core:
@@ -18,36 +19,64 @@ bundle: user
 mode: default
 content:
   account:
-    weight: -10
+    weight: 0
     region: content
+    settings: {  }
+    third_party_settings: {  }
   contact:
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  customer_profiles:
+    type: inline_entity_form_complex
     weight: 5
     region: content
-  language:
-    weight: 0
+    settings:
+      form_mode: default
+      revision: false
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      allow_new: true
+      allow_existing: false
+      match_operator: CONTAINS
+      allow_duplicate: false
+    third_party_settings: {  }
+  field_agree:
+    weight: 7
+    settings:
+      display_label: true
+    third_party_settings: {  }
+    type: boolean_checkbox
+    region: content
+  field_telephone:
+    weight: 6
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
     region: content
   path:
     type: path
-    weight: 30
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
   simplenews:
-    weight: 5
+    weight: 2
+    region: content
     settings: {  }
     third_party_settings: {  }
-    region: content
   timezone:
-    weight: 6
+    weight: 3
     region: content
-  user_picture:
-    type: image_image
-    settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
+    settings: {  }
     third_party_settings: {  }
-    weight: -1
-    region: content
 hidden:
   commerce_remote_id: true
-  customer_profiles: true
+  language: true
+  user_picture: true
