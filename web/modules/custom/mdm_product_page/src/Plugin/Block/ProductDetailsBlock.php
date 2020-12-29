@@ -39,6 +39,8 @@ class ProductDetailsBlock extends BlockBase
           'type' => 'default',
         ]);
         $form = \Drupal::service('entity.form_builder')->getForm($review, 'short');
+        $form['description']['widget'][0]['#format'] = 'plain_text';
+        unset($form["description"]["widget"][0]["format"]);
         $build['#review']['form'] = $form;
       }
 

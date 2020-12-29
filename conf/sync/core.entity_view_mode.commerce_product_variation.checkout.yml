@@ -1,0 +1,10 @@
+uuid: ae7caa52-3b60-4db6-9a8a-b50d90307a0e
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.checkout
+label: Checkout
+targetEntityType: commerce_product_variation
+cache: true
