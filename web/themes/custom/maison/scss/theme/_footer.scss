@@ -13,12 +13,13 @@
       top: 50%;
       left: 50%;
       transform: translate(171%, -50%);
-      -moz-transform: translate(191%, -50%);
+      -moz-transform: translate(190%, -50%);
       margin: 0;
     }
     .button {
       background: #ffffff;
       color: #000000;
+      padding: 0.8rem 1.53rem;
     }
   }
   .field--type-email {

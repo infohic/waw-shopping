@@ -877,11 +877,11 @@ display:
         options:
           items_per_page: 50
           offset: 0
-      css_class: products
+      css_class: 'products products-slider'
       style:
         type: default
         options:
-          row_class: 'col-6 col-md-3'
+          row_class: ''
           default_row_class: true
           uses_fields: false
       row:

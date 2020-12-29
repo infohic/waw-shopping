@@ -17,7 +17,7 @@ input.button {
   background: #ffffff;
   color: #111111;
   text-decoration: none;
-  padding: 1rem 1.5rem;
+  padding: 0.7rem 1.7rem;
   font-weight: bold;
   text-transform: uppercase;
   border: none;
@@ -82,7 +82,7 @@ input[type='submit'] {
   line-height: 24px;
   color: #ffffff;
   font-weight: bold;
-  padding: 1rem 2.5rem;
+  padding: 0.7rem 1.7rem;
 }
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button  {
@@ -91,3 +91,20 @@ input[type="number"]::-webkit-outer-spin-button  {
   appearance: none;
   margin: 0;
 }
+.form-type-select {
+  display: inline-block;
+  border: 2px solid #ebebeb;
+  padding: 20px;
+  select {
+    border: none;
+    background: none;
+    font-size: 14px;
+    line-height: 30px;
+    color: #777777;
+    font-weight: bold;
+    &:focus {
+      outline: 2px solid #ebebeb;
+    }
+  }
+}
+

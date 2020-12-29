@@ -29,56 +29,24 @@
     }
   }
 }
-.field--name-field-testimonial-text {
-  font-size: 14px;
-  line-height: 30px;
-  color: #777777;
-  font-weight: bold;
-  background: #f8f8f8;
-  .field__item {
-    &:before {
-      content: '"';
-    }
-  }
-  p {
-    max-width: 600px;
-    margin: auto;
-    padding: 0 20px;
-  }
-  .slick-dots {
-    position: relative;
-    left: 0;
-    top: 0;
-    margin: 60px auto;
-    transform: translate(0, 0);
-    text-align: left;
-    max-width: 600px;
-    padding: 0 20px;
-    li {
-      margin: 0 10px;
-      button {
-        &:before {
-          content: '';
-          border: 2px solid #bebebe;
-        }
-      }
-    }
-    li.slick-active {
-      button {
-        &:before {
-          background: #000000;
-          border: 2px solid #000000;
-        }
-      }
-    }
-  }
-}
 
 @media (max-width: 992px) {
   .page-node-type-page {
     .node__content {
+      margin-top: 100px;
       .field--name-field-image {
+        display: block;
+        width: 100%;
+        text-align: center;
         margin-right: 0;
+        margin-bottom: 50px;
+      }
+      .field--name-body {
+        display: block;
+        text-align: center;
+        h2 {
+          margin: auto;
+        }
       }
     }
   }
