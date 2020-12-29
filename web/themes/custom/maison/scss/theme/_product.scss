@@ -18,7 +18,11 @@
       letter-spacing: 0;
     }
     .field--name-title {
-      display: none;
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 24px;
+      color: #777777;
+      font-weight: 500;
     }
     .field--name-price {
       font-size: 30px;
@@ -49,6 +53,14 @@
       label {
         display: none;
       }
+    }
+    .text-formatted {
+      margin-top: 50px;
+      max-width: 681px;
+      font-size: 14px;
+      line-height: 30px;
+      color: #777777;
+      font-weight: bold;
     }
     .form-actions {
       display: inline-block;
@@ -126,6 +138,91 @@
         font-weight: bold;
       }
     }
+    .view-product-reviews {
+      .view-content {
+        display: block;
+        margin: 0;
+        .views-row {
+          margin-top: 20px;
+        }
+        .views-field-uid {
+          font-size: 18px;
+          font-weight: bold;
+        }
+        .views-field-rating-value {
+          margin-top: 10px;
+        }
+        .views-field-created {
+          font-weight: bold;
+          margin-top: 10px;
+        }
+        .views-field-description__value {
+          margin-top: 10px;
+          border-bottom: 2px solid #ebebeb;
+        }
+      }
+    }
+    .commerce-product-review-default-short-form {
+      fieldset {
+        legend {
+          display: none;
+        }
+      }
+      .field--type-text-long {
+        label {
+          display: none;
+        }
+      }
+    }
+  }
+}
+.products-slider {
+  .slick-slide:not(:last-child) {
+    padding-right: 30px;
+  }
+  .prev-arrow {
+    left: -5%;
+    span {
+      transform: rotate(-90deg);
+      display: block;
+      position: relative;
+      top: 18px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      line-height: 36px;
+      color: #999999;
+      font-weight: bold;
+      padding: 0;
+    }
+    &:hover {
+      background: #000000;
+      cursor: pointer;
+      span {
+        color: #ffffff;
+      }
+    }
+  }
+  .next-arrow {
+    right: -5%;
+    span {
+      transform: rotate(90deg);
+      display: block;
+      position: relative;
+      top: 2px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      line-height: 36px;
+      color: #999999;
+      font-weight: bold;
+      padding: 0;
+    }
+    &:hover {
+      background: #000000;
+      cursor: pointer;
+      span {
+        color: #ffffff;
+      }
+    }
   }
 }
 
@@ -145,6 +242,22 @@
     padding: 0;
     h1 {
       text-align: center;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .products-slider {
+    .slick-slide{
+      padding: 0 !important;
+      .overlay-wrapper {
+        display: inline-block;
+      }
+    }
+    .prev-arrow {
+      left: 1.5%;
+    }
+    .next-arrow {
+      right: 1.5%;
     }
   }
 }

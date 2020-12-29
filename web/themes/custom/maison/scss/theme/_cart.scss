@@ -74,13 +74,14 @@
     .form-text {
       width: 400px;
     }
-    #edit-coupon-redemption-apply {
+    #edit-coupon-redemption-apply,
+    input[data-drupal-selector="edit-coupon-redemption-apply"] {
       position: absolute;
-      top: 4%;
+      top: 6%;
       right: 0;
       background-color: #ffffff;
       color: #000000;
-      padding: 1rem;
+      padding: 0.9rem 1rem;
     }
   }
   .total-container {
