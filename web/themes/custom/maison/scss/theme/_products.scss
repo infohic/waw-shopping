@@ -132,6 +132,16 @@
     display: none;
   }
 }
+.region-content .block-views-exposed-filter-blockshop-page-1 {
+  display: inline-block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  .form-actions {
+    display: none;
+  }
+}
 
 .product-full {
   .view-content {
