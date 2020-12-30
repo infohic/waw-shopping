@@ -1,0 +1,114 @@
+.path-checkout {
+  .checkout-order-summary {
+    table {
+      margin-bottom: 30px;
+    }
+  }
+}
+.checkout-pane-coupon-redemption {
+  label {
+    display: none;
+  }
+  .form-text {
+    width: 100%;
+    &::placeholder,
+    &:-moz-placeholder {
+      font-size: 14px;
+      line-height: 30px;
+      color: #777777;
+      font-weight: bold;
+    }
+  }
+  input[value="Apply coupon"] {
+    position: absolute;
+    top: 1.1%;
+    right: 1%;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 0.9rem 1rem;
+  }
+}
+.checkout-pane-payment-information {
+  margin-top: 75px;
+  width: 50%;
+  float: left;
+  padding: 0 10px;
+  .field--name-address {
+    margin-top: 32px;
+  }
+  .form-item-payment-information-billing-information-address-0-address-country-code {
+    label {
+      display: block
+    }
+    .country {
+      width: 537px;
+    }
+  }
+  .address-container-inline {
+    display: flex;
+    .form-item:not(:last-child) {
+      margin-right: 5px;
+    }
+    .form-item:last-child {
+      margin-right: 0;
+      margin-left: 5px;
+    }
+    input {
+      width: 263.5px;
+    }
+  }
+  label{
+    margin: 20px 0 15px 0;
+    &:after {
+      filter: sepia(1);
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .checkout-pane-payment-information {
+    width: 100%;
+    .form-item-payment-information-billing-information-address-0-address-country-code {
+      .country {
+        width: 100%;
+      }
+    }
+    .address-container-inline {
+      .form-item,
+      input {
+        width: 100%;
+      }
+    }
+    input {
+      width: 100%;
+    }
+    input[type="checkbox"] {
+      width: 26px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .path-checkout {
+    .checkout-pane-coupon-redemption {
+      input[value="Apply coupon"] {
+        top: 0.9%;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .checkout-order-summary {
+    tbody tr td {
+      padding: 25px 0;
+      display: table-cell;
+    }
+  }
+  .path-checkout {
+    .form-actions {
+      text-align: center;
+      margin: 20px 0 0 0;
+    }
+  }
+}

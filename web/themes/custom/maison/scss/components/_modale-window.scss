@@ -1,0 +1,25 @@
+div[aria-describedby="drupal-modal"] {
+  .ui-dialog-titlebar {
+    background: #000000;
+    color: #ffffff;
+    padding: 20px 1em;
+    button {
+      filter: brightness(0) invert(1);
+      &:hover {
+        background: none;
+        border: none;
+      }
+    }
+  }
+  .ui-dialog-buttonpane {
+    background: #000000;
+    button {
+      background: #ffffff;
+      color: #000000;
+      border-radius: 0;
+      &:hover {
+        font-weight: bold;
+      }
+    }
+  }
+}

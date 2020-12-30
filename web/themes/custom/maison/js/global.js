@@ -45,6 +45,8 @@
           input.val(1);
         }
       });
+
+      $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
     }
   };
 })(jQuery, Drupal);

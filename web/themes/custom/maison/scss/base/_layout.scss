@@ -84,20 +84,16 @@
 
 .path-frontpage .footer-bottom,
 .path-shop .footer-bottom,
-.path-wishlist .footer-bottom{
+.path-wishlist .footer-bottom,
+.path-checkout .footer-bottom {
   margin-top: 200px;
 }
 .path-cart .footer-bottom,
 .path-user .footer-bottom,
-.path-wishlist .footer-bottom {
+.path-wishlist .footer-bottom,
+.path-checkout .footer-bottom {
   margin-top: 100px;
 }
-//.container-fluid {
-//  padding: 0;
-//  .col-md-12 {
-//    padding: 0;
-//  }
-//}
 .footer-bottom {
   padding: 100px 0 150px 0;
   .footer-bottom-content {
@@ -161,7 +157,8 @@
   .path-shop .footer-bottom,
   .path-cart .footer-bottom,
   .path-user .footer-bottom,
-  .path-wishlist .footer-bottom {
+  .path-wishlist .footer-bottom,
+  .path-checkout .footer-bottom {
     margin-top: 60px;
   }
   .footer-bottom {
