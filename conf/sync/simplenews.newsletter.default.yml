@@ -14,7 +14,8 @@ from_name: 'Maison Du Mec'
 subject: '[[simplenews-newsletter:name]] [node:title]'
 from_address: admin@be.du
 hyperlinks: false
-allowed_handlers: {  }
-new_account: none
-opt_inout: double
+allowed_handlers:
+  simplenews_all: '0'
+new_account: 'on'
+opt_inout: single
 weight: 0

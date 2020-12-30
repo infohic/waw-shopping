@@ -19,15 +19,20 @@ configuration:
       allow_registration: false
       step: login
       weight: 0
-    contact_information:
-      double_entry: true
+    coupon_redemption:
+      allow_multiple: false
       step: order_information
       weight: 1
+    contact_information:
+      double_entry: false
+      step: order_information
+      weight: 3
     payment_information:
       step: order_information
       weight: 2
-    review:
-      step: review
+    order_summary:
+      view: null
+      step: order_information
       weight: 4
     payment_process:
       capture: true
@@ -46,11 +51,6 @@ configuration:
     completion_register:
       step: complete
       weight: 8
-    order_summary:
-      view: null
-      step: order_information
-      weight: 3
-    coupon_redemption:
-      allow_multiple: false
+    review:
       step: _disabled
       weight: 9

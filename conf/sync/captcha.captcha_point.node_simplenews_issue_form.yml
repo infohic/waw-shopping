@@ -1,0 +1,7 @@
+uuid: edda8d3b-ce1c-4585-8eff-2bfd7c95081a
+langcode: en
+status: false
+dependencies: {  }
+formId: node_simplenews_issue_form
+captchaType: default
+label: null
