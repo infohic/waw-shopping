@@ -34,16 +34,6 @@
 
       $('.view-commerce-cart-form .total-container').appendTo( $('.view-commerce-cart-form .field--name-total-price') );
 
-
-      // $('.btn-plus, .btn-minus').on('click', function(e) {
-      //   const isNegative = $(e.target).closest('.btn-minus').is('.btn-minus');
-      //   const input = $(e.target).closest('.number-wrapper').find('input');
-      //   if (input.is('input')) {
-      //     input[0][isNegative ? 'stepDown' : 'stepUp']()
-      //   }
-      // })
-
-      $('.form-number').prop('disabled', true);
       $('.plus').once('global').on('click', function () {
         let input = $(this).parent().find('.form-number');
         input.val(parseInt(input.val()) + 1);
