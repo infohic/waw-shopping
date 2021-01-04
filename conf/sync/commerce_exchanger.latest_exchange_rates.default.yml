@@ -1,0 +1,9 @@
+rates:
+  AED:
+    USD:
+      value: 0.27
+      sync: 1
+  USD:
+    AED:
+      value: 3.67
+      sync: 1

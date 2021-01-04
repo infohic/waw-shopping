@@ -23,6 +23,8 @@ module:
   commerce_cart: 0
   commerce_checkout: 0
   commerce_combine_carts: 0
+  commerce_currency_resolver: 0
+  commerce_exchanger: 0
   commerce_log: 0
   commerce_number_pattern: 0
   commerce_order: 0

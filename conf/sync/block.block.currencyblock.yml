@@ -1,0 +1,20 @@
+uuid: bfdbfcda-7ca7-4596-83ed-80ade1eda39f
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_currency_resolver
+  theme:
+    - maison
+id: currencyblock
+theme: maison
+region: top_header_second
+weight: -26
+provider: null
+plugin: commerce_currency_resolver
+settings:
+  id: commerce_currency_resolver
+  label: 'Currency block'
+  provider: commerce_currency_resolver
+  label_display: '0'
+visibility: {  }

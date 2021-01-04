@@ -164,6 +164,7 @@
         "drupal/commerce": "^2.21",
         "drupal/commerce_add_to_cart_link": "^2.0",
         "drupal/commerce_combine_carts": "^1.0@RC",
+        "drupal/commerce_currency_resolver": "^1.60",
         "drupal/commerce_paypal": "^1.0@RC",
         "drupal/commerce_product_review": "^1.0@alpha",
         "drupal/commerce_variation_cart_form": "^1.2",
