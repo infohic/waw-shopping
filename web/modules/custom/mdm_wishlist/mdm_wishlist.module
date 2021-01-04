@@ -5,19 +5,40 @@
  */
 function mdm_wishlist_preprocess_commerce_wishlist_user_form(&$variables)
 {
-  foreach ($variables["form"]["items"] as $key => $item) {
-    if (isset($item["entity"])) {
+  foreach ($variables['form']['items'] as $key => $item) {
+    if (isset($item['entity'])) {
       /** @var \Drupal\commerce_product\Entity\ProductVariation $product_variation */
-      $product_variation = $item["entity"]["#commerce_product_variation"];
-      $variables["form"]["items"][$key]['price'] = [
+      $product_variation = $item['entity']['#commerce_product_variation'];
+      $variables['form']['items'][$key]['price'] = [
           '#type' => 'inline_template',
           '#template' => '{{ price|commerce_price_format }}',
           '#context' => ['price' => $product_variation->getPrice()],
         ];
       $stock_value = $product_variation->field_stock_status->value;
       $stock_class = $stock_value == 'in stock' ? 'green' : 'red';
-      $variables["form"]["items"][$key]['stock_class'] = $stock_class;
-      $variables["form"]["items"][$key]['stock_status'] = $product_variation->field_stock_status->view('stock');
+      $variables['form']['items'][$key]['stock_class'] = $stock_class;
+      $variables['form']['items'][$key]['stock_status'] = $product_variation->field_stock_status->view('stock');
     }
   }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function mdm_wishlist_form_commerce_wishlist_default_user_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  $form_state->setRebuild(false);
+  $form_state->setRedirect('<current>');
+  foreach ($form['items'] as &$item) {
+    $item['actions']['add_to_cart']['#submit'][] = '_refresh_page';
+    unset($item['actions']['add_to_cart']['#ajax']);
+    $item['actions']['remove']['#submit'][] = '_refresh_page';
+    unset($item['actions']['remove']['#ajax']);
+    unset($form['header']['add_all_to_cart']['#ajax']);
+  }
+}
+
+function _refresh_page(&$form, \Drupal\Core\Form\FormStateInterface $form_state)
+{
+  $form_state->setRedirect('<current>');
 }
