@@ -34,6 +34,8 @@
     display: flex;
     font-weight: bold;
     text-transform: uppercase;
+    z-index: 1;
+    position: relative;
     li {
       margin: 0 1rem;
       a {
@@ -96,6 +98,7 @@
     width: 8vw;
     color: #000000;
     text-align: center;
+    min-width: 150px;
     li {
       margin: 1rem;
   }
@@ -143,7 +146,7 @@
     .form-text {
       width: 500px;
       padding: 10px;
-      margin: 10px 0;
+      margin: 20px 0;
       background-image: none;
     }
   }
@@ -162,7 +165,7 @@
     display: block;
     .form-actions {
       position: absolute;
-      top: 63%;
+      top: 31%;
       right: 25px;
       transform: translate(0%, -50%);
       input {
