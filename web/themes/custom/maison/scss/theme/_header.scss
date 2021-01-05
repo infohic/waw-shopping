@@ -1,3 +1,16 @@
+.region-top-header-second {
+  display: flex;
+  justify-content: flex-end;
+  .block-commerce-currency-resolver {
+    margin-right: 20px;
+    select {
+      padding: 10px;
+    }
+    .form-submit {
+      display: none;
+    }
+  }
+}
 .right-header-menu {
   .field--name-body {
     margin-right: 6rem;
@@ -8,7 +21,7 @@
     ul {
       font-family: FontAwesome;
       display: flex;
-      margin: 1rem 0;
+      margin: 29px 0;
       padding: 0 0 0 1rem;
       li {
         list-style-type: none;
@@ -184,7 +197,7 @@
   .block-commerce-cart,
   .search,
   .menu--account {
-    margin: 1rem 0;
+    margin: 29px 0;
     img {
       filter: invert(100%);
     }
