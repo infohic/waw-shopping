@@ -65,6 +65,9 @@
     position: relative;
     display: inline-block;
     float: left;
+    .messages {
+      top: 32%;
+    }
     .form-type-textfield {
       margin: 0;
       input {
