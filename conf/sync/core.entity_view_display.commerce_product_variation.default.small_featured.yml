@@ -21,7 +21,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_tags
     - image.style.product_small
   module:
-    - commerce_price
+    - commerce_order
     - field_formatter_class
     - image
 id: commerce_product_variation.default.small_featured
@@ -41,13 +41,14 @@ content:
       field_formatter_class:
         class: ''
   price:
-    type: commerce_price_default
+    type: commerce_price_calculated
     weight: 2
     region: content
     label: hidden
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
+      adjustment_types: {  }
     third_party_settings: {  }
   title:
     type: string

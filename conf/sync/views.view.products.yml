@@ -9,7 +9,7 @@ dependencies:
     - field.storage.commerce_product_variation.field_image
   module:
     - commerce_add_to_cart_link
-    - commerce_price
+    - commerce_order
     - commerce_product
     - image
     - taxonomy
@@ -521,10 +521,14 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: number
-          type: commerce_price_default
+          type: commerce_price_calculated
           settings:
             strip_trailing_zeroes: false
             currency_display: symbol
+            adjustment_types:
+              fee: '0'
+              promotion: '0'
+              tax: '0'
           group_column: ''
           group_columns: {  }
           group_rows: true
