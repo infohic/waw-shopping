@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5cb7cb4a48c3658e990b4852089deec5",
+    "content-hash": "463b785f31ea0e740099996c7630b154",
     "packages": [
         {
             "name": "CKEditor/font",
@@ -10723,5 +10723,5 @@
     "prefer-lowest": false,
     "platform": [],
     "platform-dev": [],
-    "plugin-api-version": "1.1.0"
+    "plugin-api-version": "2.0.0"
 }

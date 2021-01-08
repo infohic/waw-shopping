@@ -1,0 +1,128 @@
+.slideout {
+  padding: 60px 20px;
+  display: none;
+}
+.slideout-menu {
+  .menu--main {
+    margin-top: 150px;
+  }
+  ul.menu {
+    display: block;
+    li {
+      margin: 40px 0 0 0;
+    }
+    a {
+      color: #ffffff;
+    }
+  }
+}
+.slideout-toggle {
+  margin-top: 6%;
+  font-size: 22px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding: 25px 40px;
+  line-height: 1;
+  color: #ffffff;
+  border-width: 0;
+  outline: none;
+  display: none !important;
+  left: auto;
+  right: 0;
+  .burger-icon {
+    width: 60px;
+    height: 30px;
+    right: 0;
+    position: absolute;
+    transition: 0.5s ease-in-out;
+    cursor: pointer;
+    top: 60%;
+    transform: translate(-16%, -50%);
+    margin-top: -3%;
+    span {
+      display: block;
+      position: absolute;
+      height: 7px;
+      width: 100%;
+      background: #000000;
+      border-radius: 19px;
+      opacity: 1;
+      left: 0;
+      transform : rotate(0deg);
+      transition: 0.25s ease-in-out;
+      &:nth-child(1) {
+        top: 0;
+      }
+      &:nth-child(2),&:nth-child(3){
+        top: 10px;
+      }
+      &:nth-child(4) {
+        top: 20px;
+      }
+    }
+
+    &:after {
+      width:10px;
+      height:6px;
+      content:" ";
+      position:absolute;
+      z-index:3;
+      top:23px;
+      opacity:1;
+
+    }
+    &.open {
+      &:after {
+        opacity:0;
+      }
+      span{
+        &:nth-child(1){
+          top: 9px;
+          width: 0%;
+          left: 50%;
+        }
+        &:nth-child(2){
+          transform:rotate(45deg);
+
+        }
+        &:nth-child(3){
+          transform:rotate(-45deg);
+        }
+        &:nth-child(4){
+          top: 9px;
+          width: 0%;
+          left: 50%;
+        }
+      }
+    }
+  }
+  &:focus {
+    outline: none;
+  }
+}
+.slideout-menu {
+  left: auto;
+}
+.slideout-toggle--fixed {
+  backface-visibility: hidden;
+  position: fixed;
+  z-index:2;
+  transition: transform 300ms ease,padding 200ms ease;
+}
+
+@media (max-width: 992px) {
+  .slideout-toggle {
+    display: inline-block !important;
+    background-color: transparent;
+  }
+  .js-slideout-toggle--fixed-open {
+    background: transparent;
+    .burger-icon {
+      span {
+        background: #ffffff;
+      }
+    }
+  }
+}

@@ -93,6 +93,32 @@
       </div>
     {% endif %}
 
+    {% if page.slideout %}
+      {# slideout #}
+      <div class="clearfix slideout">
+        {# slideout__container #}
+        <div class="clearfix slideout__container">
+          <div class="slideout__section">
+            {{ page.slideout }}
+          </div>
+        </div>
+        {# EOF:slideout__container #}
+      </div>
+      {# EOF: slideout #}
+
+      {# EOF: slideout-toggle #}
+      <button class="slideout-toggle slideout-toggle--fixed">
+        <a class="burger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </a>
+      </button>
+      {# EOF: slideout-toggle #}
+    {% endif %}
+
+    <div class="page-container">
     {% if page.header %}
       {# header #}
       <div class="clearfix header">
@@ -104,34 +130,6 @@
                 {# header #}
                 <div class="clearfix header__section header-content">
                   {{ page.header }}
-                </div>
-                {# EOF:header #}
-              </div>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    {% endif %}
-
-    {% if page.mobile_menu %}
-      {# mobile_menu #}
-      <div class="clearfix mobile-menu">
-        {# mobile__menu #}
-        <div class="clearfix container-fluid">
-          <div class="row">
-            {% if page.mobile_menu %}
-              <div class="col-md-12">
-                {# mobile_menu #}
-                <div class="clearfix mobile-menu__section mobile-menu-content">
-                  {{ page.mobile_menu }}
-                  <div class="burger-menu">
-                    <a class="burger-icon">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </a>
-                  </div>
                 </div>
                 {# EOF:header #}
               </div>
@@ -356,5 +354,6 @@
         </div>
       </div>
     {% endif %}
+    </div>
   </div>
 </div>

@@ -114,6 +114,8 @@
 
 @media (max-width: 992px) {
   .top-header {
+    z-index: 3;
+    position: relative;
     .region-top-header-first .left-header-menu,
     .region-top-header-second .right-header-menu {
       display: none;

@@ -10,6 +10,16 @@ use Drupal\Core\Url;
 use Drupal\views_infinite_scroll\Plugin\views\pager\InfiniteScroll;
 
 /**
+ * Implements hook_preprocess_HOOK() for HTML document templates.
+ *
+ * Adds body classes if certain regions have content.
+ */
+function maison_preprocess_html(&$variables) {
+  // Add class for side of slideout to body.
+  $variables['attributes']['class'][] = 'slideout-side-'.theme_get_setting('slideout_side');
+}
+
+/**
  * Implements hook_preprocess_HOOK().
  */
 function maison_preprocess_commerce_cart_block(&$variables)
@@ -27,8 +37,14 @@ function maison_preprocess_commerce_wishlist_block(&$variables)
 }
 
 function maison_preprocess_page(&$variables) {
+  $slideout = $variables['page']['slideout'];
   $sitebar_first = $variables['page']['sitebar_first'];
   $sitebar_second = $variables['page']['sitebar_second'];
+
+  // Attach library to slideout region
+    if ($slideout) {
+      $variables['#attached']['library'][] = 'maison/slideout-init';
+    }
 
   if($sitebar_first && $sitebar_second) {
       $variables['main_grid_class'] = 'col-md-6';
@@ -74,5 +90,17 @@ function maison_preprocess_views_view(&$vars) {
       }
       $vars['rows']['#theme_wrappers']['container']['#attributes']['class'][] = 'row';
     }
+  }
+}
+
+function maison_page_attachments_alter(&$page) {
+  // Slideout
+  $slideout_side = theme_get_setting('slideout_side');
+  $slideout_touch_swipe = theme_get_setting('slideout_touch_swipe');
+  $page['#attached']['drupalSettings']['maison']['slideoutInit']['slideoutSide'] = $slideout_side;
+  if ($slideout_touch_swipe) {
+    $page['#attached']['drupalSettings']['maison']['slideoutInit']['slideoutTouchSwipe'] = true;
+  } else {
+    $page['#attached']['drupalSettings']['maison']['slideoutInit']['slideoutTouchSwipe'] = false;
   }
 }

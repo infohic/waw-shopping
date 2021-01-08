@@ -64,3 +64,20 @@ font-awesome:
   dependencies:
     - core/jquery
     - core/drupal
+
+slideout:
+  version: 0.1.12
+  css:
+    component:
+      js/slideout/slideout.css: { weight: 0 }
+  js:
+    js/slideout/slideout.min.js: {}
+  dependencies:
+    - core/jquery
+
+slideout-init:
+  version: VERSION
+  js:
+    js/custom/slideout-init.js: {}
+  dependencies:
+    - maison/slideout
