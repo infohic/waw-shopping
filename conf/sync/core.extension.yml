@@ -71,6 +71,7 @@ module:
   maison_fixes: 0
   maison_user: 0
   mdm_checkout: 0
+  mdm_order: 0
   mdm_product_page: 0
   mdm_shop: 0
   mdm_wishlist: 0

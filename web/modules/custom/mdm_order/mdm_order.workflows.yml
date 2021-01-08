@@ -1,0 +1,32 @@
+order_custom:
+  id: order_custom
+  group: commerce_order
+  label: 'Custom'
+  states:
+    draft:
+      label: Draft
+    pending:
+      label: Pending
+    processed:
+      label: Processed
+    completed:
+      label: Completed
+    canceled:
+      label: Canceled
+  transitions:
+    place:
+      label: 'Place order'
+      from: [draft]
+      to:   pending
+    validate:
+      label: 'Process order'
+      from: [pending]
+      to:   processed
+    fulfill:
+      label: 'Complete order'
+      from: [processed]
+      to: completed
+    cancel:
+      label: 'Cancel order'
+      from: [draft, pending, processed]
+      to:   canceled

@@ -16,14 +16,14 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
 
     //Back to shopping link
     $link_text = t('Back to shopping');
-    $form["actions"]["back_to_shopping"] = [
+    $form['actions']['back_to_shopping'] = [
       '#type' => 'markup',
       '#markup' => '<a href="shop" class="button">' . $link_text . '</a>',
       '#weight' => -1,
     ];
 
     //checkout submit
-    $form["actions"]["checkout"]["#value"] = t('Proceed to checkout');
+    $form['actions']['checkout']['#value'] = t('Proceed to checkout');
     $form['total_container'] = [
       '#type' => 'container',
       '#attributes' => [
@@ -31,7 +31,7 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
       ],
       '#weight' => 1,
     ];
-    $form['total_container']['actions'] = $form["actions"]["checkout"];
-    unset($form["actions"]["checkout"]);
+    $form['total_container']['actions'] = $form['actions'];
+    unset($form['actions']['checkout']);
   }
 }
