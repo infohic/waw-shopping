@@ -9,7 +9,6 @@ function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$va
   if ($variables["elements"]["#id"] == 'exposedformshoppage_1_3') {
     //remove search from sort form
     unset($variables["content"]["search_api_fulltext"]);
-//    unset($variables["content"]["actions"]);
     $variables["content"]["sort_bef_combine"]["#title"] = '';
   }
 }

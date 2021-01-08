@@ -32,7 +32,8 @@
         });
       }
 
-      $('.view-commerce-cart-form .total-container').appendTo( $('.view-commerce-cart-form .field--name-total-price') );
+      let checkoutSubmit = $(context).find('[data-drupal-selector="edit-checkout"]');
+      checkoutSubmit.clone().appendTo( $('.view-commerce-cart-form .field--name-total-price') );
 
       $('.plus').once('global').on('click', function () {
         let input = $(this).parent().find('.form-number');

@@ -24,14 +24,5 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
 
     //checkout submit
     $form['actions']['checkout']['#value'] = t('Proceed to checkout');
-    $form['total_container'] = [
-      '#type' => 'container',
-      '#attributes' => [
-        'class' => 'total-container',
-      ],
-      '#weight' => 1,
-    ];
-    $form['total_container']['actions'] = $form['actions'];
-    unset($form['actions']['checkout']);
   }
 }

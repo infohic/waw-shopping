@@ -28,16 +28,15 @@
         color: #ff4747;
       }
     }
-    .total-container {
+
+    [data-drupal-selector="edit-checkout"] {
       width: 100%;
-      input {
-        width: 100%;
-        background: #111111;
-        font-size: 14px;
-        line-height: 24px;
-        color: #ffffff;
-        font-weight: bold;
-      }
+      background: #111111;
+      font-size: 14px;
+      line-height: 24px;
+      color: #ffffff;
+      font-weight: bold;
+      margin: 0;
     }
   }
   .form-actions {
@@ -58,6 +57,9 @@
     }
     a.button {
       padding: 19px 41px;
+    }
+    [data-drupal-selector="edit-checkout"] {
+      display: none;
     }
   }
   .form-wrapper {
