@@ -1,0 +1,14 @@
+uuid: 9eacffba-1006-4d69-97d9-adf47c938289
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: products
+label: Products
+type: 'canonical_entities:commerce_product'
+pattern: '/categories/[commerce_product:title]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }
