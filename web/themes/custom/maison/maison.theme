@@ -77,21 +77,6 @@ function maison_preprocess_block(&$variables)
   }
 }
 
-/**
- * Implements hook_preprocess_views_view().
- */
-function maison_preprocess_views_view(&$vars) {
-  $view = $vars['view'];
-  if ($view->getDisplay()->isPagerEnabled() && !empty($vars['rows'])) {
-    $pager = $view->getPager();
-    if ($pager && $pager instanceof InfiniteScroll) {
-      if (!isset($vars['rows']['#theme_wrappers'])) {
-        $vars['rows']['#theme_wrappers'] = [];
-      }
-      $vars['rows']['#theme_wrappers']['container']['#attributes']['class'][] = 'row';
-    }
-  }
-}
 
 function maison_page_attachments_alter(&$page) {
   // Slideout
@@ -103,4 +88,12 @@ function maison_page_attachments_alter(&$page) {
   } else {
     $page['#attached']['drupalSettings']['maison']['slideoutInit']['slideoutTouchSwipe'] = false;
   }
+}
+
+
+/**
+ * Implements hook_preprocess_HOOK() for grid isotope layout.
+ */
+function maison_preprocess_views_view_list__articles(&$variables) {
+  $variables['#attached']['library'][] = 'maison/isotope-filters-grid-init';
 }

@@ -30,6 +30,19 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
       $view->header['area']->options['content']['value'] = $my_value['texts']['value'];
     }
   }
+
+  if ($view->id() == 'articles' && $view->current_display == 'attachment_1') {
+    $new_result = [];
+    foreach ($view->result as $key => $row)
+    {
+      $tid = $row->taxonomy_term_field_data_node__field_tags_tid;
+      if(in_array($tid, $new_result)) {
+        unset($view->result[$key]);
+      }
+      $new_result[] = $tid;
+    }
+  }
+
 }
 
 /**
