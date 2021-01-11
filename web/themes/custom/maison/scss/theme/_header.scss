@@ -101,10 +101,8 @@
 }
 .menu--account ul.menu:hover ul {
     display: inline-block;
-    border-radius: 10px;
-    background: #fff;
-    -webkit-box-shadow: 0 5px 20px #eeeef3;
-    box-shadow: 0 5px 20px #eeeef3;
+    border-radius: 0;
+    background: #000000;
     list-style-type: none;
     grid-template-columns: 1fr 1fr;
     position: absolute;
@@ -113,11 +111,13 @@
     left: -65px;
     margin: 0;
     width: 8vw;
-    color: #000000;
     text-align: center;
     min-width: 150px;
     li {
       margin: 1rem;
+      a {
+        color: #ffffff;
+      }
   }
 }
 .block-commerce-wishlist,

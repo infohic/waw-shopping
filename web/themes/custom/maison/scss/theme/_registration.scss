@@ -87,3 +87,11 @@
     }
   }
 }
+
+@media (max-width: 992px) {
+  .user-register-form {
+    .form-item {
+      width: 100%;
+    }
+  }
+}
