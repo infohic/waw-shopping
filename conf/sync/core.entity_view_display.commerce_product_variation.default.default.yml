@@ -28,6 +28,7 @@ dependencies:
     - ds
     - field_formatter_class
     - field_group
+    - mdm_product_page
     - text
 third_party_settings:
   ds:
@@ -159,13 +160,13 @@ content:
     weight: 12
     label: inline
     settings:
-      link: false
+      link: '/shop?f[0]=tag%3A'
     third_party_settings:
       field_formatter_class:
         class: ''
       ds:
         ds_limit: ''
-    type: entity_reference_label
+    type: tags_field_formatter
     region: second
   list_price:
     label: hidden
