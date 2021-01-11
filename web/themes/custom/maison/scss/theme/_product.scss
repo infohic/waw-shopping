@@ -133,6 +133,10 @@
       }
     }
   }
+  .messages {
+    position: relative;
+    margin: 0;
+  }
 }
 .products-slider {
   .slick-slide:not(:last-child) {

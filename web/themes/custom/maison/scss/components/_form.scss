@@ -1,9 +1,16 @@
-form label {
-  color: #777777;
-  font-weight: bold;
-  &:after {
+form {
+  label {
     color: #777777;
+    font-weight: bold;
+    margin: 20px 0 15px 0;
+    &:after {
+      color: #777777;
+      filter: sepia(1);
+    }
   }
+  .description {
+     display: none;
+   }
 }
 .views-form {
   width: 100%;

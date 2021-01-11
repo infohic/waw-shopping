@@ -3,8 +3,12 @@
   justify-content: flex-end;
   .block-commerce-currency-resolver {
     margin-right: 20px;
+    .form-type-select {
+      margin: 11px 0;
+    }
     select {
-      padding: 10px;
+      padding: 5px;
+      border: 2px solid #777777;
     }
     .form-submit {
       display: none;
@@ -21,7 +25,7 @@
     ul {
       font-family: FontAwesome;
       display: flex;
-      margin: 29px 0;
+      margin: 18px 0;
       padding: 0 0 0 1rem;
       li {
         list-style-type: none;

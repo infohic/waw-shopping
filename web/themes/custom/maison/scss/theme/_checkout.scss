@@ -33,6 +33,7 @@
   width: 50%;
   float: left;
   padding: 0 10px;
+  z-index: 1;
   .field--name-address {
     margin-top: 32px;
   }
@@ -55,12 +56,6 @@
     }
     input {
       width: 263.5px;
-    }
-  }
-  label{
-    margin: 20px 0 15px 0;
-    &:after {
-      filter: sepia(1);
     }
   }
 }
