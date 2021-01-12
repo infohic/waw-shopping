@@ -1,13 +1,13 @@
 .messages {
   margin: 30px 0;
-  border: none;
-  background: none;
-  box-shadow: none;
   padding: 15px 0;
 }
 form {
   .messages {
     position: absolute;
     top: 80%;
+    border: none;
+    background: none;
+    box-shadow: none;
   }
 }

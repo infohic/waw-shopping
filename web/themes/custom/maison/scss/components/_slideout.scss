@@ -124,7 +124,7 @@
 }
 .slideout-toggle--fixed {
   backface-visibility: hidden;
-  position: fixed;
+  position: absolute;
   z-index:2;
   transition: transform 300ms ease,padding 200ms ease;
 }

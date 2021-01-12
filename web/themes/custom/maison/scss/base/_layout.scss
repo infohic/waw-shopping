@@ -81,7 +81,9 @@
     padding: 100px 0 130px 0;
   }
 }
-
+.footer-bottom {
+  margin-top: 50px;
+}
 .path-frontpage .footer-bottom,
 .path-shop .footer-bottom,
 .path-wishlist .footer-bottom,
@@ -133,11 +135,6 @@
 
   .header {
     margin-top: 0;
-  }
-
-  .header,
-  .mobile-menu {
-    //padding: 0 1rem;
   }
 
   .mobile-menu {
