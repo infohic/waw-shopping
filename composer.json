@@ -191,6 +191,7 @@
         "drupal/simple_instagram_feed": "^3.9",
         "drupal/simplenews": "^2.0@beta",
         "drupal/site_settings": "^1.19",
+        "drupal/superfish": "^1.4",
         "drupal/term_reference_fancytree": "^2.0@RC",
         "drupal/twig_tweak": "^3.0",
         "drupal/views_infinite_scroll": "^1.7",
