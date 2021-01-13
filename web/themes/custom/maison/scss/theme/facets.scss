@@ -15,6 +15,7 @@
   }
 }
 .search-facet {
+  position: relative;
   .form-type-search-api-autocomplete {
     margin: 0;
   }
@@ -24,7 +25,7 @@
   .form-actions {
     margin: 0;
     position: absolute;
-    top: 35%;
+    top: 38%;
     right: 25%;
     .button {
       background-image: url(/themes/custom/maison/images/search.png);

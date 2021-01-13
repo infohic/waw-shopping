@@ -7,12 +7,30 @@
     margin-top: 150px;
   }
   ul.menu {
-    display: block;
-    li {
+    display: flex;
+    flex-direction: column;
+    .sf-sub-indicator::after {
+      content: url("/themes/custom/maison/images/arr.png") !important;
+      filter: brightness(2);
+    }
+    ul {
+      background: repeat;
+      position: relative;
+      top: 0 !important;
+      left: 0 !important;
+      display: flex;
+      flex-direction: column;
+      padding: 0 0 0 10px !important;
+      a {
+        font-size: 12px !important;
+      }
+    }
+    > li {
       margin: 40px 0 0 0;
     }
     a {
       color: #ffffff;
+      margin: 0;
     }
   }
 }
@@ -62,7 +80,6 @@
         top: 20px;
       }
     }
-
     &:after {
       width:10px;
       height:6px;
@@ -107,7 +124,7 @@
 }
 .slideout-toggle--fixed {
   backface-visibility: hidden;
-  position: fixed;
+  position: absolute;
   z-index:2;
   transition: transform 300ms ease,padding 200ms ease;
 }

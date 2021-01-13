@@ -1,0 +1,97 @@
+.user-register-form {
+  .form-type-password-confirm {
+    div[data-drupal-selector="password-confirm-message"] {
+      display: none;
+    }
+  }
+  .form-item {
+    max-width: 100%;
+    width: 50%;
+    &:nth-child(odd) {
+      padding: 0 15px 0 0;
+    }
+    &:nth-child(even) {
+      padding: 0 0 0 15px;
+    }
+    label {
+      display: block;
+    }
+    input {
+      width: 100%;
+    }
+    input[type="checkbox"] {
+      width: 26px;
+      float: left;
+    }
+  }
+  .form-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    .form-type-password-confirm {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      .form-item {
+        width: 50%;
+      }
+    }
+  }
+  #edit-simplenews {
+    padding: 0;
+    margin: 0;
+    display: contents;
+    .fieldset-wrapper {
+      display: inline-block;
+      margin-right: 110px;
+    }
+    legend {
+      display: none;
+    }
+  }
+  .field--widget-boolean-checkbox {
+    display: inline-block;
+  }
+  .form-type-checkbox {
+    width: auto;
+    label {
+      font-size: 14px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+  .captcha {
+    border: 2px solid #ebebeb;
+    padding: 20px;
+    summary {
+      color: #777777;
+      font-weight: bold;
+      &:focus {
+        outline: none;
+      }
+    }
+    .details-description,
+    span {
+      font-size: 14px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: 700;
+    }
+    .form-item-captcha-response {
+      padding: 0;
+    }
+    input {
+      margin-top: 20px;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .user-register-form {
+    .form-item {
+      width: 100%;
+    }
+  }
+}
