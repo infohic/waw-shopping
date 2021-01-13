@@ -1,0 +1,30 @@
+uuid: 70850aed-4f0b-41a2-8048-d62bab18332b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:breadcrumb_banner:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: shopbanner
+theme: maison
+region: banner
+weight: 0
+provider: null
+plugin: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
+settings:
+  id: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
+  label: 'Shop banner'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

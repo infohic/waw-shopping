@@ -10,6 +10,7 @@ dependencies:
     - field.field.commerce_product_variation.default.attribute_size
     - field.field.commerce_product_variation.default.attribute_style
     - field.field.commerce_product_variation.default.field_ad
+    - field.field.commerce_product_variation.default.field_ad_text
     - field.field.commerce_product_variation.default.field_category
     - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
@@ -23,7 +24,6 @@ dependencies:
   module:
     - colorbox
     - commerce_order
-    - commerce_price
     - commerce_variation_cart_form
     - ds
     - field_formatter_class
@@ -41,14 +41,14 @@ third_party_settings:
         label: ''
     regions:
       first:
+        - field_ad_text
         - field_image
         - field_gallery
       second:
+        - product_id
         - group_h1
         - title
-        - product_id
         - price
-        - list_price
         - 'display_field_copy:commerce_product_variation-product_stars'
         - field_description
         - commerce_variation_cart_form
@@ -76,7 +76,7 @@ third_party_settings:
       children:
         - product_id
       parent_name: ''
-      weight: 2
+      weight: 3
       format_type: html_element
       region: second
       format_settings:
@@ -107,6 +107,14 @@ content:
     region: second
     settings: {  }
     third_party_settings: {  }
+  field_ad_text:
+    weight: 0
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: first
   field_category:
     weight: 11
     label: inline
@@ -123,7 +131,7 @@ content:
     type: text_default
     region: second
   field_gallery:
-    weight: 1
+    weight: 2
     label: hidden
     settings:
       colorbox_node_style: product_small
@@ -141,7 +149,7 @@ content:
     type: colorbox
     region: first
   field_image:
-    weight: 0
+    weight: 1
     label: hidden
     settings:
       colorbox_node_style: product_page
@@ -168,25 +176,21 @@ content:
         ds_limit: ''
     type: tags_field_formatter
     region: second
-  list_price:
-    label: hidden
-    type: commerce_price_default
-    weight: 5
-    region: second
-    settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
   price:
     label: hidden
     type: commerce_price_calculated
-    weight: 4
+    weight: 5
     region: second
     settings:
-      strip_trailing_zeroes: false
       currency_display: symbol
-      adjustment_types: {  }
-    third_party_settings: {  }
+      adjustment_types:
+        fee: fee
+        promotion: promotion
+        tax: tax
+      strip_trailing_zeroes: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   product_id:
     type: entity_reference_label
     weight: 3
@@ -205,7 +209,7 @@ content:
     third_party_settings: {  }
   title:
     type: string
-    weight: 3
+    weight: 4
     region: second
     label: hidden
     settings:
@@ -222,4 +226,5 @@ hidden:
   field_featured: true
   field_hot: true
   field_stock_status: true
+  list_price: true
   search_api_excerpt: true
