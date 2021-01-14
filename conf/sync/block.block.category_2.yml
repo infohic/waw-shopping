@@ -1,0 +1,32 @@
+uuid: 7615cad2-04d1-41d6-a014-e50376c029ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.category
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet categories-facet'
+id: category_2
+theme: maison
+region: banner
+weight: -26
+provider: null
+plugin: 'facet_block:category'
+settings:
+  id: 'facet_block:category'
+  label: Categories
+  provider: facets
+  label_display: visible
+  block_id: category_2
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

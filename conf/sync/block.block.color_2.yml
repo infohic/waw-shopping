@@ -1,0 +1,32 @@
+uuid: 3e13ab2a-45a8-4523-b23b-aac12218a9cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.color
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet color-facet'
+id: color_2
+theme: maison
+region: banner
+weight: -24
+provider: null
+plugin: 'facet_block:color'
+settings:
+  id: 'facet_block:color'
+  label: Color
+  provider: facets
+  label_display: visible
+  block_id: color_2
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

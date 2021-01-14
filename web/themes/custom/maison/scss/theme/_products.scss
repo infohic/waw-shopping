@@ -245,6 +245,9 @@
 
 @media (max-width: 992px) {
   .products {
+    .pager {
+      float: none;
+    }
     .overlay-wrapper {
       .overlay-links {
         display: flex;
@@ -296,6 +299,10 @@
         }
       }
     }
+  }
+
+  .region-content .block-views-exposed-filter-blockshop-page-1 {
+    display: none;
   }
 
   .product-full {

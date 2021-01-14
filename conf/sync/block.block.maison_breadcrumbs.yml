@@ -11,7 +11,7 @@ _core:
 id: maison_breadcrumbs
 theme: maison
 region: banner
-weight: -9
+weight: -29
 provider: null
 plugin: system_breadcrumb_block
 settings:

@@ -1,0 +1,32 @@
+uuid: 2af66ad9-78b8-44ed-b681-d884ce2b2b18
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.price
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet price-facet'
+id: price_2
+theme: maison
+region: banner
+weight: -25
+provider: null
+plugin: 'facet_block:price'
+settings:
+  id: 'facet_block:price'
+  label: Price
+  provider: facets
+  label_display: visible
+  block_id: price_2
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

@@ -23,7 +23,7 @@
       });
 
       if (screen.width < 992) {
-        $('.footer-first-container').addClass('col-md-12');
+        $('.path-shop .fix-content').addClass('col-md-12');
 
         const burgerIcon = $(".burger-icon");
         burgerIcon.click(function(e){
@@ -49,6 +49,26 @@
 
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
 
+      if (screen.width < 992) {
+        $('.facet, .search-facet').hide();
+        $('#block-filterby').click(function() {
+          $('.facet, .search-facet').toggle();
+        });
+
+        $('.categories-facet .facets-widget-links, .price-facet .facets-widget-range_slider, .color-facet .facets-widget-checkbox, .size-facet .facets-widget-checkbox').hide();
+        $('.categories-facet').click(function() {
+          $('.categories-facet .facets-widget-links').toggle();
+        });
+        $('.price-facet').click(function() {
+          $('.price-facet .facets-widget-range_slider').toggle();
+        });
+        $('.color-facet').click(function() {
+          $('.color-facet .facets-widget-checkbox').toggle();
+        });
+        $('.size-facet').click(function() {
+          $('.size-facet .facets-widget-checkbox').toggle();
+        });
+      }
     }
   };
 })(jQuery, Drupal);
