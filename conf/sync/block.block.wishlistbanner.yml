@@ -1,0 +1,30 @@
+uuid: 0da648ee-a5ce-4783-ae1f-b65bf8aadad4
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:breadcrumb_banner:fc02ea96-0dab-497c-a7e1-a025470235b0'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: wishlistbanner
+theme: maison
+region: banner
+weight: 0
+provider: null
+plugin: 'block_content:fc02ea96-0dab-497c-a7e1-a025470235b0'
+settings:
+  id: 'block_content:fc02ea96-0dab-497c-a7e1-a025470235b0'
+  label: 'Wishlist banner'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: "/wishlist\r\n/user/*/wishlist/*"
+    negate: false

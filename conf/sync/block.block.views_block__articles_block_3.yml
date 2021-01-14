@@ -1,0 +1,32 @@
+uuid: b7e375d1-c538-459b-bd3b-dc3e51a78ae7
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.articles
+  module:
+    - node
+    - views
+  theme:
+    - maison
+id: views_block__articles_block_3
+theme: maison
+region: sitebar_second
+weight: 0
+provider: null
+plugin: 'views_block:articles-block_3'
+settings:
+  id: 'views_block:articles-block_3'
+  label: ''
+  provider: views
+  label_display: visible
+  views_label: ''
+  items_per_page: none
+visibility:
+  node_type:
+    id: node_type
+    bundles:
+      article: article
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'

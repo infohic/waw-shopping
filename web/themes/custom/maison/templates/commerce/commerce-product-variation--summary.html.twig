@@ -20,6 +20,8 @@
  */
 #}
 <div{{ attributes }}>
+  {% set promotion_price = product_variation_entity.price|view({type: 'commerce_price_calculated', label: 'hidden', settings: {adjustment_types: ['promotion']}}) %}
+
   <div class="overlay-wrapper">
     <div class="overlay-links">
       {{ product_variation.title }}
@@ -30,5 +32,9 @@
     {{ product_variation.field_hot }}
   </div>
   <h3>{{ product_variation.title }}</h3>
+
   {{ product_variation.price }}
+    <span class="promotion-price">
+    {{ promotion_price }}
+  </span>
 </div>

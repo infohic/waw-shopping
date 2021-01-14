@@ -3,13 +3,19 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_view_display.comment.comment.default
     - field.field.node.article.body
+    - field.field.node.article.field_comment
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
-    - image.style.large
+    - image.style.article_insi
     - node.type.article
   module:
+    - comment
+    - ds
+    - field_formatter_class
     - image
+    - mdm_product_page
     - text
     - user
 _core:
@@ -26,23 +32,38 @@ content:
     settings: {  }
     third_party_settings: {  }
     label: hidden
+  field_comment:
+    weight: 101
+    label: above
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    type: comment_default
+    region: content
   field_image:
     type: image
     weight: -1
     region: content
     settings:
-      image_style: large
+      image_style: article_insi
       image_link: ''
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     label: hidden
   field_tags:
-    type: entity_reference_label
+    type: tags_field_formatter
     weight: 10
     region: content
     label: above
     settings:
-      link: true
-    third_party_settings: {  }
+      link: /blog/
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
   links:
     weight: 100
     region: content
