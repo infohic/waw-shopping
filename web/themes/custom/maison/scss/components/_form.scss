@@ -121,6 +121,9 @@ select {
     color: #777777;
     font-weight: bold;
   }
+  &:hover {
+    cursor: pointer;
+  }
 }
 .form-wrapper {
   position: relative;

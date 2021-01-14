@@ -37,11 +37,13 @@
   .field--name-address {
     margin-top: 32px;
   }
-  .form-item-payment-information-billing-information-address-0-address-country-code {
+  .form-item-payment-information-billing-information-address-0-address-country-code,
+  .form-type-select {
     label {
       display: block
     }
-    .country {
+    .country,
+    .available-profiles {
       width: 537px;
     }
   }
@@ -63,8 +65,10 @@
 @media (max-width: 992px) {
   .checkout-pane-payment-information {
     width: 100%;
-    .form-item-payment-information-billing-information-address-0-address-country-code {
-      .country {
+    .form-item-payment-information-billing-information-address-0-address-country-code,
+    .form-type-select {
+      .country,
+      .available-profiles {
         width: 100%;
       }
     }
