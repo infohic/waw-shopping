@@ -1,0 +1,34 @@
+uuid: 7af66285-613e-4471-8fc5-2f127036609d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:c895c775-4c26-40df-877e-213b81980a11'
+  module:
+    - block_classes
+    - block_content
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: mobile-filters
+id: filterby
+theme: maison
+region: banner
+weight: -27
+provider: null
+plugin: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
+settings:
+  id: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
+  label: 'FILTER BY'
+  provider: block_content
+  label_display: visible
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

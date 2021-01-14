@@ -1,0 +1,32 @@
+uuid: c1b14534-a494-4801-9bbd-d9ed64fb6898
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.size
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet size-facet'
+id: size_2
+theme: maison
+region: banner
+weight: -23
+provider: null
+plugin: 'facet_block:size'
+settings:
+  id: 'facet_block:size'
+  label: Size
+  provider: facets
+  label_display: visible
+  block_id: size_2
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

@@ -1,0 +1,30 @@
+uuid: e7027767-d00b-498f-9c42-78217998a4d9
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_classes
+    - search
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters search-facet'
+id: searchform
+theme: maison
+region: banner
+weight: -22
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form'
+  provider: search
+  label_display: '0'
+  page_id: ''
+visibility:
+  request_path:
+    id: request_path
+    pages: /shop
+    negate: false

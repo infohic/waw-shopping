@@ -41,7 +41,6 @@
 }
 .categories-facet {
   margin-top: 50px;
-
 }
 .price-facet {
   .facets-widget-range_slider {
@@ -106,9 +105,6 @@
     z-index: 1;
   }
 }
-.size-facet {
-
-}
 .products-facet {
   .products {
     text-align: left;
@@ -158,6 +154,127 @@
     }
   }
 }
+.mobile-filters {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .mobile-filters {
+    display: block;
+    text-align: center;
+    background: #000000;
+    h2, p, a {
+      color: #ffffff;
+      margin: 0;
+    }
+    h2 {
+      padding: 30px 0;
+    }
+    ul {
+      margin: 0;
+      padding-bottom: 20px;
+      li {
+        list-style-type: none;
+        padding: 0 20px;
+      }
+    }
+    .ui-slider-horizontal.ui-slider-pips {
+      margin-bottom: 0;
+      width: 90%;
+    }
+  }
+  .facet {
+    text-align: left;
+    margin: 0;
+    h2 {
+      padding: 30px 50px;
+      &:after {
+        content: "+";
+        font-size: 44px;
+        position: relative;
+        top: -15px;
+        float: right;
+      }
+    }
+  }
+  .categories-facet {
+    ul {
+      display: flex;
+    }
+  }
+  .search-block-form {
+    padding: 30px 50px;
+    input {
+      width: 90%;
+      background: #000000;
+      border: 2px solid #ebebeb;
+      padding: 20px;
+    }
+    .form-actions {
+      right: 13%;
+      top: 44%;
+      .button {
+        filter: brightness(15);
+        background-color: #000000;
+        border: none;
+      }
+    }
+  }
+  .price-facet {
+    .facets-widget-range_slider {
+      width: 100%;
+      li {
+        padding: 0 30px;
+      }
+    }
+  }
+  .facet-slider {
+    .ui-slider-range.ui-widget-header {
+      background: #ffffff;
+    }
+    .ui-state-default,
+    .ui-state-hover {
+      border: 1px solid #ffffff;
+      background: #ffffff;
+      .ui-slider-tip {
+        color: #ffffff;
+        background: revert;
+      }
+    }
+  }
+  .color-facet,
+  .size-facet {
+    ul {
+      padding: 0 55px;
+      li {
+        margin-right: 0;
+        padding: 0 10px;
+      }
+    }
+  }
+  .size-facet {
+    ul {
+      li {
+        label {
+          color: #ffffff;
+          margin-bottom: 1rem;
+        }
+      }
+    }
+  }
+  #block-filterby {
+    h2 {
+      &:after {
+        content: url("/themes/custom/maison/images/arr.png");
+        filter: brightness(10);
+        padding: 10px;
+        top: -4px;
+        position: relative;
+      }
+    }
+  }
+}
+
 @media (max-width: 1200px) {
   .search-facet {
     .form-actions {
