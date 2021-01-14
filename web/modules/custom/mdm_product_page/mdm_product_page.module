@@ -74,17 +74,19 @@ function mdm_product_page_pathauto_pattern_alter(\Drupal\pathauto\PathautoPatter
 {
   if ($context['module'] == 'commerce_product') {
     /** @var \Drupal\commerce_product\Entity\Product $product */
-    $product = $context["data"]["commerce_product"];
+    $product = $context['data']['commerce_product'];
     $variation = $product->getDefaultVariation();
-    $category_names = [];
-    $categories = $variation->get('field_category')->referencedEntities();
-    /** @var \Drupal\taxonomy\Entity\Term $category */
-    foreach ($categories as $category) {
-      $category_names[$category->id()] = $category->getName();
+    if ($product && $variation) {
+      $category_names = [];
+      $categories = $variation->get('field_category')->referencedEntities();
+      /** @var \Drupal\taxonomy\Entity\Term $category */
+      foreach ($categories as $category) {
+        $category_names[$category->id()] = $category->getName();
+      }
+      ksort($category_names);
+      $new_pattern = '/categories/' . implode('/', $category_names) . '/[commerce_product:title]';
+      $pattern->setPattern($new_pattern);
     }
-    ksort($category_names);
-    $new_pattern = '/categories/' . implode('/', $category_names) . '/[commerce_product:title]';
-    $pattern->setPattern($new_pattern);
   }
 }
 
