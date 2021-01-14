@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.commerce_product_variation.small_featured
     - core.entity_view_mode.commerce_product_variation.summary
     - field.storage.commerce_product.body
-    - field.storage.commerce_product_variation.field_ad_text
     - field.storage.commerce_product_variation.field_image
   module:
     - commerce_add_to_cart_link
@@ -344,69 +343,6 @@ display:
           separator: ''
           hide_empty: false
       fields:
-        field_ad_text:
-          id: field_ad_text
-          table: commerce_product_variation__field_ad_text
-          field: field_ad_text
-          relationship: none
-          group_type: group
-          admin_label: ''
-          label: ''
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: string
-          settings:
-            link_to_entity: false
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-          plugin_id: field
         field_image:
           id: field_image
           table: commerce_product_variation__field_image
@@ -592,76 +528,6 @@ display:
             adjustment_types:
               fee: '0'
               promotion: '0'
-              tax: '0'
-          group_column: ''
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-          entity_type: commerce_product_variation
-          entity_field: price
-          plugin_id: field
-        price__number_1:
-          id: price__number_1
-          table: commerce_product_variation_field_data
-          field: price__number
-          relationship: none
-          group_type: group
-          admin_label: ''
-          label: ''
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: number
-          type: commerce_price_calculated
-          settings:
-            strip_trailing_zeroes: false
-            currency_display: symbol
-            adjustment_types:
-              promotion: promotion
-              fee: '0'
               tax: '0'
           group_column: ''
           group_columns: {  }
@@ -870,7 +736,6 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_product.body'
-        - 'config:field.storage.commerce_product_variation.field_ad_text'
         - 'config:field.storage.commerce_product_variation.field_image'
   block_3:
     display_plugin: block

@@ -100,7 +100,6 @@ hidden:
   attribute_style: true
   commerce_variation_cart_form: true
   field_ad: true
-  field_ad_text: true
   field_category: true
   field_description: true
   field_featured: true

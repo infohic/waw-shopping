@@ -4,13 +4,11 @@ status: true
 dependencies:
   config:
     - field.field.node.article.body
-    - field.field.node.article.field_comment
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
     - image.style.thumbnail
     - node.type.article
   module:
-    - comment
     - image
     - path
     - text
@@ -37,12 +35,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_comment:
-    weight: 121
-    settings: {  }
-    third_party_settings: {  }
-    type: comment_default
-    region: content
   field_image:
     type: image_image
     weight: 4
@@ -106,9 +98,4 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  url_redirects:
-    weight: 50
-    settings: {  }
-    third_party_settings: {  }
-    region: content
 hidden: {  }
