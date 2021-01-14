@@ -183,6 +183,9 @@
       }
   }
 }
+ul.sf-menu .sf-with-ul {
+  padding-right: 2em;
+}
 .block-commerce-wishlist,
 .block-commerce-cart {
   margin-top: 60px;
@@ -323,6 +326,13 @@
     padding: 0;
     img {
       width: 63vw;
+    }
+  }
+  .menu--main {
+    ul {
+      li {
+        padding: 0 !important;
+      }
     }
   }
 }

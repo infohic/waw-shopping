@@ -266,6 +266,13 @@
       text-align: center;
     }
   }
+  .path-shop {
+    .products {
+      .view-content {
+        margin: 0;
+      }
+    }
+  }
 }
 @media (max-width: 768px) {
   .products-slider {
