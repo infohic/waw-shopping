@@ -186,8 +186,8 @@
       font-weight: bold;
     }
     .view-articles {
-      .views-field-title {
-        .views-row {
+      .views-row {
+        .views-field-title {
           width: 100%;
           border-bottom: 2px solid #ebebeb;
           h4 {
@@ -198,6 +198,9 @@
             line-height: 24px;
             color: #777777;
             font-weight: bold;
+            &:hover {
+              text-decoration: none;
+            }
           }
         }
       }
