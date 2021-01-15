@@ -173,6 +173,7 @@
   }
   .region-sitebar-second {
     margin-top: 25px;
+    padding-left: 30px;
     .view-content {
       margin: 0;
     }
@@ -186,11 +187,47 @@
     }
     .view-articles {
       .views-field-title {
-        a {
-          font-size: 14px;
-          line-height: 24px;
-          color: #777777;
-          font-weight: bold;
+        .views-row {
+          width: 100%;
+          border-bottom: 2px solid #ebebeb;
+          h4 {
+            border-bottom: 20px;
+          }
+          a {
+            font-size: 14px;
+            line-height: 24px;
+            color: #777777;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+    h2:nth-child(2) {
+      margin-top: 45px;
+    }
+    .view-tags {
+      margin-top: 30px;
+      .view-content {
+        display: flex;
+        .views-row {
+          border: 2px solid #777777;
+          padding: 0 8px;
+          margin-right: 10px;
+          a {
+            font-size: 14px;
+            line-height: 30px;
+            color: #777777;
+            font-weight: bold;
+            padding: 10px;
+          }
+          &:hover {
+            cursor: pointer;
+            background: #777777;
+            a {
+              color: #ffffff;
+              text-decoration: none;
+            }
+          }
         }
       }
     }
