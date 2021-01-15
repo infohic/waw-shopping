@@ -97,6 +97,8 @@
       }
       .field__items {
         display: flex;
+        position: relative;
+        top: -5px;
         .field__item {
           border: 2px solid #777777;
           padding: 0 8px;
@@ -186,13 +188,13 @@
       font-weight: bold;
     }
     .view-articles {
-      margin-top: 30px;
       .views-row {
+        width: 100%;
         .views-field-title {
           width: 100%;
           border-bottom: 2px solid #ebebeb;
           h4 {
-            border-bottom: 20px;
+            margin: 20px 0;
           }
           a {
             font-size: 14px;
@@ -258,6 +260,9 @@
   .page-node-type-article {
     .underlined {
       flex-direction: column;
+    }
+    .region-sitebar-second {
+      padding: 10px 0 0 0;
     }
   }
 }

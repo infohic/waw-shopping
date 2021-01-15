@@ -30,6 +30,8 @@
           $(this).toggleClass('open');
           $('.menu--main').toggleClass('open');
         });
+
+        $('.page-node-type-article .container > div').removeClass('row');
       }
 
       let checkoutSubmit = $(context).find('[data-drupal-selector="edit-checkout"]');
