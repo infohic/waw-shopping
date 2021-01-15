@@ -144,6 +144,57 @@
       }
     }
   }
+  .field--name-field-comment {
+    margin-top: 70px;
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+    }
+    .comment-comment-form {
+      input {
+        width: 100%;
+      }
+    }
+  }
+  #block-views-block-articles-block-2 {
+    margin-top: 120px;
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+    }
+  }
+  .region-sitebar-second {
+    margin-top: 25px;
+    .view-content {
+      margin: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+    }
+    .view-articles {
+      .views-field-title {
+        a {
+          font-size: 14px;
+          line-height: 24px;
+          color: #777777;
+          font-weight: bold;
+        }
+      }
+    }
+  }
 }
 
 @media (max-width: 992px) {
