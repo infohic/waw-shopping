@@ -243,4 +243,21 @@
       }
     }
   }
+  .page-node-type-article {
+    .region-sitebar-second {
+      .view-articles {
+        .view-content {
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .page-node-type-article {
+    .underlined {
+      flex-direction: column;
+    }
+  }
 }
