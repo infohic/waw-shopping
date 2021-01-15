@@ -47,7 +47,7 @@
   }
 }
 
-.node--type-article {
+.page-node-type-article {
   .node__meta {
     display: none;
   }
@@ -155,7 +155,7 @@
       font-weight: bold;
     }
     .comment-comment-form {
-      input {
+      .text-full {
         width: 100%;
       }
     }
