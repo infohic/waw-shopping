@@ -178,7 +178,7 @@
       margin: 0;
     }
     h2 {
-      margin: 0;
+      margin: 40px 0 0 0;
       font-size: 18px;
       letter-spacing: 2px;
       line-height: 24px;
@@ -186,6 +186,7 @@
       font-weight: bold;
     }
     .view-articles {
+      margin-top: 30px;
       .views-row {
         .views-field-title {
           width: 100%;
@@ -204,9 +205,6 @@
           }
         }
       }
-    }
-    h2:nth-child(2) {
-      margin-top: 45px;
     }
     .view-tags {
       margin-top: 30px;
