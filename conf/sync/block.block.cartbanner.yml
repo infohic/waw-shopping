@@ -1,0 +1,30 @@
+uuid: 1491dc24-07ba-4c85-94d7-bfc75c46b550
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:breadcrumb_banner:0c79ad19-7087-4255-9157-410a2c5282c6'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: cartbanner
+theme: maison
+region: banner
+weight: 0
+provider: null
+plugin: 'block_content:0c79ad19-7087-4255-9157-410a2c5282c6'
+settings:
+  id: 'block_content:0c79ad19-7087-4255-9157-410a2c5282c6'
+  label: 'Cart banner'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: /cart
+    negate: false

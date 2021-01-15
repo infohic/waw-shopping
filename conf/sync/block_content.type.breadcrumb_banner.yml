@@ -1,0 +1,8 @@
+uuid: bc961b79-0594-4d45-8068-d1c80316f40c
+langcode: en
+status: true
+dependencies: {  }
+id: breadcrumb_banner
+label: 'Breadcrumb banner'
+revision: 0
+description: ''

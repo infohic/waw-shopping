@@ -67,7 +67,7 @@
   margin-top: 60px;
 }
 .menu--main {
-  margin-top: 40px;
+  margin-top: 50px;
   ul {
     li:first-child {
       margin-left: auto;
@@ -78,12 +78,11 @@
       filter: brightness(0);
     }
     li {
-      padding: 25px 20px !important;
       > ul {
         display: flex;
         flex-wrap: wrap;
         margin: 0 -50px 0 0 !important;
-        padding: 20px 30px !important;
+        padding: 20px 15px !important;
         background: #000000;
         width: auto !important;
         top: 90% !important;
@@ -94,7 +93,6 @@
         }
         li {
           width: 50% !important;
-          padding: 10px 10px 5px 0 !important;
         }
         li:first-child {
           margin-left: 0;
@@ -111,17 +109,15 @@
           left: 0 !important;
           padding: 0 15px !important;
           a {
-            padding: 0;
+            padding: 10px 1.5em;
             font-size: 12px !important;
           }
         }
       }
-      a {
-        padding: 0;
-      }
     }
   }
   .menuparent {
+    margin-bottom: 30px;
     ul {
       display: none;
     }

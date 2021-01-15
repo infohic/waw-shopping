@@ -1,0 +1,15 @@
+uuid: 39f0bb81-7537-4101-b307-4ec23b8d0e4c
+langcode: en
+status: true
+dependencies: {  }
+name: article_insi
+label: 'Article inside'
+effects:
+  3e1757e9-d9e0-413e-953f-33f317022385:
+    uuid: 3e1757e9-d9e0-413e-953f-33f317022385
+    id: image_scale
+    weight: 1
+    data:
+      width: 960
+      height: 570
+      upscale: true

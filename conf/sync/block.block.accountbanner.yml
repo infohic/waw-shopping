@@ -1,0 +1,30 @@
+uuid: fe84d2a2-8c7a-491f-9ef7-aecdfee59352
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:breadcrumb_banner:3c2f1379-6c48-4770-b6b5-cbc5db401aa0'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: accountbanner
+theme: maison
+region: banner
+weight: 0
+provider: null
+plugin: 'block_content:3c2f1379-6c48-4770-b6b5-cbc5db401aa0'
+settings:
+  id: 'block_content:3c2f1379-6c48-4770-b6b5-cbc5db401aa0'
+  label: 'Account banner'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '/user/*'
+    negate: false

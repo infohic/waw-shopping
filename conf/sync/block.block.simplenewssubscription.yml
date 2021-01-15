@@ -19,12 +19,12 @@ provider: null
 plugin: simplenews_subscription_block
 settings:
   id: simplenews_subscription_block
-  label: '# Subscribe for new letter'
+  label: '# NEWSLETTER'
   provider: simplenews
   label_display: visible
   newsletters:
     default: default
-  message: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium remque laudantium, totam rem'
+  message: 'Stay up-to-date with our latest news and products.'
   unique_id: frontpage_subscription
 visibility:
   request_path:
