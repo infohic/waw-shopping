@@ -67,7 +67,7 @@
   margin-top: 60px;
 }
 .menu--main {
-  margin-top: 50px;
+  margin-top: 40px;
   ul {
     li:first-child {
       margin-left: auto;
@@ -78,11 +78,12 @@
       filter: brightness(0);
     }
     li {
+      padding: 25px 20px !important;
       > ul {
         display: flex;
         flex-wrap: wrap;
         margin: 0 -50px 0 0 !important;
-        padding: 20px 15px !important;
+        padding: 20px 30px !important;
         background: #000000;
         width: auto !important;
         top: 90% !important;
@@ -93,6 +94,7 @@
         }
         li {
           width: 50% !important;
+          padding: 10px 10px 5px 0 !important;
         }
         li:first-child {
           margin-left: 0;
@@ -109,15 +111,17 @@
           left: 0 !important;
           padding: 0 15px !important;
           a {
-            padding: 10px 1.5em;
+            padding: 0;
             font-size: 12px !important;
           }
         }
       }
+      a {
+        padding: 0;
+      }
     }
   }
   .menuparent {
-    margin-bottom: 30px;
     ul {
       display: none;
     }
@@ -159,24 +163,24 @@
   }
 }
 .menu--account ul.menu:hover ul {
-    display: inline-block;
-    border-radius: 0;
-    background: #000000;
-    list-style-type: none;
-    grid-template-columns: 1fr 1fr;
-    position: absolute;
-    z-index: 500;
-    top: 30px;
-    left: -65px;
-    margin: 0;
-    width: 8vw;
-    text-align: center;
-    min-width: 150px;
-    li {
-      margin: 1rem;
-      a {
-        color: #ffffff;
-      }
+  display: inline-block;
+  border-radius: 0;
+  background: #000000;
+  list-style-type: none;
+  grid-template-columns: 1fr 1fr;
+  position: absolute;
+  z-index: 500;
+  top: 30px;
+  left: -65px;
+  margin: 0;
+  width: 8vw;
+  text-align: center;
+  min-width: 150px;
+  li {
+    margin: 1rem;
+    a {
+      color: #ffffff;
+    }
   }
 }
 ul.sf-menu .sf-with-ul {
@@ -303,7 +307,7 @@ ul.sf-menu .sf-with-ul {
     }
   }
 
-    .header-content {
+  .header-content {
     display: flex;
     .search,
     .block-commerce-wishlist,
