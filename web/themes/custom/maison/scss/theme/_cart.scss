@@ -22,7 +22,8 @@
     .order-total-line-value {
       float: right;
     }
-    .order-total-line__total {
+    .order-total-line__total,
+    .order-total-line__adjustment {
       padding-top: 0;
       .order-total-line-value {
         color: #ff4747;
@@ -92,8 +93,18 @@
   .total-container {
     margin: 0;
   }
-  .view-edit-quantity-table-column {
-
+  .coupon-redemption-form__coupons {
+    width: 400px;
+    tr {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+    td {
+      font-size: 18px;
+      line-height: 48px;
+      color: #111111;
+    }
   }
 }
 td.views-field-remove-button,
@@ -146,7 +157,8 @@ td.views-field-edit-quantity {
     }
     .form-wrapper {
       width: 100%;
-      .form-text {
+      .form-text,
+      .coupon-redemption-form__coupons {
         width: 100%;
       }
     }

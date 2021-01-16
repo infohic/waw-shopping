@@ -22,18 +22,7 @@
         $('.search form').toggleClass('active');
       });
 
-      if (screen.width < 992) {
-        $('.path-shop .fix-content').addClass('col-md-12');
-
-        const burgerIcon = $(".burger-icon");
-        burgerIcon.click(function(e){
-          $(this).toggleClass('open');
-          $('.menu--main').toggleClass('open');
-        });
-
-        $('.page-node-type-article .container > div').removeClass('row');
-      }
-
+      // Added plus and minus button for number input
       let checkoutSubmit = $(context).find('[data-drupal-selector="edit-checkout"]');
       checkoutSubmit.clone().appendTo( $('.view-commerce-cart-form .field--name-total-price') );
 
@@ -49,9 +38,12 @@
         }
       });
 
+      // Added attributes
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
 
+      // Mobile functionality
       if (screen.width < 992) {
+        // Filters for Shop page in mobile version
         $('.facet, .search-facet').hide();
         $('#block-filterby').click(function() {
           $('.facet, .search-facet').toggle();
@@ -70,6 +62,17 @@
         $('.size-facet').click(function() {
           $('.size-facet .facets-widget-checkbox').toggle();
         });
+
+        // Burger menu
+        const burgerIcon = $(".burger-icon");
+        burgerIcon.click(function(e){
+          $(this).toggleClass('open');
+          $('.menu--main').toggleClass('open');
+        });
+
+        // Operations with classes
+        $('.path-shop .fix-content').addClass('col-md-12');
+        $('.page-node-type-article .container > div').removeClass('row');
       }
     }
   };
