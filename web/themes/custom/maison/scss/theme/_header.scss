@@ -65,6 +65,7 @@
 }
 .menu--account {
   margin-top: 60px;
+  padding-right: 20px;
 }
 .menu--main {
   margin-top: 40px;
@@ -248,7 +249,7 @@ ul.sf-menu .sf-with-ul {
     display: block;
     .form-actions {
       position: absolute;
-      top: 31%;
+      top: 34%;
       right: 25px;
       transform: translate(0%, -50%);
       input {
@@ -268,8 +269,10 @@ ul.sf-menu .sf-with-ul {
   .search,
   .menu--account {
     margin: 20px 0;
+    padding: 0 5px;
     img {
       filter: invert(100%);
+      max-width: none;
     }
   }
   .search {
@@ -285,6 +288,14 @@ ul.sf-menu .sf-with-ul {
       .form-text {
         width: 300px;
         background-image: none;
+      }
+      .form-type-select {
+        display: none;
+      }
+    }
+    form.active {
+      .form-actions {
+        top: 60%;
       }
     }
   }
