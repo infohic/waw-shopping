@@ -24,6 +24,12 @@
             }
           }
         }
+        li.active {
+          a {
+            color: #111111;
+            text-decoration: revert;
+          }
+        }
       }
     }
   }

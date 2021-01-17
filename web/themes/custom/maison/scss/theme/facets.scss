@@ -81,7 +81,9 @@
     display: inline-block;
     li {
       float: left;
-      margin-right: 11px;
+      .field--name-field-color {
+        margin-right: 11px;
+      }
     }
   }
   input {
@@ -159,10 +161,14 @@
 }
 
 @media (max-width: 992px) {
+  #block-filterby {
+    border-bottom: 2px solid #ffffff;
+  }
   .mobile-filters {
     display: block;
     text-align: center;
     background: #000000;
+    border-bottom: 1px solid #777777;
     h2, p, a {
       color: #ffffff;
       margin: 0;
@@ -181,6 +187,11 @@
     .ui-slider-horizontal.ui-slider-pips {
       margin-bottom: 0;
       width: 90%;
+    }
+    .facets-widget-links,
+    .facets-widget-range_slider,
+    .facets-widget-checkbox {
+      display: none;
     }
   }
   .facet {
@@ -248,7 +259,8 @@
       padding: 0 55px;
       li {
         margin-right: 0;
-        padding: 0 10px;
+        padding: 0;
+        display: inline-block;
       }
     }
   }
@@ -259,6 +271,17 @@
           color: #ffffff;
           margin-bottom: 1rem;
         }
+      }
+    }
+  }
+  .search-facet {
+    .form-search {
+      color: #ffffff;
+      &::placeholder {
+        font-size: 14px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: bold;
       }
     }
   }

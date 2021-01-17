@@ -49,7 +49,6 @@
           $('.facet, .search-facet').toggle();
         });
 
-        $('.categories-facet .facets-widget-links, .price-facet .facets-widget-range_slider, .color-facet .facets-widget-checkbox, .size-facet .facets-widget-checkbox').hide();
         $('.categories-facet').click(function() {
           $('.categories-facet .facets-widget-links').toggle();
         });
@@ -62,6 +61,8 @@
         $('.size-facet').click(function() {
           $('.size-facet .facets-widget-checkbox').toggle();
         });
+
+        $('.facet, .search-facet .form-search').attr('placeholder', 'Search');
 
         // Burger menu
         const burgerIcon = $(".burger-icon");
