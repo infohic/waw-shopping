@@ -38,8 +38,21 @@
         }
       });
 
+      // Price sale
+      let default_price = $('.products .default-price');
+      let sale_price = $('.products .promotion-price .field--name-price');
+      for(let i = 0; i < default_price.length; i++){
+        if (default_price.get([i]).innerHTML === sale_price.get([i]).innerHTML) {
+          $('.products .promotion-price .field--name-price').hide();
+        }
+        if (default_price.get([i]).innerHTML !== sale_price.get([i]).innerHTML)  {
+          $($('.products .promotion-price .field--name-price').get([i])).show().css('background', '#ff4747');
+        }
+      }
+
       // Added attributes
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
+      $('.products .view-content > .views-row > div > .field--name-price').addClass('default-price');
 
       // Mobile functionality
       if (screen.width < 992) {
