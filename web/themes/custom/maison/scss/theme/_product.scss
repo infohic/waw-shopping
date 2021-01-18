@@ -191,7 +191,9 @@
 .field--name-rating-value {
   margin-top: 25px;
   .rateit {
-    .rateit-preset {
+    .rateit-preset,
+    .rateit-selected,
+    .rateit-hover {
       filter: brightness(0);
     }
   }
