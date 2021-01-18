@@ -124,7 +124,7 @@
           flex-direction: column;
           top: 0;
           left: 0;
-          padding: 0 15px;
+          padding: 0 0 0 15px;
           position: static;
           a {
             padding: 0;
@@ -277,12 +277,6 @@ ul.sf-menu .sf-with-ul {
     }
   }
 }
-//.sf-hidden {
-//  position: static !important;
-//  height: auto !important;
-//  padding: 0 15px !important;
-//  width: auto !important;
-//}
 
 @media (max-width: 992px) {
   .header {
@@ -364,9 +358,21 @@ ul.sf-menu .sf-with-ul {
     }
   }
   .menu--main {
-    ul {
+    ul.sf-menu.menu {
+      .sf-sub-indicator {
+        right: 0;
+        &::after {
+          filter: brightness(2);
+        }
+      }
       li {
-        padding: 0 !important;
+        padding: 40px 20px 0 20px;
+        > ul {
+          padding: 0 0 0 15px;
+          li {
+            padding: 10px 0 0 0;
+          }
+        }
       }
     }
   }

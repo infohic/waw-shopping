@@ -9,10 +9,6 @@
   ul.menu {
     display: flex;
     flex-direction: column;
-    .sf-sub-indicator::after {
-      content: url("/themes/custom/maison/images/arr.png") !important;
-      filter: brightness(2);
-    }
     ul {
       background: repeat;
       position: relative;
@@ -20,13 +16,9 @@
       left: 0 !important;
       display: flex;
       flex-direction: column;
-      padding: 0 0 0 10px !important;
       a {
         font-size: 12px !important;
       }
-    }
-    > li {
-      margin: 40px 0 0 0;
     }
     a {
       color: #ffffff;
