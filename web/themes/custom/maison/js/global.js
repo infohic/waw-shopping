@@ -61,7 +61,6 @@
 
       // Added attributes
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
-      // $('.products .view-content > .views-row > div > .field--name-price').addClass('default-price');
 
       // Mobile functionality
       if (screen.width < 992) {
