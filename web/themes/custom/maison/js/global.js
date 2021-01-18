@@ -50,6 +50,17 @@
         }
       }
 
+      let full_default_price = $('.product-full .views-field-price__number .field-content');
+      let full_sale_price = $('.product-full .views-field-price__number-1 .field-content');
+      for(let i = 0; i < full_default_price.length; i++){
+        if (full_default_price.get([i]).innerHTML === full_sale_price.get([i]).innerHTML) {
+          $('.product-full .views-field-price__number-1 .field-content').hide();
+        }
+        if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML)  {
+          $($('.product-full .views-field-price__number-1 .field-content').get([i])).show().css('background', '#ff4747');
+        }
+      }
+
       // Added attributes
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
       $('.products .view-content > .views-row > div > .field--name-price').addClass('default-price');
