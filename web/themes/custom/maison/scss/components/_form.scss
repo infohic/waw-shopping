@@ -2,7 +2,7 @@ form {
   label {
     color: #777777;
     font-weight: bold;
-    margin: 20px 0 15px 0;
+    margin: 15px 0;
     &:after {
       color: #777777;
       filter: sepia(1);
@@ -120,6 +120,9 @@ select {
     line-height: 30px;
     color: #777777;
     font-weight: bold;
+  }
+  &:hover {
+    cursor: pointer;
   }
 }
 .form-wrapper {

@@ -32,9 +32,10 @@
     {{ product_variation.field_hot }}
   </div>
   <h3>{{ product_variation.title }}</h3>
-
-  {{ product_variation.price }}
-    <span class="promotion-price">
+  <span class="default-price">
+    {{ product_variation.price }}
+  </span>
+  <span class="promotion-price">
     {{ promotion_price }}
   </span>
 </div>

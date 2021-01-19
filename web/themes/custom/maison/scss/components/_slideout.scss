@@ -4,15 +4,11 @@
 }
 .slideout-menu {
   .menu--main {
-    margin-top: 150px;
+    margin-top: 40%;
   }
   ul.menu {
     display: flex;
     flex-direction: column;
-    .sf-sub-indicator::after {
-      content: url("/themes/custom/maison/images/arr.png") !important;
-      filter: brightness(2);
-    }
     ul {
       background: repeat;
       position: relative;
@@ -20,13 +16,9 @@
       left: 0 !important;
       display: flex;
       flex-direction: column;
-      padding: 0 0 0 10px !important;
       a {
         font-size: 12px !important;
       }
-    }
-    > li {
-      margin: 40px 0 0 0;
     }
     a {
       color: #ffffff;
@@ -93,25 +85,6 @@
     &.open {
       &:after {
         opacity:0;
-      }
-      span{
-        &:nth-child(1){
-          top: 9px;
-          width: 0%;
-          left: 50%;
-        }
-        &:nth-child(2){
-          transform:rotate(45deg);
-
-        }
-        &:nth-child(3){
-          transform:rotate(-45deg);
-        }
-        &:nth-child(4){
-          top: 9px;
-          width: 0%;
-          left: 50%;
-        }
       }
     }
   }
