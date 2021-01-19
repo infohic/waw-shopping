@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function maison_user_theme($existing, $type, $theme, $path)
+{
+  return [
+    'account_nav' => ['variables' => ['items' => NULL],],
+  ];
+}

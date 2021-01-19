@@ -19,10 +19,12 @@ dependencies:
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
+    - field.field.commerce_product_variation.default.weight
     - image.style.thumbnail
   module:
     - commerce_price
     - image
+    - physical
     - term_reference_fancytree
     - text
 _core:
@@ -174,6 +176,14 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  weight:
+    type: physical_measurement_default
+    weight: 91
+    settings:
+      default_unit: ''
+      allow_unit_change: true
+    third_party_settings: {  }
+    region: content
 hidden:
   created: true
   uid: true

@@ -22,5 +22,5 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: "/user/*\r\n!*/wishlist/*\r\n/contact"
+    pages: "/user/*\r\n/contact\r\n!/user/*/wishlist/*"
     negate: false

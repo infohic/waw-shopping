@@ -3,9 +3,11 @@ langcode: en
 status: true
 dependencies:
   module:
+    - commerce_checkout_order_fields
     - commerce_payment
     - commerce_paypal
     - commerce_promotion
+    - commerce_shipping
 _core:
   default_config_hash: W37E6amSN5ZwF0sP-cmLtXFkJXrwBk0M7fiqWgXXclI
 id: default
@@ -23,15 +25,15 @@ configuration:
       allow_multiple: false
       step: order_information
       weight: 1
-    contact_information:
-      double_entry: false
-      step: order_information
-      weight: 3
-    payment_information:
+    shipping_information:
+      require_shipping_profile: false
       step: order_information
       weight: 2
+    payment_information:
+      step: order_information
+      weight: 3
     order_summary:
-      view: null
+      view: ''
       step: order_information
       weight: 4
     payment_process:
@@ -51,6 +53,15 @@ configuration:
     completion_register:
       step: complete
       weight: 8
+    contact_information:
+      double_entry: false
+      step: _sidebar
+      weight: 9
+    'order_fields:checkout':
+      wrapper_element: fieldset
+      display_label: 'Additional information'
+      step: _sidebar
+      weight: 10
     review:
       step: _disabled
-      weight: 9
+      weight: 11

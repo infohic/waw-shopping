@@ -23,8 +23,10 @@ module:
   commerce_add_to_wishlist_link: 0
   commerce_cart: 0
   commerce_checkout: 0
+  commerce_checkout_order_fields: 0
   commerce_combine_carts: 0
   commerce_currency_resolver: 0
+  commerce_currency_resolver_shipping: 0
   commerce_exchanger: 0
   commerce_log: 0
   commerce_number_pattern: 0
@@ -35,6 +37,7 @@ module:
   commerce_product: 0
   commerce_product_review: 0
   commerce_promotion: 0
+  commerce_shipping: 0
   commerce_store: 0
   commerce_variation_cart_form: 0
   commerce_wishlist: 0
@@ -73,11 +76,13 @@ module:
   jquery_ui_touch_punch: 0
   layout_discovery: 0
   link: 0
+  mailsystem: 0
   maison_fixes: 0
   maison_user: 0
   mdm_checkout: 0
   mdm_order: 0
   mdm_product_page: 0
+  mdm_shipping: 0
   mdm_shop: 0
   mdm_wishlist: 0
   menu_link_content: 0
@@ -94,6 +99,7 @@ module:
   panelbutton: 0
   path: 0
   path_alias: 0
+  physical: 0
   profile: 0
   recaptcha: 0
   recreate_block_content: 0
@@ -109,11 +115,13 @@ module:
   search_api_db: 0
   security_review: 0
   seo_checklist: 0
+  serialization: 0
   simple_instagram_feed: 0
   simplenews: 0
   site_settings: 0
   state_machine: 0
   superfish: 0
+  swiftmailer: 0
   system: 0
   taxonomy: 0
   term_reference_fancytree: 0

@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - commerce_order.commerce_order_type.default
+    - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.shipments
   module:
     - commerce_order
     - inline_entity_form
@@ -33,6 +35,14 @@ content:
     weight: 20
     region: content
     third_party_settings: {  }
+  field_order_notes:
+    weight: 21
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textarea
+    region: content
   order_items:
     type: inline_entity_form_complex
     weight: 1
@@ -44,6 +54,10 @@ content:
       match_operator: CONTAINS
       allow_existing: false
       form_mode: default
+      revision: false
+      collapsible: false
+      collapsed: false
+      allow_duplicate: false
     third_party_settings: {  }
     region: content
 hidden:
@@ -51,6 +65,7 @@ hidden:
   ip_address: true
   mail: true
   order_number: true
+  shipments: true
   state: true
   store_id: true
   uid: true

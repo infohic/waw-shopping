@@ -19,6 +19,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
+    - field.field.commerce_product_variation.default.weight
     - image.style.product_big
     - image.style.product_page
   module:
@@ -228,3 +229,4 @@ hidden:
   field_stock_status: true
   list_price: true
   search_api_excerpt: true
+  weight: true
