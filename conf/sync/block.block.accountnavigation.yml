@@ -1,0 +1,34 @@
+uuid: 5b21173b-20a4-4bd7-a8b1-ebd41e23d5e7
+langcode: en
+status: true
+dependencies:
+  module:
+    - maison_user
+    - system
+    - user
+  theme:
+    - maison
+id: accountnavigation
+theme: maison
+region: content
+weight: 0
+provider: null
+plugin: account_nav
+settings:
+  id: account_nav
+  label: 'Account Navigation'
+  provider: maison_user
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: "/user/*\r\n!/user/*/*"
+    negate: false
+  user_role:
+    id: user_role
+    roles:
+      authenticated: authenticated
+      administrator: administrator
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'

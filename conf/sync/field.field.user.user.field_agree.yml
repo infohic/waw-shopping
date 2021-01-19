@@ -10,7 +10,7 @@ id: user.user.field_agree
 field_name: field_agree
 entity_type: user
 bundle: user
-label: 'Agree to T&C'
+label: 'Agree to <a href="/terms">T&C</a>'
 description: ''
 required: true
 translatable: false

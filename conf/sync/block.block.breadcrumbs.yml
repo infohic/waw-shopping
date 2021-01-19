@@ -1,4 +1,4 @@
-uuid: 5432a1ac-1152-4a70-a6e8-3fd208fe9a43
+uuid: f6f9c511-b630-4950-8d4b-a941ebbd21e0
 langcode: en
 status: true
 dependencies:
@@ -6,12 +6,10 @@ dependencies:
     - system
   theme:
     - maison
-_core:
-  default_config_hash: wDR9JKEATSWldBjw8du8s3G2zjEYeQf88nlld11hMLo
-id: maison_breadcrumbs
+id: breadcrumbs
 theme: maison
 region: banner
-weight: -29
+weight: -30
 provider: null
 plugin: system_breadcrumb_block
 settings:

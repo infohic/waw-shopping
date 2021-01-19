@@ -20,7 +20,10 @@
  * - rendered_totals: The rendered order totals.
  */
 #}
-<div{{ attributes.addClass('checkout-order-summary') }}>
+<fieldset{{ attributes.addClass('checkout-order-summary') }}>
+  <legend>
+    <span class="fieldset-legend">{{ 'Your order'|t }}</span>
+  </legend>
   {% block order_items %}
     <table>
       <tbody>
@@ -41,4 +44,4 @@
   {% block totals %}
     {{ rendered_totals }}
   {% endblock %}
-</div>
+</fieldset>

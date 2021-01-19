@@ -1,0 +1,19 @@
+uuid: 96c134b3-f6e0-43e9-8e57-e493451e318f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.profile.field_phone
+    - profile.type.customer
+id: profile.customer.field_phone
+field_name: field_phone
+entity_type: profile
+bundle: customer
+label: Phone
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

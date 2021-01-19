@@ -20,6 +20,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_image
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
+    - field.field.commerce_product_variation.default.weight
   module:
     - commerce_variation_cart_form
     - field_formatter_class
@@ -84,3 +85,4 @@ hidden:
   product_id: true
   search_api_excerpt: true
   sku: true
+  weight: true
