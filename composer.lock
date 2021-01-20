@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d6de86496c3c41a446128e9ea3ce371c",
+    "content-hash": "3ebb92cb4ad680093c80ce2add26fc09",
     "packages": [
         {
             "name": "CKEditor/font",
@@ -3415,6 +3415,53 @@
             }
         },
         {
+            "name": "drupal/commerce_promotion",
+            "version": "2.23.0",
+            "require": {
+                "drupal/commerce": "*",
+                "drupal/commerce_order": "*",
+                "drupal/core": "^8.8 || ^9"
+            },
+            "type": "metapackage",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-2.23",
+                    "datestamp": "1610219286",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "bojanz",
+                    "homepage": "https://www.drupal.org/user/86106"
+                },
+                {
+                    "name": "jsacksick",
+                    "homepage": "https://www.drupal.org/user/972218"
+                },
+                {
+                    "name": "mglaman",
+                    "homepage": "https://www.drupal.org/user/2416470"
+                },
+                {
+                    "name": "rszrama",
+                    "homepage": "https://www.drupal.org/user/49344"
+                }
+            ],
+            "description": "Provides a UI for managing promotions.",
+            "homepage": "https://www.drupal.org/project/commerce",
+            "support": {
+                "source": "https://git.drupalcode.org/project/commerce"
+            }
+        },
+        {
             "name": "drupal/commerce_shipping",
             "version": "2.0.0-rc2",
             "source": {
@@ -5930,6 +5977,51 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/physical"
             }
+        },
+        {
+            "name": "drupal/price_difference_formatter",
+            "version": "dev-1.x",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/price_difference_formatter.git",
+                "reference": "afe96ffc35efde586103cc5730fcec89a119d9bb"
+            },
+            "require": {
+                "drupal/commerce_order": "*",
+                "drupal/commerce_product": "*",
+                "drupal/commerce_promotion": "*",
+                "drupal/core": "^8 || ^9"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "branch-alias": {
+                    "dev-1.x": "1.x-dev"
+                },
+                "drupal": {
+                    "version": "8.x-1.2+3-dev",
+                    "datestamp": "1594478496",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "trebormc",
+                    "homepage": "https://www.drupal.org/user/1750828"
+                }
+            ],
+            "description": "Extend commerce PriceCalculatedFormatter to show old price",
+            "homepage": "https://www.drupal.org/project/price_difference_formatter",
+            "support": {
+                "source": "https://git.drupalcode.org/project/price_difference_formatter"
+            },
+            "time": "2020-07-11T14:41:10+00:00"
         },
         {
             "name": "drupal/profile",

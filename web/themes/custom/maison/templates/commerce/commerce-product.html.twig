@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ *
+ * @ingroup themeable
+ */
+#}
+<article{{ attributes }}>
+  <div class="product-wrapper row">
+    <section class="gallery-section col-md-6">
+      {{ product.variation_field_ad_text }}
+      {{ product.variation_field_image }}
+      {{ product.variation_field_gallery }}
+    </section>
+    <section class="product-info-section col-md-6">
+      <h1 class="product-title">{{- product_entity.title.0.value -}}</h1>
+      {{ product.variation_title }}
+      {{ product.overall_rating }}
+      {{ product.variation_price }}
+      {{ product.variation_field_description }}
+      {{- product.variations -}}
+      <div class="extra-fields">
+        {{ product.variation_sku }}
+        {{ product.variation_field_tags }}
+        {{ product.variation_field_category }}
+        {{ product.variation_attributes }}
+        {{ product.variation_field_material }}
+        {{ product.variation_field_occasion }}
+        {{ product.variation_field_style }}
+      </div>
+      <div
+        class="field field--name-dynamic-token-fieldcommerce-product-variation-share field--type-ds field--label-inline clearfix">
+        <div class="field__label">Share</div>
+        <div class="field__item">
+          <p><a class="fb-xfbml-parse-ignore"
+                href="https://www.facebook.com/sharer/sharer.php?u={{ url('<current>') }};src=sdkpreparse"
+                rel="noopener" target="_blank">#FACEBOOK</a>&nbsp;
+            <a href="http://www.twitter.com/share?url={{ url('<current>') }}" rel="noopener"
+              target="_blank">#TWITTER</a>&nbsp;
+            <a href="https://www.instagram.com/?url={{ url('<current>') }}" rel="noopener"
+              target="_blank">#INSTAGRAM</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</article>

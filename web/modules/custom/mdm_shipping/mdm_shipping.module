@@ -9,12 +9,12 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
  */
 function mdm_shipping_preprocess_page(&$variables)
 {
-//  $spreadsheet = new Spreadsheet();
-//  $sheet = $spreadsheet->getActiveSheet();
-//  $sheet->setCellValue('A1', 'Hello World !');
-//
-//  $writer = new Xlsx($spreadsheet);
-//  $writer->save('/var/www/maison/web/sites/default/files/hello.xlsx');
-////  $directory = 'public://';
-////$file = file_save_data($writer,  $directory . 'hello world.xlsx', FILE_EXISTS_REPLACE);
+  $spreadsheet = new Spreadsheet();
+  $sheet = $spreadsheet->getActiveSheet();
+  $sheet->setCellValue('A1', 'Hello World !');
+
+  $writer = new Xlsx($spreadsheet);
+  $writer->save('/var/www/maison/web/sites/default/files/hello.xlsx');
+//  $directory = 'public://';
+//$file = file_save_data($writer,  $directory . 'hello world.xlsx', FILE_EXISTS_REPLACE);
 }

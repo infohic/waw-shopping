@@ -19,7 +19,7 @@ mode: variation_cart_form
 content:
   quantity:
     type: number
-    weight: 1
+    weight: 0
     settings:
       placeholder: ''
     third_party_settings: {  }

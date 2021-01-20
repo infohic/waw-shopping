@@ -192,6 +192,7 @@
         "drupal/metatag": "^1.15",
         "drupal/paragraphs": "^1.12",
         "drupal/pathauto": "^1.8",
+        "drupal/price_difference_formatter": "^1.2",
         "drupal/recaptcha": "^3.0",
         "drupal/recreate_block_content": "^2.1",
         "drupal/redirect": "^1.6",

@@ -24,73 +24,11 @@ dependencies:
     - image.style.product_page
   module:
     - colorbox
-    - commerce_order
     - commerce_variation_cart_form
-    - ds
     - field_formatter_class
-    - field_group
-    - mdm_product_page
+    - price_difference_formatter
     - text
 third_party_settings:
-  ds:
-    layout:
-      id: layout_twocol
-      library: layout_discovery/twocol
-      disable_css: false
-      entity_classes: all_classes
-      settings:
-        label: ''
-    regions:
-      first:
-        - field_ad_text
-        - field_image
-        - field_gallery
-      second:
-        - product_id
-        - group_h1
-        - title
-        - price
-        - 'display_field_copy:commerce_product_variation-product_stars'
-        - field_description
-        - commerce_variation_cart_form
-        - add_to_wishlist_link
-        - sku
-        - field_category
-        - field_tags
-        - 'dynamic_token_field:commerce_product_variation-share'
-    fields:
-      'display_field_copy:commerce_product_variation-product_stars':
-        plugin_id: 'display_field_copy:commerce_product_variation-product_stars'
-        weight: 6
-        label: hidden
-        formatter: entity_reference_entity_view
-        settings:
-          formatter:
-            view_mode: stars
-      'dynamic_token_field:commerce_product_variation-share':
-        plugin_id: 'dynamic_token_field:commerce_product_variation-share'
-        weight: 13
-        label: inline
-        formatter: default
-  field_group:
-    group_h1:
-      children:
-        - product_id
-      parent_name: ''
-      weight: 3
-      format_type: html_element
-      region: second
-      format_settings:
-        id: ''
-        classes: product-title
-        element: h1
-        show_label: false
-        label_element: h3
-        label_element_classes: ''
-        attributes: ''
-        effect: none
-        speed: fast
-      label: h1
   commerce_variation_cart_form:
     combine: '1'
 id: commerce_product_variation.default.default
@@ -98,16 +36,56 @@ targetEntityType: commerce_product_variation
 bundle: default
 mode: default
 content:
-  add_to_wishlist_link:
-    weight: 9
-    region: second
-    settings: {  }
-    third_party_settings: {  }
-  commerce_variation_cart_form:
-    weight: 8
-    region: second
-    settings: {  }
-    third_party_settings: {  }
+  attribute_color:
+    type: entity_reference_label
+    weight: 17
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_material:
+    type: entity_reference_label
+    weight: 11
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_occasion:
+    type: entity_reference_label
+    weight: 13
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_size:
+    type: entity_reference_label
+    weight: 14
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_style:
+    type: entity_reference_label
+    weight: 12
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_ad_text:
     weight: 0
     label: hidden
@@ -115,22 +93,22 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     type: string
-    region: first
+    region: content
   field_category:
-    weight: 11
+    weight: 9
     label: inline
     settings:
       link: true
     third_party_settings: {  }
     type: entity_reference_label
-    region: second
+    region: content
   field_description:
     weight: 7
     label: hidden
     settings: {  }
     third_party_settings: {  }
     type: text_default
-    region: second
+    region: content
   field_gallery:
     weight: 2
     label: hidden
@@ -148,7 +126,7 @@ content:
       ds:
         ds_limit: ''
     type: colorbox
-    region: first
+    region: content
   field_image:
     weight: 1
     label: hidden
@@ -164,46 +142,48 @@ content:
       field_formatter_class:
         class: ''
     type: colorbox
-    region: first
+    region: content
   field_tags:
-    weight: 12
+    weight: 10
     label: inline
     settings:
-      link: '/shop?f[0]=tag%3A'
+      link: true
     third_party_settings:
       field_formatter_class:
         class: ''
       ds:
         ds_limit: ''
-    type: tags_field_formatter
-    region: second
+    type: entity_reference_label
+    region: content
   price:
     label: hidden
-    type: commerce_price_calculated
+    type: price_difference_formatter
     weight: 5
-    region: second
+    region: content
     settings:
       currency_display: symbol
       adjustment_types:
-        fee: fee
         promotion: promotion
-        tax: tax
-      strip_trailing_zeroes: false
+        shipping_promotion: shipping_promotion
+        fee: 0
+        tax: 0
+        shipping: 0
+      strip_trailing_zeroes: 0
     third_party_settings:
       field_formatter_class:
         class: ''
   product_id:
     type: entity_reference_label
-    weight: 3
-    region: second
-    label: hidden
+    weight: 16
+    region: content
+    label: inline
     settings:
       link: false
     third_party_settings: {  }
   sku:
     type: string
-    weight: 10
-    region: second
+    weight: 8
+    region: content
     label: inline
     settings:
       link_to_entity: false
@@ -211,18 +191,15 @@ content:
   title:
     type: string
     weight: 4
-    region: second
+    region: content
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
 hidden:
   add_to_cart_link: true
-  attribute_color: true
-  attribute_material: true
-  attribute_occasion: true
-  attribute_size: true
-  attribute_style: true
+  add_to_wishlist_link: true
+  commerce_variation_cart_form: true
   field_ad: true
   field_featured: true
   field_hot: true

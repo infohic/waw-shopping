@@ -31,37 +31,37 @@ configuration:
       weight: 2
     payment_information:
       step: order_information
-      weight: 3
+      weight: 5
     order_summary:
       view: ''
       step: order_information
-      weight: 4
+      weight: 6
     payment_process:
       capture: true
       step: payment
-      weight: 5
+      weight: 7
     paypal_checkout_payment_process:
       capture: true
       step: payment
-      weight: 6
+      weight: 8
     completion_message:
       message:
         value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
         format: plain_text
       step: complete
-      weight: 7
+      weight: 9
     completion_register:
       step: complete
-      weight: 8
+      weight: 10
     contact_information:
       double_entry: false
-      step: _sidebar
-      weight: 9
+      step: order_information
+      weight: 3
     'order_fields:checkout':
       wrapper_element: fieldset
       display_label: 'Additional information'
-      step: _sidebar
-      weight: 10
+      step: order_information
+      weight: 4
     review:
       step: _disabled
       weight: 11
