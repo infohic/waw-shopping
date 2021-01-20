@@ -39,7 +39,8 @@
           }
         }
         .orders:before {
-          content: "";
+          font-family: FontAwesome;
+          content: "\f218";
         }
       }
       .account-card:nth-child(3n+1) {

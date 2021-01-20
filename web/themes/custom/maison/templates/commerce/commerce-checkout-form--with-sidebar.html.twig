@@ -10,12 +10,15 @@
  */
 #}
 <div class="layout-checkout-form clearfix">
+  {{ form.coupon_redemption }}
   <div class="layout-region layout-region-checkout-main">
-    {{ form|without('sidebar', 'actions') }}
+    {{ form|without('sidebar', 'actions', 'coupon_redemption', 'payment_information', 'order_summary') }}
   </div>
   <div class="layout-region layout-region-checkout-secondary">
     {{ form.sidebar }}
   </div>
+  {{ form.payment_information }}
+  {{ form.order_summary }}
   <div class="layout-region layout-region-checkout-footer">
     {{ form.actions }}
   </div>

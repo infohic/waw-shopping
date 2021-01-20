@@ -29,15 +29,22 @@
   }
 }
 .checkout-pane-payment-information {
-  margin-top: 75px;
+  width: 100%;
+  legend {
+    padding-top: 50px;
+  }
+}
+.layout-region-checkout-main,
+.layout-region-checkout-secondary {
+  position: relative;
+  z-index: 1;
+  margin-top: 50px;
   width: 50%;
   float: left;
   padding: 0 10px;
-  z-index: 1;
   .field--name-address {
     margin-top: 32px;
   }
-  .form-item-payment-information-billing-information-address-0-address-country-code,
   .form-type-select {
     label {
       display: block
@@ -60,10 +67,37 @@
       width: 263.5px;
     }
   }
+  [value="Recalculate shipping"] {
+    margin: 20px 0;
+  }
+}
+.checkout-pane-order-summary {
+  z-index: 0;
+  margin-top: 50px;
+}
+.checkout-order-summary {
+  width: 100%;
+}
+.checkout-pane-payment-information,
+.layout-region-checkout-main,
+.layout-region-checkout-secondary,
+.checkout-pane-order-summary {
+  legend {
+    span {
+      font-size: 24px;
+      line-height: 24px;
+      color: #111111;
+      font-weight: bold;
+    }
+  }
 }
 
 @media (max-width: 992px) {
   .checkout-pane-payment-information {
+    width: 100%;
+  }
+  .layout-region-checkout-main,
+  .layout-region-checkout-secondary {
     width: 100%;
     .form-item-payment-information-billing-information-address-0-address-country-code,
     .form-type-select {
