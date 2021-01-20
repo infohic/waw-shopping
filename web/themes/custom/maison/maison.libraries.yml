@@ -28,6 +28,10 @@ global-styling:
   js:
     js/global.js: { }
     js/custom/sliders.js: { }
+    js/custom/page/price.js: { }
+    js/custom/page/shop.js: { }
+    js/custom/components/form.js: { }
+    js/custom/components/menu.js: { }
   css:
     component:
       css/style.css: { }

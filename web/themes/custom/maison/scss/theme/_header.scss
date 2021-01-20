@@ -374,6 +374,9 @@ ul.sf-menu .sf-with-ul {
           }
         }
       }
+      li:first-child {
+        margin-left: 0;
+      }
     }
   }
 }
