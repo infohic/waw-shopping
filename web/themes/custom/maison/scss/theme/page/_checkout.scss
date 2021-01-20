@@ -4,6 +4,9 @@
       margin-bottom: 30px;
     }
   }
+  fieldset {
+    margin: 0;
+  }
 }
 .checkout-pane-coupon-redemption {
   label {
@@ -70,6 +73,9 @@
   [value="Recalculate shipping"] {
     margin: 20px 0;
   }
+  .form-composite {
+    margin-top: 30px;
+  }
 }
 .checkout-pane-order-summary {
   z-index: 0;
@@ -117,6 +123,11 @@
     }
     input[type="checkbox"] {
       width: 26px;
+    }
+    .form-composite {
+      input {
+        width: 26px;
+      }
     }
   }
 }
