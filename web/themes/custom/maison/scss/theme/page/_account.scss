@@ -24,7 +24,7 @@
       flex-direction: row;
       flex-wrap: wrap;
       .account-card {
-        width: 28%;
+        width: 27%;
         background: #000000;
         text-align: center;
         margin: 0 30px 30px 30px;
@@ -39,9 +39,47 @@
           }
         }
         .orders:before {
-          font-family: FontAwesome;
-          content: "\f218";
+          content: url(/themes/custom/maison/images/cart-arrow-down-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
         }
+        .address-book:before {
+          content: url(/themes/custom/maison/images/address-book-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
+        }
+        .payment:before {
+          content: url(/themes/custom/maison/images/credit-card-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
+        }
+        .wishlist:before {
+          content: url(/themes/custom/maison/images/heart-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
+        }
+        .newsletters:before {
+          content: url(/themes/custom/maison/images/envelope-open-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
+        }
+        .edit-profile:before {
+          content: url(/themes/custom/maison/images/user-alt-solid.svg);
+          filter: invert(1);
+          display: block;
+          width: 50px;
+          margin: auto;
+         }
       }
       .account-card:nth-child(3n+1) {
         margin: 0 30px 30px 0;
@@ -71,17 +109,31 @@
   }
 }
 
-//@media (max-width: 992px) {
-//  .path-user {
-//    .block-account-nav {
-//      #account-nav-wrapper {
-//        .account-card,
-//        .account-card:nth-child(2n+1),
-//        .account-card:nth-child(2n) {
-//          width: 100%;
-//          margin: 0 auto  45px auto;
-//        }
-//      }
-//    }
-//  }
-//}
+@media (max-width: 992px) {
+  .path-user {
+    .block-your-account {
+      li {
+        margin: 0 0 25px 50px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .path-user {
+    .block-account-nav {
+      #account-nav-wrapper {
+        .account-card,
+        .account-card:nth-child(2n+1),
+        .account-card:nth-child(2n) {
+          width: 100%;
+          margin: 0 auto  45px auto;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+
+}
