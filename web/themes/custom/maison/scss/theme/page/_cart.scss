@@ -149,7 +149,17 @@ td.views-field-edit-quantity {
     text-align: center;
   }
 }
-
+[data-drupal-selector="edit-coupon-redemption"] {
+  .messages {
+    position: absolute;
+    top: 80%;
+    border: none;
+    background: none;
+    box-shadow: none;
+    margin: 30px 0;
+    padding: 15px 0;
+  }
+}
 @media (max-width: 992px) {
   .view-commerce-cart-form {
     .field--name-total-price {
