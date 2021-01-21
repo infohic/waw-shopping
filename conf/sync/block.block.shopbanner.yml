@@ -11,8 +11,8 @@ dependencies:
     - maison
 id: shopbanner
 theme: maison
-region: banner
-weight: -26
+region: breadcrumbs
+weight: -33
 provider: null
 plugin: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
 settings:

@@ -1,0 +1,25 @@
+.path-cart .banner {
+  .block-system-breadcrumb-block {
+    position: absolute;
+    z-index: 1;
+    top: 45%;
+    left: 15%;
+    .breadcrumb {
+      border: none;
+      background: none;
+      li, a {
+        font-size: 18px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: bold;
+      }
+    }
+  }
+  .block--type-breadcrumb-banner {
+    img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+  }
+}

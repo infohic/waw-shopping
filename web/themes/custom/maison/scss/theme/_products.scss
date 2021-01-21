@@ -126,6 +126,8 @@
   }
   .sale-label {
     background: #ff4747;
+    letter-spacing: 3px;
+    padding: 5px;
   }
   .pager {
     float: right;
@@ -152,6 +154,24 @@
   }
   .views-row {
     width: 100%;
+  }
+  .views-field-field-ad-text {
+    position: absolute;
+    top: 10%;
+    left: 8%;
+    padding: 10px;
+    .field-content {
+      position: absolute;
+      top: 10%;
+      left: 8%;
+      padding: 10px;
+      background: #ff4747;
+      font-size: 24px;
+      letter-spacing: 0px;
+      color: #ffffff;
+      font-weight: bold;
+      width: 75px;
+    }
   }
   .views-field-field-image {
     float: left;

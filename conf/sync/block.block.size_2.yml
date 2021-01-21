@@ -16,7 +16,7 @@ third_party_settings:
 id: size_2
 theme: maison
 region: banner
-weight: -23
+weight: -29
 provider: null
 plugin: 'facet_block:size'
 settings:

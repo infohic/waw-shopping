@@ -11,8 +11,8 @@ dependencies:
     - maison
 id: accountbanner
 theme: maison
-region: banner
-weight: -28
+region: breadcrumbs
+weight: -34
 provider: null
 plugin: 'block_content:3c2f1379-6c48-4770-b6b5-cbc5db401aa0'
 settings:

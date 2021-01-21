@@ -12,6 +12,7 @@
       for(let i = 0; i < default_price.length; i++){
         if (default_price.get([i]).innerHTML !== sale_price.get([i]).innerHTML)  {
           $(sale_price.get([i])).show().css('background', '#ff4747');
+          $(default_price.get([i])).show().css('text-decoration', 'line-through');
           $(product_card.get([i])).once().append('<div class="sale-label">S A L E</div>');
         }
       }
@@ -22,6 +23,7 @@
       for(let i = 0; i < full_default_price.length; i++){
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML)  {
           $(full_sale_price.get([i])).show().css('background', '#ff4747');
+          $(full_default_price.get([i])).show().css('text-decoration', 'line-through');
         }
       }
     }

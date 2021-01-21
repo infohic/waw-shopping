@@ -11,8 +11,8 @@ dependencies:
     - maison
 id: wishlistbanner
 theme: maison
-region: banner
-weight: -25
+region: breadcrumbs
+weight: -32
 provider: null
 plugin: 'block_content:fc02ea96-0dab-497c-a7e1-a025470235b0'
 settings:

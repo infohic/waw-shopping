@@ -16,7 +16,7 @@ third_party_settings:
 id: category_2
 theme: maison
 region: banner
-weight: -26
+weight: -32
 provider: null
 plugin: 'facet_block:category'
 settings:

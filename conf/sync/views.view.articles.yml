@@ -1096,7 +1096,7 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: 'col-md-4 col-sm-6 isotope-item views-row {{ field_tags }}'
+          row_class: 'col-md-4 col-sm-6 pb-4  isotope-item views-row {{ field_tags }}'
           default_row_class: false
           type: ul
           wrapper_class: 'isotope-container row'

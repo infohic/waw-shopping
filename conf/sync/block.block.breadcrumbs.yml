@@ -8,8 +8,8 @@ dependencies:
     - maison
 id: breadcrumbs
 theme: maison
-region: banner
-weight: -30
+region: breadcrumbs
+weight: -35
 provider: null
 plugin: system_breadcrumb_block
 settings:
