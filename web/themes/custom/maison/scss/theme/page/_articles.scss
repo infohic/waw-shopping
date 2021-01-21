@@ -51,12 +51,6 @@
   .node__meta {
     display: none;
   }
-  .field--name-field-image {
-    img {
-      width: 100%;
-      max-height: 570px;
-    }
-  }
   .article-meta,
   .article-meta a,
   .article-meta span {
@@ -94,21 +88,23 @@
         color: #111111;
         font-weight: bold;
         margin-right: 20px;
+        &:after {
+          content: ":";
+        }
       }
       .field__items {
         display: flex;
         position: relative;
         top: -5px;
         .field__item {
-          border: 2px solid #777777;
-          padding: 0 8px;
-          margin-right: 10px;
+          border: 2px solid #ebebeb;
+          margin: 0 10px 10px 0;
           a {
             font-size: 14px;
             line-height: 30px;
             color: #777777;
             font-weight: bold;
-            padding: 10px;
+            padding: 10px 20px;
           }
           &:hover {
             cursor: pointer;
@@ -180,7 +176,7 @@
       margin: 0;
     }
     h2 {
-      margin: 40px 0 0 0;
+      margin: 40px 0 10px 0;
       font-size: 18px;
       letter-spacing: 2px;
       line-height: 24px;
@@ -209,19 +205,18 @@
       }
     }
     .view-tags {
-      margin-top: 30px;
+      margin-top: 20px;
       .view-content {
         display: flex;
         .views-row {
-          border: 2px solid #777777;
-          padding: 0 8px;
-          margin-right: 10px;
+          border: 2px solid #ebebeb;
+          margin: 0 10px 10px 0;
           a {
             font-size: 14px;
             line-height: 30px;
             color: #777777;
             font-weight: bold;
-            padding: 10px;
+            padding: 10px 20px;
           }
           &:hover {
             cursor: pointer;
