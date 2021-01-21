@@ -29,5 +29,23 @@ definitions:
     parent: ''
     expanded: true
     weight: -100
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__19':
+    expanded: true
+    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+    weight: 0
+    menu_name: main
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__2':
+    expanded: true
+    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+    weight: 2
+    menu_name: main
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__4':
+    expanded: true
+    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+    weight: 3
+    menu_name: main
+    enabled: true
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ

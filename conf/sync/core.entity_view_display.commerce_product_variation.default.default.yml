@@ -20,12 +20,13 @@ dependencies:
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
     - field.field.commerce_product_variation.default.weight
-    - image.style.product_big
     - image.style.product_page
   module:
     - colorbox
     - commerce_variation_cart_form
+    - ds
     - field_formatter_class
+    - mdm_product_page
     - price_difference_formatter
     - text
 third_party_settings:
@@ -115,7 +116,7 @@ content:
     settings:
       colorbox_node_style: product_small
       colorbox_node_style_first: ''
-      colorbox_image_style: product_big
+      colorbox_image_style: ''
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
@@ -133,7 +134,7 @@ content:
     settings:
       colorbox_node_style: product_page
       colorbox_node_style_first: ''
-      colorbox_image_style: product_big
+      colorbox_image_style: ''
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
@@ -147,13 +148,13 @@ content:
     weight: 10
     label: inline
     settings:
-      link: true
+      link: '/shop?f[0]=tag%3A'
     third_party_settings:
       field_formatter_class:
         class: ''
       ds:
         ds_limit: ''
-    type: entity_reference_label
+    type: tags_field_formatter
     region: content
   price:
     label: hidden

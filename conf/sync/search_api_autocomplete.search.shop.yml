@@ -14,12 +14,21 @@ index_id: products
 suggester_settings:
   live_results:
     fields: {  }
-    view_modes: {  }
-suggester_weights: {  }
+    view_modes:
+      'entity:commerce_product_variation':
+        default: ''
+suggester_weights:
+  live_results: 0
 suggester_limits: {  }
 search_settings:
   'views:shop':
     displays:
       default: true
       selected: {  }
-options: {  }
+options:
+  limit: 10
+  min_length: 1
+  show_count: false
+  autosubmit: true
+  submit_button_selector: ':submit'
+  delay: 3

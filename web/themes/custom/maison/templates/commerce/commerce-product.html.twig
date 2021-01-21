@@ -24,7 +24,9 @@
     <section class="gallery-section col-md-6">
       {{ product.variation_field_ad_text }}
       {{ product.variation_field_image }}
-      {{ product.variation_field_gallery }}
+      <div class="gallery-slider">
+        {{ product.variation_field_gallery }}
+      </div>
     </section>
     <section class="product-info-section col-md-6">
       <h1 class="product-title">{{- product_entity.title.0.value -}}</h1>
@@ -35,12 +37,9 @@
       {{- product.variations -}}
       <div class="extra-fields">
         {{ product.variation_sku }}
-        {{ product.variation_field_tags }}
         {{ product.variation_field_category }}
+        {{ product.variation_field_tags }}
         {{ product.variation_attributes }}
-        {{ product.variation_field_material }}
-        {{ product.variation_field_occasion }}
-        {{ product.variation_field_style }}
       </div>
       <div
         class="field field--name-dynamic-token-fieldcommerce-product-variation-share field--type-ds field--label-inline clearfix">
