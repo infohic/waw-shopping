@@ -32,6 +32,7 @@ global-styling:
     js/custom/page/shop.js: { }
     js/custom/components/form.js: { }
     js/custom/components/menu.js: { }
+    js/custom/components/breadcrumbs.js: { }
   css:
     component:
       css/style.css: { }

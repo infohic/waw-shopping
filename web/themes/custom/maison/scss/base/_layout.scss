@@ -45,7 +45,10 @@
 .region-mobile-menu {
   display: none;
 }
-
+.region-breadcrumbs {
+  min-height: 50px;
+  position: relative;
+}
 .banner {
   margin-top: 40px;
 }
