@@ -159,6 +159,26 @@
       </div>
     {% endif %}
 
+      {% if page.breadcrumbs %}
+        {# breadcrumbs #}
+        <div class="clearfix breadcrumbs">
+          {# breadcrumbs__container #}
+          <div class="clearfix container-fluid p-0">
+            <div class="row no-gutters">
+              {% if page.breadcrumbs %}
+                <div class="col-md-12">
+                  {# breadcrumbs #}
+                  <div class="clearfix breadcrumbs__section breadcrumbs-block">
+                    {{ page.breadcrumbs }}
+                  </div>
+                  {# EOF:header #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
     {% if page.content_top %}
       {# content_top #}
       <div class="clearfix content-top">

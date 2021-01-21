@@ -16,7 +16,7 @@ third_party_settings:
 id: price_2
 theme: maison
 region: banner
-weight: -25
+weight: -31
 provider: null
 plugin: 'facet_block:price'
 settings:

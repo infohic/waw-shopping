@@ -1,5 +1,17 @@
 .path-product {
   .layout__region--first {
+    .field--name-field-ad-text {
+      position: absolute;
+      top: 13%;
+      left: 5%;
+      padding: 10px;
+      background: #ff4747;
+      font-size: 24px;
+      letter-spacing: 0px;
+      color: #ffffff;
+      font-weight: bold;
+      width: 75px;
+    }
     .field--name-field-gallery {
       margin-top: 10px;
       display: flex;

@@ -13,6 +13,7 @@ regions:
   top_header_second: "Top Header Second"
   slideout: "Slideout"
   header: Header
+  breadcrumbs: "Breadcrumbs"
   banner: "Banner"
   content_top: "Content Top"
   sitebar_first: "Sidebar First"

@@ -16,7 +16,7 @@ third_party_settings:
 id: color_2
 theme: maison
 region: banner
-weight: -24
+weight: -30
 provider: null
 plugin: 'facet_block:color'
 settings:

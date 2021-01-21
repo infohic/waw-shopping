@@ -12,7 +12,7 @@ dependencies:
 id: views_block__categories_block_1
 theme: maison
 region: banner
-weight: -29
+weight: -34
 provider: null
 plugin: 'views_block:categories-block_1'
 settings:
