@@ -36,43 +36,43 @@ mode: default
 content:
   attribute_color:
     type: options_select
-    weight: 11
+    weight: 7
+    region: content
     settings: {  }
     third_party_settings: {  }
-    region: content
   attribute_material:
     type: options_select
-    weight: 10
+    weight: 20
+    region: content
     settings: {  }
     third_party_settings: {  }
-    region: content
   attribute_occasion:
-    type: options_select
-    weight: 8
-    settings: {  }
-    third_party_settings: {  }
-    region: content
-  attribute_size:
-    type: options_select
-    weight: 7
-    settings: {  }
-    third_party_settings: {  }
-    region: content
-  attribute_style:
     type: options_select
     weight: 9
     settings: {  }
     third_party_settings: {  }
     region: content
+  attribute_size:
+    type: options_select
+    weight: 8
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+  attribute_style:
+    type: options_select
+    weight: 10
+    settings: {  }
+    third_party_settings: {  }
+    region: content
   field_ad:
-    weight: 15
+    weight: 14
     settings:
       display_label: true
     third_party_settings: {  }
     type: boolean_checkbox
     region: content
   field_ad_text:
-    weight: 16
+    weight: 15
     settings:
       size: 60
       placeholder: ''
@@ -86,7 +86,7 @@ content:
     type: term_reference_fancytree
     region: content
   field_description:
-    weight: 18
+    weight: 17
     settings:
       rows: 9
       summary_rows: 3
@@ -96,14 +96,14 @@ content:
     type: text_textarea_with_summary
     region: content
   field_featured:
-    weight: 14
+    weight: 13
     settings:
       display_label: true
     third_party_settings: {  }
     type: boolean_checkbox
     region: content
   field_gallery:
-    weight: 17
+    weight: 16
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
@@ -111,7 +111,7 @@ content:
     type: image_image
     region: content
   field_hot:
-    weight: 13
+    weight: 12
     settings:
       display_label: true
     third_party_settings: {  }
@@ -126,7 +126,7 @@ content:
     type: image_image
     region: content
   field_stock_status:
-    weight: 19
+    weight: 18
     settings: {  }
     third_party_settings: {  }
     type: options_buttons
@@ -163,7 +163,7 @@ content:
     region: content
   status:
     type: boolean_checkbox
-    weight: 12
+    weight: 11
     settings:
       display_label: true
     third_party_settings: {  }
@@ -178,7 +178,7 @@ content:
     third_party_settings: {  }
   weight:
     type: physical_measurement_default
-    weight: 91
+    weight: 19
     settings:
       default_unit: ''
       allow_unit_change: true

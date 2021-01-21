@@ -1,0 +1,16 @@
+uuid: 541717d8-53f5-4860-b194-6fae3def7aeb
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+    - taxonomy.vocabulary.categories
+id: categories
+label: Categories
+vocabulary: categories
+depth: 2
+menu: main
+expanded: true
+menu_parent: 'main:menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+description_field_name: ''
+use_term_weight_order: true

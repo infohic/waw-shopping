@@ -5,6 +5,7 @@
  * Contains mdm_product_page.module.
  */
 
+use Drupal\commerce_product\Entity\ProductVariationType;
 use Drupal\Core\Routing\RouteMatchInterface;
 
 /**
@@ -75,18 +76,24 @@ function mdm_product_page_pathauto_pattern_alter(\Drupal\pathauto\PathautoPatter
   if ($context['module'] == 'commerce_product') {
     /** @var \Drupal\commerce_product\Entity\Product $product */
     $product = $context['data']['commerce_product'];
-    $variation = $product->getDefaultVariation();
-    if ($product && $variation) {
-      $category_names = [];
-      $categories = $variation->get('field_category')->referencedEntities();
+    if ($product) {
+      $categories = $product->get('field_categories')->referencedEntities();
       /** @var \Drupal\taxonomy\Entity\Term $category */
       foreach ($categories as $category) {
         $category_names[$category->id()] = $category->getName();
       }
-      ksort($category_names);
       $new_pattern = '/categories/' . implode('/', $category_names) . '/[commerce_product:title]';
       $pattern->setPattern($new_pattern);
     }
   }
 }
 
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for 'commerce_order_item_add_to_cart_form'.
+ */
+function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  unset($form['purchased_entity']['widget'][0]['attributes']['attribute_material']);
+  unset($form['purchased_entity']['widget'][0]['attributes']['attribute_occasion']);
+  unset($form['purchased_entity']['widget'][0]['attributes']['attribute_style']);
+}
