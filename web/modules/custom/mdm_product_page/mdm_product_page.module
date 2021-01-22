@@ -7,6 +7,7 @@
 
 use Drupal\commerce_product\Entity\ProductVariationType;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\views\ViewExecutable;
 
 /**
  * Implements hook_help().
@@ -96,4 +97,26 @@ function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_material']);
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_occasion']);
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_style']);
+}
+
+/**
+ * Implements hook_views_pre_render().
+ */
+function mdm_product_page_views_pre_render(ViewExecutable $view)
+{
+  if($view->element['#name'] == 'products' && $view->current_display == 'block_4') {
+    $unique_uuids = $new_view_result = [];
+    $new_row_index = 0;
+    foreach ($view->result as $row) {
+      $uuid = $row->_entity->uuid();
+
+      if (!in_array($uuid, $unique_uuids)) {
+        $row->index = $new_row_index;
+        $new_view_result[] = $row;
+        $unique_uuids[] = $uuid;
+        $new_row_index++;
+      }
+    }
+    $view->result = $new_view_result;
+  }
 }

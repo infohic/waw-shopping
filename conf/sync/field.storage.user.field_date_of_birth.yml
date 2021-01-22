@@ -1,0 +1,20 @@
+uuid: 1cc5acc2-0c88-45cd-8859-e5c7093463ab
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - user
+id: user.field_date_of_birth
+field_name: field_date_of_birth
+entity_type: user
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

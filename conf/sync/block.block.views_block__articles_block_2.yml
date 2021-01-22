@@ -11,7 +11,7 @@ dependencies:
     - maison
 id: views_block__articles_block_2
 theme: maison
-region: content
+region: content_bottom
 weight: 0
 provider: null
 plugin: 'views_block:articles-block_2'

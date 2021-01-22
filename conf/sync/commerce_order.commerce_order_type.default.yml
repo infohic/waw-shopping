@@ -27,6 +27,6 @@ numberPattern: order_default
 refresh_mode: customer
 refresh_frequency: 300
 sendReceipt: true
-receiptBcc: patrick.beyrouthy@hicmedia.com
+receiptBcc: info@maisondumec.com
 traits: {  }
 locked: false
