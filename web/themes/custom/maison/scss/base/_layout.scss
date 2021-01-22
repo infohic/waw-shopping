@@ -45,7 +45,9 @@
 .region-mobile-menu {
   display: none;
 }
-
+.region-breadcrumbs {
+  position: relative;
+}
 .banner {
   margin-top: 40px;
 }
@@ -74,7 +76,7 @@
 }
 
 .content {
-  margin-top: 40px;
+  margin-top: 50px;
 }
 
 .content-bottom {
@@ -93,21 +95,25 @@
 .footer-bottom {
   margin-top: 50px;
 }
+//.path-contact .footer-bottom,
 .page-node-type-page .footer-bottom {
   margin-top: 0;
 }
-.path-frontpage .footer-bottom,
-.path-shop .footer-bottom,
-.path-wishlist .footer-bottom,
-.path-checkout .footer-bottom {
+.path-frontpage .footer-bottom {
   margin-top: 200px;
 }
-.path-cart .footer-bottom,
-.path-user .footer-bottom,
-.path-wishlist .footer-bottom,
-.path-checkout .footer-bottom {
-  margin-top: 100px;
-}
+//.path-frontpage .footer-bottom,
+//.path-shop .footer-bottom,
+//.path-wishlist .footer-bottom,
+//.path-checkout .footer-bottom {
+//  margin-top: 200px;
+//}
+//.path-cart .footer-bottom,
+//.path-user .footer-bottom,
+//.path-wishlist .footer-bottom,
+//.path-checkout .footer-bottom {
+//  margin-top: 100px;
+//}
 .footer-bottom {
   padding: 100px 0 150px 0;
   .footer-bottom-content {

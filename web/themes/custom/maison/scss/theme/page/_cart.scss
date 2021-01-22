@@ -160,6 +160,13 @@ td.views-field-edit-quantity {
     padding: 15px 0;
   }
 }
+.layout-checkout-form {
+  [data-drupal-selector="edit-coupon-redemption"] {
+    .messages {
+      top: -120%;
+    }
+  }
+}
 @media (max-width: 992px) {
   .view-commerce-cart-form {
     .field--name-total-price {

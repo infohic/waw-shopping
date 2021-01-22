@@ -24,68 +24,54 @@
       flex-direction: row;
       flex-wrap: wrap;
       .account-card {
-        width: 27%;
+        width: 29%;
+        height: 130px;
         background: #000000;
         text-align: center;
-        margin: 0 30px 30px 30px;
-        padding: 20px 37px;
+        margin: 0 20px 20px 20px;
         a {
           font-size: 16px;
           line-height: 24px;
           color: #ffffff;
           font-weight: 500;
+          padding: 20px 37px;
+          display: block;
           &:hover {
             text-decoration: none;
+          }
+          &:before {
+            content: '';
+            filter: invert(1);
+            display: block;
+            width: 50px;
+            height: 70px;
+            margin: auto;
           }
         }
         .orders:before {
           content: url(/themes/custom/maison/images/cart-arrow-down-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
         }
         .address-book:before {
           content: url(/themes/custom/maison/images/address-book-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
         }
         .payment:before {
           content: url(/themes/custom/maison/images/credit-card-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
         }
         .wishlist:before {
           content: url(/themes/custom/maison/images/heart-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
         }
         .newsletters:before {
           content: url(/themes/custom/maison/images/envelope-open-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
         }
         .edit-profile:before {
           content: url(/themes/custom/maison/images/user-alt-solid.svg);
-          filter: invert(1);
-          display: block;
-          width: 50px;
-          margin: auto;
          }
       }
       .account-card:nth-child(3n+1) {
-        margin: 0 30px 30px 0;
+        margin: 0 20px 20px 0;
       }
       .account-card:nth-child(3n+3) {
-        margin: 0 0 30px 30px;
+        margin: 0 0 20px 20px;
       }
     }
   }
