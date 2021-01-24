@@ -15,7 +15,7 @@ third_party_settings:
 id: mainnavigation_4
 theme: maison
 region: slideout
-weight: 0
+weight: -35
 provider: null
 plugin: 'superfish:main'
 settings:
@@ -26,10 +26,10 @@ settings:
   level: '1'
   depth: '0'
   expand_all_items: false
-  menu_type: navbar
+  menu_type: horizontal
   style: none
   arrow: 1
-  shadow: 1
+  shadow: 0
   speed: fast
   delay: '800'
   slide: vertical

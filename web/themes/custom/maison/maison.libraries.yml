@@ -111,3 +111,19 @@ isotope-filters-grid-init:
     - maison/imagesloaded
     - core/jquery
     - core/drupalSettings
+
+superfish:
+  remote: https://github.com/joeldbirch/superfish
+  version: 1.7.10
+  license:
+    name: MIT
+    url: https://github.com/joeldbirch/superfish/blob/master/MIT-LICENSE.txt
+    gpl-compatible: true
+  js:
+    /libraries/superfish/dist/js/superfish.min.js: { }
+  css:
+    base:
+      /libraries/superfish/dist/css/superfish.css: { }
+  dependencies:
+    - core/jquery
+    - core/drupal

@@ -26,7 +26,7 @@ settings:
   level: '1'
   depth: '0'
   expand_all_items: false
-  menu_type: navbar
+  menu_type: horizontal
   style: none
   arrow: 1
   shadow: 0

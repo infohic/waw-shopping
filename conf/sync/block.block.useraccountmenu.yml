@@ -11,7 +11,7 @@ dependencies:
 id: useraccountmenu
 theme: maison
 region: top_header_second
-weight: -24
+weight: -33
 provider: null
 plugin: 'system_menu_block:account'
 settings:

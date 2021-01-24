@@ -9,7 +9,7 @@ dependencies:
 id: wishlist_2
 theme: maison
 region: top_header_second
-weight: -23
+weight: -32
 provider: null
 plugin: commerce_wishlist
 settings:

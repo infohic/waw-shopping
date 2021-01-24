@@ -19,6 +19,9 @@
           input.val(1);
         }
       });
+
+    //  Remove item message
+
     }
   };
 })(jQuery, Drupal);

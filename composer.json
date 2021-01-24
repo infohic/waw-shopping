@@ -136,6 +136,18 @@
         {
             "type": "package",
             "package": {
+                "name": "joeldbirch/superfish",
+                "version": "1.7.10",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/joeldbirch/superfish/archive/master.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
                 "name": "gjunge/jquery.rateit",
                 "version": "1.1.4",
                 "type": "drupal-library",
@@ -219,6 +231,7 @@
         "gjunge/jquery.rateit": "^1.1",
         "harvesthq/chosen": "^1.8",
         "jackmoore/colorbox": "^1.6",
+        "joeldbirch/superfish": "^1.7",
         "jsanahuja/jqueryinstagramfeed": "^1.4",
         "kenwheeler/slick": "^1.6",
         "phpoffice/phpspreadsheet": "^1.16"

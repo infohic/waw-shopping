@@ -15,7 +15,7 @@ third_party_settings:
 id: socialbookmarks
 theme: maison
 region: top_header_second
-weight: -25
+weight: -34
 provider: null
 plugin: 'block_content:1b449890-db1d-4a5d-9715-82960edfd21e'
 settings:
