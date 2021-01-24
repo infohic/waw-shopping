@@ -362,18 +362,22 @@ ul.sf-menu .sf-with-ul {
   }
   .menu--main {
     ul.sf-menu.menu {
-      .sf-sub-indicator {
-        right: 0;
-        &::after {
+      > .menuparent {
+        > a::after {
+          content: url("/themes/custom/maison/images/arr.png");
           filter: brightness(2);
+          margin: 0 0 0 5px;
+          position: absolute;
+          right: 10%;
         }
       }
       li {
         padding: 40px 20px 0 20px;
         > ul {
           padding: 0 0 0 15px;
-          li {
-            padding: 10px 0 0 0;
+          position: relative;
+          a {
+            padding-top: 10px;
           }
         }
       }
