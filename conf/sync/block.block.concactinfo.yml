@@ -21,7 +21,7 @@ provider: null
 plugin: 'block_content:06def0a1-2382-458c-ac5f-6ada774f6376'
 settings:
   id: 'block_content:06def0a1-2382-458c-ac5f-6ada774f6376'
-  label: 'Concact info'
+  label: 'Contact info'
   provider: block_content
   label_display: visible
   status: true

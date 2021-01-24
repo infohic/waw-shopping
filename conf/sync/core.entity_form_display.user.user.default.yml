@@ -5,10 +5,12 @@ dependencies:
   config:
     - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_agree
+    - field.field.user.user.field_date_of_birth
     - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
+    - datetime
     - image
     - inline_entity_form
     - user
@@ -26,7 +28,7 @@ content:
     third_party_settings: {  }
   customer_profiles:
     type: inline_entity_form_complex
-    weight: 3
+    weight: 4
     region: content
     settings:
       form_mode: default
@@ -41,6 +43,12 @@ content:
       match_operator: CONTAINS
       allow_duplicate: false
     third_party_settings: {  }
+  field_date_of_birth:
+    weight: 3
+    settings: {  }
+    third_party_settings: {  }
+    type: datetime_default
+    region: content
   field_telephone:
     weight: 2
     settings:
@@ -50,7 +58,7 @@ content:
     type: string_textfield
     region: content
   simplenews:
-    weight: 4
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
