@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c0a2bb37285730242823f582fb33f28c",
+    "content-hash": "fea0e04328e44d0f29d31e492bc07d53",
     "packages": [
         {
             "name": "CKEditor/font",
@@ -8093,15 +8093,6 @@
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/jackmoore/colorbox/archive/master.zip"
-            },
-            "type": "drupal-library"
-        },
-        {
-            "name": "joeldbirch/superfish",
-            "version": "1.7.10",
-            "dist": {
-                "type": "zip",
-                "url": "https://github.com/joeldbirch/superfish/archive/master.zip"
             },
             "type": "drupal-library"
         },

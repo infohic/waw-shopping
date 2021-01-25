@@ -1,4 +1,4 @@
-uuid: e08c6e34-0886-4a5f-96b1-3ab037c4ecc4
+uuid: 518777cf-36c8-4def-958b-c1fbfb39f483
 langcode: en
 status: true
 dependencies:
@@ -14,8 +14,8 @@ third_party_settings:
     block_class: menu--main
 id: mainnavigation_4
 theme: maison
-region: slideout
-weight: -35
+region: header
+weight: -34
 provider: null
 plugin: 'superfish:main'
 settings:

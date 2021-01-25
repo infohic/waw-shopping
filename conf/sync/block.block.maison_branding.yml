@@ -15,7 +15,7 @@ _core:
 id: maison_branding
 theme: maison
 region: header
-weight: -27
+weight: -35
 provider: null
 plugin: system_branding_block
 settings:
