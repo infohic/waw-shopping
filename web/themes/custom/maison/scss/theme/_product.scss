@@ -2,8 +2,8 @@
   .gallery-section {
     .field--name-field-ad-text {
       position: absolute;
-      top: 13%;
-      left: 5%;
+      top: 8%;
+      left: 10%;
       padding: 10px;
       background: #ff4747;
       font-size: 24px;
@@ -19,7 +19,59 @@
         margin: 0 10px;
       }
       img {
-        width: 180px;
+        width: 128px;
+      }
+    }
+    .gallery-slider {
+      .slick-track {
+        margin: 0 -5px;
+      }
+      .slick-slide {
+        padding: 0 5px;
+      }
+      .prev-arrow {
+        left: -5%;
+        span {
+          transform: rotate(-90deg);
+          display: block;
+          position: relative;
+          top: 18px;
+          font-size: 11px;
+          letter-spacing: 3px;
+          line-height: 36px;
+          color: #999999;
+          font-weight: bold;
+          padding: 0;
+        }
+        &:hover {
+          background: #000000;
+          cursor: pointer;
+          span {
+            color: #ffffff;
+          }
+        }
+      }
+      .next-arrow {
+        right: -5%;
+        span {
+          transform: rotate(90deg);
+          display: block;
+          position: relative;
+          top: 2px;
+          font-size: 11px;
+          letter-spacing: 3px;
+          line-height: 36px;
+          color: #999999;
+          font-weight: bold;
+          padding: 0;
+        }
+        &:hover {
+          background: #000000;
+          cursor: pointer;
+          span {
+            color: #ffffff;
+          }
+        }
       }
     }
   }
@@ -120,14 +172,28 @@
       }
       .field--label-inline {
         padding-top: 30px;
-        width: 50%;
+        display: flex;
         .field__items {
           display: flex;
           flex-wrap: wrap;
           .field__item {
             padding: 0 10px 0 0;
+            &:after {
+              content: ',';
+            }
+          }
+          .field__item:last-child {
+            &:after {
+              content: '';
+            }
           }
         }
+      }
+      .field--label-inline:nth-child(2n+1) {
+        width: 40%;
+      }
+      .field--label-inline:nth-child(2n) {
+        width: 60%;
       }
     }
     .field--type-ds {

@@ -11,7 +11,7 @@ dependencies:
 id: mainnavigation_2
 theme: maison
 region: slideout
-weight: 0
+weight: -34
 provider: null
 plugin: 'system_menu_block:main'
 settings:
