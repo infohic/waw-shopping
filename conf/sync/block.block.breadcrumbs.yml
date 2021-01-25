@@ -20,5 +20,5 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: "*\r\n!<front>\r\n!/about\r\n!/checkout/*"
+    pages: "*\r\n!<front>\r\n!/about\r\n!/checkout/*\r\n/user/login"
     negate: false

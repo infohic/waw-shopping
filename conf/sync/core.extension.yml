@@ -105,6 +105,7 @@ module:
   recaptcha: 0
   recreate_block_content: 0
   redirect: 0
+  registration_link: 0
   robotstxt: 0
   schema_article: 0
   schema_item_list: 0

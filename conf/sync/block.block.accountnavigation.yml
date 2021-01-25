@@ -22,7 +22,7 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: "/user/*\r\n!/user/*/*"
+    pages: "/user/*\r\n!/user/*/*\r\n!/user/register"
     negate: false
   user_role:
     id: user_role
