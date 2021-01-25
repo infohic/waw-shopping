@@ -1,4 +1,11 @@
 .user-register-form {
+  .form-item-name,
+  .form-item-pass {
+    margin-top: 15px;
+  }
+  .form-actions {
+    margin-top: 30px;
+  }
   .form-type-password-confirm {
     div[data-drupal-selector="password-confirm-message"] {
       display: none;
@@ -119,6 +126,7 @@
       display: inline-block;
       margin-right: 70px;
       float: left;
+      margin-top: 15px;
     }
     legend {
       display: none;
@@ -126,6 +134,7 @@
   }
   .field--widget-boolean-checkbox {
     display: inline-block;
+    margin-top: 15px;
   }
   .form-type-checkbox {
     width: auto;
