@@ -40,6 +40,8 @@
 
 .header {
   margin-top: 100px;
+  z-index: 2;
+  position: relative;
 }
 
 .region-mobile-menu {
@@ -47,6 +49,7 @@
 }
 .region-breadcrumbs {
   position: relative;
+  z-index: 0;
 }
 .banner {
   margin-top: 40px;
