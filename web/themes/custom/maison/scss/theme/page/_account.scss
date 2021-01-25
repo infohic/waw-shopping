@@ -1,4 +1,7 @@
 .path-user {
+  .page-title {
+    margin: 0 0 25px 0;
+  }
   .block-your-account {
     h2 {
       margin: 0 0 40px 0;
@@ -118,8 +121,4 @@
       }
     }
   }
-}
-
-@media (max-width: 576px) {
-
 }
