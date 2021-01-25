@@ -212,9 +212,10 @@
     .field--name-dynamic-token-fieldcommerce-product-variation-share {
       p {
         display: flex;
+        flex-wrap: wrap;
       }
-      a:not(:first-child){
-        padding-left: 20px;
+      a {
+        padding-right: 20px;
       }
     }
   }
@@ -403,6 +404,12 @@
   }
   .path-product .product-info-section .form-actions input {
     margin: 0 0 20px 0;
+  }
+  .path-product .gallery-section .gallery-slider .prev-arrow {
+    left: 5%;
+  }
+  .path-product .gallery-section .gallery-slider .next-arrow {
+    right: 5%;
   }
 }
 @media (max-width: 768px) {
