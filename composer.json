@@ -196,6 +196,7 @@
         "drupal/recaptcha": "^3.0",
         "drupal/recreate_block_content": "^2.1",
         "drupal/redirect": "^1.6",
+        "drupal/registration_link": "^2.3",
         "drupal/robotstxt": "^1.4",
         "drupal/schema_metatag": "^2.1",
         "drupal/search_api": "^1.18",

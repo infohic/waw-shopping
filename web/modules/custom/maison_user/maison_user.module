@@ -1,5 +1,8 @@
 <?php
 
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+
 /**
  * Implements hook_theme().
  */
@@ -18,4 +21,19 @@ function maison_user_preprocess_page(&$variables)
   if(!$variables['is_admin']) {
     unset($variables['page']['content']['maison_local_tasks']);
   }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function maison_user_form_user_login_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  $url = Url::fromRoute('user.pass');
+  $link = Link::fromTextAndUrl(t('Lost your password?'), $url);
+  $link = $link->toRenderable();
+  $form['extra_links'] = [
+      '#type' => 'markup',
+      '#markup' => render($link),
+    '#weight' => 100
+  ];
 }

@@ -19,8 +19,8 @@ definitions:
     expanded: false
   user__logout:
     weight: -49
-    parent: maison_user.user
     menu_name: account
+    parent: maison_user.user
     expanded: false
     enabled: true
   maison_user__user:
@@ -47,5 +47,11 @@ definitions:
     weight: 3
     menu_name: main
     enabled: true
+  registration_link__user_register:
+    weight: -48
+    menu_name: account
+    parent: maison_user.user
+    enabled: true
+    expanded: false
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ
