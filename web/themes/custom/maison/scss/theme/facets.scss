@@ -160,6 +160,14 @@
   display: none;
 }
 
+@media (max-width: 1200px) {
+  .search-facet {
+    .form-actions {
+      right: 9%;
+    }
+  }
+}
+
 @media (max-width: 992px) {
   #block-filterby {
     border-bottom: 2px solid #ffffff;
@@ -213,24 +221,6 @@
       display: flex;
     }
   }
-  .search-block-form {
-    padding: 30px 50px;
-    input {
-      width: 90%;
-      background: #000000;
-      border: 2px solid #ebebeb;
-      padding: 20px;
-    }
-    .form-actions {
-      right: 13%;
-      top: 44%;
-      .button {
-        filter: brightness(15);
-        background-color: #000000;
-        border: none;
-      }
-    }
-  }
   .price-facet {
     .facets-widget-range_slider {
       width: 100%;
@@ -275,13 +265,34 @@
     }
   }
   .search-facet {
-    .form-search {
-      color: #ffffff;
-      &::placeholder {
+    padding: 30px 50px;
+    .form-text {
+      &::placeholder,
+      &:-moz-placeholder {
         font-size: 14px;
-        line-height: 24px;
         color: #ffffff;
         font-weight: bold;
+      }
+    }
+    .form-type-select {
+      display: none;
+    }
+    .form-type-search-api-autocomplete {
+      width: 100%;
+    }
+    input {
+      width: 100%;
+      background: #000000;
+      border: 2px solid #ebebeb;
+      padding: 20px;
+    }
+    .form-actions {
+      right: 10%;
+      top: 44%;
+      .button {
+        filter: brightness(15);
+        background-color: #000000;
+        border: none;
       }
     }
   }
@@ -298,10 +309,10 @@
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 576px) {
   .search-facet {
     .form-actions {
-      right: 13%;
+      right: 15%;
     }
   }
 }

@@ -1,28 +1,30 @@
-uuid: e7027767-d00b-498f-9c42-78217998a4d9
+uuid: fbadc59e-f152-416a-98b1-0489305b2922
 langcode: en
 status: true
 dependencies:
+  config:
+    - views.view.shop
   module:
     - block_classes
-    - search
     - system
+    - views
   theme:
     - maison
 third_party_settings:
   block_classes:
     block_class: 'mobile-filters search-facet'
-id: searchform
+id: exposedformshoppage_1_4
 theme: maison
 region: banner
-weight: -28
+weight: 0
 provider: null
-plugin: search_form_block
+plugin: 'views_exposed_filter_block:shop-page_1'
 settings:
-  id: search_form_block
-  label: 'Search form'
-  provider: search
+  id: 'views_exposed_filter_block:shop-page_1'
+  label: ''
+  provider: views
   label_display: '0'
-  page_id: ''
+  views_label: ''
 visibility:
   request_path:
     id: request_path
