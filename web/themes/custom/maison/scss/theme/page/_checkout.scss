@@ -7,8 +7,15 @@
   fieldset {
     margin: 0;
   }
-  [data-drupal-selector="edit-login-returning-customer-forgot-password"] {
+  [data-drupal-selector="edit-login-returning-customer-forgot-password"],
+  .link--previous {
     margin-left: 20px;
+  }
+  .form-item-order-fieldscheckout-field-order-notes-0-value {
+    margin-top: 0;
+  }
+  .form-item-contact-information-email {
+    margin-top: 17px;
   }
 }
 .checkout-pane-coupon-redemption {
@@ -20,7 +27,6 @@
     &::placeholder,
     &:-moz-placeholder {
       font-size: 14px;
-      //line-height: 30px;
       color: #777777;
       font-weight: bold;
     }
@@ -95,14 +101,30 @@
       font-size: 24px;
       line-height: 24px;
       color: #111111;
-      font-weight: bold;
+      font-weight: 400;
     }
   }
 }
 
 @media (max-width: 1200px) {
-  .checkout-pane-payment-information {
+  .path-checkout {
+    legend {
+      padding-top: 30px;
+    }
+  }
+  .checkout-pane-payment-information,
+  .checkout-pane-contact-information {
     width: 100%;
+    padding: 0 10px;
+    margin-top: 30px;
+  }
+  .checkout-pane-contact-information {
+    label {
+      display: block;
+    }
+    input {
+      width: 100%;
+    }
   }
   .checkout-pane-shipping-information,
   [data-drupal-selector="edit-order-fieldscheckout"] {
@@ -145,6 +167,13 @@
 }
 
 @media (max-width: 576px) {
+  .path-checkout {
+    .link--previous {
+      margin: 20px auto 0 auto;
+      width: 100%;
+      display: block;
+    }
+  }
   .checkout-order-summary {
     tbody tr td {
       padding: 25px 0;
