@@ -98,6 +98,7 @@
         position: absolute;
         width: 100%;
         z-index: 2;
+        left: 0;
         a {
           padding-top: 20px;
         }
@@ -111,7 +112,7 @@
           }
         }
         > li {
-          width: 50%;
+          width: 33.3%;
           list-style-type: none;
         }
         li {
@@ -250,6 +251,9 @@ ul.sf-menu .sf-with-ul {
     position: absolute;
     transform: translate(-109%, -10%);
     display: none;
+    .form-type-select {
+      display: none;
+    }
     .form-text {
       width: 500px;
       padding: 10px;
@@ -272,7 +276,7 @@ ul.sf-menu .sf-with-ul {
     display: block;
     .form-actions {
       position: absolute;
-      top: 34%;
+      top: 61%;
       right: 25px;
       transform: translate(0%, -50%);
       input {

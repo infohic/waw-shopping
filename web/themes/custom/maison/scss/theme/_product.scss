@@ -104,6 +104,9 @@
     .field--name-variations {
       fieldset {
         margin: 30px 0 0 0;
+        .color_field__swatch {
+          outline: 1px solid #ebebeb;
+        }
         .form-radios {
           display: flex;
           flex-wrap: wrap;
