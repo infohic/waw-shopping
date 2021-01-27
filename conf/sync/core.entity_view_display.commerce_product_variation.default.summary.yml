@@ -46,6 +46,26 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  attribute_color:
+    type: entity_reference_label
+    weight: 7
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_size:
+    type: entity_reference_label
+    weight: 6
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_hot:
     type: boolean
     weight: 4
@@ -95,10 +115,8 @@ content:
       field_formatter_class:
         class: ''
 hidden:
-  attribute_color: true
   attribute_material: true
   attribute_occasion: true
-  attribute_size: true
   attribute_style: true
   commerce_variation_cart_form: true
   field_ad: true

@@ -53,5 +53,17 @@ definitions:
     parent: maison_user.user
     enabled: true
     expanded: false
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__3':
+    expanded: true
+    parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.2'
+    weight: 0
+    menu_name: main
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1':
+    expanded: true
+    parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.3'
+    weight: 0
+    menu_name: main
+    enabled: true
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ
