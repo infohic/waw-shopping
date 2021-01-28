@@ -7,7 +7,7 @@ _core:
 id: default
 label: Default
 orderItemType: default
-generateTitle: false
+generateTitle: true
 traits:
   - purchasable_entity_shippable
 locked: false

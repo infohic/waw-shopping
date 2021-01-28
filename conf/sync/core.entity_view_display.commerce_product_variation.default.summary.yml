@@ -104,6 +104,16 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
+  product_id:
+    type: entity_reference_label
+    weight: 8
+    region: content
+    label: hidden
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   title:
     type: string
     weight: 5
@@ -128,7 +138,6 @@ hidden:
   field_stock_status: true
   field_tags: true
   list_price: true
-  product_id: true
   search_api_excerpt: true
   sku: true
   weight: true
