@@ -46,6 +46,26 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  attribute_color:
+    type: entity_reference_label
+    weight: 7
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+  attribute_size:
+    type: entity_reference_label
+    weight: 6
+    region: content
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_hot:
     type: boolean
     weight: 4
@@ -84,6 +104,16 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
+  product_id:
+    type: entity_reference_label
+    weight: 8
+    region: content
+    label: hidden
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   title:
     type: string
     weight: 5
@@ -95,10 +125,8 @@ content:
       field_formatter_class:
         class: ''
 hidden:
-  attribute_color: true
   attribute_material: true
   attribute_occasion: true
-  attribute_size: true
   attribute_style: true
   commerce_variation_cart_form: true
   field_ad: true
@@ -110,7 +138,6 @@ hidden:
   field_stock_status: true
   field_tags: true
   list_price: true
-  product_id: true
   search_api_excerpt: true
   sku: true
   weight: true

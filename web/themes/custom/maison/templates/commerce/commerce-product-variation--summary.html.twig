@@ -31,7 +31,11 @@
     {{ product_variation.field_image }}
     {{ product_variation.field_hot }}
   </div>
-  <h3>{{ product_variation.title }}</h3>
+  <div class="attributes">
+    {{ product_variation.attribute_size }}
+    {{ product_variation.attribute_color }}
+  </div>
+  <h3>{{ product_variation_entity.product.title.0.value }}</h3>
   <span class="default-price">
     {{ product_variation.price }}
   </span>

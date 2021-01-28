@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\Core\Url;
+
 function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$variables)
 {
   if ($variables["elements"]["#id"] == 'search') {
@@ -10,5 +12,31 @@ function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$va
     //remove search from sort form
     unset($variables["content"]["search_api_fulltext"]);
     $variables["content"]["sort_bef_combine"]["#title"] = '';
+  }
+}
+
+
+function mdm_shop_menu_links_discovered_alter(&$links) {
+//  $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
+//  $facet_storage = \Drupal::entityTypeManager()->getStorage('facets_facet');
+//  $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $view_url = Url::fromRoute('view.shop.page_1', [], ['absolute' => TRUE]);
+  $view_url = $view_url->toString();
+
+  foreach ($links as &$link) {
+    $menu_name = isset($link['menu_name']) ? $link['menu_name'] : '';
+    if (isset($link['provider']) && $link['provider'] == 'taxonomy_menu' && $menu_name == 'main') {
+      // Generate the path to the view + facets.
+      // Assumes that the facet is named the same as the vocabulary.
+//      $term = $term_storage->load($link['metadata']['taxonomy_term_id']);
+//      /** @var \Drupal\facets\FacetInterface $facet */
+//      $facet = $facet_storage->load('category');
+//      $label = $alias_cleaner->cleanString($term->label());
+
+      $link['url'] = $view_url . '/?f[0]=category%3A' . $link['metadata']['taxonomy_term_id'];
+      $link['route_name'] = '';
+      $link['route_parameters'] = [];
+      $link['load arguments'] = [];
+    }
   }
 }

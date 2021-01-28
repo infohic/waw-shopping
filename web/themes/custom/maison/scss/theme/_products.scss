@@ -95,8 +95,25 @@
     font-size: 18px;
     font-weight: bold;
     text-transform: uppercase;
-    margin: 20px 0 15px 0;
+    margin: 6px 0 15px 0;
     text-align: center;
+  }
+  .attributes {
+    display: flex;
+    justify-content: space-between;
+    .field__label, .field__item {
+      display: inline;
+      font-weight: 400;
+      font-variant: all-small-caps;
+    }
+    .field__label {
+      float: none;
+      padding-right: 0;
+    }
+    .field__item {
+      margin-right: 0;
+      padding-right: 0;
+    }
   }
   .field--name-price {
     font-size: 14px;
