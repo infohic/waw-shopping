@@ -26,7 +26,7 @@
     margin: 0;
     position: absolute;
     top: 38%;
-    right: 25%;
+    right: 21%;
     .button {
       background-image: url(/themes/custom/maison/images/search.png);
       background-repeat: no-repeat;
@@ -260,6 +260,7 @@
         label {
           color: #ffffff;
           margin-bottom: 1rem;
+          margin-right: 15px;
         }
       }
     }

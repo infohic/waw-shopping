@@ -17,6 +17,14 @@
         $('.search form').toggleClass('active');
       });
 
+      // $('.delete-order-item').click(function( event ) {
+      //   event.preventDefault();
+      //   $('.delete-order-item').attr('data-toggle', 'modal').attr('data-target', '#exampleModal');
+      //   $('.modal .btn-primary').click(function ( event ) {
+      //     $('.delete-order-item').click();
+      //   });
+      // });
+
       if (screen.width < 992) {
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');

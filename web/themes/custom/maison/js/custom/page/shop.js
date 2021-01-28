@@ -12,7 +12,7 @@
         });
 
         $('.categories-facet').click(function () {
-          $('.categories-facet .facets-widget-links').toggle();
+          $('.categories-facet .facets-widget-links').show();
         });
         $('.price-facet').click(function () {
           $('.price-facet .facets-widget-range_slider').toggle();
