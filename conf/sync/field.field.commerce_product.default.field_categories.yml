@@ -10,9 +10,9 @@ id: commerce_product.default.field_categories
 field_name: field_categories
 entity_type: commerce_product
 bundle: default
-label: Categories
+label: Category
 description: 'Required for build path only'
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''
