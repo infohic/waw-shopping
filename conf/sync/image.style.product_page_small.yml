@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies: {  }
 name: product_page_small
-label: 'Product page small'
+label: 'Product page small 180x180'
 effects:
   0d3c9678-41c6-4c3d-9e18-85c9bb78e888:
     uuid: 0d3c9678-41c6-4c3d-9e18-85c9bb78e888
