@@ -23,3 +23,35 @@ div[aria-describedby="drupal-modal"] {
     }
   }
 }
+.modal-dialog {
+  margin: 15% auto;
+  .modal-header,
+  .modal-footer {
+    background: #000000;
+    color: #ffffff;
+    border-radius: 0;
+    .close {
+      color: #ffffff;
+    }
+    .btn-cancel,
+    .btn-yes {
+      background: #ffffff;
+      color: #000000;
+      border-radius: 0;
+      border-color: #ffffff;
+      font-size: 14px;
+      line-height: 24px;
+      font-weight: bold;
+    }
+  }
+  .modal-body {
+    p {
+      font-size: 14px;
+      line-height: 30px;
+      color: #777777;
+      font-weight: bold;
+      margin: 20px 0;
+      text-align: center;
+    }
+  }
+}

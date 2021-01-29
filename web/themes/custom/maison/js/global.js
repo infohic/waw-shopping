@@ -17,13 +17,14 @@
         $('.search form').toggleClass('active');
       });
 
-      // $('.delete-order-item').click(function( event ) {
-      //   event.preventDefault();
-      //   $('.delete-order-item').attr('data-toggle', 'modal').attr('data-target', '#exampleModal');
-      //   $('.modal .btn-primary').click(function ( event ) {
-      //     $('.delete-order-item').click();
-      //   });
-      // });
+      // $('.path-cart .delete-order-item').removeAttr('type', 'submit').click(rem_click);
+      // function rem_click() {
+      //   let id_button = this.id;
+      //     $('#' + id_button).attr('data-toggle', 'modal').attr('data-target', '#exampleModal');
+      //     $('.modal .btn-yes').click(function () {
+      //       $('#' + id_button).attr('type', 'submit').click();
+      //     });
+      // }
 
       if (screen.width < 992) {
         // Operations with classes
