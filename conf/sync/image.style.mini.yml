@@ -1,0 +1,15 @@
+uuid: 53725aa1-f66f-4061-b565-24bab6e9826b
+langcode: en
+status: true
+dependencies: {  }
+name: mini
+label: 'Mini 40x40'
+effects:
+  6f65947f-41f4-44cc-8c12-724b052157bb:
+    uuid: 6f65947f-41f4-44cc-8c12-724b052157bb
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 40
+      height: 40
+      anchor: center-center

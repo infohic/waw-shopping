@@ -57,3 +57,15 @@ function maison_fixes_form_contact_message_feedback_form_alter(&$form, \Drupal\C
   unset($form['actions']['preview']);
   $form['actions']['submit']['#value'] = t('Send');
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function maison_fixes_form_commerce_currency_resolver_select_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+  $options = $form['currency']['#options'];
+  foreach ($options as $code => $currency_name) {
+    $options[$code] = $code;
+  }
+  $form['currency']['#options'] = $options;
+}

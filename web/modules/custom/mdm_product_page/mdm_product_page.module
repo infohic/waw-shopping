@@ -5,8 +5,8 @@
  * Contains mdm_product_page.module.
  */
 
-use Drupal\commerce_product\Entity\ProductVariationType;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\taxonomy\Entity\Term;
 use Drupal\views\ViewExecutable;
 
 /**
@@ -70,21 +70,17 @@ function mdm_product_page_entity_type_alter(array &$entity_types)
 }
 
 /**
- * Implements hook_pathauto_pattern_alter().
+ * Implements hook_preprocess_HOOK().
  */
-function mdm_product_page_pathauto_pattern_alter(\Drupal\pathauto\PathautoPatternInterface $pattern, array $context)
+function mdm_product_page_preprocess_breadcrumb(&$variables)
 {
-  if ($context['module'] == 'commerce_product') {
-    /** @var \Drupal\commerce_product\Entity\Product $product */
-    $product = $context['data']['commerce_product'];
-    if ($product) {
-      $categories = $product->get('field_categories')->referencedEntities();
-      /** @var \Drupal\taxonomy\Entity\Term $category */
-      foreach ($categories as $category) {
-        $category_names[$category->id()] = $category->getName();
-      }
-      $new_pattern = '/categories/' . implode('/', $category_names) . '/[commerce_product:title]';
-      $pattern->setPattern($new_pattern);
+  $breadcrumb = &$variables['breadcrumb'];
+  if ($breadcrumb[1]['text'] == 'Shop' && isset($breadcrumb[3]) && $breadcrumb[3]['text'] == 'Shop') {
+    unset($breadcrumb[2]);
+    preg_match('/(\d+)(?!.*\d)/', $breadcrumb[3]['url'], $matches);
+    $category = Term::load(end($matches));
+    if($category instanceof Term) {
+      $variables['breadcrumb'][3]['text'] = $category->get('name')->value;
     }
   }
 }
@@ -100,6 +96,7 @@ function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form
 }
 
 /**
+ * Remove duplicates from Related products
  * Implements hook_views_pre_render().
  */
 function mdm_product_page_views_pre_render(ViewExecutable $view)

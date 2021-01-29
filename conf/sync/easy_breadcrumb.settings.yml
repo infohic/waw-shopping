@@ -27,7 +27,7 @@ _core:
   default_config_hash: ey8bRwK17YbAVEX7GEm09YR5UneOQ_Nqzh6a3V-rIP0
 include_invalid_paths: false
 add_structured_data_json_ld: 0
-excluded_paths: ''
+excluded_paths: shop/category
 replaced_titles: ''
 custom_paths: ''
 title_segment_as_link: false

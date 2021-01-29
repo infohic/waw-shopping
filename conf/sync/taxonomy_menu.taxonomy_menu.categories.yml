@@ -8,7 +8,7 @@ dependencies:
 id: categories
 label: Categories
 vocabulary: categories
-depth: 2
+depth: 1
 menu: main
 expanded: true
 menu_parent: 'main:menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
