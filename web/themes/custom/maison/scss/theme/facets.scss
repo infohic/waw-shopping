@@ -203,6 +203,7 @@
     }
   }
   .facet {
+    display: none;
     text-align: left;
     margin: 0;
     h2 {
@@ -267,6 +268,7 @@
   }
   .search-facet {
     padding: 30px 50px;
+    display: none;
     .form-text {
       &::placeholder,
       &:-moz-placeholder {

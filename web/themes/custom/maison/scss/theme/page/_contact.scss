@@ -54,6 +54,8 @@
   .form-item-name,
   .form-item-mail  {
     width: 49%;
+    z-index: 1;
+    position: relative;
     input {
       width: 100%;
       margin: 0;
