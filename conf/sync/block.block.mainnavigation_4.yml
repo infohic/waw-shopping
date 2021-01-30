@@ -1,4 +1,4 @@
-uuid: 518777cf-36c8-4def-958b-c1fbfb39f483
+uuid: 6bfbe604-dbb3-4008-a750-c773f995c7fd
 langcode: en
 status: true
 dependencies:
@@ -29,7 +29,7 @@ settings:
   menu_type: horizontal
   style: none
   arrow: 1
-  shadow: 0
+  shadow: 1
   speed: fast
   delay: '800'
   slide: vertical

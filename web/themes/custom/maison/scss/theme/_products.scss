@@ -288,6 +288,9 @@
   .products {
     .pager {
       float: none;
+      .pager__items {
+        padding: 0;
+      }
     }
     .overlay-wrapper {
       .overlay-links {
