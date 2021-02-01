@@ -51,7 +51,8 @@
               {% for order_item in order_entity.getItems %}
               <tr>
                 <td>
-                  {{ order_item.getPurchasedEntity.field_image[0].entity.uri.value | image_style('mini') }} x
+                  <img height="40" width="40"
+                       src="{{ url('<front>')|render ~ order_item.getPurchasedEntity.field_image[0].entity.uri.value }}">
                 </td>
                 <td>
                   {{ order_item.getQuantity|number_format }} x
