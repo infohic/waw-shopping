@@ -13,18 +13,20 @@
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
       $('.block-system-breadcrumb-block').addClass('container');
 
-      $('.search-toggle').click(function () {
+      $('.search-toggle').once('global').click(function () {
         $('.search form').toggleClass('active');
       });
 
-      // $('.path-cart .delete-order-item').removeAttr('type', 'submit').click(rem_click);
-      // function rem_click() {
-      //   let id_button = this.id;
-      //     $('#' + id_button).attr('data-toggle', 'modal').attr('data-target', '#exampleModal');
-      //     $('.modal .btn-yes').click(function () {
-      //       $('#' + id_button).attr('type', 'submit').click();
-      //     });
-      // }
+      $('.path-cart .delete-order-item').removeAttr('type', 'submit').click(rem_click);
+      function rem_click() {
+        let id_button = this.id;
+          $('#' + id_button).attr('data-toggle', 'modal').attr('data-target', '#exampleModal');
+          $('.modal .btn-yes').click(function () {
+            // $('#' + id_button).attr('type', 'submit').click();
+            console.log("kjuhgukshg");
+            console.log(id_button);
+          });
+      }
 
       if (screen.width < 992) {
         // Operations with classes

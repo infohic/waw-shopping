@@ -97,6 +97,16 @@ input[type="number"]::-webkit-outer-spin-button  {
   appearance: none;
   margin: 0;
 }
+input[type=number] {
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 24px;
+  color: #111111;
+  text-align: center;
+  width: 74px;
+  -moz-appearance: textfield;
+}
 select {
   display: inline-block;
   border: 2px solid #ebebeb;

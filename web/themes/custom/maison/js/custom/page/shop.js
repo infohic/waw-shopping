@@ -11,8 +11,8 @@
           $('.facet, .search-facet').toggle();
         });
 
-        $('.categories-facet').click(function () {
-          $('.categories-facet .facets-widget-links').show();
+        $('.categories-facet').once('shop').click(function () {
+          $('.categories-facet .facets-widget-links').toggle();
         });
         $('.price-facet').click(function () {
           $('.price-facet .facets-widget-range_slider').toggle();
