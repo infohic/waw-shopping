@@ -13,7 +13,7 @@
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
       $('.block-system-breadcrumb-block').addClass('container');
 
-      $('.search-toggle').click(function () {
+      $('.search-toggle').once('global').click(function () {
         $('.search form').toggleClass('active');
       });
 

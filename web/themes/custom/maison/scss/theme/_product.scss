@@ -113,6 +113,14 @@
           .form-item {
             margin-right: 20px;
           }
+          input[checked="checked"] {
+            display: block;
+            position: absolute;
+            border: none;
+            background: none;
+            padding: 3px;
+            filter: brightness(2);
+          }
         }
         legend {
           margin: 0 0 15px 0;

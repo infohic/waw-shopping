@@ -28,7 +28,7 @@ settings:
   expand_all_items: false
   menu_type: horizontal
   style: none
-  arrow: 1
+  arrow: 0
   shadow: 0
   speed: fast
   delay: '800'
@@ -60,7 +60,7 @@ settings:
   supersubs: 1
   minwidth: '12'
   maxwidth: '27'
-  multicolumn: 0
+  multicolumn: 1
   multicolumn_depth: '1'
   multicolumn_levels: '1'
   pathlevels: '1'
