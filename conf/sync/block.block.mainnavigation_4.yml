@@ -29,7 +29,7 @@ settings:
   menu_type: horizontal
   style: none
   arrow: 1
-  shadow: 1
+  shadow: 0
   speed: fast
   delay: '800'
   slide: vertical

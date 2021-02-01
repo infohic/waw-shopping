@@ -15,8 +15,8 @@
     .field--name-field-gallery {
       margin-top: 10px;
       display: flex;
-      .field__item:not(:first-child):not(:last-child) {
-        margin: 0 10px;
+      .slide-product {
+        margin: 0 5px;
       }
       img {
         width: 100%;
