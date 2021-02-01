@@ -5,9 +5,13 @@ dependencies:
   config:
     - system.menu.main
   module:
+    - block_classes
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: menu--main
 _core:
   default_config_hash: ERtUwuUKdqiRLiXjBoV7gcIIZgt2IdqWBzqsqtm63w4
 id: maison_main_menu

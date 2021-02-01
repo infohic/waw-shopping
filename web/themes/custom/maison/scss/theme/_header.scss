@@ -9,6 +9,7 @@
     select {
       padding: 5px;
       border: 2px solid #777777;
+      width: 170px;
     }
     .form-submit {
       display: none;
@@ -73,7 +74,7 @@
 .menu--main {
   margin-top: 40px;
   width: 63%;
-  ul.sf-menu.menu {
+  ul.menu {
     li:first-child {
       margin-left: auto;
     }

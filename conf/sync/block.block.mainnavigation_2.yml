@@ -5,9 +5,13 @@ dependencies:
   config:
     - system.menu.main
   module:
+    - block_classes
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: menu--main
 id: mainnavigation_2
 theme: maison
 region: slideout
