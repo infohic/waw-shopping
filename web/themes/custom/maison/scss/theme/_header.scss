@@ -9,7 +9,7 @@
     select {
       padding: 5px;
       border: 2px solid #777777;
-      width: 170px;
+      width: 85px;
     }
     .form-submit {
       display: none;
@@ -89,6 +89,7 @@
     }
     li {
       padding: 25px 20px;
+      position: initial;
       > ul {
         flex-wrap: wrap;
         margin: 0 -50px 0 0;
@@ -100,7 +101,7 @@
         position: absolute;
         width: 100%;
         z-index: 2;
-        left: 20%;
+        left: 32%;
         .sf-depth-2 {
           font-size: 14px;
           padding: 0;
@@ -389,7 +390,6 @@ ul.sf-menu .sf-with-ul {
         }
       }
       li {
-        padding: 40px 20px 0 20px;
         > ul {
           padding: 0 0 0 15px;
           position: relative;

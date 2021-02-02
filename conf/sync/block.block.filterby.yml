@@ -30,5 +30,5 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: /shop
+    pages: "/shop\r\n/shop/*\r\n!/product/*"
     negate: false

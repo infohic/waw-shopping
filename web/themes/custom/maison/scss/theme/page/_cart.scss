@@ -112,7 +112,26 @@
     }
   }
 }
-td.views-field-remove-button,
+td.views-field-remove-button {
+  .remove-item {
+    background-image: url(/themes/custom/maison/images/cancel.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #ffffff;
+    font-size: 0;
+    border: none;
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin-right: 30px;
+    &:focus {
+      outline: none;
+    }
+  }
+  input {
+    display: none;
+  }
+}
 td.wishlist-item__action_remove {
   input {
     background-image: url(/themes/custom/maison/images/cancel.png);
