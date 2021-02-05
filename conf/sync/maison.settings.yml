@@ -8,5 +8,5 @@ logo:
   path: themes/custom/maison/images/logo.png
 favicon:
   use_default: 0
-  path: 'public://m_icon.ico'
+  path: themes/custom/maison/images/m_icon.ico
   mimetype: image/vnd.microsoft.icon
