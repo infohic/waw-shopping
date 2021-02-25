@@ -1,25 +1,25 @@
-uuid: e68b6ca3-06c7-458d-b483-90fdd5122cd0
+uuid: 8eb1a432-4223-4d36-9f2b-b531ebc26588
 langcode: en
 status: true
 dependencies:
   config:
-    - views.view.slider
+    - views.view.slider_alternative
   module:
     - views
   theme:
     - maison
-id: views_block__slider_block_1
+id: views_block__slider_alternative_block_1
 theme: maison
 region: banner
 weight: -35
 provider: null
-plugin: 'views_block:slider-block_1'
+plugin: 'views_block:slider_alternative-block_1'
 settings:
-  id: 'views_block:slider-block_1'
+  id: 'views_block:slider_alternative-block_1'
   label: ''
   provider: views
   label_display: '0'
   views_label: ''
-  items_per_page: '5'
+  items_per_page: none
   context_mapping: {  }
 visibility: {  }
