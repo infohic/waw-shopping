@@ -1,6 +1,6 @@
 uuid: 3d621117-5191-4480-8e87-82e8a42e76a1
 langcode: en
-status: true
+status: false
 dependencies:
   content:
     - 'block_content:cards_slider:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
