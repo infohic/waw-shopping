@@ -114,12 +114,8 @@
             margin-right: 20px;
           }
           input[checked="checked"] {
-            display: block;
-            position: absolute;
-            border: none;
             background: none;
             padding: 3px;
-            filter: brightness(2);
           }
         }
         legend {
