@@ -78,7 +78,9 @@
 .color-facet {
   margin-top: 50px;
   ul {
-    display: inline-block;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 260px;
     li {
       float: left;
       .field--name-field-color {
@@ -270,6 +272,12 @@
           margin-right: 15px;
         }
       }
+    }
+  }
+  .color-facet {
+    ul {
+      display: inline-block;
+      max-width: 100%;
     }
   }
   .search-facet {
