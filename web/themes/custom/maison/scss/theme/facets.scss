@@ -115,7 +115,7 @@
     flex-wrap: wrap;
     max-width: 260px;
     li {
-      margin-right: 10px;
+      width: 65px;
     }
   }
 }
@@ -266,7 +266,8 @@
   .size-facet {
     ul {
       padding: 0 55px;
-      display: inline;
+      display: flex;
+      max-width: 100%;
       li {
         margin-right: 0;
         padding: 0;
@@ -277,6 +278,7 @@
   .size-facet {
     ul {
       li {
+        width: 65px;
         label {
           color: #ffffff;
           margin-bottom: 1rem;
