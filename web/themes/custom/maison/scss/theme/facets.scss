@@ -109,6 +109,16 @@
     z-index: 1;
   }
 }
+.size-facet {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 260px;
+    li {
+      margin-right: 10px;
+    }
+  }
+}
 .products-facet {
   .products {
     text-align: left;
@@ -256,6 +266,7 @@
   .size-facet {
     ul {
       padding: 0 55px;
+      display: inline;
       li {
         margin-right: 0;
         padding: 0;
