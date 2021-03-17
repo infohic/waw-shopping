@@ -15,8 +15,8 @@ third_party_settings:
     block_class: 'mobile-filters facet size-facet'
 id: size_2
 theme: maison
-region: banner
-weight: -29
+region: breadcrumbs
+weight: -26
 provider: null
 plugin: 'facet_block:size'
 settings:

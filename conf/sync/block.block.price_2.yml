@@ -15,8 +15,8 @@ third_party_settings:
     block_class: 'mobile-filters facet price-facet'
 id: price_2
 theme: maison
-region: banner
-weight: -31
+region: breadcrumbs
+weight: -28
 provider: null
 plugin: 'facet_block:price'
 settings:

@@ -11,7 +11,7 @@ dependencies:
 id: views_block__slider_alternative_block_1
 theme: maison
 region: banner
-weight: -35
+weight: -36
 provider: null
 plugin: 'views_block:slider_alternative-block_1'
 settings:

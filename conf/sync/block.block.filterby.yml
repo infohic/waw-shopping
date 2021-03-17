@@ -15,8 +15,8 @@ third_party_settings:
     block_class: mobile-filters
 id: filterby
 theme: maison
-region: banner
-weight: -33
+region: breadcrumbs
+weight: -30
 provider: null
 plugin: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
 settings:
