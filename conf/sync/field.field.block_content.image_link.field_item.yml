@@ -1,0 +1,37 @@
+uuid: 2aa3c32f-aa0a-4b20-94f9-16cf24ec3c83
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image_link
+    - field.storage.block_content.field_item
+    - paragraphs.paragraphs_type.link
+  module:
+    - entity_reference_revisions
+id: block_content.image_link.field_item
+field_name: field_item
+entity_type: block_content
+bundle: image_link
+label: Item
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles:
+      link: link
+    target_bundles_drag_drop:
+      card:
+        weight: 4
+        enabled: false
+      link:
+        enabled: true
+        weight: 5
+      slide:
+        weight: 6
+        enabled: false
+field_type: entity_reference_revisions

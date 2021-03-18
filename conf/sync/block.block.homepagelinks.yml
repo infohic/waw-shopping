@@ -1,0 +1,30 @@
+uuid: efc20eb9-18b0-423d-9780-e64c5449bdd7
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:image_link:cb21e6d4-7a7f-42f5-b923-bda40d412741'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: homepagelinks
+theme: maison
+region: banner
+weight: 0
+provider: null
+plugin: 'block_content:cb21e6d4-7a7f-42f5-b923-bda40d412741'
+settings:
+  id: 'block_content:cb21e6d4-7a7f-42f5-b923-bda40d412741'
+  label: 'Homepage links'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false

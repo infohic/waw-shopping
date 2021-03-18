@@ -1,0 +1,33 @@
+uuid: b74d2e5d-eb94-428f-9236-e17abd64dc45
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.products
+  module:
+    - ctools
+    - views
+  theme:
+    - maison
+id: views_block__products_block_5
+theme: maison
+region: content_bottom
+weight: -32
+provider: null
+plugin: 'views_block:products-block_5'
+settings:
+  id: 'views_block:products-block_5'
+  label: ''
+  provider: views
+  label_display: visible
+  views_label: ''
+  items_per_page: none
+  context_mapping: {  }
+visibility:
+  'entity_bundle:commerce_product':
+    id: 'entity_bundle:commerce_product'
+    bundles:
+      default: default
+    negate: false
+    context_mapping:
+      commerce_product: '@commerce_product.product_route_context:commerce_product'

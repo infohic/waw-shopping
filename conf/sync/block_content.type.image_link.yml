@@ -1,0 +1,8 @@
+uuid: 911ff2ec-0cfb-4746-a131-89a3b866020e
+langcode: en
+status: true
+dependencies: {  }
+id: image_link
+label: 'Image link'
+revision: 0
+description: 'Just image linked to somewhere'

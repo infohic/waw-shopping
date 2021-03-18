@@ -1,0 +1,23 @@
+uuid: 133e5d7d-2496-4f1f-94e2-2c946e318445
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide_link
+    - paragraphs.paragraphs_type.link
+  module:
+    - link
+id: paragraph.link.field_slide_link
+field_name: field_slide_link
+entity_type: paragraph
+bundle: link
+label: Link
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

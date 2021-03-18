@@ -12,7 +12,7 @@ dependencies:
 id: views_block__products_block_2
 theme: maison
 region: content_bottom
-weight: -13
+weight: -36
 provider: null
 plugin: 'views_block:products-block_2'
 settings:
