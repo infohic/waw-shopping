@@ -7,7 +7,7 @@
       if (screen.width < 992) {
         // Filters for Shop page in mobile version
         $('.facet, .search-facet').hide();
-        $('#block-filterby').click(function () {
+        $('#block-filterby').once('shop').click(function () {
           $('#block-filterby h2').toggleClass('arr-top');
           $('.facet, .search-facet').toggle();
         });
