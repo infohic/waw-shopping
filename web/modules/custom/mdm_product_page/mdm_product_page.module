@@ -101,7 +101,7 @@ function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form
  */
 function mdm_product_page_views_pre_render(ViewExecutable $view)
 {
-  if($view->element['#name'] == 'products' && $view->current_display == 'block_4') {
+  if($view->element['#name'] == 'products' && ($view->current_display == 'block_4' || $view->current_display == 'block_5')) {
     $unique_uuids = $new_view_result = [];
     $new_row_index = 0;
     foreach ($view->result as $row) {
