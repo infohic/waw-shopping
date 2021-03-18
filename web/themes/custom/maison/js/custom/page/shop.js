@@ -16,15 +16,15 @@
           $('.categories-facet .facets-widget-links').toggle();
           $('.categories-facet h2').toggleClass('closed');
         });
-        $('.price-facet').click(function () {
+        $('.price-facet').once('shop').click(function () {
           $('.price-facet .facets-widget-range_slider').toggle();
           $('.price-facet h2').toggleClass('closed');
         });
-        $('.color-facet').click(function () {
+        $('.color-facet').once('shop').click(function () {
           $('.color-facet .facets-widget-checkbox').toggle();
           $('.color-facet h2').toggleClass('closed');
         });
-        $('.size-facet').click(function () {
+        $('.size-facet').once('shop').click(function () {
           $('.size-facet .facets-widget-checkbox').toggle();
           $('.size-facet h2').toggleClass('closed');
         });
