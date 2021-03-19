@@ -273,6 +273,14 @@
       }
     }
   }
+  .block-views-blockproducts-block-5 {
+    .row {
+      flex-wrap: nowrap;
+      .views-row:not(:last-child) {
+        padding-right: 30px;
+      }
+    }
+  }
 }
 .products-slider {
   .slick-slide:not(:last-child) {

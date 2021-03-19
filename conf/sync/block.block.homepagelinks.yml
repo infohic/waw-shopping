@@ -5,10 +5,14 @@ dependencies:
   content:
     - 'block_content:image_link:cb21e6d4-7a7f-42f5-b923-bda40d412741'
   module:
+    - block_classes
     - block_content
     - system
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: container-fluid
 id: homepagelinks
 theme: maison
 region: banner
