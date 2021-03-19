@@ -460,3 +460,17 @@
     }
   }
 }
+
+@media (max-width: 576px) {
+  .path-product {
+    .block-views-blockproducts-block-5 {
+      .row {
+        flex-wrap: wrap;
+        .views-row {
+          margin: auto;
+          padding: 30px 0 0 0;
+        }
+      }
+    }
+  }
+}
