@@ -286,6 +286,16 @@
           top: 25%;
         }
       }
+      .views-row:last-child {
+        display: flex;
+        &:before {
+          content: "+";
+          font-family: FontAwesome;
+          font-size: 70px;
+          position: relative;
+          top: 25%;
+        }
+      }
     }
   }
 }
