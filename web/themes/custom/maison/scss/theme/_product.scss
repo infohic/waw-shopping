@@ -277,9 +277,13 @@
     .row {
       flex-wrap: nowrap;
       .views-row:not(:last-child) {
+        display: flex;
         &:after {
-          content: "\f067";
+          content: "+";
           font-family: FontAwesome;
+          font-size: 70px;
+          position: relative;
+          top: 25%;
         }
       }
     }
