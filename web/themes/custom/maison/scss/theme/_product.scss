@@ -277,7 +277,10 @@
     .row {
       flex-wrap: nowrap;
       .views-row:not(:last-child) {
-        padding-right: 30px;
+        &:after {
+          content: "\f067";
+          font-family: FontAwesome;
+        }
       }
     }
   }
