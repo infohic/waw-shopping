@@ -276,19 +276,9 @@
   .block-views-blockproducts-block-5 {
     .row {
       flex-wrap: nowrap;
-      .views-row:first-child {
+      .views-row:not(:last-child) {
         display: flex;
         &:after {
-          content: "+";
-          font-family: FontAwesome;
-          font-size: 70px;
-          position: relative;
-          top: 25%;
-        }
-      }
-      .views-row:last-child {
-        display: flex;
-        &:before {
           content: "+";
           font-family: FontAwesome;
           font-size: 70px;
