@@ -30,6 +30,7 @@ global-styling:
     js/custom/sliders.js: { }
     js/custom/page/price.js: { }
     js/custom/page/shop.js: { }
+    js/custom/page/product.js: { }
     js/custom/components/form.js: { }
     js/custom/components/menu.js: { }
     js/custom/components/breadcrumbs.js: { }
