@@ -276,7 +276,7 @@
   .block-views-blockproducts-block-5 {
     .row {
       flex-wrap: nowrap;
-      .views-row:not(:last-child) {
+      .views-row:first-child {
         display: flex;
         &:after {
           content: "+";
