@@ -1,0 +1,14 @@
+uuid: b9918803-0ed4-4868-b611-a763560bf332
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.editor
+  module:
+    - user
+id: user_add_role_action.editor
+label: 'Add the Editorial board role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: editor

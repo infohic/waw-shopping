@@ -1,0 +1,36 @@
+uuid: 97fabff8-9837-4563-88fd-1e41dd0e58b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.gallery.body
+    - field.field.node.gallery.field_image
+    - field.field.node.gallery.field_images
+    - image.style.categories
+    - node.type.gallery
+  module:
+    - field_formatter_class
+    - image
+    - user
+id: node.gallery.teaser
+targetEntityType: node
+bundle: gallery
+mode: teaser
+content:
+  field_image:
+    type: image
+    weight: 0
+    region: content
+    label: hidden
+    settings:
+      image_style: categories
+      image_link: content
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+hidden:
+  body: true
+  field_images: true
+  links: true
+  search_api_excerpt: true

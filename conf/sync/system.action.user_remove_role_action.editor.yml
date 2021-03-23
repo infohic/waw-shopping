@@ -1,0 +1,14 @@
+uuid: 167e9a1c-cd09-4993-b9fe-433eec6d4474
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.editor
+  module:
+    - user
+id: user_remove_role_action.editor
+label: 'Remove the Editorial board role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: editor
