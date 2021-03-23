@@ -276,15 +276,20 @@
   .block-views-blockproducts-block-5 {
     .row {
       flex-wrap: nowrap;
+
+      justify-content: center;
       .views-row {
         flex-basis: 0;
         flex-grow: 1;
+
+        max-width: 255px;
       }
       .views-row:not(:last-child) {
         position: relative;
       }
       .plus {
         font-size: 70px;
+        padding: 0 10px;
         p {
           position: relative;
           top: 25%;
@@ -506,6 +511,7 @@
 @media (max-width: 576px) {
   .path-product {
     .block-views-blockproducts-block-5 {
+      margin-bottom: 100px;
       .row {
         flex-wrap: wrap;
         .views-row {
