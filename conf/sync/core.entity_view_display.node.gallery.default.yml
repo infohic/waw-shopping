@@ -9,6 +9,7 @@ dependencies:
     - node.type.gallery
   module:
     - entity_reference_revisions
+    - field_formatter_class
     - image
     - text
     - user
@@ -30,7 +31,9 @@ content:
     settings:
       image_style: ''
       image_link: ''
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: main-gallery-img
     type: image
     region: content
   field_images:
