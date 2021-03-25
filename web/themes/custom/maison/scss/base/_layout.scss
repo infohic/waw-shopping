@@ -54,7 +54,11 @@
 .banner {
   margin-top: 40px;
 }
-
+.path-frontpage.page-node-type-page {
+  .node__content {
+    margin-top: 0;
+  }
+}
 .highlighted {
   margin-top: 50px;
 }
