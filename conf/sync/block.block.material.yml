@@ -1,6 +1,6 @@
 uuid: 1c63fba5-dbfb-4c29-b2bc-35b0a31f85a9
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - facets.facet.material

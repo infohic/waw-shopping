@@ -102,6 +102,15 @@
       }
     }
     .field--name-variations {
+      fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-color"] {
+        .form-radios {
+          input[checked="checked"] {
+            display: inline-block;
+            position: absolute;
+            border: none;
+          }
+        }
+      }
       fieldset {
         margin: 30px 0 0 0;
         .color_field__swatch {

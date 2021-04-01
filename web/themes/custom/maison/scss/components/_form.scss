@@ -75,7 +75,7 @@ input[type="radio"] {
   border-radius: 100%;
 }
 input[type='checkbox']:checked:after,
-input[type='radio']:checked:after{
+input[type='radio']:checked:after {
   content: '✔';
   color: #777777;
   font-size: 20px;
