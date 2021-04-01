@@ -1,0 +1,33 @@
+uuid: 6de0fc58-86a0-4cee-ac40-09a945783515
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_paypal
+id: paypal
+label: PayPal
+weight: -10
+plugin: paypal_checkout
+configuration:
+  payment_solution: custom_card_fields
+  client_id: AVUlm1iAA8Sug7Y_fyDQ63X2mS3kKm-Ou-swdI3QUaBaao3UcaObcpujZEcoOlmGaul-MeV3V3uGzaYV
+  secret: EJ0b3vAqcQs38Q0w2MpZTK5bjMAEc8Ju2Cio00sJk3ezTQVb2NpzLMgJ6Wv_M-OJGMlwJtAqgzpz4VHb
+  intent: authorize
+  disable_funding: {  }
+  disable_card:
+    discover: discover
+    jcb: jcb
+    elo: elo
+    hiper: hiper
+  shipping_preference: get_from_file
+  update_billing_profile: true
+  update_shipping_profile: true
+  style: {  }
+  enable_on_cart: true
+  collect_billing_information: false
+  display_label: PayPal
+  mode: live
+  payment_method_types:
+    - paypal_checkout
+conditions: {  }
+conditionOperator: AND

@@ -38,7 +38,7 @@ definitions:
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__2':
     expanded: true
     parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
-    weight: 51
+    weight: 48
     menu_name: main
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__4':
@@ -56,15 +56,15 @@ definitions:
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__3':
     expanded: true
     parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
-    weight: 52
+    weight: 49
     menu_name: main
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1':
-    enabled: false
-    menu_name: main
-    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
     expanded: true
-    weight: 53
+    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+    weight: 50
+    menu_name: main
+    enabled: false
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__17':
     expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.2'
@@ -144,34 +144,34 @@ definitions:
     menu_name: main
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__58':
-    enabled: false
-    menu_name: main
+    expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1'
     weight: 0
-    expanded: true
-  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__83':
-    enabled: false
     menu_name: main
+    enabled: false
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__83':
+    expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1'
     weight: 1
-    expanded: true
-  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__57':
-    enabled: false
     menu_name: main
+    enabled: false
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__57':
+    expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1'
     weight: 2
-    expanded: true
-  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__59':
-    enabled: false
     menu_name: main
+    enabled: false
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__59':
+    expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1'
     weight: 3
-    expanded: true
-  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__84':
-    enabled: false
     menu_name: main
+    enabled: false
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__84':
+    expanded: true
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1'
     weight: 4
-    expanded: true
+    menu_name: main
+    enabled: false
 _core:
   default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ

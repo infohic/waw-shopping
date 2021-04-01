@@ -15,6 +15,7 @@ label: Default
 plugin: multistep_default
 configuration:
   display_checkout_progress: true
+  display_checkout_progress_breadcrumb_links: false
   panes:
     login:
       allow_guest_checkout: true
@@ -29,30 +30,6 @@ configuration:
       require_shipping_profile: false
       step: order_information
       weight: 2
-    payment_information:
-      step: order_information
-      weight: 5
-    order_summary:
-      view: ''
-      step: order_information
-      weight: 6
-    payment_process:
-      capture: true
-      step: payment
-      weight: 7
-    paypal_checkout_payment_process:
-      capture: true
-      step: payment
-      weight: 8
-    completion_message:
-      message:
-        value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
-        format: plain_text
-      step: complete
-      weight: 9
-    completion_register:
-      step: complete
-      weight: 10
     contact_information:
       double_entry: false
       step: order_information
@@ -62,6 +39,30 @@ configuration:
       display_label: 'Additional information'
       step: order_information
       weight: 4
+    payment_information:
+      step: order_information
+      weight: 5
+    order_summary:
+      view: ''
+      step: order_information
+      weight: 6
+    completion_message:
+      message:
+        value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
+        format: plain_text
+      step: complete
+      weight: 8
+    completion_register:
+      step: complete
+      weight: 9
+    paypal_checkout_payment_process:
+      capture: true
+      step: _disabled
+      weight: 10
+    payment_process:
+      capture: true
+      step: payment
+      weight: 7
     review:
       step: _disabled
       weight: 11
