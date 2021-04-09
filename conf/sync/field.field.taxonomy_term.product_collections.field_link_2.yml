@@ -1,0 +1,23 @@
+uuid: c1b8e4d1-5d9d-4d5b-b852-afe795694f1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_link_2
+    - taxonomy.vocabulary.product_collections
+  module:
+    - link
+id: taxonomy_term.product_collections.field_link_2
+field_name: field_link_2
+entity_type: taxonomy_term
+bundle: product_collections
+label: 'Link 2'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

@@ -135,6 +135,7 @@ module:
   twig_tweak: 0
   update: 0
   user: 0
+  views_field_view: 0
   views_ui: 0
   xmlsitemap_engines: 0
   ds: 1

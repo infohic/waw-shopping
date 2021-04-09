@@ -6,19 +6,15 @@ dependencies:
     - commerce_paypal
 id: paypal
 label: PayPal
-weight: -10
+weight: null
 plugin: paypal_checkout
 configuration:
-  payment_solution: custom_card_fields
+  payment_solution: smart_payment_buttons
   client_id: AVUlm1iAA8Sug7Y_fyDQ63X2mS3kKm-Ou-swdI3QUaBaao3UcaObcpujZEcoOlmGaul-MeV3V3uGzaYV
   secret: EJ0b3vAqcQs38Q0w2MpZTK5bjMAEc8Ju2Cio00sJk3ezTQVb2NpzLMgJ6Wv_M-OJGMlwJtAqgzpz4VHb
-  intent: authorize
+  intent: capture
   disable_funding: {  }
-  disable_card:
-    discover: discover
-    jcb: jcb
-    elo: elo
-    hiper: hiper
+  disable_card: {  }
   shipping_preference: get_from_file
   update_billing_profile: true
   update_shipping_profile: true
