@@ -1,6 +1,6 @@
 uuid: 3d2290b3-422c-488f-b8ce-2ad87719fe9d
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - views.view.categories

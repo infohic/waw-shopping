@@ -4,9 +4,16 @@
     width: 100%;
     display: block;
   }
-  .field--name-field-image img {
+  .field--name-field-image img,
+  .field--name-field-video iframe {
     height: 600px;
     object-fit: cover;
+  }
+  .field--name-field-video {
+    height: 600px;
+  }
+  .video-embed-field-responsive-video:after {
+    padding: 0;
   }
   .slider-content {
     text-align: center;
@@ -68,7 +75,9 @@
 
 @media (max-width: 992px) {
   .paragraph--type--slide {
-    .field--name-field-image img {
+    .field--name-field-image img,
+    .field--name-field-video iframe,
+    .field--name-field-video {
       height: 400px;
     }
   }

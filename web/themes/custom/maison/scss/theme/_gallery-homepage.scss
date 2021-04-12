@@ -17,33 +17,30 @@
   .node--type-gallery {
     display: inline-block;
     h2 {
-      position: absolute;
-      left: 50%;
-      top: 40%;
-      transform: translate(-50%, -50%);
-      color: #ffffff;
-      height: 0;
+      display: none;
+    }
+    .field--name-field-prev-title {
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 20px;
+      display: inline-block;
+      padding-top: 10px;
+    }
+    .node-title {
+      display: inline-block;
       width: 100%;
-      padding: 0 2.5rem;
-      text-align: center;
-      a {
-        display: inline-block;
-        &:hover {
-          text-decoration: none;
-        }
-        span {
-          color: #ffffff;
-          &:before {
-            content: "# ";
-          }
+      &:hover {
+        text-decoration: none;
+      }
+      span {
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-top: 5px;
+        display: block;
+        &:before {
+          content: "# ";
         }
       }
-      &:hover {
-        cursor: pointer;
-      }
-      &:hover {
-         cursor: pointer;
-       }
     }
     .field.field--name-field-image {
       margin: 0;
@@ -143,7 +140,6 @@
     .node--type-gallery {
       .field.field--name-field-image {
         text-align: center;
-        margin-bottom: 30px;
         img {
           margin: auto;
         }
@@ -193,6 +189,24 @@
           p {
             font-size: 14px;
           }
+        }
+      }
+    }
+  }
+  .view-id-gallery {
+    .views-row {
+      text-align: center;
+      .node--type-gallery {
+        .field--name-field-prev-title {
+          width: 100%;
+          text-align: center;
+        }
+        .node-title {
+          text-align: center;
+          margin-bottom: 20px;
+          margin-top: 5px;
+          display: inline-block;
+          width: 100%;
         }
       }
     }
