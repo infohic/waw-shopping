@@ -1,0 +1,70 @@
+uuid: 743a7d94-a10d-4fbe-a844-e8b3211ae79a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.product_collections.field_image_1
+    - field.field.taxonomy_term.product_collections.field_image_2
+    - field.field.taxonomy_term.product_collections.field_link_1
+    - field.field.taxonomy_term.product_collections.field_link_2
+    - taxonomy.vocabulary.product_collections
+  module:
+    - image
+    - link
+    - text
+id: taxonomy_term.product_collections.default
+targetEntityType: taxonomy_term
+bundle: product_collections
+mode: default
+content:
+  description:
+    label: hidden
+    type: text_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image_1:
+    weight: 1
+    label: above
+    settings:
+      image_style: ''
+      image_link: ''
+    third_party_settings: {  }
+    type: image
+    region: content
+  field_image_2:
+    weight: 2
+    label: above
+    settings:
+      image_style: ''
+      image_link: ''
+    third_party_settings: {  }
+    type: image
+    region: content
+  field_link_1:
+    weight: 3
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    type: link
+    region: content
+  field_link_2:
+    weight: 4
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    type: link
+    region: content
+hidden:
+  search_api_excerpt: true

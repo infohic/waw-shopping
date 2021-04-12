@@ -12,6 +12,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_ad_text
     - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_collection
     - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
     - field.field.commerce_product_variation.default.field_gallery
@@ -81,9 +82,17 @@ content:
     region: content
   field_category:
     weight: 6
-    settings: {  }
+    settings:
+      select_all: false
+      select_children: false
     third_party_settings: {  }
     type: term_reference_fancytree
+    region: content
+  field_collection:
+    weight: 21
+    settings: {  }
+    third_party_settings: {  }
+    type: options_buttons
     region: content
   field_description:
     weight: 17

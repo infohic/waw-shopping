@@ -1,0 +1,23 @@
+uuid: fac9bc19-40b8-473b-a77e-df798a271a33
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_link_1
+    - taxonomy.vocabulary.product_collections
+  module:
+    - link
+id: taxonomy_term.product_collections.field_link_1
+field_name: field_link_1
+entity_type: taxonomy_term
+bundle: product_collections
+label: 'Link 1'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

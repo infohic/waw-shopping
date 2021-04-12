@@ -13,6 +13,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_ad
     - field.field.commerce_product_variation.default.field_ad_text
     - field.field.commerce_product_variation.default.field_category
+    - field.field.commerce_product_variation.default.field_collection
     - field.field.commerce_product_variation.default.field_description
     - field.field.commerce_product_variation.default.field_featured
     - field.field.commerce_product_variation.default.field_gallery
@@ -71,6 +72,7 @@ hidden:
   field_ad: true
   field_ad_text: true
   field_category: true
+  field_collection: true
   field_description: true
   field_featured: true
   field_gallery: true

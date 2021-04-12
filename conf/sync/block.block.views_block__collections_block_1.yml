@@ -1,0 +1,29 @@
+uuid: 5e672d97-49fb-492b-804d-355e3e9eef35
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.collections
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: views_block__collections_block_1
+theme: maison
+region: content_top
+weight: 0
+provider: null
+plugin: 'views_block:collections-block_1'
+settings:
+  id: 'views_block:collections-block_1'
+  label: ''
+  provider: views
+  label_display: '0'
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
