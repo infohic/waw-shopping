@@ -1,5 +1,5 @@
 .block-views-blockcollections-block-1 {
-  margin-top: 30px;
+  margin-top: 50px;
   .views-row {
     display: flex;
     .views-field {
@@ -10,6 +10,7 @@
     .views-field {
       padding-right: 15px;
       padding-left: 15px;
+      max-height: 700px;
     }
     .products {
       .view-content {

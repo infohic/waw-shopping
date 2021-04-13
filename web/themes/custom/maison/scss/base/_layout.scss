@@ -52,7 +52,10 @@
   z-index: 0;
 }
 .banner {
-  margin-top: 40px;
+  margin-top: 25px;
+}
+.path-frontpage .slick-dotted.slick-slider {
+  margin: 0;
 }
 .path-frontpage.page-node-type-page {
   .node__content {
@@ -88,9 +91,12 @@
 .path-frontpage .content-bottom {
   margin-top: 0;
 }
+.path-frontpage .articles-title {
+  margin-top: 50px;
+}
 
 .path-frontpage .footer-top {
-  margin-top: 140px;
+  margin-top: 50px;
 }
 .footer-top {
   .region-footer-top {
