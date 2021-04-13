@@ -7,8 +7,9 @@
       flex-basis: 0;
       flex-grow: 1;
     }
-    .views-field:not(:last-child) {
-      margin-right: 15px;
+    .views-field {
+      padding-right: 15px;
+      padding-left: 15px;
     }
     .products {
       .view-content {
