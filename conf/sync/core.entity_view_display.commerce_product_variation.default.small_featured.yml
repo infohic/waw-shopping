@@ -22,7 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.default.field_stock_status
     - field.field.commerce_product_variation.default.field_tags
     - field.field.commerce_product_variation.default.weight
-    - image.style.product_small
+    - image.style.product_page_small
   module:
     - commerce_order
     - field_formatter_class
@@ -38,7 +38,7 @@ content:
     region: content
     label: hidden
     settings:
-      image_style: product_small
+      image_style: product_page_small
       image_link: content
     third_party_settings:
       field_formatter_class:

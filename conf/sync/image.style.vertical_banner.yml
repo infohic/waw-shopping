@@ -3,13 +3,13 @@ langcode: en
 status: true
 dependencies: {  }
 name: vertical_banner
-label: 'Vertical banner 300x700'
+label: 'Vertical banner 390x800'
 effects:
   1ec1993a-35a3-4de8-9781-d3dd244207f7:
     uuid: 1ec1993a-35a3-4de8-9781-d3dd244207f7
     id: image_scale_and_crop
     weight: 1
     data:
-      width: 300
-      height: 700
+      width: 390
+      height: 800
       anchor: center-center
