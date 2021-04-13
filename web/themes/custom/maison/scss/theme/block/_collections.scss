@@ -60,7 +60,7 @@
     .views-row {
       .products {
         .field--name-price {
-          left: 21%;
+          left: 13%;
         }
       }
     }
@@ -79,7 +79,7 @@
         max-width: 400px;
         margin: auto;
         .field--name-price {
-          left: 27%;
+          left: 15%;
         }
       }
     }
@@ -92,17 +92,6 @@
       .slick-active {
         button:before {
           background: #000000;
-        }
-      }
-    }
-  }
-}
-@media (max-width: 400px) {
-  .block-views-blockcollections-block-1 {
-    .views-row {
-      .products {
-        .field--name-price {
-          left: 23%;
         }
       }
     }
