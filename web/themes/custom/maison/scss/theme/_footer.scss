@@ -75,6 +75,11 @@
       .fa:before {
         margin-right: 1rem;
       }
+      .fa-clock:before {
+        display: block;
+        float: left;
+        margin-bottom: 1px;
+      }
     }
   }
 }
