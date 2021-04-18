@@ -63,11 +63,16 @@
       display: none;
     }
   }
-  .form-wrapper {
+  .paypal-buttons-container {
+    width: 400px;
+  }
+  .form-wrapper,
+  .paypal-buttons-container {
     margin-top: 30px;
     position: relative;
     display: inline-block;
     float: left;
+    margin-bottom: 0;
     .messages {
       top: 32%;
     }
@@ -244,6 +249,10 @@ td.views-field-edit-quantity {
     }
   }
   .view-commerce-cart-form {
+    .paypal-buttons-container {
+      width: 100%;
+      padding: 0 10px;
+    }
     .form-wrapper {
       padding: 0 10px;
     }

@@ -179,6 +179,8 @@ content:
         tax: 0
         shipping: 0
       strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: discount_percentage
     third_party_settings:
       field_formatter_class:
         class: ''

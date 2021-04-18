@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.gallery.body
     - field.field.node.gallery.field_image
     - field.field.node.gallery.field_images
+    - field.field.node.gallery.field_prev_title
     - image.style.categories
     - node.type.gallery
   module:
@@ -29,6 +30,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
+  field_prev_title:
+    type: string
+    weight: 1
+    region: content
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
 hidden:
   body: true
   field_images: true

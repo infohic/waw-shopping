@@ -46,12 +46,20 @@
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
-        .field--name-title {
-          a {
-            font-size: 0;
-            &::before {
-              content: url(/themes/custom/maison/images/search.png);
-            }
+        .title-link {
+          font-size: 0;
+          &::before {
+            content: url(/themes/custom/maison/images/search.png);
+            position: absolute;
+            z-index: 1;
+            padding: 6px;
+            left: 4%;
+          }
+          &:hover {
+            filter: invert(1);
+          }
+          &:hover:before {
+            left: 11%;
           }
         }
         .add-to-wishlist-link {
@@ -300,12 +308,14 @@
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
-        .field--name-title {
-          a {
-            font-size: 0;
-            &::before {
-              content: url(/themes/custom/maison/images/search.png);
-            }
+        .title-link {
+          font-size: 0;
+          &::before {
+            content: url(/themes/custom/maison/images/search.png);
+            position: absolute;
+            z-index: 1;
+            left: 10%;
+            top: 17%;
           }
         }
         .add-to-wishlist-link {
@@ -380,6 +390,11 @@
     }
     .views-field-commerce-add-to-cart-link {
       margin: 75px 0 55px 60px;
+    }
+  }
+  .path-frontpage {
+    .product-full {
+      border-bottom: none;
     }
   }
 }

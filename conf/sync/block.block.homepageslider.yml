@@ -1,0 +1,30 @@
+uuid: 987ca4e5-fc37-48e3-a4e9-b482cff1ed7c
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:slider:400975c8-4293-4fc1-b1a8-4650396d867b'
+  module:
+    - block_content
+    - system
+  theme:
+    - maison
+id: homepageslider
+theme: maison
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:400975c8-4293-4fc1-b1a8-4650396d867b'
+settings:
+  id: 'block_content:400975c8-4293-4fc1-b1a8-4650396d867b'
+  label: 'Home page slider'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false

@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.slide.field_image
     - field.field.paragraph.slide.field_slide_link
     - field.field.paragraph.slide.field_slide_text
+    - field.field.paragraph.slide.field_video
     - paragraphs.paragraphs_type.slide
   module:
     - field_formatter_class
@@ -13,6 +14,7 @@ dependencies:
     - image
     - link
     - text
+    - video_embed_field
 third_party_settings:
   field_group:
     group_slider_content:
@@ -20,7 +22,7 @@ third_party_settings:
         - field_slide_text
         - field_slide_link
       parent_name: ''
-      weight: 1
+      weight: 2
       format_type: html_element
       region: content
       format_settings:
@@ -68,6 +70,17 @@ content:
     settings: {  }
     third_party_settings: {  }
     type: text_default
+    region: content
+  field_video:
+    weight: 1
+    label: hidden
+    settings:
+      responsive: true
+      width: 854
+      height: 480
+      autoplay: true
+    third_party_settings: {  }
+    type: video_embed_field_video
     region: content
 hidden:
   search_api_excerpt: true

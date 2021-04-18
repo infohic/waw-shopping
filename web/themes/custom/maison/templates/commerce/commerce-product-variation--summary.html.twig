@@ -24,14 +24,14 @@
 
   <div class="overlay-wrapper">
     <div class="overlay-links">
-      {{ product_variation.title }}
+      <a href="{{ product_url }}?v={{ product_variation_entity.id }}" class="title-link">{{ product_variation.title }}</a>
       {{ product_variation.add_to_wishlist_link }}
       {{ product_variation.add_to_cart_link }}
     </div>
     {{ product_variation.field_image }}
     {{ product_variation.field_hot }}
   </div>
-  <h3>{{ product_variation.title }}</h3>
+  <h3><a href="{{ product_url }}?v={{ product_variation_entity.id }}">{{ product_variation.title }}</a></h3>
   <span class="default-price">
     {{ product_variation.price }}
   </span>

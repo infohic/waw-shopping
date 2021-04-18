@@ -7,12 +7,10 @@
       $(context).find('.slider .view-content').slick({
         slidesToShow: 1,
         slidesToScroll: 1,
-        arrows: true,
+        arrows: false,
         fade: false,
         adaptiveHeight: false,
         infinite: true,
-        prevArrow: '<div class="prev-arrow"></div>',
-        nextArrow: '<div class="next-arrow"></div>',
         dots: true,
         useTransform: true,
         speed: 400,
@@ -156,6 +154,21 @@
           arrows: true,
           prevArrow: '<div class="prev-arrow"></div>',
           nextArrow: '<div class="next-arrow"></div>',
+          fade: false,
+          adaptiveHeight: false,
+          infinite: true,
+          dots: true,
+          useTransform: true,
+          speed: 400,
+          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        });
+      }
+      if (screen.width < 992) {
+        $('.view-collections > .view-content > .views-row').addClass('container-fluid');
+        $(context).find('.view-collections > .view-content > .views-row').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
           fade: false,
           adaptiveHeight: false,
           infinite: true,
