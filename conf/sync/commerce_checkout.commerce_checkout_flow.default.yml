@@ -27,6 +27,7 @@ configuration:
       step: order_information
       weight: 1
     shipping_information:
+      auto_recalculate: true
       require_shipping_profile: false
       step: order_information
       weight: 2
@@ -46,23 +47,23 @@ configuration:
       view: ''
       step: order_information
       weight: 6
+    payment_process:
+      capture: true
+      step: payment
+      weight: 8
     completion_message:
       message:
         value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
         format: plain_text
       step: complete
-      weight: 8
+      weight: 10
     completion_register:
       step: complete
-      weight: 9
+      weight: 11
     paypal_checkout_payment_process:
       capture: true
-      step: _disabled
-      weight: 10
-    payment_process:
-      capture: true
       step: payment
-      weight: 7
+      weight: 9
     review:
-      step: _disabled
-      weight: 11
+      step: review
+      weight: 7

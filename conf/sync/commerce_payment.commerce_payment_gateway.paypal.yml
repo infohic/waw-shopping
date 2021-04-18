@@ -14,13 +14,20 @@ configuration:
   secret: EJ0b3vAqcQs38Q0w2MpZTK5bjMAEc8Ju2Cio00sJk3ezTQVb2NpzLMgJ6Wv_M-OJGMlwJtAqgzpz4VHb
   intent: capture
   disable_funding: {  }
-  disable_card: {  }
+  disable_card:
+    elo: elo
+    hiper: hiper
   shipping_preference: get_from_file
   update_billing_profile: true
   update_shipping_profile: true
-  style: {  }
-  enable_on_cart: true
-  collect_billing_information: false
+  style:
+    layout: vertical
+    color: silver
+    shape: rect
+    label: paypal
+    tagline: false
+  enable_on_cart: false
+  collect_billing_information: true
   display_label: PayPal
   mode: live
   payment_method_types:
