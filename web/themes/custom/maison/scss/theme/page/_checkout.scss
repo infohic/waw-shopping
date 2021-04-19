@@ -6,6 +6,9 @@
   }
   fieldset {
     margin: 0;
+    .address-book-edit-button {
+      margin: 0;
+    }
   }
   [data-drupal-selector="edit-login-returning-customer-forgot-password"],
   .link--previous {
@@ -56,6 +59,22 @@
   padding: 0 10px;
   .field--name-address {
     margin-top: 32px;
+    p {
+      color: #777777;
+      margin-bottom: 20px;
+      span {
+        display: inline-block;
+      }
+      span:not(:last-child) {
+        margin-bottom: 10px;
+      }
+    }
+  }
+  .field--name-field-phone {
+    .field__item {
+      margin: 10px 0;
+      color: #777777;
+    }
   }
   .form-type-select {
     label {
@@ -102,6 +121,47 @@
       line-height: 24px;
       color: #111111;
       font-weight: 400;
+    }
+  }
+}
+.commerce-checkout-flow-multistep-default {
+  .checkout-pane-review {
+    .field--name-address {
+        p {
+          color: #777777;
+          margin-bottom: 20px;
+          span {
+            display: inline-block;
+          }
+          span:not(:last-child) {
+            margin-bottom: 10px;
+          }
+        }
+      }
+    .field--name-field-phone {
+      .field__item {
+        margin: 10px 0;
+        color: #777777;
+      }
+    }
+    .field--name-shipping-method {
+      margin: 20px 0;
+      .field__item {
+        margin: 10px 0;
+        color: #777777;
+      }
+    }
+    #edit-review-contact-information {
+      .fieldset-wrapper {
+        margin: 0 0 20px 0;
+        color: #777777;
+      }
+    }
+    #edit-review-payment-information {
+      .field--name-label {
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
     }
   }
 }
