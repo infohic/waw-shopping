@@ -1,3 +1,7 @@
+.slider {
+  padding: 0;
+  overflow: hidden;
+}
 .paragraph--type--slide {
   position: relative;
   img {
@@ -48,6 +52,7 @@
 }
 .slick-dots {
   position: absolute;
+  max-width: max-content;
   left: 50%;
   top: 95%;
   transform: translate(-50%, -50%);
