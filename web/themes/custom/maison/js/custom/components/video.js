@@ -16,10 +16,12 @@
       // let onAutoplay = iframeSrc.replace(offAutoplay, 'autoplay=1');
       // $('.slick-active .field--name-field-video iframe').attr('src', onAutoplay);
 
-      // if ($(elem).closest('.parent').addClass('active_list')) {
-      //
+      // let videoStatus = document.querySelector(".slick-slide .field--name-field-video iframe").classList.contains("slick-active")
+      // if (videoStatus) {
+      //   $('.slick-active .field--name-field-video iframe').attr('src', onAutoplay);
+      // } else {
+      //   console.log('lll');
       // }
-      // console.log($('.field--name-field-video iframe').closest('.slick-slide'));
     }
   };
 })(jQuery, Drupal);
