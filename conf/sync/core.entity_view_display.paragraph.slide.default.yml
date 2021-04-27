@@ -20,9 +20,8 @@ third_party_settings:
     group_slider_content:
       children:
         - field_slide_text
-        - field_slide_link
       parent_name: ''
-      weight: 2
+      weight: 3
       format_type: html_element
       region: content
       format_settings:
@@ -51,12 +50,12 @@ content:
     type: image
     region: content
   field_slide_link:
-    weight: 3
+    weight: 2
     label: hidden
     settings:
       trim_length: 80
-      url_only: false
-      url_plain: false
+      url_only: true
+      url_plain: true
       rel: '0'
       target: '0'
     third_party_settings:
