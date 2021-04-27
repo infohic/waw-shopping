@@ -75,11 +75,13 @@ content:
     weight: 1
     label: hidden
     settings:
+      autoplay: true
       responsive: true
       width: 854
       height: 480
-      autoplay: true
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     type: video_embed_field_video
     region: content
 hidden:
