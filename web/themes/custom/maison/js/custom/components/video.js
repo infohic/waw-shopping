@@ -11,17 +11,12 @@
         });
       });
 
-      // let iframeSrc = $('.field--name-field-video iframe').attr('src');
-      // let offAutoplay = /autoplay=0/gi;
-      // let onAutoplay = iframeSrc.replace(offAutoplay, 'autoplay=1');
-      // $('.slick-active .field--name-field-video iframe').attr('src', onAutoplay);
-
-      // let videoStatus = document.querySelector(".slick-slide .field--name-field-video iframe").classList.contains("slick-active")
-      // if (videoStatus) {
-      //   $('.slick-active .field--name-field-video iframe').attr('src', onAutoplay);
-      // } else {
-      //   console.log('lll');
-      // }
+      $('.slick-slide .field--name-field-video iframe').attr('src', function(i, oldSrc) {
+        var isAutoPlay = oldSrc.match(/autoplay=([^&]*)/);
+        if (isAutoPlay && isAutoPlay[1] == 0) {
+          return oldSrc.replace('autoplay=0', 'autoplay=1&mute=1');
+        }
+      });
     }
   };
 })(jQuery, Drupal);

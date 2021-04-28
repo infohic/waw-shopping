@@ -28,7 +28,7 @@ content:
     type: image_image
     region: content
   field_slide_link:
-    weight: 3
+    weight: 4
     settings:
       placeholder_url: ''
       placeholder_title: ''
@@ -36,7 +36,7 @@ content:
     type: link_default
     region: content
   field_slide_text:
-    weight: 2
+    weight: 3
     settings:
       rows: 3
       placeholder: ''

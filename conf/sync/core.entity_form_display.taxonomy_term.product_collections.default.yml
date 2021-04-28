@@ -5,8 +5,10 @@ dependencies:
   config:
     - field.field.taxonomy_term.product_collections.field_image_1
     - field.field.taxonomy_term.product_collections.field_image_2
+    - field.field.taxonomy_term.product_collections.field_image_3
     - field.field.taxonomy_term.product_collections.field_link_1
     - field.field.taxonomy_term.product_collections.field_link_2
+    - field.field.taxonomy_term.product_collections.field_link_3
     - image.style.thumbnail
     - taxonomy.vocabulary.product_collections
   module:
@@ -33,8 +35,16 @@ content:
     third_party_settings: {  }
     type: image_image
     region: content
+  field_image_3:
+    weight: 3
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+    type: image_image
+    region: content
   field_link_1:
-    weight: 4
+    weight: 5
     settings:
       placeholder_url: ''
       placeholder_title: ''
@@ -42,7 +52,15 @@ content:
     type: link_default
     region: content
   field_link_2:
-    weight: 5
+    weight: 6
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+    type: link_default
+    region: content
+  field_link_3:
+    weight: 7
     settings:
       placeholder_url: ''
       placeholder_title: ''
@@ -61,7 +79,7 @@ content:
     type: boolean_checkbox
     settings:
       display_label: true
-    weight: 3
+    weight: 4
     region: content
     third_party_settings: {  }
 hidden:

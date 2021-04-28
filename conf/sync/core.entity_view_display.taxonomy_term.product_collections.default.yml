@@ -5,8 +5,10 @@ dependencies:
   config:
     - field.field.taxonomy_term.product_collections.field_image_1
     - field.field.taxonomy_term.product_collections.field_image_2
+    - field.field.taxonomy_term.product_collections.field_image_3
     - field.field.taxonomy_term.product_collections.field_link_1
     - field.field.taxonomy_term.product_collections.field_link_2
+    - field.field.taxonomy_term.product_collections.field_link_3
     - taxonomy.vocabulary.product_collections
   module:
     - image
@@ -42,8 +44,17 @@ content:
     third_party_settings: {  }
     type: image
     region: content
-  field_link_1:
+  field_image_3:
     weight: 3
+    label: hidden
+    settings:
+      image_style: ''
+      image_link: ''
+    third_party_settings: {  }
+    type: image
+    region: content
+  field_link_1:
+    weight: 4
     label: above
     settings:
       trim_length: 80
@@ -55,7 +66,19 @@ content:
     type: link
     region: content
   field_link_2:
-    weight: 4
+    weight: 5
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    type: link
+    region: content
+  field_link_3:
+    weight: 6
     label: above
     settings:
       trim_length: 80
