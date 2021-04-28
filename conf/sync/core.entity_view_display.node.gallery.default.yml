@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.gallery.body
+    - field.field.node.gallery.field_gallery_link
     - field.field.node.gallery.field_image
     - field.field.node.gallery.field_images
     - field.field.node.gallery.field_prev_title
@@ -52,5 +53,6 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
+  field_gallery_link: true
   field_prev_title: true
   search_api_excerpt: true

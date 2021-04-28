@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.gallery.body
+    - field.field.node.gallery.field_gallery_link
     - field.field.node.gallery.field_image
     - field.field.node.gallery.field_images
     - field.field.node.gallery.field_prev_title
@@ -13,12 +14,27 @@ dependencies:
   module:
     - field_formatter_class
     - image
+    - link
     - user
 id: node.gallery.teaser
 targetEntityType: node
 bundle: gallery
 mode: teaser
 content:
+  field_gallery_link:
+    type: link
+    weight: 2
+    region: content
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: true
+      url_plain: true
+      rel: '0'
+      target: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_image:
     type: image
     weight: 0
@@ -26,7 +42,7 @@ content:
     label: hidden
     settings:
       image_style: categories
-      image_link: content
+      image_link: ''
     third_party_settings:
       field_formatter_class:
         class: ''
