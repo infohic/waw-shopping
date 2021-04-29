@@ -36,6 +36,7 @@ global-styling:
     js/custom/components/breadcrumbs.js: { }
     js/custom/components/pop_up.js: { }
     js/custom/components/video.js: { }
+    js/custom/components/components.js: { }
   css:
     component:
       css/style.css: { }
