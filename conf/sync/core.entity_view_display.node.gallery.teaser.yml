@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.gallery.field_gallery_link
     - field.field.node.gallery.field_image
     - field.field.node.gallery.field_images
+    - field.field.node.gallery.field_main_title
     - field.field.node.gallery.field_prev_title
     - image.style.categories
     - node.type.gallery
@@ -57,5 +58,6 @@ content:
 hidden:
   body: true
   field_images: true
+  field_main_title: true
   links: true
   search_api_excerpt: true
