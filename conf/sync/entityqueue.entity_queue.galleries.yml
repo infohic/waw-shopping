@@ -1,0 +1,26 @@
+uuid: 5b02529a-6bab-48f2-856c-97e1a4de89b6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: galleries
+label: Galleries
+handler: simple
+handler_configuration: {  }
+entity_settings:
+  target_type: node
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      gallery: gallery
+    sort:
+      field: changed
+      direction: DESC
+    auto_create: false
+    auto_create_bundle: ''
+queue_settings:
+  min_size: 0
+  max_size: 0
+  act_as_queue: false
+  reverse: false

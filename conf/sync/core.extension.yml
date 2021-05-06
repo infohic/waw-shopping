@@ -54,6 +54,7 @@ module:
   editor_advanced_link: 0
   entity: 0
   entity_reference_revisions: 0
+  entityqueue: 0
   facets: 0
   facets_pretty_paths: 0
   facets_range_widget: 0

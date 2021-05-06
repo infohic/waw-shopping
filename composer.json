@@ -183,6 +183,7 @@
         "drupal/easy_breadcrumb": "^1.13",
         "drupal/editor_advanced_link": "^1.8",
         "drupal/entity_reference_revisions": "^1.8",
+        "drupal/entityqueue": "^1.2",
         "drupal/facets": "^1.6",
         "drupal/facets_pretty_paths": "^1.0",
         "drupal/facets_view_mode_processor": "^1.0",
