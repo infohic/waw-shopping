@@ -1,6 +1,6 @@
 uuid: 975d0cde-84ed-4fbb-b3bc-5f2aa3f2a741
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - simple_instagram_feed
