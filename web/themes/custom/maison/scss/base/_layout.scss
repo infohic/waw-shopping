@@ -85,6 +85,21 @@
   margin-top: 50px;
 }
 
+.path-frontpage {
+  .content {
+    margin-top: 0;
+    #block-maison-local-tasks {
+      margin-top: 50px;
+    }
+  }
+  .highlighted {
+    margin-top: 0;
+    #block-homepageslider{
+      margin-top: 50px;
+    }
+  }
+}
+
 .content-bottom {
   margin-top: 100px;
 }
