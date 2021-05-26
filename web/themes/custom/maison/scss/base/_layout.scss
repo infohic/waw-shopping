@@ -160,6 +160,11 @@
 }
 
 @media (max-width: 992px) {
+  .contextual-region {
+    .tabs {
+      margin: 30px 0 0 0;
+    }
+  }
   .top-header {
     z-index: 3;
     position: relative;
