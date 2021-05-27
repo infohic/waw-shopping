@@ -1,7 +1,7 @@
 .block-views-blockcollections-block-1 {
   margin-top: 50px;
   .views-row {
-    display: flex;
+    display: -webkit-flex;
     width: 100%;
     .views-field {
       white-space: nowrap;
@@ -29,14 +29,15 @@
         width: 50%;
         display: inline-block;
         position: relative;
-        top: 30%;
+        top: 20%;
         white-space: pre-line;
+        padding: 0 10px;
       }
       .field--name-price {
         float: left;
         position: relative;
-        top: 35%;
-        left: 17%;
+        top: 25%;
+        left: 15%;
       }
       .views-row:nth-child(2n+1) {
         > div {
