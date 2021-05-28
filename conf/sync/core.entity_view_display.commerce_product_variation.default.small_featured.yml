@@ -26,7 +26,29 @@ dependencies:
   module:
     - commerce_order
     - field_formatter_class
+    - field_group
     - image
+third_party_settings:
+  field_group:
+    group_text:
+      children:
+        - title
+        - price
+      parent_name: ''
+      weight: 1
+      format_type: html_element
+      region: content
+      format_settings:
+        id: ''
+        classes: variation-text
+        element: div
+        show_label: false
+        label_element: h3
+        label_element_classes: ''
+        attributes: ''
+        effect: none
+        speed: fast
+      label: Text
 id: commerce_product_variation.default.small_featured
 targetEntityType: commerce_product_variation
 bundle: default
@@ -45,7 +67,7 @@ content:
         class: ''
   price:
     type: commerce_price_calculated
-    weight: 2
+    weight: 3
     region: content
     label: hidden
     settings:
@@ -55,7 +77,7 @@ content:
     third_party_settings: {  }
   title:
     type: string
-    weight: 1
+    weight: 2
     region: content
     label: hidden
     settings:

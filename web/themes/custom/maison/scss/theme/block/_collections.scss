@@ -22,11 +22,13 @@
       .views-row {
         margin: 0;
         > div {
-          display: inline-block;
+          display: flex;
         }
       }
-      .field--name-title {
+      .variation-text {
         width: 50%;
+      }
+      .field--name-title {
         display: inline-block;
         position: relative;
         top: 20%;
@@ -37,7 +39,7 @@
         float: left;
         position: relative;
         top: 25%;
-        left: 15%;
+        left: 30%;
       }
       .views-row:nth-child(2n+1) {
         > div {
@@ -45,13 +47,20 @@
             float: left;
             width: 50%;
           }
+          .variation-text {
+            float: right;
+          }
         }
       }
       .views-row:nth-child(2n) {
         > div {
           .field--name-field-image {
-            float: right;
+            margin-left: auto;
+            order: 2;
             width: 50%;
+          }
+          .variation-text {
+            float: left;
           }
         }
       }
@@ -67,7 +76,7 @@
     .views-row {
       .products {
         .field--name-price {
-          left: 13%;
+          left: 27%;
         }
       }
     }
@@ -86,7 +95,7 @@
         max-width: 400px;
         margin: auto;
         .field--name-price {
-          left: 15%;
+          left: 32%;
         }
       }
     }
@@ -100,6 +109,18 @@
       .slick-active {
         button:before {
           background: #000000;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .block-views-blockcollections-block-1 {
+    .views-row {
+      .products {
+        .field--name-price {
+          left: 30%;
         }
       }
     }
