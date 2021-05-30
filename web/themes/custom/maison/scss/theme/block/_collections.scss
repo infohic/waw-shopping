@@ -27,7 +27,7 @@
       .views-row {
         margin: 0;
         > div {
-          display: flex;
+          display: -webkit-flex;
           width: 100%;
         }
       }
