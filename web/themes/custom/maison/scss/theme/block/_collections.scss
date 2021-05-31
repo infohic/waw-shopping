@@ -1,72 +1,73 @@
 .block-views-blockcollections-block-1 {
   margin-top: 50px;
-  .views-row {
-    display: -webkit-flex;
-    flex-wrap: wrap;
-    width: 100%;
-    .views-field {
-      white-space: nowrap;
-      flex-basis: 0;
-      flex-grow: 1;
-    }
-    .views-field {
-      padding-right: 15px;
-      padding-left: 15px;
-      max-height: 700px;
-      display: inline-table;
-      flex-basis: 0;
-      flex-grow: 1;
-      white-space: nowrap;
-      list-style-type: none;
-    }
-    .products {
-      .view-content {
-        margin: 0;
-        flex-direction: column;
-      }
-      .views-row {
-        margin: 0;
-        > div {
-          display: -webkit-flex;
-          width: 100%;
+  .view-collections {
+    .row {
+      > .views-row {
+        display: flex;
+        width: 100%;
+        > .views-field {
+          padding-right: 15px;
+          padding-left: 15px;
+          max-height: 700px;
+          display: flex;
+          flex-basis: 0;
+          flex-grow: 1;
+          //flex-basis: 0;
+          //flex-grow: 1;
+          //white-space: nowrap;
+          //list-style-type: none;
         }
-      }
-      .variation-text {
-        width: 50%;
-      }
-      .field--name-title {
-        display: inline-block;
-        position: relative;
-        top: 20%;
-        white-space: pre-line;
-        padding: 0 10px;
-      }
-      .field--name-price {
-        float: left;
-        position: relative;
-        top: 25%;
-        left: 30%;
-      }
-      .views-row:nth-child(2n+1) {
-        > div {
-          .field--name-field-image {
-            float: left;
-            width: 50%;
+        .products {
+          > .view-content {
+            margin: 0;
+            flex-direction: column;
+            > .views-row {
+              margin: 0;
+              > div {
+                display: flex;
+                width: 100%;
+              }
+            }
           }
           .variation-text {
-            float: right;
-          }
-        }
-      }
-      .views-row:nth-child(2n) {
-        > div {
-          .field--name-field-image {
-            margin-left: auto;
-            order: 2;
             width: 50%;
           }
-          .variation-text {
+          .field--name-title {
+            display: inline-block;
+            position: relative;
+            top: 20%;
+            white-space: pre-line;
+            padding: 0 10px;
+          }
+          .field--name-price {
             float: left;
+            position: relative;
+            top: 25%;
+            left: 30%;
+          }
+          .views-row:nth-child(2n+1) {
+            > div {
+              .field--name-field-image {
+                float: left;
+                width: 50%;
+              }
+              .variation-text {
+                float: right;
+              }
+            }
+          }
+          .views-row:nth-child(2n) {
+            > div {
+              .field--name-field-image {
+                margin-left: auto;
+                order: 2;
+                margin: 0;
+                width: 50%;
+              }
+              .variation-text {
+                float: left;
+              }
+            }
           }
         }
       }
