@@ -80,10 +80,14 @@
 
 @media (max-width: 1200px) {
   .block-views-blockcollections-block-1 {
-    .views-row {
-      .products {
-        .field--name-price {
-          left: 27%;
+    .view-collections {
+      .row {
+        > .views-row {
+          .products {
+            .field--name-price {
+              left: 27%;
+            }
+          }
         }
       }
     }
@@ -91,18 +95,33 @@
 }
 @media (max-width: 992px) {
   .block-views-blockcollections-block-1 {
-    .views-row {
-      .views-field-field-image-1,
-      .views-field-field-image-2 {
-        img {
-          margin: auto;
-        }
-      }
-      .products {
-        max-width: 400px;
-        margin: auto;
-        .field--name-price {
-          left: 32%;
+    .view-collections {
+      .row {
+        > .views-row {
+          .views-field-field-image-1,
+          .views-field-field-image-2 {
+            img {
+              margin: auto;
+            }
+          }
+          .products {
+            max-width: 400px;
+            margin: auto;
+            .views-row:nth-child(2n+1) {
+              > div {
+                .field--name-field-image {
+                  float: left;
+                  width: 50%;
+                  img {
+                    float: right;
+                  }
+                }
+              }
+            }
+            .field--name-price {
+              left: 32%;
+            }
+          }
         }
       }
     }
@@ -124,10 +143,14 @@
 
 @media (max-width: 576px) {
   .block-views-blockcollections-block-1 {
-    .views-row {
-      .products {
-        .field--name-price {
-          left: 30%;
+    .view-collections {
+      .row {
+        > .views-row {
+          .products {
+            .field--name-price {
+              left: 30%;
+            }
+          }
         }
       }
     }
