@@ -33,7 +33,7 @@
         </tr>
         </tbody>
       </table>
-      <table style="text-align: center; min-width: 450px; margin: 5px auto 0 auto; border: 1px solid #cccccc; border-radius: 5px; padding: 40px 30px 30px 30px;">
+      <table style="text-align: center; min-width: 450px; margin: 5px auto 0 auto; border: 1px solid #cccccc; border-radius: 5px; padding: 40px 15px 30px 15px;">
         <tbody>
         <tr>
           <td style="font-size: 30px; padding-bottom: 30px">{{ 'Order Confirmation'|t }}</td>
@@ -52,14 +52,18 @@
               <tr>
                 <td>
                   <img height="40" width="40"
-                       src="{{ url('<front>')|render ~ order_item.getPurchasedEntity.field_image[0].entity.uri.value }}">
+                       src="{{ file_url(order_item.getPurchasedEntity.field_image[0].entity.fileuri) }}" alt="{{ order_item.label }}">
                 </td>
                 <td>
                   {{ order_item.getQuantity|number_format }} x
                 </td>
                 <td>
                   <span>{{ order_item.label }}</span>
-                  <span style="float: right;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
+                  <br>
+                  <span>{{ order_item.getPurchasedEntity.getSku }}</span>
+                </td>
+                <td>
+                  <span style="float: right; font-weight: bold;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
                 </td>
               </tr>
               {% endfor %}
