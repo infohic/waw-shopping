@@ -8,6 +8,13 @@
     margin: auto;
   }
 }
+
+.blog-gallery .field__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .articles-content {
   margin-top: 60px;
   .views-field-title,
@@ -76,6 +83,7 @@
     font-weight: bold;
     margin: 0 0 30px 0;
   }
+
   .underlined {
     border-top: 2px solid #ebebeb;
     display: flex;

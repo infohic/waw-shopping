@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.article.body
     - field.field.node.article.field_comment
+    - field.field.node.article.field_gallery_images
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
     - image.style.thumbnail
@@ -42,6 +43,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     type: comment_default
+    region: content
+  field_gallery_images:
+    weight: 122
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+    type: image_image
     region: content
   field_image:
     type: image_image
