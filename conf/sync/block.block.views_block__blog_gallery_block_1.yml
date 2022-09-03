@@ -1,0 +1,32 @@
+uuid: 970e9a5f-996d-4b10-b052-c82c19a7fdd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.blog_gallery
+  module:
+    - ctools
+    - views
+  theme:
+    - maison
+id: views_block__blog_gallery_block_1
+theme: maison
+region: sitebar_second
+weight: -36
+provider: null
+plugin: 'views_block:blog_gallery-block_1'
+settings:
+  id: 'views_block:blog_gallery-block_1'
+  label: ''
+  provider: views
+  label_display: visible
+  views_label: ''
+  items_per_page: none
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    bundles:
+      article: article
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'

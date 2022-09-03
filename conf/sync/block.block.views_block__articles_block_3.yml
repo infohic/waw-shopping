@@ -12,7 +12,7 @@ dependencies:
 id: views_block__articles_block_3
 theme: maison
 region: sitebar_second
-weight: 0
+weight: -38
 provider: null
 plugin: 'views_block:articles-block_3'
 settings:
