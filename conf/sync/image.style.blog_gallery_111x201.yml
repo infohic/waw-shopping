@@ -1,0 +1,15 @@
+uuid: 24affeb6-c121-4026-87e0-bafe2f9793a4
+langcode: en
+status: true
+dependencies: {  }
+name: blog_gallery_111x201
+label: 'Blog Gallery 111x201'
+effects:
+  941d2ac4-e5a4-4c5b-af5c-79cb2cf48d28:
+    uuid: 941d2ac4-e5a4-4c5b-af5c-79cb2cf48d28
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 111
+      height: 201
+      anchor: center-center

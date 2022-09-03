@@ -10,7 +10,7 @@ dependencies:
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
     - image.style.article_insi
-    - image.style.product_small
+    - image.style.blog_gallery_111x201
     - node.type.article
   module:
     - colorbox
@@ -48,7 +48,7 @@ content:
     weight: 102
     label: above
     settings:
-      colorbox_node_style: product_small
+      colorbox_node_style: blog_gallery_111x201
       colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post
