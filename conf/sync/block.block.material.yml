@@ -22,11 +22,11 @@ plugin: 'facet_block:material'
 settings:
   id: 'facet_block:material'
   label: '# Material'
-  provider: facets
   label_display: visible
+  provider: facets
   block_id: material
 visibility:
   request_path:
     id: request_path
-    pages: "/shop\r\n/shop/*\r\n!/product/*"
     negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

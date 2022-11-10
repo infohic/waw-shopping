@@ -21,8 +21,8 @@ plugin: 'block_content:1b449890-db1d-4a5d-9715-82960edfd21e'
 settings:
   id: 'block_content:1b449890-db1d-4a5d-9715-82960edfd21e'
   label: 'Social Bookmarks'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full

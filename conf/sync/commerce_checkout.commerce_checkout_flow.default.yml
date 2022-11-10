@@ -10,60 +10,60 @@ dependencies:
     - commerce_shipping
 _core:
   default_config_hash: W37E6amSN5ZwF0sP-cmLtXFkJXrwBk0M7fiqWgXXclI
-id: default
 label: Default
+id: default
 plugin: multistep_default
 configuration:
   display_checkout_progress: true
   display_checkout_progress_breadcrumb_links: false
   panes:
     login:
-      allow_guest_checkout: true
-      allow_registration: false
       step: login
       weight: 0
+      allow_guest_checkout: true
+      allow_registration: false
     coupon_redemption:
-      allow_multiple: false
       step: order_information
       weight: 1
+      allow_multiple: false
     shipping_information:
-      auto_recalculate: true
-      require_shipping_profile: false
       step: order_information
       weight: 2
+      auto_recalculate: true
+      require_shipping_profile: false
     contact_information:
-      double_entry: false
       step: order_information
       weight: 3
+      double_entry: false
     'order_fields:checkout':
-      wrapper_element: fieldset
-      display_label: 'Additional information'
       step: order_information
       weight: 4
+      wrapper_element: fieldset
+      display_label: 'Additional information'
     payment_information:
       step: order_information
       weight: 5
     order_summary:
-      view: ''
       step: order_information
       weight: 6
+      view: ''
     payment_process:
-      capture: true
       step: payment
       weight: 8
+      capture: true
     completion_message:
+      step: complete
+      weight: 10
       message:
         value: "Your order number is [commerce_order:order_number].\r\nYou can view your order on your account page when logged in."
         format: plain_text
-      step: complete
-      weight: 10
     completion_register:
       step: complete
       weight: 11
     paypal_checkout_payment_process:
-      capture: true
       step: payment
       weight: 9
+      capture: true
     review:
       step: review
       weight: 7

@@ -18,13 +18,13 @@ plugin: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
 settings:
   id: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
   label: 'Shop banner'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: "/shop\r\n/shop/*\r\n!/product/*"
     negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

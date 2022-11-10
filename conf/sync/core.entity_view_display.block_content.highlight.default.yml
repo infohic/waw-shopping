@@ -18,11 +18,14 @@ third_party_settings:
       children:
         - body
         - field_button
+      label: 'Banner text'
       parent_name: ''
+      region: content
       weight: 1
       format_type: html_element
-      region: content
       format_settings:
+        classes: banner-text
+        id: ''
         element: div
         show_label: false
         label_element: h3
@@ -30,24 +33,21 @@ third_party_settings:
         attributes: ''
         effect: none
         speed: fast
-        id: ''
-        classes: banner-text
-      label: 'Banner text'
 id: block_content.highlight.default
 targetEntityType: block_content
 bundle: highlight
 mode: default
 content:
   body:
-    label: hidden
     type: text_trimmed
-    weight: 2
+    label: hidden
     settings:
       trim_length: 450
     third_party_settings: {  }
+    weight: 2
     region: content
   field_button:
-    weight: 3
+    type: link
     label: hidden
     settings:
       trim_length: 80
@@ -56,16 +56,18 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    type: link
+    weight: 3
     region: content
   field_image:
-    weight: 0
+    type: image
     label: hidden
     settings:
-      image_style: ''
       image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    type: image
+    weight: 0
     region: content
 hidden:
   search_api_excerpt: true

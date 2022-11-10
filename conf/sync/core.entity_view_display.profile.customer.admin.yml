@@ -7,11 +7,11 @@ dependencies:
     - field.field.profile.customer.address
     - field.field.profile.customer.field_phone
     - profile.type.customer
+  module:
+    - address
   enforced:
     module:
       - commerce_order
-  module:
-    - address
 _core:
   default_config_hash: YIL4nZ3a2ByhSU7C9ITZYsmB6l3GSsvLyGlwNF1_hW4
 id: profile.customer.admin
@@ -21,10 +21,10 @@ mode: admin
 content:
   address:
     type: address_default
-    weight: 0
     label: hidden
     settings: {  }
     third_party_settings: {  }
+    weight: 0
     region: content
 hidden:
   field_phone: true

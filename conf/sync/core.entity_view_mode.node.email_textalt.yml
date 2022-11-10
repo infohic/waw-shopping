@@ -2,11 +2,11 @@ uuid: 757bcaf1-8c4f-461b-a006-ea485e601a84
 langcode: en
 status: false
 dependencies:
+  module:
+    - node
   enforced:
     module:
       - simplenews
-  module:
-    - node
 _core:
   default_config_hash: 3VUPDEGmxWyAGCr0U_RTGoPS3xmNiOj3NU0wy4vxgwI
 id: node.email_textalt

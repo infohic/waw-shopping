@@ -31,13 +31,14 @@ third_party_settings:
     group_h1:
       children:
         - product_id
+      label: h1
       parent_name: ''
+      region: hidden
       weight: 3
       format_type: html_element
-      region: hidden
       format_settings:
-        id: ''
         classes: product-title
+        id: ''
         element: h1
         show_label: false
         label_element: h3
@@ -45,7 +46,6 @@ third_party_settings:
         attributes: ''
         effect: none
         speed: fast
-      label: h1
   commerce_variation_cart_form:
     combine: '1'
 id: commerce_product_variation.default.stock
@@ -55,11 +55,11 @@ mode: stock
 content:
   field_stock_status:
     type: list_default
-    weight: 0
-    region: content
     label: hidden
     settings: {  }
     third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true

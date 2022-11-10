@@ -32,12 +32,12 @@ mode: details
 content:
   body:
     type: text_trimmed
-    weight: 0
-    region: content
     label: hidden
     settings:
       trim_length: 600
     third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true

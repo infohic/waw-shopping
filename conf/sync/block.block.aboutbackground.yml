@@ -18,13 +18,13 @@ plugin: 'block_content:016ae064-3c60-401b-b03f-a8c40fcfea24'
 settings:
   id: 'block_content:016ae064-3c60-401b-b03f-a8c40fcfea24'
   label: 'About background'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: /about
     negate: false
+    pages: /about

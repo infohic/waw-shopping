@@ -21,8 +21,8 @@ plugin: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
 settings:
   id: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
   label: 'Contact info in header'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full

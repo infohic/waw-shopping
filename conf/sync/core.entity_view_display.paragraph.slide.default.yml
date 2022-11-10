@@ -20,13 +20,14 @@ third_party_settings:
     group_slider_content:
       children:
         - field_slide_text
+      label: 'Slider content'
       parent_name: ''
+      region: content
       weight: 4
       format_type: html_element
-      region: content
       format_settings:
-        id: ''
         classes: slider-content
+        id: ''
         element: div
         show_label: false
         label_element: h3
@@ -34,23 +35,24 @@ third_party_settings:
         attributes: ''
         effect: none
         speed: fast
-      label: 'Slider content'
 id: paragraph.slide.default
 targetEntityType: paragraph
 bundle: slide
 mode: default
 content:
   field_image:
-    weight: 0
+    type: image
     label: hidden
     settings:
-      image_style: ''
       image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    type: image
+    weight: 0
     region: content
   field_slide_link:
-    weight: 3
+    type: link
     label: hidden
     settings:
       trim_length: 80
@@ -61,27 +63,27 @@ content:
     third_party_settings:
       field_formatter_class:
         class: 'button button-red'
-    type: link
+    weight: 3
     region: content
   field_slide_text:
-    weight: 2
+    type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    type: text_default
+    weight: 2
     region: content
   field_video:
-    weight: 1
+    type: video_embed_field_video
     label: hidden
     settings:
+      autoplay: false
       responsive: true
       width: 854
       height: 480
-      autoplay: false
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: video_embed_field_video
+    weight: 1
     region: content
 hidden:
   search_api_excerpt: true

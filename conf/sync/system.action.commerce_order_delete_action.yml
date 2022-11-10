@@ -2,12 +2,12 @@ uuid: 8ed8846f-5b46-4c38-a087-83200fb6c18a
 langcode: en
 status: true
 dependencies:
-  enforced:
-    module:
-      - commerce_order
   module:
     - commerce_order
     - entity
+  enforced:
+    module:
+      - commerce_order
 _core:
   default_config_hash: Wfu6EDwNNNV0FZiMAndYyWpKCyCZ2TfdZ2QkPUFOINY
 id: commerce_order_delete_action

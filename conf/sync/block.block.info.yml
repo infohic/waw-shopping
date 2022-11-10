@@ -21,8 +21,8 @@ plugin: 'block_content:1276cc32-aaa2-479e-aba4-b1a8d59af780'
 settings:
   id: 'block_content:1276cc32-aaa2-479e-aba4-b1a8d59af780'
   label: Info
-  provider: block_content
   label_display: visible
+  provider: block_content
   status: true
   info: ''
   view_mode: full

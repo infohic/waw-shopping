@@ -18,13 +18,13 @@ plugin: 'block_content:0c79ad19-7087-4255-9157-410a2c5282c6'
 settings:
   id: 'block_content:0c79ad19-7087-4255-9157-410a2c5282c6'
   label: 'Cart banner'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: /cart
     negate: false
+    pages: /cart

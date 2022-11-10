@@ -22,11 +22,11 @@ plugin: 'facet_block:price'
 settings:
   id: 'facet_block:price'
   label: '# Price'
-  provider: facets
   label_display: visible
+  provider: facets
   block_id: price
 visibility:
   request_path:
     id: request_path
-    pages: "/shop\r\n/shop/*\r\n!/product/*"
     negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

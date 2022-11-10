@@ -14,10 +14,10 @@ content:
   mail:
     type: email_default
     weight: 0
-    settings:
-      size: 80
-      placeholder: 'Your email . . .'
-    third_party_settings: {  }
     region: content
+    settings:
+      placeholder: 'Your email . . .'
+      size: 80
+    third_party_settings: {  }
 hidden:
   uid: true

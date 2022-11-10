@@ -18,33 +18,35 @@ bundle: card
 mode: default
 content:
   field_image:
-    weight: 0
+    type: image
     label: hidden
     settings:
-      image_style: categories
       image_link: ''
+      image_style: categories
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: image
+    weight: 0
     region: content
   field_name:
-    weight: 1
+    type: string
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    type: string
+    weight: 1
     region: content
   field_slide_text:
-    weight: 2
+    type: text_trimmed
     label: hidden
     settings:
       trim_length: 600
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: text_trimmed
+    weight: 2
     region: content
 hidden:
   search_api_excerpt: true

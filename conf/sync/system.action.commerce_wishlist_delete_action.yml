@@ -2,12 +2,12 @@ uuid: 091ccb63-f2c5-4078-a950-e36b307610b0
 langcode: en
 status: true
 dependencies:
-  enforced:
-    module:
-      - commerce_wishlist
   module:
     - commerce_wishlist
     - entity
+  enforced:
+    module:
+      - commerce_wishlist
 _core:
   default_config_hash: 4Tub-22GaVjAMJ1HS0m-Y4dni2o9K4bhmhEg7fJU7E8
 id: commerce_wishlist_delete_action

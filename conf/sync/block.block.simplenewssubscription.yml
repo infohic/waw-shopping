@@ -20,8 +20,8 @@ plugin: simplenews_subscription_block
 settings:
   id: simplenews_subscription_block
   label: '# NEWSLETTER'
-  provider: simplenews
   label_display: visible
+  provider: simplenews
   newsletters:
     default: default
   message: 'Stay up-to-date with our latest news and products.'
@@ -29,5 +29,5 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: "<front>\r\n/about"
     negate: false
+    pages: "<front>\r\n/about"

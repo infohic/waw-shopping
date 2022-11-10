@@ -8,14 +8,14 @@ id: default
 label: Default
 plugin: manual
 configuration:
-  cron: 1
   api_key: ''
   auth: {  }
+  cron: 1
   use_cross_sync: false
-  enterprise: false
-  demo_amount: 1
   base_currency: ''
-  refresh_once: false
-  manual: false
+  demo_amount: 1
   mode: live
+  enterprise: false
+  manual: false
+  refresh_once: false
   transform_rates: false

@@ -1,9 +1,9 @@
 id: product_stars
 label: 'Product Stars'
 ui_limit: ''
-properties:
-  field_id: commerce_product_variation.product_id
 type: display_field_copy
 type_label: 'Copy field'
 entities:
   commerce_product_variation: commerce_product_variation
+properties:
+  field_id: commerce_product_variation.product_id

@@ -2,11 +2,11 @@ uuid: 811d72ba-6823-4352-aa0a-66f8010398de
 langcode: en
 status: true
 dependencies:
+  module:
+    - profile
   enforced:
     module:
       - profile
-  module:
-    - profile
 _core:
   default_config_hash: jjClImKlBhvh__KZnX6YkW_Kc1yZvqXODbUHt30A8z4
 id: profile_publish_action

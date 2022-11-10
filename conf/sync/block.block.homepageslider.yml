@@ -18,13 +18,13 @@ plugin: 'block_content:400975c8-4293-4fc1-b1a8-4650396d867b'
 settings:
   id: 'block_content:400975c8-4293-4fc1-b1a8-4650396d867b'
   label: 'Home page slider'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: '<front>'
     negate: false
+    pages: '<front>'

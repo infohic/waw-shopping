@@ -19,18 +19,20 @@ bundle: link
 mode: default
 content:
   field_image:
-    weight: 0
+    type: image
     label: hidden
     settings:
-      image_style: categories
       image_link: ''
+      image_style: categories
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: image
+    weight: 0
     region: content
   field_slide_link:
-    weight: 2
+    type: link
     label: hidden
     settings:
       trim_length: 80
@@ -41,14 +43,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: link
+    weight: 2
     region: content
   field_text:
-    weight: 1
+    type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    type: text_default
+    weight: 1
     region: content
 hidden:
   search_api_excerpt: true

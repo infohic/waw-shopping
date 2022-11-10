@@ -1,11 +1,11 @@
 id: share
 label: Share
 ui_limit: ''
-properties:
-  content:
-    value: "<p><a class=\"fb-xfbml-parse-ignore\" href=\"https://www.facebook.com/sharer/sharer.php?u=[current-page:url];src=sdkpreparse\" rel=\"noopener\" target=\"_blank\">#FACEBOOK</a>&nbsp; <a href=\"http://www.twitter.com/share?url=[current-page:url]\" rel=\"noopener\" target=\"_blank\">#TWITTER</a>&nbsp; <a href=\"https://www.instagram.com/?url=[current-page:url]\" rel=\"noopener\" target=\"_blank\">#INSTAGRAM</a></p>\r\n"
-    format: full_html
 type: token
 type_label: 'Token field'
 entities:
   commerce_product_variation: commerce_product_variation
+properties:
+  content:
+    value: "<p><a class=\"fb-xfbml-parse-ignore\" href=\"https://www.facebook.com/sharer/sharer.php?u=[current-page:url];src=sdkpreparse\" rel=\"noopener\" target=\"_blank\">#FACEBOOK</a>&nbsp; <a href=\"http://www.twitter.com/share?url=[current-page:url]\" rel=\"noopener\" target=\"_blank\">#TWITTER</a>&nbsp; <a href=\"https://www.instagram.com/?url=[current-page:url]\" rel=\"noopener\" target=\"_blank\">#INSTAGRAM</a></p>\r\n"
+    format: full_html

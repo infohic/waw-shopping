@@ -24,8 +24,6 @@ mode: teaser
 content:
   field_gallery_link:
     type: link
-    weight: 2
-    region: content
     label: hidden
     settings:
       trim_length: 80
@@ -36,25 +34,29 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 2
+    region: content
   field_image:
     type: image
-    weight: 0
-    region: content
     label: hidden
     settings:
-      image_style: categories
       image_link: ''
+      image_style: categories
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 0
+    region: content
   field_prev_title:
     type: string
-    weight: 1
-    region: content
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
+    weight: 1
+    region: content
 hidden:
   body: true
   field_images: true

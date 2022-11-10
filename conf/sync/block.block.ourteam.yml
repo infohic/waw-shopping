@@ -18,13 +18,13 @@ plugin: 'block_content:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
 settings:
   id: 'block_content:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
   label: '# Our Team'
-  provider: block_content
   label_display: visible
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: /about
     negate: false
+    pages: /about

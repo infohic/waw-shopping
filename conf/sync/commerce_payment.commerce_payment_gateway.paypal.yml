@@ -9,6 +9,11 @@ label: PayPal
 weight: null
 plugin: paypal_checkout
 configuration:
+  display_label: PayPal
+  mode: live
+  payment_method_types:
+    - paypal_checkout
+  collect_billing_information: true
   payment_solution: smart_payment_buttons
   client_id: AVUlm1iAA8Sug7Y_fyDQ63X2mS3kKm-Ou-swdI3QUaBaao3UcaObcpujZEcoOlmGaul-MeV3V3uGzaYV
   secret: EJ0b3vAqcQs38Q0w2MpZTK5bjMAEc8Ju2Cio00sJk3ezTQVb2NpzLMgJ6Wv_M-OJGMlwJtAqgzpz4VHb
@@ -27,10 +32,7 @@ configuration:
     label: paypal
     tagline: false
   enable_on_cart: false
-  collect_billing_information: true
-  display_label: PayPal
-  mode: live
-  payment_method_types:
-    - paypal_checkout
+  webhook_id: ''
+  enable_credit_card_icons: false
 conditions: {  }
 conditionOperator: AND

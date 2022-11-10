@@ -4,4 +4,4 @@ status: false
 dependencies: {  }
 formId: node_simplenews_issue_form
 captchaType: default
-label: null
+label: node_simplenews_issue_form

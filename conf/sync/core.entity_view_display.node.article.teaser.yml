@@ -44,15 +44,17 @@ mode: teaser
 content:
   field_image:
     type: image
-    weight: 0
-    region: content
+    label: hidden
     settings:
-      image_style: articles
       image_link: content
+      image_style: articles
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-    label: hidden
+    weight: 0
+    region: content
 hidden:
   body: true
   field_comment: true

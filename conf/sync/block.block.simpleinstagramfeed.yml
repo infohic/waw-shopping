@@ -15,8 +15,8 @@ plugin: simple_instagram_block
 settings:
   id: simple_instagram_block
   label: Instagram
-  provider: simple_instagram_feed
   label_display: visible
+  provider: simple_instagram_feed
   items: 12
   styling: 'true'
   captions: false

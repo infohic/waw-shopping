@@ -11,6 +11,9 @@ field_name: field_image
 entity_type: taxonomy_term
 type: image
 settings:
+  target_type: file
+  display_field: false
+  display_default: false
   uri_scheme: public
   default_image:
     uuid: 51407e8c-a8e3-4530-a7a1-8e5ea2b8bd84
@@ -18,9 +21,6 @@ settings:
     title: ''
     width: 240
     height: 240
-  target_type: file
-  display_field: false
-  display_default: false
 module: image
 locked: false
 cardinality: 1

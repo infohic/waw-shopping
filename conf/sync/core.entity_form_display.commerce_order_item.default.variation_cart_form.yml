@@ -20,10 +20,10 @@ content:
   quantity:
     type: number
     weight: 0
+    region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
-    region: content
 hidden:
   created: true
   purchased_entity: true

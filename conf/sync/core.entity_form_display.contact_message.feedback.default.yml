@@ -17,10 +17,10 @@ content:
   message:
     type: string_textarea
     weight: 2
+    region: content
     settings:
       rows: 10
       placeholder: 'Your message'
-    region: content
     third_party_settings: {  }
   name:
     weight: 0

@@ -30,22 +30,22 @@ mode: default
 content:
   body:
     type: text_default
-    weight: 0
-    region: content
+    label: hidden
     settings: {  }
     third_party_settings: {  }
-    label: hidden
+    weight: 0
+    region: content
   field_comment:
-    weight: 101
+    type: comment_default
     label: above
     settings:
       view_mode: default
       pager_id: 0
     third_party_settings: {  }
-    type: comment_default
+    weight: 101
     region: content
   field_gallery_images:
-    weight: 102
+    type: colorbox
     label: above
     settings:
       colorbox_node_style: blog_gallery_111x201
@@ -60,23 +60,23 @@ content:
         class: blog-gallery
       ds:
         ds_limit: ''
-    type: colorbox
+    weight: 102
     region: content
   field_image:
     type: image
-    weight: -1
-    region: content
+    label: hidden
     settings:
-      image_style: article_insi
       image_link: ''
+      image_style: article_insi
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-    label: hidden
+    weight: -1
+    region: content
   field_tags:
     type: tags_field_formatter
-    weight: 10
-    region: content
     label: above
     settings:
       link: /blog/
@@ -85,10 +85,12 @@ content:
         class: ''
       ds:
         ds_limit: ''
-  links:
-    weight: 100
+    weight: 10
     region: content
+  links:
     settings: {  }
     third_party_settings: {  }
+    weight: 100
+    region: content
 hidden:
   search_api_excerpt: true

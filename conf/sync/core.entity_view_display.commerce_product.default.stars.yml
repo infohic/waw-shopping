@@ -33,16 +33,16 @@ mode: stars
 content:
   overall_rating:
     type: commerce_product_review_overall_rating_stars
-    weight: 0
-    region: content
     label: hidden
     settings:
       show_overview_link: true
-      empty_text: ''
       show_review_form_link: false
+      empty_text: ''
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 0
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true

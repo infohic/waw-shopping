@@ -14,18 +14,18 @@ bundle: color
 mode: default
 content:
   field_color:
-    weight: 0
+    type: color_field_formatter_swatch
     label: hidden
     settings:
       shape: square
       width: '26'
       height: '26'
-      data_attribute: false
       opacity: true
+      data_attribute: false
     third_party_settings:
       field_formatter_class:
         class: ''
-    type: color_field_formatter_swatch
+    weight: 0
     region: content
 hidden:
   name: true

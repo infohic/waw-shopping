@@ -18,13 +18,13 @@ plugin: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'
 settings:
   id: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'
   label: Testimonials
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: /about
     negate: false
+    pages: /about

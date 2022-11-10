@@ -17,18 +17,18 @@ plugin: your_account
 settings:
   id: your_account
   label: 'Your account'
-  provider: maison_user
   label_display: visible
+  provider: maison_user
 visibility:
   request_path:
     id: request_path
-    pages: "/user/*\r\n!/user/*/wishlist/*"
     negate: false
+    pages: "/user/*\r\n!/user/*/wishlist/*"
   user_role:
     id: user_role
-    roles:
-      authenticated: authenticated
-      administrator: administrator
     negate: false
     context_mapping:
       user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
+      administrator: administrator

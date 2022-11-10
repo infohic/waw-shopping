@@ -15,6 +15,6 @@ plugin: commerce_currency_resolver
 settings:
   id: commerce_currency_resolver
   label: 'Currency block'
-  provider: commerce_currency_resolver
   label_display: '0'
+  provider: commerce_currency_resolver
 visibility: {  }

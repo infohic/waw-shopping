@@ -18,13 +18,13 @@ plugin: 'block_content:fc02ea96-0dab-497c-a7e1-a025470235b0'
 settings:
   id: 'block_content:fc02ea96-0dab-497c-a7e1-a025470235b0'
   label: 'Wishlist banner'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: "/wishlist\r\n/user/*/wishlist/*"
     negate: false
+    pages: "/wishlist\r\n/user/*/wishlist/*"

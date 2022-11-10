@@ -21,38 +21,38 @@ bundle: default
 mode: default
 content:
   add_to_wishlist_link:
-    weight: 1
-    region: content
     settings: {  }
     third_party_settings: {  }
+    weight: 1
+    region: content
   overall_rating:
     type: commerce_product_review_overall_rating_stars
-    weight: 2
-    region: content
     label: hidden
     settings:
       show_overview_link: true
-      empty_text: ''
       show_review_form_link: false
+      empty_text: ''
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 2
+    region: content
   variations:
     type: commerce_add_to_cart
-    weight: 0
-    region: content
     label: hidden
     settings:
       combine: true
     third_party_settings:
       commerce_wishlist:
+        show_wishlist: false
         weight_wishlist: 99
         label_wishlist: ''
-        show_wishlist: false
       field_formatter_class:
         class: ''
       ds:
         ds_limit: ''
+    weight: 0
+    region: content
 hidden:
   add_to_cart_link: true
   body: true

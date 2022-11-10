@@ -17,18 +17,18 @@ plugin: account_nav
 settings:
   id: account_nav
   label: 'Account Navigation'
-  provider: maison_user
   label_display: '0'
+  provider: maison_user
 visibility:
   request_path:
     id: request_path
-    pages: "/user/*\r\n!/user/*/*\r\n!/user/register"
     negate: false
+    pages: "/user/*\r\n!/user/*/*\r\n!/user/register"
   user_role:
     id: user_role
-    roles:
-      authenticated: authenticated
-      administrator: administrator
     negate: false
     context_mapping:
       user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
+      administrator: administrator

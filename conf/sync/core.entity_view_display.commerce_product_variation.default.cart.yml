@@ -23,13 +23,13 @@ dependencies:
     - field.field.commerce_product_variation.default.field_tags
     - field.field.commerce_product_variation.default.weight
     - image.style.product_small
+  module:
+    - field_formatter_class
+    - image
   enforced:
     module:
       - commerce_cart
       - commerce_product
-  module:
-    - field_formatter_class
-    - image
 _core:
   default_config_hash: 6GpSQzJM6086KplhyiaTF3ezvQ_ecs8bIcW4GQMzrJU
 id: commerce_product_variation.default.cart
@@ -39,25 +39,27 @@ mode: cart
 content:
   field_image:
     type: image
-    weight: 0
-    region: content
     label: hidden
     settings:
-      image_style: product_small
       image_link: content
+      image_style: product_small
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 0
+    region: content
   title:
     type: string
-    weight: 1
-    region: content
     label: hidden
     settings:
       link_to_entity: true
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 1
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true

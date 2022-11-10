@@ -34,13 +34,14 @@ third_party_settings:
       children:
         - title
         - price
+      label: Text
       parent_name: ''
+      region: content
       weight: 1
       format_type: html_element
-      region: content
       format_settings:
-        id: ''
         classes: variation-text
+        id: ''
         element: div
         show_label: false
         label_element: h3
@@ -48,7 +49,6 @@ third_party_settings:
         attributes: ''
         effect: none
         speed: fast
-      label: Text
 id: commerce_product_variation.default.small_featured
 targetEntityType: commerce_product_variation
 bundle: default
@@ -56,35 +56,37 @@ mode: small_featured
 content:
   field_image:
     type: image
-    weight: 0
-    region: content
     label: hidden
     settings:
-      image_style: product_page_small
       image_link: content
+      image_style: product_page_small
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 0
+    region: content
   price:
     type: commerce_price_calculated
-    weight: 3
-    region: content
     label: hidden
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
       adjustment_types: {  }
     third_party_settings: {  }
+    weight: 3
+    region: content
   title:
     type: string
-    weight: 2
-    region: content
     label: hidden
     settings:
       link_to_entity: true
     third_party_settings:
       field_formatter_class:
         class: ''
+    weight: 2
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true

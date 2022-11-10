@@ -22,13 +22,13 @@ plugin: 'block_content:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
 settings:
   id: 'block_content:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
   label: Ad
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full
 visibility:
   request_path:
     id: request_path
-    pages: '<front>'
     negate: false
+    pages: '<front>'

@@ -10,13 +10,13 @@ type: 'canonical_entities:node'
 pattern: '/blog/[node:title]'
 selection_criteria:
   b6532e0d-0640-463a-a419-a53bc1d5fdb3:
-    id: node_type
-    bundles:
-      article: article
+    id: 'entity_bundle:node'
     negate: false
+    uuid: b6532e0d-0640-463a-a419-a53bc1d5fdb3
     context_mapping:
       node: node
-    uuid: b6532e0d-0640-463a-a419-a53bc1d5fdb3
+    bundles:
+      article: article
 selection_logic: and
 weight: -5
 relationships: {  }

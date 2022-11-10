@@ -16,10 +16,10 @@ plugin: product_details
 settings:
   id: product_details
   label: 'Product details'
-  provider: mdm_product_page
   label_display: '0'
+  provider: mdm_product_page
 visibility:
   request_path:
     id: request_path
-    pages: "/product/*\r\n!/product/*/*"
     negate: false
+    pages: "/product/*\r\n!/product/*/*"

@@ -21,8 +21,8 @@ plugin: 'block_content:dfbd2dd5-b526-47a7-a263-d24da096938c'
 settings:
   id: 'block_content:dfbd2dd5-b526-47a7-a263-d24da096938c'
   label: 'Footer logo'
-  provider: block_content
   label_display: '0'
+  provider: block_content
   status: true
   info: ''
   view_mode: full

@@ -22,11 +22,11 @@ plugin: 'facet_block:occasion'
 settings:
   id: 'facet_block:occasion'
   label: '# Occasion'
-  provider: facets
   label_display: visible
+  provider: facets
   block_id: occasion
 visibility:
   request_path:
     id: request_path
-    pages: "/shop\r\n/shop/*\r\n!/product/*"
     negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"
