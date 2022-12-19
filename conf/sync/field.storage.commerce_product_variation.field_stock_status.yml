@@ -20,6 +20,9 @@ settings:
     -
       value: 'coming soon'
       label: 'Coming soon'
+    -
+      value: 'pre order'
+      label: Pre-Order
   allowed_values_function: ''
 module: options
 locked: false
