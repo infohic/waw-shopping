@@ -6,7 +6,7 @@
     attach: function(context, settings) {
       // Added plus and minus button for number input
       let checkoutSubmit = $(context).find('[data-drupal-selector="edit-checkout"]');
-      checkoutSubmit.clone().appendTo( $('.view-commerce-cart-form .field--name-total-price') );
+      checkoutSubmit.appendTo( $('.view-commerce-cart-form .field--name-total-price') );
 
       $('.plus').once('global').on('click', function () {
         let input = $(this).parent().find('.form-number');
