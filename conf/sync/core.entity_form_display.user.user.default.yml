@@ -42,6 +42,7 @@ content:
       collapsible: false
       collapsed: false
       revision: false
+      removed_reference: optional
     third_party_settings: {  }
   field_date_of_birth:
     type: datetime_default
@@ -62,6 +63,11 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  timezone:
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   user_picture:
     type: image_image
     weight: 0
@@ -76,4 +82,3 @@ hidden:
   field_agree: true
   language: true
   path: true
-  timezone: true
