@@ -6,6 +6,6 @@ country:
 timezone:
   default: Europe/Kiev
   user:
-    configurable: true
+    configurable: false
     default: 0
     warn: false
