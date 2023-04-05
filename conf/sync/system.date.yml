@@ -4,7 +4,7 @@ first_day: 0
 country:
   default: FR
 timezone:
-  default: Europe/Kiev
+  default: Asia/Beirut
   user:
     configurable: false
     default: 0
