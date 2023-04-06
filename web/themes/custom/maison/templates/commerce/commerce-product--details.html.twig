@@ -36,12 +36,14 @@
     </section>
     <section class="product-info-section col-md-12">
       <h3 class="product-title">{{- product_entity.title.0.value -}}</h3>
-      <span class="default-price">
-        {{ product.variation_price }}
+      <div class="price">
+      <span class="original-price">
+        {{ product.variation_price.0['#original_price'] }}
       </span>
-      <span class="promotion-price">
-        {{ promotion_price }}
+        <span class="final-price">
+        {{ product.variation_price.0['#final_price'] }}
       </span>
+      </div>
       {{- product.variations -}}
     </section>
   </div>

@@ -90,19 +90,13 @@
       line-height: 24px;
       font-weight: bold;
       margin-top: 25px;
-      .price-with-discount {
+      .price {
         display: flex;
         gap: 10px;
       }
       .old-price {
         text-decoration: line-through;
         padding-right: 20px;
-      }
-      .final-price {
-        color: rgb(255, 71, 71);
-      }
-      .percentage-off {
-        display: none;
       }
     }
     .field--name-variations {
