@@ -1,0 +1,10 @@
+uuid: a7d59f7f-4aef-4f7d-a8fc-68e09b821d58
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.shop
+label: Shop
+targetEntityType: commerce_product
+cache: true

@@ -9,20 +9,10 @@ dependencies:
     - field.field.commerce_product.default.field_categories
     - field.field.commerce_product.default.field_wear_it_with
   module:
+    - commerce_product
+    - commerce_wishlist
     - ds
-    - text
-third_party_settings:
-  ds:
-    layout:
-      id: layout_onecol
-      library: layout_discovery/onecol
-      disable_css: false
-      entity_classes: all_classes
-      settings:
-        label: ''
-    regions:
-      content:
-        - body
+    - field_formatter_class
 _core:
   default_config_hash: 10qgl6V_HwkrJufzsNCV75OpqOeMzzKDJb3BhaogmzQ
 id: commerce_product.default.details
@@ -30,23 +20,46 @@ targetEntityType: commerce_product
 bundle: default
 mode: details
 content:
-  body:
-    type: text_trimmed
+  add_to_cart_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  add_to_wishlist_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  title:
+    type: string
     label: hidden
     settings:
-      trim_length: 600
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+    third_party_settings:
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 1
+    region: content
 hidden:
-  add_to_cart_link: true
-  add_to_wishlist_link: true
+  body: true
   created: true
   field_categories: true
   field_wear_it_with: true
   overall_rating: true
   search_api_excerpt: true
   stores: true
-  title: true
   uid: true
-  variations: true

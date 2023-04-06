@@ -15,19 +15,14 @@ id: category
 name: Category
 weight: 0
 min_count: 1
-missing: false
-missing_label: others
 url_alias: category
 facet_source_id: 'search_api:views_page__shop__page_1'
-field_identifier: field_category
+field_identifier: field_categories
 query_operator: or
 hard_limit: 0
 exclude: false
 use_hierarchy: true
 keep_hierarchy_parents_active: false
-hierarchy:
-  type: taxonomy
-  config: {  }
 expand_hierarchy: false
 enable_parent_when_child_gets_disabled: true
 widget:
@@ -65,7 +60,7 @@ processor_configs:
       build: 15
     settings: {  }
   hierarchy_processor:
-    id: hierarchy_processor
     weights:
       build: 100
     settings: {  }
+    id: hierarchy_processor

@@ -74,8 +74,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           view_modes:
-            'entity:commerce_product_variation':
-              default: summary
+            'entity:commerce_product':
+              default: default
       pager:
         type: full
         options:
@@ -240,7 +240,10 @@ display:
               authenticated: authenticated
               anonymous: '0'
               administrator: '0'
+              editor: '0'
+            expose_fields: false
             placeholder: Search
+            searched_fields_id: ''
           is_grouped: false
           group_info:
             label: ''
@@ -260,11 +263,15 @@ display:
       style:
         type: default
         options:
-          grouping: {  }
-          row_class: 'col-12 col-sm-6 col-md-4'
+          row_class: 'col-12 col-sm-6 col-md-4 shop-product'
           default_row_class: true
+          uses_fields: false
       row:
-        type: fields
+        type: search_api
+        options:
+          view_modes:
+            'entity:commerce_product':
+              default: details
       query:
         type: search_api_query
         options:
@@ -298,6 +305,7 @@ display:
         - user.permissions
       tags:
         - 'config:search_api.index.products'
+        - 'search_api_list:products'
   page_1:
     id: page_1
     display_title: 'Shop Page'
@@ -311,7 +319,9 @@ display:
       display_description: ''
       exposed_block: true
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       path: shop
     cache_metadata:
       max-age: -1
@@ -324,3 +334,4 @@ display:
         - user.permissions
       tags:
         - 'config:search_api.index.products'
+        - 'search_api_list:products'

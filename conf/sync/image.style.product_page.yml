@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies: {  }
 name: product_page
-label: 'Product page 560x650'
+label: 'Product page 560x850'
 effects:
   e6187b83-1e37-4179-99a9-f4a124fac68e:
     uuid: e6187b83-1e37-4179-99a9-f4a124fac68e
@@ -11,5 +11,5 @@ effects:
     weight: 1
     data:
       width: 560
-      height: 650
+      height: 850
       anchor: center-center

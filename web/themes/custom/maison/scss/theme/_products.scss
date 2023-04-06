@@ -1,11 +1,14 @@
 .products {
   text-align: center;
+
   h2 {
     text-align: center;
   }
+
   .views-row {
     margin-bottom: 50px;
   }
+
   .view-header {
     .view-header-products {
       font-size: 14px;
@@ -16,6 +19,7 @@
       padding: 0 0 40px 0;
       margin-top: -60px;
     }
+
     p {
       max-width: 550px;
       font-size: 14px;
@@ -26,19 +30,24 @@
       margin: 0 auto 50px auto;
     }
   }
+
   .view-products {
     .views-row {
       margin: 0 0 50px 0;
     }
   }
+
   .overlay-wrapper {
     position: relative;
+
     .overlay-links {
       display: none;
+
       &:hover {
 
       }
     }
+
     &:hover {
       .overlay-links {
         display: flex;
@@ -46,8 +55,10 @@
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
+
         .title-link {
           font-size: 0;
+
           &::before {
             content: url(/themes/custom/maison/images/search.png);
             position: absolute;
@@ -55,31 +66,43 @@
             padding: 6px;
             left: 4%;
           }
+
           &:hover {
             filter: invert(1);
           }
+
           &:hover:before {
             left: 11%;
           }
         }
+
         .add-to-wishlist-link {
           font-size: 0;
+
           &::before {
             content: url(/themes/custom/maison/images/wishlist.png);
           }
         }
+
         .add-to-cart-link {
           font-size: 0;
+
           &::before {
             content: url(/themes/custom/maison/images/cart.png);
           }
         }
+
         div {
           width: 30px;
           height: 30px;
           position: relative;
           margin: 0 5px;
           background: #ffffff;
+
+          div {
+            margin: 0;
+          }
+
           a {
             &:before {
               position: absolute;
@@ -88,10 +111,12 @@
               transform: translate(-50%, -50%);
               padding: 6px;
             }
-            &:hover:before{
+
+            &:hover:before {
               filter: brightness(0) invert(1);
             }
           }
+
           &:hover {
             background: #000000;
           }
@@ -99,6 +124,7 @@
       }
     }
   }
+
   h3 {
     font-size: 15px;
     font-weight: 500;
@@ -107,32 +133,52 @@
     margin: 6px 0 15px 0;
     text-align: center;
   }
+
   .attributes {
     display: flex;
     justify-content: space-between;
+
     .field__label, .field__item {
       display: inline;
       font-weight: 400;
       font-variant: all-small-caps;
     }
+
     .field__label {
       float: none;
       padding-right: 0;
     }
+
     .field__item {
       margin-right: 0;
       padding-right: 0;
     }
   }
+
   .field--name-price {
     font-size: 14px;
     line-height: 24px;
     color: #ffffff;
     font-weight: bold;
-    background: #000000;
     display: inline-block;
     padding: 1px 10px;
+
+    .price-with-discount {
+      display: inline-flex;
+      gap: 10px;
+
+      .original-price {
+        background: #000000;
+        padding: 0 10px;
+      }
+
+      .final-price {
+        background: rgb(255, 71, 71);
+        padding: 0 10px;
+      }
+    }
   }
+
   .field--name-field-hot:not(:empty),
   .sale-label {
     display: inline-block;
@@ -150,17 +196,38 @@
     width: 40px;
     height: 40px;
   }
+
   .sale-label {
     background: #ff4747;
     letter-spacing: 3px;
     padding: 5px;
   }
+
   .pager {
     float: right;
   }
+
   .pager__item--first,
   .pager__item--last {
     display: none;
+  }
+
+  .shop-product {
+    .product-info-section {
+      .field--name-quantity {
+        display: none;
+      }
+
+      .commerce-order-item-add-to-cart-form {
+        .form-radios {
+          display: inline-flex;
+          gap: 5px;
+        }
+        .form-actions {
+          display: none;
+        }
+      }
+    }
   }
 }
 .region-content .block-views-exposed-filter-blockshop-page-1 {
@@ -340,7 +407,7 @@
             &:before {
               position: absolute;
               top: 50%;
-              left: 50%;
+              left: 45%;
               transform: translate(-50%, -50%);
               padding: 6px;
             }

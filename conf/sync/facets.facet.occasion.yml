@@ -15,8 +15,6 @@ id: occasion
 name: Occasion
 weight: 0
 min_count: 1
-missing: false
-missing_label: others
 url_alias: occasion
 facet_source_id: 'search_api:views_page__shop__page_1'
 field_identifier: attribute_occasion
@@ -25,9 +23,6 @@ hard_limit: 0
 exclude: false
 use_hierarchy: false
 keep_hierarchy_parents_active: false
-hierarchy:
-  type: taxonomy
-  config: {  }
 expand_hierarchy: false
 enable_parent_when_child_gets_disabled: true
 widget:

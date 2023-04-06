@@ -1,6 +1,7 @@
 .facet {
   margin-top: 40px;
   label {
+    display: inline;
     &:hover {
       cursor: pointer;
     }
@@ -352,6 +353,10 @@
       top: 3px;
     }
   }
+}
+
+.ajax-progress .message {
+  display: none;
 }
 
 @media (max-width: 576px) {

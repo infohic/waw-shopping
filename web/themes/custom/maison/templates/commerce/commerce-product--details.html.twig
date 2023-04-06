@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ *
+ * @ingroup themeable
+ */
+#}
+
+<article{{ attributes }}>
+  <div class="product-wrapper row">
+    <section class="gallery-section col-md-12">
+      <div class="overlay-wrapper">
+        <div class="overlay-links">
+          {{ product.variation_add_to_wishlist_link }}
+          {{ product.variation_add_to_cart_link }}
+        </div>
+        {{ product.variation_field_ad_text }}
+        <a href="{{ product_url }}?v={{ product.variation_field_image['#object'].variation_id.0.value }}" class="title-link">
+        {{ drupal_image(product.variation_field_image['#object'].field_image.0.target_id, 'product_page') }}
+        </a>
+      </div>
+    </section>
+    <section class="product-info-section col-md-12">
+      <h3 class="product-title">{{- product_entity.title.0.value -}}</h3>
+      <span class="default-price">
+        {{ product.variation_price }}
+      </span>
+      <span class="promotion-price">
+        {{ promotion_price }}
+      </span>
+      {{- product.variations -}}
+    </section>
+  </div>
+</article>
