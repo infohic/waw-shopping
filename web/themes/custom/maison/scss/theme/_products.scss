@@ -357,6 +357,10 @@
   margin-top: 100px;
 }
 
+.product--rendered-attribute__selected ~ label.option {
+  border: 1px solid;
+}
+
 @media (max-width: 992px) {
   .products {
     .pager {

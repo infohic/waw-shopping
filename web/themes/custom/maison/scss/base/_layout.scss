@@ -83,6 +83,10 @@
 
 .content {
   margin-top: 50px;
+
+  .shop-page {
+    padding: 0 15%;
+  }
 }
 
 .path-frontpage {
@@ -239,5 +243,14 @@
   }
   .path-shop .fix-sidebar-first {
     display: none;
+  }
+}
+@media (max-width: 1280px) {
+  .content {
+    margin-top: 50px;
+
+    .shop-page {
+      padding: 0 5%;
+    }
   }
 }

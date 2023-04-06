@@ -1,0 +1,399 @@
+{#
+/**
+ * @file
+ * Maison theme implementation to display a single page.
+ *
+ * The doctype, html, head and body tags are not in this template. Instead they
+ * can be found in the html.html.twig template normally located in the
+ * core/modules/system directory.
+ *
+ * Available variables:
+ *
+ * General utility variables:
+ * - base_path: The base URL path of the Drupal installation. Will usually be
+ *   "/" unless you have installed Drupal in a sub-directory.
+ * - is_front: A flag indicating if the current page is the front page.
+ * - logged_in: A flag indicating if the user is registered and signed in.
+ * - is_admin: A flag indicating if the user has permission to access
+ *   administration pages.
+ *
+ * Site identity:
+ * - front_page: The URL of the front page. Use this instead of base_path when
+ *   linking to the front page. This includes the language domain or prefix.
+ * - logo: The url of the logo image, as defined in theme settings.
+ * - site_name: The name of the site. This is empty when displaying the site
+ *   name has been disabled in the theme settings.
+ * - site_slogan: The slogan of the site. This is empty when displaying the site
+ *   slogan has been disabled in theme settings.
+
+ * Page content (in order of occurrence in the default page.html.twig):
+ * - node: Fully loaded node, if there is an automatically-loaded node
+ *   associated with the page and the node ID is the second argument in the
+ *   page's path (e.g. node/12345 and node/12345/revisions, but not
+ *   comment/reply/12345).
+ *
+ * Regions:
+ * - page.top_header_first
+ * - page.top_header_second
+ * - page.header
+ * - page.banner
+ * - page.content_top
+ * - page.sitebar_first
+ * - page.content
+ * - page.sitebar_second
+ * - page.highlighted
+ * - page.content_bottom
+ * - page.footer_top
+ * - page.footer
+ * - page.footer_first
+ * - page.footer_second
+ * - page.footer_third
+ *
+ * Theme variables:
+ * - navbar_top_attributes: Items for the header region.
+ * - navbar_attributes: Items for the header region.
+ * - content_attributes: Items for the header region.
+ * - sidebar_first_attributes: Items for the highlighted region.
+ * - sidebar_second_attributes: Items for the primary menu region.
+ * - sidebar_collapse: If the sidebar_first will collapse.
+ *
+ * @see template_preprocess_page()
+ * @see bootstrap_barrio_preprocess_page()
+ * @see html.html.twig
+ */
+#}
+<div id="page-wrapper">
+  <div id="page">
+    {% if page.top_header_first or page.top_header_second %}
+      {# top-header #}
+      <div class="clearfix top-header dark-background">
+        {# top-header__container #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.top_header_first %}
+              <div class="col-md-8">
+                {# top-header-first #}
+                <div class="clearfix top-header__section top-header-first">
+                  {{ page.top_header_first }}
+                </div>
+                {# EOF:top-header-first #}
+              </div>
+            {% endif %}
+            {% if page.top_header_second %}
+              <div class="col-md-4">
+                {# top-header-second #}
+                <div class="clearfix top-header__section top-header-second">
+                  {{ page.top_header_second }}
+                </div>
+                {# EOF:top-header-second #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.slideout %}
+      {# slideout #}
+      <div class="clearfix slideout">
+        {# slideout__container #}
+        <div class="clearfix slideout__container">
+          <div class="slideout__section">
+            {{ page.slideout }}
+          </div>
+        </div>
+        {# EOF:slideout__container #}
+      </div>
+      {# EOF: slideout #}
+
+      {# EOF: slideout-toggle #}
+      <button class="slideout-toggle slideout-toggle--fixed">
+        <a class="burger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </a>
+      </button>
+      {# EOF: slideout-toggle #}
+    {% endif %}
+
+    <div class="page-container">
+    {% if page.header %}
+      {# header #}
+      <div class="clearfix header">
+        {# header__container #}
+        <div class="clearfix container">
+          <div class="row">
+            {% if page.header %}
+              <div class="col-md-12">
+                {# header #}
+                <div class="clearfix header__section header-content">
+                  {{ page.header }}
+                </div>
+                {# EOF:header #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.banner %}
+      {# banner #}
+      <div class="clearfix banner">
+        {# banner__container #}
+        <div class="clearfix container-fluid p-0">
+          <div class="row no-gutters">
+            {% if page.banner %}
+              <div class="col-md-12">
+                {# banner #}
+                <div class="clearfix banner__section banner-block">
+                  {{ page.banner }}
+                </div>
+                {# EOF:header #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+      {% if page.breadcrumbs %}
+        {# breadcrumbs #}
+        <div class="clearfix breadcrumbs">
+          {# breadcrumbs__container #}
+          <div class="clearfix container-fluid p-0">
+            <div class="row no-gutters">
+              {% if page.breadcrumbs %}
+                <div class="col-md-12">
+                  {# breadcrumbs #}
+                  <div class="clearfix breadcrumbs__section breadcrumbs-block">
+                    {{ page.breadcrumbs }}
+                  </div>
+                  {# EOF:header #}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+    {% if page.content_top %}
+      {# content_top #}
+      <div class="clearfix content-top">
+        {# content-top__container #}
+        <div class="clearfix container">
+          <div class="row">
+            {% if page.content_top %}
+              <div class="col-md-12">
+                {# content_top #}
+                <div class="clearfix content_top__section content-top-content">
+                  {{ page.content_top }}
+                </div>
+                {# EOF:header #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.sitebar_first or page.content or page.sitebar_second %}
+      {# content #}
+      <div class="clearfix content">
+        {# content__container #}
+        <div class="clearfix container-fluid shop-page">
+          <div class="row">
+            {% if page.sitebar_first %}
+              <div class="col-lg-3 col-lg-p-0 fix-sidebar-first">
+              {# sitebar-first #}
+                <div class="clearfix sitebar-first__section sitebar-first">
+                  {{ page.sitebar_first }}
+                </div>
+                {# EOF:sitebar-first #}
+              </div>
+            {% endif %}
+            {% if page.content %}
+              <div class="col-lg-9 col-lg-p-0 fix-content">
+                {# content #}
+                <div class="clearfix content__section content-block">
+                  {{ page.content }}
+                </div>
+                {# EOF:content #}
+              </div>
+            {% endif %}
+            {% if page.sitebar_second %}
+              <div class="{{ sidebar_second_grid_class }}">
+              {# sitebar-second #}
+                <div class="clearfix sitebar-second__section sitebar-second">
+                  {{ page.sitebar_second }}
+                </div>
+                {# EOF:sitebar-second #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.highlighted %}
+      {# highlighted #}
+      <div class="clearfix highlighted">
+        {# highlighted__container #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.highlighted %}
+              <div class="col-md-12 p-0">
+                {# highlighted #}
+                <div class="clearfix highlighted__section highlighted-block">
+                  {{ page.highlighted }}
+                </div>
+                {# EOF:highlighted #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.content_bottom %}
+      {# content-bottom #}
+      <div class="clearfix content-bottom">
+        {# content-bottom__container #}
+        <div class="clearfix container">
+          <div class="row">
+            {% if page.content_bottom %}
+              <div class="col-md-12">
+                {# content-bottom #}
+                <div class="clearfix content-bottom__section content-bottom-block">
+                  {{ page.content_bottom }}
+                </div>
+                {# EOF:content-bottom #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer_top %}
+      {# footer-top #}
+      <div class="clearfix footer-top dark-background">
+        {# footer-top__container #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.footer_top %}
+              <div class="col-md-12">
+                {# footer-top #}
+                <div class="clearfix footer-top__section footer-top-block">
+                  {{ page.footer_top }}
+                </div>
+                {# EOF:footer-top #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer %}
+      {# footer #}
+      <div class="clearfix footer">
+        {# footer__container #}
+        <div class="clearfix container">
+          <div class="row">
+            {% if page.footer %}
+              <div class="col-md-12">
+                {# footer #}
+                <div class="clearfix footer__section footer-block">
+                  {{ page.footer }}
+                </div>
+                {# EOF:footer #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer_full %}
+      {# footer-full #}
+      <div class="clearfix footer-full p-0">
+        {# footer-top__container #}
+        <div class="clearfix container-fluid">
+          <div class="row">
+            {% if page.footer_full %}
+              <div class="col-md-12 p-0">
+                {# footer-bottom #}
+                <div class="clearfix footer-full__section footer-full-block">
+                  {{ page.footer_full }}
+                </div>
+                {# EOF:footer-full #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.footer_first or page.footer_second or page.footer_third %}
+      {# footer-bottom #}
+      <div class="clearfix footer-bottom dark-background">
+        {# footer-bottom__container #}
+        <div class="clearfix container">
+          <div class="row">
+            {% if page.footer_first %}
+              <div class="col-md-4 footer-first-container">
+                {# footer-first #}
+                <div class="clearfix footer-first__section footer-first">
+                  {{ page.footer_first }}
+                </div>
+                {# EOF:footer-first #}
+              </div>
+            {% endif %}
+            {% if page.footer_second %}
+              <div class="col-md-4 footer-second-container">
+                {# footer-second #}
+                <div class="clearfix footer-second__section footer-second">
+                  {{ page.footer_second }}
+                </div>
+                {# EOF:footer-second #}
+              </div>
+            {% endif %}
+            {% if page.footer_third %}
+              <div class="col-md-4 footer-third-container">
+                {# footer-third #}
+                <div class="clearfix footer-third__section footer-third">
+                  {{ page.footer_third }}
+                </div>
+                {# EOF:footer-third #}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Delete item</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete this item?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-yes">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
