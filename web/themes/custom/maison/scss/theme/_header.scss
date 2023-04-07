@@ -2,7 +2,7 @@
   display: flex;
   justify-content: flex-end;
   .block-commerce-currency-resolver {
-    padding-right: 10px;
+    margin-right: 40px;
     .form-type-select {
       margin: 11px 0;
     }
@@ -414,6 +414,13 @@ ul.sf-menu .sf-with-ul {
       li:first-child {
         margin-left: 0;
       }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .region-top-header-second {
+    .block-commerce-currency-resolver {
+      margin-right: 0;
     }
   }
 }

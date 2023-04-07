@@ -84,7 +84,7 @@
     .field--name-field-image img,
     .field--name-field-video iframe,
     .field--name-field-video {
-      height: 400px;
+      height: auto;
       object-fit: contain;
     }
   }
