@@ -7,13 +7,13 @@
       // Price sale
       let default_price = $('.products .price .original-price');
       let sale_price = $('.products .price .final-price');
-      default_price.hide();
       let product_card = $('.products .overlay-wrapper');
+      default_price.hide();
 
       for(let i = 0; i < default_price.length; i++){
         if (default_price.get([i]).innerHTML !== sale_price.get([i]).innerHTML)  {
           $(default_price.get([i])).show().css('text-decoration', 'line-through');
-          $(product_card.get([i])).append('<div class="sale-label">S A L E</div>');
+          $(product_card.get([i])).once().append('<div class="sale-label">S A L E</div>');
           $(sale_price.get([i])).show().css('background', '#ff4747');
         }
       }

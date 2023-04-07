@@ -220,6 +220,14 @@
           display: inline-flex;
           gap: 5px;
 
+          label.option {
+            cursor: pointer;
+
+            .color_field__swatch {
+              border: 1px solid;
+            }
+          }
+
           .product--rendered-attribute__selected.form-radio {
               display: inline-block;
               position: absolute;
