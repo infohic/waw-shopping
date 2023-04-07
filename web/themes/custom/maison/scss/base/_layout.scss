@@ -33,7 +33,7 @@
     .block-commerce-cart,
     .menu--account,
     .search {
-      display: none;
+      display: block;
     }
   }
 }
@@ -42,6 +42,11 @@
   margin-top: 40px;
   z-index: 2;
   position: relative;
+
+  .region-header {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
 }
 
 .region-mobile-menu {
@@ -178,6 +183,7 @@
     }
     .region-top-header-second {
       display: flex;
+      justify-content: center;
       .block-commerce-wishlist,
       .block-commerce-cart,
       .menu--account,
