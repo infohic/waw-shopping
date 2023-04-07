@@ -23,11 +23,11 @@ settings:
   label_display: visible
   provider: simplenews
   newsletters: {  }
-  message: 'Stay up-to-date with our latest news and products.'
-  unique_id: frontpage_subscription
   default_newsletters:
     default: default
+  message: 'Stay up-to-date with our latest news and products.'
   show_manage: true
+  unique_id: frontpage_subscription
 visibility:
   request_path:
     id: request_path

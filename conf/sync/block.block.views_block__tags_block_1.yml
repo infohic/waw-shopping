@@ -5,7 +5,7 @@ dependencies:
   config:
     - views.view.tags
   module:
-    - ctools
+    - node
     - views
   theme:
     - maison

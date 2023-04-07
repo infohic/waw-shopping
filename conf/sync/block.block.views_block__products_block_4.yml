@@ -5,7 +5,7 @@ dependencies:
   config:
     - views.view.products
   module:
-    - ctools
+    - commerce_product
     - views
   theme:
     - maison

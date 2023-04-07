@@ -5,7 +5,7 @@ dependencies:
   config:
     - views.view.blog_gallery
   module:
-    - ctools
+    - node
     - views
   theme:
     - maison

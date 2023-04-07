@@ -1,6 +1,6 @@
 uuid: 30c95c5c-a2e7-4764-9e76-704a4f63839f
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - commerce_wishlist

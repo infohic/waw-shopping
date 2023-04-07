@@ -5,7 +5,7 @@ dependencies:
   config:
     - views.view.articles
   module:
-    - ctools
+    - node
     - views
   theme:
     - maison
