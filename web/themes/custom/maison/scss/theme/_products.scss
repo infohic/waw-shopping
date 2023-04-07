@@ -219,6 +219,15 @@
         .form-radios {
           display: inline-flex;
           gap: 5px;
+
+          .product--rendered-attribute__selected.form-radio {
+              display: inline-block;
+              position: absolute;
+              border: none;
+              background: none;
+              padding: 3px;
+            }
+          }
         }
         .form-actions {
           display: none;
@@ -226,7 +235,6 @@
       }
     }
   }
-}
 .region-content .block-views-exposed-filter-blockshop-page-1 {
   display: inline-block;
   position: absolute;
@@ -358,7 +366,7 @@
 }
 
 .product--rendered-attribute__selected ~ label.option {
-  border: 1px solid;
+  border: none;
 }
 
 @media (max-width: 992px) {
