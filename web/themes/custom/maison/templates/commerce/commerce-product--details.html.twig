@@ -20,6 +20,7 @@
  */
 #}
 
+{{ get.variation }}
 <article{{ attributes }}>
   <div class="product-wrapper row">
     <section class="gallery-section col-md-12">
@@ -28,10 +29,10 @@
           {{ product.variation_add_to_wishlist_link }}
           {{ product.variation_add_to_cart_link }}
         </div>
-        {{ product.variation_field_ad_text }}
-        <a href="{{ product_url }}?v={{ product.variation_field_image['#object'].variation_id.0.value }}" class="title-link">
-        {{ drupal_image(product.variation_field_image['#object'].field_image.0.target_id, 'product_page') }}
+        <a href="{{ product_url }}?v={{ product.variation_field_image['#object'].variation_id.0.value }}" class="product-link">
+{#        {{ drupal_image(product.variation_field_image['#object'].field_image.0.target_id, 'product_page') }}#}
         </a>
+        {{ product.variation_field_image }}
       </div>
     </section>
     <section class="product-info-section col-md-12">
