@@ -218,6 +218,7 @@ display:
           plugin_id: entity_reverse
           required: false
       css_class: 'products products-slider'
+      group_by: true
       header: {  }
       footer: {  }
       display_extenders: {  }
