@@ -6,13 +6,15 @@ dependencies:
     - search_api.index.products
     - views.view.shop
   module:
+    - facets_pretty_paths
     - search_api
+third_party_settings:
+  facets_pretty_paths:
+    coder: default_coder
 id: price
 name: Price
 weight: 0
 min_count: 1
-missing: false
-missing_label: others
 url_alias: price
 facet_source_id: 'search_api:views_page__shop__page_1'
 field_identifier: number
@@ -21,9 +23,6 @@ hard_limit: 0
 exclude: false
 use_hierarchy: false
 keep_hierarchy_parents_active: false
-hierarchy:
-  type: taxonomy
-  config: {  }
 expand_hierarchy: false
 enable_parent_when_child_gets_disabled: true
 widget:
@@ -36,7 +35,7 @@ widget:
     min_value: !!float 0
     max_type: search_result
     max_value: !!float 10
-    step: !!float 10
+    step: !!float 1
 empty_behavior:
   behavior: none
 only_visible_when_facet_source_is_visible: true

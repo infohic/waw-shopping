@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_product.field_categories
+    - field.storage.commerce_product_variation.field_category
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.attribute_material
     - field.storage.commerce_product_variation.attribute_occasion
@@ -85,6 +86,16 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product.field_categories
+  field_category:
+    label: 'Variations » Product variation » Category'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_category'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_category
+      module:
+        - commerce_product
   field_tags:
     label: 'Variations » Product variation » Tags'
     datasource_id: 'entity:commerce_product'
