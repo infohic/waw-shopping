@@ -9,6 +9,10 @@
     text-align: center;
   }
 
+  .shop-product {
+    padding-bottom: 20px;
+  }
+
   .view-header {
     .view-header-products {
       font-size: 14px;
@@ -241,6 +245,11 @@
         .form-actions {
           display: none;
         }
+      .field--name-variations {
+        fieldset {
+          margin: 10px 0 0 0;
+        }
+      }
       }
     }
   }

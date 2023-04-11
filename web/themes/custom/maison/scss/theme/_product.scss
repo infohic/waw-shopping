@@ -106,11 +106,12 @@
             display: inline-block;
             position: absolute;
             border: none;
+            padding: 2px;
           }
         }
       }
       fieldset {
-        margin: 30px 0 0 0;
+        margin: 10px 0 0 0;
         .color_field__swatch {
           outline: 1px solid #ebebeb;
         }
@@ -123,7 +124,6 @@
           }
           input[checked="checked"] {
             background: none;
-            padding: 3px;
           }
         }
         legend {
