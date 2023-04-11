@@ -238,6 +238,10 @@
             .color_field__swatch {
               border: 1px solid;
             }
+
+            .field--name-name {
+              display: none;
+            }
           }
 
           .product--rendered-attribute__selected.form-radio {

@@ -81,16 +81,21 @@
   ul {
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     max-width: 260px;
     li {
       float: left;
+      .facet-item__value div {
+        display: flex;
+        align-items: center;
+      }
       .field--name-field-color {
         margin-right: 11px;
       }
     }
   }
   input {
-    margin: 0;
+    margin: 4px 0 0 0;
     width: 22px;
     height: 22px;
     position: absolute;
@@ -114,9 +119,14 @@
   ul {
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     max-width: 260px;
     li {
       width: 65px;
+
+      input {
+        margin-right: 6px;
+      }
     }
   }
 }
@@ -280,7 +290,7 @@
       max-width: 100%;
       li {
         margin-right: 0;
-        padding: 0;
+        padding: 5px 0;
         display: inline-block;
       }
     }
@@ -299,8 +309,14 @@
   }
   .color-facet {
     ul {
-      display: inline-block;
-      max-width: 100%;
+      li {
+        .facet-item__value div {
+          color: #ffffff;
+        }
+      }
+    }
+    input {
+      margin: 0;
     }
   }
   .search-facet {
