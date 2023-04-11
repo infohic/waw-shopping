@@ -91,8 +91,12 @@
       font-weight: bold;
       margin-top: 25px;
       .price {
-        display: flex;
-        gap: 10px;
+        .original-price {
+          display: flex;
+          gap: 10px;
+          font-size: 24px;
+          padding-bottom: 15px;
+        }
       }
       .old-price {
         text-decoration: line-through;
