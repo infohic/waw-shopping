@@ -236,7 +236,23 @@ display:
     display_plugin: block
     position: 1
     display_options:
+      defaults:
+        header: false
       display_description: ''
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: "<hr>\r\n<h2># RELATED PRODUCTS</h2>"
+            format: full_html
+          tokenize: false
       display_extenders:
         metatag_display_extender:
           metatags: {  }
@@ -314,6 +330,7 @@ display:
         row: false
         relationships: false
         arguments: false
+        header: false
       relationships:
         reverse__commerce_product__field_wear_it_with_product:
           id: reverse__commerce_product__field_wear_it_with_product
@@ -328,6 +345,20 @@ display:
       css_class: 'products wear-with'
       group_by: false
       display_description: ''
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: "<hr>\r\n<h2># WEAR IT WITH</h2>"
+            format: full_html
+          tokenize: false
       display_extenders:
         metatag_display_extender:
           metatags: {  }
