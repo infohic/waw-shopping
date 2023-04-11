@@ -58,7 +58,6 @@
     z-index: 1;
     position: relative;
     justify-content: center;
-    gap: 30px;
     li {
       a {
         font-size: 16px;
@@ -93,7 +92,7 @@
       }
     }
     li {
-      padding: 25px 20px;
+      padding: 35px 20px;
       position: initial;
       > ul {
         flex-wrap: wrap;
@@ -104,12 +103,14 @@
         bottom: auto !important;
         display: none;
         position: absolute;
-        width: 100%;
+        width: 100% !important;
         z-index: 2;
-        left: 32%;
         .sf-depth-2 {
           font-size: 14px;
-          padding: 0;
+          padding: 10px 5px;
+        }
+        .sf-depth-2:hover {
+          text-decoration: underline;
         }
         ol {
           ol a {
@@ -301,17 +302,17 @@ ul.sf-menu .sf-with-ul {
   }
 }
 
-@media (max-width: 1200px) {
-  .menu--main {
-    ul.sf-menu.menu {
-      li {
-        > ul {
-          left: 17%;
-        }
-      }
-    }
-  }
-}
+//@media (max-width: 1200px) {
+//  .menu--main {
+//    ul.sf-menu.menu {
+//      li {
+//        > ul {
+//          left: 17%;
+//        }
+//      }
+//    }
+//  }
+//}
 @media (max-width: 992px) {
   .header {
     margin-top: 35px;
@@ -404,17 +405,26 @@ ul.sf-menu .sf-with-ul {
           right: 10%;
         }
       }
-      li {
-        > ul {
-          padding: 0 0 0 15px;
-          position: relative;
-          a {
-            padding-top: 10px;
-          }
-        }
-      }
       li:first-child {
         margin-left: 0;
+        border-top: 1px solid #ffffff;
+      }
+      li {
+        border-bottom: 1px solid #ffffff;
+        > ul {
+          padding: 15px 0 0 15px;
+          position: relative;
+          li:first-child {
+            border: none;
+            padding: 15px 10px;
+          }
+          li {
+            border: none;
+            a {
+              padding-top: 10px;
+            }
+          }
+        }
       }
     }
   }

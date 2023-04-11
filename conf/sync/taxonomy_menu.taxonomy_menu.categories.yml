@@ -11,6 +11,6 @@ vocabulary: categories
 menu: main
 expanded: true
 depth: 1
-menu_parent: 'main:menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
+menu_parent: 'main:'
 description_field_name: ''
 use_term_weight_order: true

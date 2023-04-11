@@ -115,10 +115,10 @@
           outline: 1px solid #ebebeb;
         }
         .form-radios {
-          display: flex;
+          display: inline-flex;
           flex-wrap: wrap;
+          gap: 5px;
           .form-item {
-            margin-right: 15px;
             text-align: center;
           }
           input[checked="checked"] {

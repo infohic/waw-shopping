@@ -1,12 +1,11 @@
 .slideout {
-  padding: 60px 20px;
+  padding: 60px 0;
   display: none;
 }
 .slideout-menu {
-  .menu--main {
-    margin-top: 40%;
-  }
+
   ul.menu {
+    margin-top: 15%;
     display: flex;
     flex-direction: column;
     ul {
@@ -108,11 +107,8 @@
     background-color: transparent;
   }
   .js-slideout-toggle--fixed-open {
-    background: transparent;
-    .burger-icon {
-      span {
-        background: #ffffff;
-      }
-    }
+    left: 0;
+    right: auto;
+    transition: right 5s, left 5s;
   }
 }
