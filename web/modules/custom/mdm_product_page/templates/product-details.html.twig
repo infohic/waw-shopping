@@ -15,12 +15,30 @@
 
 <section{{ attributes.addClass(classes) }}>
   <ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item waves-effect waves-light">
+    <li class="nav-item product-tab waves-effect waves-light">
       <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-         aria-selected="true">{{ 'Description'|t }}</a>
+         aria-selected="true">{{ "Design details"|t }}</a>
     </li>
+    {% if product.field_advice is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="advice-tab" data-toggle="tab" href="#advice" role="tab" aria-controls="advice"
+           aria-selected="false">{{ "Editor's advice"|t }}</a>
+      </li>
+    {% endif %}
+    {% if product.field_size_fit is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="fit-tab" data-toggle="tab" href="#fit" role="tab" aria-controls="fit"
+           aria-selected="false">{{ "Size & Fit"|t }}</a>
+      </li>
+    {% endif %}
+    {% if product.field_delivery is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="delivery-tab" data-toggle="tab" href="#delivery" role="tab" aria-controls="delivery"
+           aria-selected="false">{{ "Delivery & Returns"|t }}</a>
+      </li>
+    {% endif %}
     {% if review.display_review %}
-      <li class="nav-item waves-effect waves-light">
+      <li class="nav-item product-tab waves-effect waves-light">
         <a class="nav-link" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review"
            aria-selected="false">{{ 'Review'|t }}
           {% if review.count %}<span>({{ review.count }})</span>{% endif %}
@@ -30,8 +48,18 @@
   </ul>
 
   <div class="tab-content" id="myTabContent">
-    <div class="tab-pane fade active show" id="home" role="tabpanel"
-         aria-labelledby="home-tab">{{ product.body|view('details') }}</div>
+    <div class="tab-pane fade active show" id="home" role="tabpanel" aria-labelledby="home-tab">
+      {{ product.body|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="advice" role="tabpanel" aria-labelledby="advice-tab">
+      {{ product.field_advice|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="fit" role="tabpanel" aria-labelledby="fit-tab">
+      {{ product.field_size_fit|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="delivery" role="tabpanel" aria-labelledby="delivery-tab">
+      {{ product.field_delivery|view("default") }}
+    </div>
     <div class="tab-pane fade" id="review" role="tabpanel" aria-labelledby="review-tab">
       {{ review.list }}
       {{ review.form }}

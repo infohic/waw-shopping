@@ -1,0 +1,23 @@
+uuid: 0b3ad259-d271-49d2-980c-3aaad13a56ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_advice
+  module:
+    - text
+id: commerce_product.default.field_advice
+field_name: field_advice
+entity_type: commerce_product
+bundle: default
+label: Advice
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+field_type: text_with_summary

@@ -247,16 +247,21 @@
     margin-top: 70px;
     .nav-tabs {
       border-bottom: 2px solid #ebebeb;
-      a {
-        font-size: 18px;
-        line-height: 36px;
-        color: #111111;
-        font-weight: bold;
-        border: none;
-        padding: 15px 25px;
-      }
-      a.active {
-        border-bottom: 2px solid #111111;
+      .product-tab {
+        flex: 1;
+        text-align: center;
+        a {
+          font-size: 14px;
+          line-height: 36px;
+          color: #111111;
+          font-weight: bold;
+          border: none;
+          padding: 15px 10px;
+        }
+
+        a.active {
+          border-bottom: 2px solid #111111;
+        }
       }
     }
     .tab-content {

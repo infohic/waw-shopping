@@ -6,7 +6,10 @@ dependencies:
     - commerce_product.commerce_product_type.default
     - core.entity_view_mode.commerce_product.details
     - field.field.commerce_product.default.body
+    - field.field.commerce_product.default.field_advice
     - field.field.commerce_product.default.field_categories
+    - field.field.commerce_product.default.field_delivery
+    - field.field.commerce_product.default.field_size_fit
     - field.field.commerce_product.default.field_wear_it_with
     - field.field.commerce_product.default.field_wear_it_with_product
   module:
@@ -58,7 +61,10 @@ content:
 hidden:
   body: true
   created: true
+  field_advice: true
   field_categories: true
+  field_delivery: true
+  field_size_fit: true
   field_wear_it_with: true
   field_wear_it_with_product: true
   overall_rating: true

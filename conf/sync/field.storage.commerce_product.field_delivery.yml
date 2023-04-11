@@ -1,0 +1,19 @@
+uuid: ed6aff8f-cea5-4a3e-9c6a-8a41854a92f8
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product.field_delivery
+field_name: field_delivery
+entity_type: commerce_product
+type: text_with_summary
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

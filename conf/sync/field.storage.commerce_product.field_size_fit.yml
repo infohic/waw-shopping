@@ -1,0 +1,19 @@
+uuid: bd403c68-2add-4ee5-ae29-ae6d2eabedf6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product.field_size_fit
+field_name: field_size_fit
+entity_type: commerce_product
+type: text_with_summary
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

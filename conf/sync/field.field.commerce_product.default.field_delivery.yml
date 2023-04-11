@@ -1,0 +1,23 @@
+uuid: 19f47e0b-3bee-43cc-8669-528d5e0ab09e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_delivery
+  module:
+    - text
+id: commerce_product.default.field_delivery
+field_name: field_delivery
+entity_type: commerce_product
+bundle: default
+label: 'Delivery & Free Returns'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+field_type: text_with_summary
