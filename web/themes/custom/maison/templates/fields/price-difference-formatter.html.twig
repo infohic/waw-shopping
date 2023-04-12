@@ -28,7 +28,7 @@
 <div{{ attributes.addClass(classes) }}>
     {% if original_price != final_price %}
       <div class="original-price">
-        <s>{{ original_price }}</s> {{'- ' ~ discount_percentage }}
+        <s>{{ original_price }}</s>-<p>{{ discount_percentage }}</p>
       </div>
     {% endif %}
     <div class="final-price">{{ final_price }}</div>
