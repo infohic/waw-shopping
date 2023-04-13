@@ -329,6 +329,9 @@
       .field--name-quantity, .form-actions {
         display: none;
       }
+      .form-type-radio:only-child {
+        display: none;
+      }
     }
   .slick-slide:not(:last-child) {
     padding: 0 15px;
