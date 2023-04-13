@@ -1,0 +1,49 @@
+uuid: b25300ab-1acf-4b07-a58b-a2380cd7d900
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.products
+    - views.view.shop
+  module:
+    - search_api
+id: summary
+name: Summary
+facet_source_id: 'search_api:views_page__shop__page_1'
+processor_configs:
+  hide_when_not_rendered:
+    processor_id: hide_when_not_rendered
+    weights:
+      build: '45'
+    settings: {  }
+  reset_facets:
+    processor_id: reset_facets
+    weights:
+      build: '30'
+    settings:
+      link_text: 'Remove All'
+facets:
+  category:
+    checked: true
+    label: 'Variations » Product variation » Category'
+    separator: ', '
+    show_count: false
+    weight: 0
+  color:
+    checked: true
+    label: Color
+    separator: ', '
+    show_count: false
+    weight: 0
+  price:
+    checked: true
+    label: Price
+    separator: ', '
+    show_count: false
+    weight: 0
+  size:
+    checked: true
+    label: Size
+    separator: ', '
+    show_count: false
+    weight: 0

@@ -1,0 +1,31 @@
+uuid: 2004773a-3d93-4b87-b75e-9c270850d23c
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets_summary.facets_summary.summary
+  module:
+    - block_classes
+    - facets_summary
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: facet-summary
+id: summary
+theme: maison
+region: sitebar_first
+weight: 0
+provider: null
+plugin: 'facets_summary_block:summary'
+settings:
+  id: 'facets_summary_block:summary'
+  label: '# Summary'
+  label_display: '0'
+  provider: facets_summary
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

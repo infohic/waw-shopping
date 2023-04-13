@@ -60,6 +60,7 @@ module:
   facets: 0
   facets_pretty_paths: 0
   facets_range_widget: 0
+  facets_summary: 0
   facets_view_mode_processor: 0
   field: 0
   field_formatter_class: 0

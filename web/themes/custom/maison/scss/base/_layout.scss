@@ -91,6 +91,12 @@
 
   .shop-page {
     padding: 0 15%;
+
+    .region-sitebar-first {
+      .facet-summary {
+        display: none;
+      }
+    }
   }
 }
 

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - block.block.summary
     - search_api.index.products
   module:
     - better_exposed_filters
@@ -75,7 +76,7 @@ display:
           hide_alter_empty: true
           view_modes:
             'entity:commerce_product':
-              default: default
+              default: details
       pager:
         type: full
         options:
@@ -96,7 +97,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          quantity: 5
+          quantity: 4
       exposed_form:
         type: bef
         options:
@@ -267,17 +268,19 @@ display:
           default_row_class: true
           uses_fields: false
       row:
-        type: search_api
+        type: fields
         options:
-          view_modes:
-            'entity:commerce_product':
-              default: details
+          default_field_elements: true
+          inline: {  }
+          separator: ''
+          hide_empty: false
       query:
         type: search_api_query
         options:
           bypass_access: false
           skip_access: false
           preserve_facet_query_args: false
+          query_tags: {  }
       relationships: {  }
       css_class: products
       use_ajax: false
@@ -292,6 +295,19 @@ display:
           plugin_id: result
           empty: false
           content: '<span class="view-header-products">Showing @start - @end of @total products</span>'
+        entity_block:
+          id: entity_block
+          table: views
+          field: entity_block
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: entity
+          empty: false
+          target: summary
+          view_mode: default
+          tokenize: true
+          bypass_access: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
