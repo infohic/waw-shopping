@@ -47,7 +47,7 @@ third_party_settings:
         effect: none
         speed: fast
   commerce_variation_cart_form:
-    combine: '1'
+    combine: true
 id: commerce_product_variation.default.stock
 targetEntityType: commerce_product_variation
 bundle: default
