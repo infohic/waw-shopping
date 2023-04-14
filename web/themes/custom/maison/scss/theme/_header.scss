@@ -395,6 +395,7 @@ ul.sf-menu .sf-with-ul {
     }
   }
   .menu--main {
+    padding: 20px 0;
     ul.sf-menu.menu {
       > .menuparent {
         > a::after {
@@ -424,6 +425,32 @@ ul.sf-menu .sf-with-ul {
               padding-top: 10px;
             }
           }
+        }
+      }
+    }
+  }
+  #block-contactinfoinheader {
+    text-align: center;
+
+    a {
+      color: #ffffff;
+    }
+  }
+
+  #block-socialbookmarks {
+    text-align: center;
+
+    .field--name-body {
+      color: #ffffff;
+      display: inline-flex;
+      gap: 5px;
+
+      ul {
+        padding: 0;
+        margin: 0;
+
+        a {
+          color: #ffffff;
         }
       }
     }
