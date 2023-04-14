@@ -11,19 +11,30 @@ body {
   width: 300px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: visibility 0s 0.25s, opacity 0.25s linear;
+  display: block;
 }
 .slideout-panel {
   position:relative;
   z-index: 1;
+  opacity: 1;
+  transition: opacity 0.25s linear;
 }
 .slideout-open,
 .slideout-open body,
 .slideout-open .slideout-panel {
   overflow: hidden;
 }
+.slideout-open .slideout-panel {
+  opacity: 0.2;
+  transition: opacity 0.25s linear;
+}
 .slideout-open .slideout-menu {
-  display: block;
+  opacity: 1;
+  transition: opacity 0.25s linear;
+  visibility: visible;
   left: auto;
   background: #000000;
 }
