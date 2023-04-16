@@ -4,6 +4,10 @@
 }
 .slideout-menu {
 
+  .sf-accordion-toggle {
+    display: none;
+  }
+
   ul.menu {
     margin-top: 15%;
     display: flex;
