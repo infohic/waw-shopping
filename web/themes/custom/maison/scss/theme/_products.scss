@@ -103,8 +103,8 @@
       .overlay-links {
         display: flex;
         position: absolute;
-        left: 50%;
-        top: 50%;
+        left: 85%;
+        top: 6%;
         transform: translate(-50%, -50%);
         z-index: 1;
 
@@ -150,6 +150,7 @@
           position: relative;
           margin: 0 5px;
           background: #ffffff;
+          border-radius: 50%;
 
           div {
             margin: 0;
@@ -456,8 +457,8 @@
       .overlay-links {
         display: flex;
         position: absolute;
-        left: 50%;
-        top: 50%;
+        left: 88%;
+        top: 5%;
         transform: translate(-50%, -50%);
         .title-link {
           font-size: 0;
@@ -487,11 +488,17 @@
           position: relative;
           margin: 0 5px;
           background: #ffffff;
+          border-radius: 50%;
+
+          div {
+            margin: 0;
+          }
+
           a {
             &:before {
               position: absolute;
               top: 50%;
-              left: 45%;
+              left: 50%;
               transform: translate(-50%, -50%);
               padding: 6px;
             }

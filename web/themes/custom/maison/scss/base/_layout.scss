@@ -15,12 +15,13 @@
     line-height: 24px;
   }
   p {
-    margin: 18px 0;
+    margin: 0;
   }
   .region-top-header-first,
   .region-top-header-second {
     .field--name-body {
       display: flex;
+      align-items: center;
     }
   }
   .region-top-header-first {
@@ -190,6 +191,7 @@
     .region-top-header-second {
       display: flex;
       justify-content: center;
+      align-items: center;
       .block-commerce-wishlist,
       .block-commerce-cart,
       .menu--account,
