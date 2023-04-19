@@ -10,7 +10,7 @@ label: Categories
 vocabulary: categories
 menu: main
 expanded: true
-depth: 1
+depth: 2
 menu_parent: 'main:'
 description_field_name: ''
 use_term_weight_order: true
