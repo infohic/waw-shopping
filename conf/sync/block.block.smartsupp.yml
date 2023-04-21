@@ -11,7 +11,7 @@ dependencies:
 id: smartsupp
 theme: maison
 region: footer_third
-weight: 0
+weight: -37
 provider: null
 plugin: 'block_content:59eeb0a4-872e-4d88-ae84-0653e7000ce2'
 settings:

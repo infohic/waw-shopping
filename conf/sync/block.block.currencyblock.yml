@@ -9,7 +9,7 @@ dependencies:
 id: currencyblock
 theme: maison
 region: top_header_second
-weight: -34
+weight: -38
 provider: null
 plugin: commerce_currency_resolver
 settings:

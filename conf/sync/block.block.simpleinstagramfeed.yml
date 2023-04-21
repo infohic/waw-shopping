@@ -9,7 +9,7 @@ dependencies:
 id: simpleinstagramfeed
 theme: maison
 region: footer_third
-weight: 0
+weight: -36
 provider: null
 plugin: simple_instagram_block
 settings:

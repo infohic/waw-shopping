@@ -38,14 +38,16 @@
         display: block;
         width: 100%;
         text-align: center;
-        margin-right: 0;
-        margin-bottom: 50px;
+        margin: 0 0 50px 0;
       }
       .field--name-body {
         display: block;
         text-align: center;
         h2 {
           margin: auto;
+        }
+        p {
+          padding: 0;
         }
       }
     }

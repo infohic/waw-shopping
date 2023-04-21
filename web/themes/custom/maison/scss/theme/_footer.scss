@@ -3,7 +3,7 @@
     color: #ebebeb;
     font-weight: bold;
     max-width: 500px;
-    margin: 30px auto 50px auto;
+    margin: auto;
     line-height: 30px;
   }
   .submit-on-input {
@@ -30,6 +30,7 @@
       background: #000000;
       border: 2px solid #ebebeb;
       padding: 20px;
+      width: 100%;
     }
   }
 }

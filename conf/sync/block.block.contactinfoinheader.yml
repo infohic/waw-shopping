@@ -15,7 +15,7 @@ third_party_settings:
 id: contactinfoinheader
 theme: maison
 region: top_header_first
-weight: 0
+weight: -39
 provider: null
 plugin: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
 settings:
