@@ -212,6 +212,7 @@ display:
     display_plugin: attachment
     position: 2
     display_options:
+      enabled: false
       title: ''
       fields:
         tid:
@@ -1412,7 +1413,7 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: 'col-md-4 col-sm-6 pb-4  isotope-item views-row {{ field_tags }}'
+          row_class: 'col-md-3 col-sm-6 pb-4  isotope-item views-row {{ field_tags }}'
           default_row_class: false
           type: ul
           wrapper_class: 'isotope-container row'
@@ -1444,6 +1445,7 @@ display:
         metatag_display_extender:
           metatags:
             title: 'Blog | [site:name]'
+          tokenize: false
       path: blog
     cache_metadata:
       max-age: -1

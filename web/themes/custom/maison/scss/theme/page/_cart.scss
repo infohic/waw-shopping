@@ -90,7 +90,7 @@
       position: absolute;
       top: 6%;
       right: 0;
-      background-color: #ffffff;
+      background-color: transparent;
       color: #000000;
       padding: 0.9rem 1rem;
     }
@@ -128,7 +128,7 @@ td.views-field-remove-button {
     display: block;
     width: 20px;
     height: 20px;
-    margin-right: 30px;
+    margin: 0 30px;
     &:focus {
       outline: none;
     }

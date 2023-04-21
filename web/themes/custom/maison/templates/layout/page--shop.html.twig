@@ -206,7 +206,7 @@
         <div class="clearfix container-fluid shop-page">
           <div class="row">
             {% if page.sitebar_first %}
-              <div class="col-lg-3 col-lg-p-0 fix-sidebar-first">
+              <div class="col-lg-2 col-lg-p-0 fix-sidebar-first">
               {# sitebar-first #}
                 <div class="clearfix sitebar-first__section sitebar-first">
                   {{ page.sitebar_first }}
@@ -215,7 +215,7 @@
               </div>
             {% endif %}
             {% if page.content %}
-              <div class="col-lg-9 col-lg-p-0 fix-content">
+              <div class="col-lg-10 col-lg-p-0 fix-content">
                 {# content #}
                 <div class="clearfix content__section content-block">
                   {{ page.content }}
@@ -341,7 +341,7 @@
       {# footer-bottom #}
       <div class="clearfix footer-bottom dark-background">
         {# footer-bottom__container #}
-        <div class="clearfix container">
+        <div class="clearfix container-fluid">
           <div class="row">
             {% if page.footer_first %}
               <div class="col-md-4 footer-first-container">
