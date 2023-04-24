@@ -62,7 +62,6 @@
       border-radius: 19px;
       opacity: 1;
       left: 0;
-      transform : rotate(0deg);
       transition: 0.25s ease-in-out;
       &:nth-child(1) {
         top: 0;
@@ -92,6 +91,22 @@
   }
   &:focus {
     outline: none;
+  }
+  .burger-icon.open {
+    span {
+      &:nth-child(1) {
+        display: none;
+      }
+      &:nth-child(2){
+        transform: rotate(45deg);
+      }
+      &:nth-child(3) {
+        transform: rotate(-45deg);
+      }
+      &:nth-child(4) {
+        display: none;
+      }
+    }
   }
 }
 .slideout-menu {
