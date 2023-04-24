@@ -272,6 +272,14 @@
         .form-radios {
           display: inline-flex;
           gap: 5px;
+          input {
+            display: none;
+          }
+
+          input:checked + label {
+            font-weight: bold;
+            color: #000000;
+          }
 
           label.option {
             cursor: pointer;
