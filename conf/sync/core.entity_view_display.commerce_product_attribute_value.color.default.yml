@@ -17,9 +17,9 @@ content:
     type: color_field_formatter_swatch
     label: hidden
     settings:
-      shape: circle
-      width: '22'
-      height: '22'
+      shape: square
+      width: '45'
+      height: '10'
       opacity: true
       data_attribute: false
     third_party_settings:

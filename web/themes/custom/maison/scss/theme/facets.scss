@@ -1,4 +1,4 @@
-.facet {
+.facet, .facet-active {
   margin-top: 40px;
   label {
     display: flex;
@@ -10,6 +10,7 @@
   h2 {
     font-size: 18px;
     margin: 0 0 20px 0;
+    text-align: left;
   }
   ul,
   span {
@@ -92,23 +93,27 @@
       }
       .field--name-field-color {
         margin-right: 11px;
+        .color_field__swatch {
+          border: 1px solid;
+        }
       }
     }
   }
   input {
-    margin: 4px 0 0 0;
-    width: 22px;
-    height: 22px;
+    margin: 10px 0 0 0;
+    width: 45px;
+    height: 10px;
     position: absolute;
-    outline: 1px solid #ebebeb;
+    border: none;
+    border-radius: unset;
     &:checked {
       z-index: 2;
-      padding: 3px;
-      border: none;
+      padding: 8px;
+      border-bottom: #000000 2px solid;
       background: none;
-      //&:after {
-      //  color: #ffffff;
-      //}
+      &:after {
+        content: '';
+      }
     }
   }
   label {

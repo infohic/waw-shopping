@@ -21,14 +21,14 @@
 #}
 <article{{ attributes }}>
   <div class="product-full product-wrapper row">
-    <section class="gallery-section col-md-6">
+    <section class="gallery-section col-md-5">
       {{ product.variation_field_ad_text }}
       {{ product.variation_field_image }}
       <div class="gallery-slider">
         {{ product.variation_field_gallery }}
       </div>
     </section>
-    <section class="product-info-section col-md-6">
+    <section class="product-info-section col-md-7">
       <h1 class="product-title">{{- product_entity.title.0.value -}}</h1>
       {{ product.variation_title }}
       {{ product.overall_rating }}

@@ -290,8 +290,15 @@
               position: absolute;
               border: none;
               background: none;
-              padding: 3px;
+              padding: 3px 42px 3px 3px;
+              border-radius: unset;
             }
+          .product--rendered-attribute__selected.form-radio:checked {
+            border-bottom: #000000 2px solid;
+          }
+          .product--rendered-attribute__selected.form-radio:checked:after {
+            content: '';
+          }
           .form-type-radio:only-child {
             display: none;
           }
