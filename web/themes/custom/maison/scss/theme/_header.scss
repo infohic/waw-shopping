@@ -56,7 +56,7 @@
     display: flex;
     font-weight: bold;
     text-transform: uppercase;
-    z-index: 1;
+    z-index: 100;
     position: relative;
     justify-content: center;
     margin-bottom: 0;
@@ -273,22 +273,23 @@ ul.sf-menu .sf-with-ul {
   }
   .search-toggle:before {
     content: url(/themes/custom/maison/images/search.png);
-    filter: invert(100%);
     max-width: none;
   }
   form {
     position: absolute;
-    transform: translate(-109%, -10%);
-    display: none;
+    right: 10rem;
+    z-index: 99;
     .form-type-select {
       display: none;
     }
     .form-text {
-      width: 500px;
+      width: 220px;
       padding: 10px;
-      margin: 20px 0;
+      margin: 25px 0;
       background-image: none;
       color: #000000;
+      border: none;
+      border-bottom: 1px solid;
     }
   }
   .form-actions {
@@ -302,7 +303,7 @@ ul.sf-menu .sf-with-ul {
       }
     }
   }
-  form.active {
+  form, form.active {
     display: block;
     .form-actions {
       position: absolute;
@@ -350,12 +351,18 @@ ul.sf-menu .sf-with-ul {
     form {
       transform: translate(-100%, -10%);
       margin-top: 4px;
-      z-index: 1;
-      color: #000000;
-      left: 65%;
+      color: #ffffff;
+      top: -134%;
+      left: 46%;
+      right: auto;
+      display: none;
+      z-index: 100;
       .form-text {
-        width: 230px;
         background-image: none;
+        color: #ffffff;
+        background-color: #000000;
+        width: 180px;
+        margin: 0;
       }
       .form-type-select {
         display: none;
@@ -363,8 +370,17 @@ ul.sf-menu .sf-with-ul {
     }
     form.active {
       .form-actions {
-        top: 60%;
+        top: 65%;
+        right: 0;
+        .button {
+          filter: invert(100%);
+          padding: 0 15px;
+        }
       }
+    }
+    .active:before {
+      content: url(/themes/custom/maison/images/close.png);
+      filter: invert(0%);
     }
   }
   .menu--account {

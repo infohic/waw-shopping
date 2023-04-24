@@ -16,6 +16,7 @@
       $('.block--type-image-link .field--name-field-item .field__item').addClass('col-md-3 views-row');
 
       $('.search-toggle').once('global').click(function () {
+        $('.search-toggle').toggleClass('active');
         $('.search form').toggleClass('active');
       });
 
