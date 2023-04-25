@@ -8,6 +8,8 @@ dependencies:
     - field.field.node.page.field_slider
     - node.type.page
   module:
+    - ds
+    - field_formatter_class
     - image
     - text
     - user
@@ -33,7 +35,11 @@ content:
       image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: about-us-image
+      ds:
+        ds_limit: ''
     weight: 0
     region: content
   links:

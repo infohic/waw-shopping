@@ -100,7 +100,7 @@
         }]
       });
 
-      $(context).find('.page-node-type-page .node__content .field--name-field-image').slick({
+      $(context).find('.page-node-type-page .node__content .about-us-image').slick({
         slidesToShow: 1,
         slidesToScroll: 1,
         lazyLoad: 'ondemand',
