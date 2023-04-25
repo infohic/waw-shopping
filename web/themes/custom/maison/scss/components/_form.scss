@@ -12,6 +12,17 @@ form {
      display: none;
    }
 }
+form.contact-form {
+  div {
+    flex: 1 0 auto;
+  }
+  label {
+    display: none;
+  }
+  select {
+    width: 100%;
+  }
+}
 .views-form {
   width: 100%;
 }
@@ -30,10 +41,11 @@ input.button {
   border: none;
 }
 
-input.form-text,
+input.form-text, input.form-email,
 .text-full {
   border: 2px solid #ebebeb;
   padding: 15px;
+  width: 100%;
   &::placeholder,
   &:-moz-placeholder {
     color: #999999;
@@ -112,7 +124,7 @@ input[type=number] {
 select {
   display: inline-block;
   border: 2px solid #ebebeb;
-  padding: 16px 40px 16px 20px;
+  padding: 11px 40px 12px 16px;
   background: none;
   font-size: 14px;
   line-height: 24px;
@@ -139,4 +151,13 @@ select {
 }
 .form-wrapper {
   position: relative;
+}
+
+@media (max-width: 992px) {
+  form.contact-form {
+    div {
+      flex: unset;
+      width: 100%;
+    }
+  }
 }

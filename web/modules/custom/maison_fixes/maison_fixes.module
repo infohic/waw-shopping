@@ -50,10 +50,8 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
  */
 function maison_fixes_form_contact_message_feedback_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
 {
-  $form['mail']['#placeholder'] = $form['mail']['#title'];
-  unset($form['mail']['#title']);
-  $form['name']['#placeholder'] = $form['name']['#title'];
-  unset($form['name']['#title']);
+  $form['field_enquiry_reason']['widget']['#options']['_none'] = t('Enquiry Reason');
+  unset($form['langcode']);
   unset($form['actions']['preview']);
   $form['actions']['submit']['#value'] = t('Send');
 }

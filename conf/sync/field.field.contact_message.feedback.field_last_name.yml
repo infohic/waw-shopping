@@ -1,0 +1,19 @@
+uuid: dcd6fd64-ada1-4665-96c6-dbed7f1c70e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - contact.form.feedback
+    - field.storage.contact_message.field_last_name
+id: contact_message.feedback.field_last_name
+field_name: field_last_name
+entity_type: contact_message
+bundle: feedback
+label: 'Last Name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

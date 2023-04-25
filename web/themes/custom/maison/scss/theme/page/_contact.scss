@@ -10,7 +10,6 @@
   p,
   a,
   i  {
-    max-width: 340px;
     font-size: 14px;
     line-height: 30px;
     color: #777777;
@@ -45,11 +44,12 @@
   font-size: 14px;
   color: #777777;
   font-weight: bold;
-  .form-item-name {
-    float: left;
-  }
-  .form-item-mail {
-    float: right;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  .field--name-message {
+    flex-basis: 100%
   }
   .form-item-name,
   .form-item-mail  {

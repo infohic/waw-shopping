@@ -1,0 +1,21 @@
+uuid: 6fab0281-2667-408e-9a2c-8ee124e85dcc
+langcode: en
+status: true
+dependencies:
+  config:
+    - contact.form.feedback
+    - field.storage.contact_message.field_enquiry_reason
+  module:
+    - options
+id: contact_message.feedback.field_enquiry_reason
+field_name: field_enquiry_reason
+entity_type: contact_message
+bundle: feedback
+label: 'Enquiry Reason'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

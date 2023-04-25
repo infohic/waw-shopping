@@ -1,0 +1,19 @@
+uuid: e93e7f7b-8ccc-4953-8198-5ed36c87c3e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - contact.form.feedback
+    - field.storage.contact_message.field_order_number
+id: contact_message.feedback.field_order_number
+field_name: field_order_number
+entity_type: contact_message
+bundle: feedback
+label: 'Order Number'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,30 @@
+uuid: 9679e201-3cb8-473f-bb79-04aba5152e6e
+langcode: en
+status: true
+dependencies:
+  module:
+    - contact
+    - options
+id: contact_message.field_enquiry_reason
+field_name: field_enquiry_reason
+entity_type: contact_message
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: option1
+      label: 'Option 1'
+    -
+      value: option2
+      label: 'Option 2'
+    -
+      value: option3
+      label: 'Option 3'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
