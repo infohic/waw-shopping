@@ -67,3 +67,21 @@ function maison_fixes_form_commerce_currency_resolver_select_form_alter(&$form, 
   }
   $form['currency']['#options'] = $options;
 }
+
+function maison_fixes_preprocess_superfish_menu_items(array &$variables) {
+  template_preprocess_superfish_menu_items($variables);
+
+  foreach ($variables['menu_items'] as &$menu_item) {
+    $category = $menu_item['link']['#title']->__toString();
+    $terms = \Drupal::entityTypeManager()
+      ->getStorage('taxonomy_term')
+      ->loadByProperties(['name' => $category, 'vid' => 'categories']);
+    foreach ($terms as $term) {
+      if (!$term->get('field_image')->isEmpty()) {
+        $image = $term->get('field_image');
+        $url = \Drupal::service('file_url_generator')->generateString($image->entity->getFileUri());
+        $menu_item['link']['#image'] = $url;
+      }
+    }
+  }
+}

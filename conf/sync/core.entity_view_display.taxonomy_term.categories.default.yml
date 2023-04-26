@@ -7,7 +7,6 @@ dependencies:
     - field.field.taxonomy_term.categories.field_image
     - taxonomy.vocabulary.categories
   module:
-    - field_formatter_class
     - image
     - text
 id: taxonomy_term.categories.default
@@ -30,9 +29,7 @@ content:
       image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings:
-      field_formatter_class:
-        class: ''
+    third_party_settings: {  }
     weight: 1
     region: content
 hidden:

@@ -32,11 +32,11 @@ definitions:
     expanded: true
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__19':
+    weight: -59
+    parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.17'
     menu_name: main
-    parent: 'menu_link_content:cea256b4-c52f-4cca-abce-1db83965fa70'
-    weight: 0
-    expanded: true
     enabled: true
+    expanded: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__2':
     expanded: true
     parent: ''
@@ -180,4 +180,16 @@ definitions:
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.3'
     weight: 5
     menu_name: main
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__18':
+    weight: -60
+    menu_name: main
+    parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.17'
+    expanded: true
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__63':
+    weight: -58
+    menu_name: main
+    parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.17'
+    expanded: true
     enabled: true

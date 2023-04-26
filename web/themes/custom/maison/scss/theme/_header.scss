@@ -97,7 +97,6 @@
       padding: 35px 20px;
       position: initial;
       > ul {
-        flex-wrap: wrap;
         margin: 0 -50px 0 0;
         padding: 10px;
         background: #000000;
@@ -105,7 +104,7 @@
         bottom: auto !important;
         display: none;
         position: absolute;
-        width: 100% !important;
+        width: auto !important;
         z-index: 2;
         .sf-depth-2 {
           font-size: 12px;
@@ -125,7 +124,7 @@
             display: block;
             a {
               padding: 10px 15px 0 5px;
-              font-size: 10px;
+              font-size: 9px;
 
               ol a {
                 padding: 10px 0 0 15px;
@@ -158,6 +157,7 @@
           left: 0;
           position: static;
           display: flex;
+          flex-wrap: wrap;
           a {
             font-size: 12px;
           }
@@ -170,6 +170,18 @@
       }
       a {
         padding: 0;
+      }
+    }
+    .category-image {
+      .namings {
+        position: absolute;
+        top: 0;
+        color: #ffffff;
+        padding: 15px 10px;
+        .category-name {
+          font-size: 22px;
+          padding-bottom: 5px;
+        }
       }
     }
   }
@@ -285,7 +297,7 @@ ul.sf-menu .sf-with-ul {
     .form-text {
       width: 220px;
       padding: 10px;
-      margin: 25px 0;
+      margin: 20px 0;
       background-image: none;
       color: #000000;
       border: none;
