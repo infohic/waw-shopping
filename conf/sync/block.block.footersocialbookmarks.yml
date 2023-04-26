@@ -14,8 +14,8 @@ third_party_settings:
     block_class: footer-social-bookmarks
 id: footersocialbookmarks
 theme: maison
-region: footer_first
-weight: 0
+region: footer_second
+weight: -37
 provider: null
 plugin: 'block_content:90ce96d6-8d33-4ea6-afa1-46468c73a3f4'
 settings:

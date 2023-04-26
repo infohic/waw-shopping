@@ -44,13 +44,14 @@
   line-height: 30px;
   color: #ebebeb;
   font-weight: bold;
-  margin: 40px 0 40px 0.9rem;
+  margin: 0 0 40px 0.9rem;
 }
 .footer-social-bookmarks {
   margin-left: 0.9rem;
   .field--name-body {
     ul {
       display: flex;
+      justify-content: space-around;
       padding: 0;
       li {
         list-style-type: none;
