@@ -197,6 +197,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 5px 0;
       .block-commerce-wishlist,
       .block-commerce-cart,
       .menu--account,
@@ -249,16 +250,6 @@
       margin: auto;
       text-align: center;
     }
-    .footer-second-container,
-    .footer-third-container {
-      display: none;
-    }
-    .region-footer-first {
-      .footer-description,
-      .footer-social-bookmarks {
-        display: none;
-      }
-    }
   }
   .path-shop .fix-sidebar-first {
     display: none;
@@ -271,5 +262,11 @@
     .shop-page {
       padding: 0 5%;
     }
+  }
+}
+
+@media (max-width: 992px) {
+  .footer-second {
+    margin: 0;
   }
 }

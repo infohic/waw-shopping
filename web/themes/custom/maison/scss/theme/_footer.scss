@@ -5,6 +5,7 @@
     max-width: 500px;
     margin: auto;
     line-height: 30px;
+    text-align: center;
   }
   .submit-on-input {
     position: relative;
@@ -18,7 +19,7 @@
     .button {
       background: #ffffff;
       color: #000000;
-      padding: 0.8rem 1.53rem;
+      padding: 0.8rem 0.53rem;
     }
   }
   .field--type-email {
@@ -111,7 +112,13 @@
 
   .footer-logo {
     img {
-      width: 36vw;
+      width: 100%
+    }
+  }
+  .footer-description, .footer-social-bookmarks {
+    margin: 0;
+    .field--name-body ul li {
+      margin: 0;
     }
   }
 }

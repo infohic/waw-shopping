@@ -24,6 +24,10 @@
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');
         $('.page-node-type-article .container > div').removeClass('row');
+        // Moving footer blocks
+        var first = $('.footer-first-container');
+        var third = $('.footer-third-container');
+        first.before(third);
       }
     }
   };

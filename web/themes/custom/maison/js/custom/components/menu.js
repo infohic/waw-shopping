@@ -12,10 +12,13 @@
           $('.menu--main').toggleClass('open');
         });
         // Move menu blocks to mobile menu
-        const social = $("#block-socialbookmarks");
-        const email = $('#block-contactinfoinheader');
-        email.once().appendTo('.region-slideout');
-        social.once().appendTo('.region-slideout');
+        const currency = $("#block-currencyblock");
+        const logo = $("#block-maison-branding").once().clone();
+
+        logo.once().prependTo('.region-slideout');
+        currency.once().appendTo('.region-slideout');
+        // Overriding cloned parent menu links
+
       }
     }
   };
