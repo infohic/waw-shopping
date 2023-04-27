@@ -44,7 +44,7 @@
   left: auto;
   right: 0;
   .burger-icon {
-    width: 60px;
+    width: 45px;
     height: 30px;
     right: 0;
     position: absolute;
@@ -128,5 +128,22 @@
     left: 0;
     right: auto;
     transition: right 5s, left 5s;
+  }
+  .slideout-menu {
+    .sf-depth-1 {
+      .mobile-category-image {
+        display: block !important;
+        width: 40%;
+        height: 120px;
+        a:after {
+          content: '';
+        }
+      }
+    }
+    .sf-depth-2 {
+      .mobile-category-image {
+        display: none !important;
+      }
+    }
   }
 }
