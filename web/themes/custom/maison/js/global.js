@@ -29,6 +29,10 @@
         var third = $('.footer-third-container');
         first.before(third);
       }
+      // Hiding Manage Existing button on newsletters block for anon users
+      if ($('#edit-mail-0-value').length) {
+        $('#edit-manage').hide();
+      }
     }
   };
 })(jQuery, Drupal);

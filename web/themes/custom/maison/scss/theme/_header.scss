@@ -165,7 +165,7 @@
       }
       &:hover {
         > ul {
-          display: flex;
+          display: flex !important;
         }
       }
       a {
@@ -299,12 +299,12 @@ ul.sf-menu .sf-with-ul {
     }
     .form-text {
       width: 220px;
-      padding: 10px;
+      padding: 9px;
       margin: 20px 0;
       background-image: none;
       color: #000000;
       border: none;
-      border-bottom: 1px solid;
+      border-bottom: 1px solid #000000;
     }
   }
   .form-actions {

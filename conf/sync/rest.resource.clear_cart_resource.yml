@@ -1,0 +1,18 @@
+uuid: a36af147-2f77-46e6-a5cb-2981a918227a
+langcode: en
+status: false
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: clear_cart_resource
+plugin_id: clear_cart_resource
+granularity: resource
+configuration:
+  methods:
+    - DELETE
+  formats:
+    - json
+  authentication:
+    - cookie

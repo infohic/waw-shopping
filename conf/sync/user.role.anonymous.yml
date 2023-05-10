@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - filter.format.restricted_html
+    - rest.resource.categories_resource
+    - rest.resource.colors_resource
+    - rest.resource.sizes_resource
   module:
     - comment
     - commerce_checkout
@@ -12,6 +15,7 @@ dependencies:
     - commerce_wishlist
     - contact
     - filter
+    - rest
     - search
     - simplenews
     - system
@@ -27,6 +31,9 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access wishlist'
+  - 'restful get categories_resource'
+  - 'restful get colors_resource'
+  - 'restful get sizes_resource'
   - 'search content'
   - 'subscribe to newsletters'
   - 'use text format restricted_html'

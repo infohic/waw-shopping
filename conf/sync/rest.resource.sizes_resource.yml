@@ -1,0 +1,18 @@
+uuid: 0f5e3980-c0db-43d7-93ad-9dd0bb22c7cb
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: sizes_resource
+plugin_id: sizes_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

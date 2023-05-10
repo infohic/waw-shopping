@@ -1,0 +1,18 @@
+uuid: 4fc94f14-3cf0-4de6-b4a9-530451bf8604
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: categories_resource
+plugin_id: categories_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
