@@ -9,7 +9,6 @@ dependencies:
     - field.field.commerce_product.default.field_categories
     - field.field.commerce_product.default.field_delivery
     - field.field.commerce_product.default.field_size_fit
-    - field.field.commerce_product.default.field_wear_it_with
     - field.field.commerce_product.default.field_wear_it_with_product
   module:
     - commerce_product
@@ -92,7 +91,6 @@ hidden:
   add_to_cart_link: true
   created: true
   field_categories: true
-  field_wear_it_with: true
   field_wear_it_with_product: true
   search_api_excerpt: true
   stores: true

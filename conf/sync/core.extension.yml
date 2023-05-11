@@ -115,6 +115,7 @@ module:
   redirect: 0
   registration_link: 0
   rest: 0
+  rest_export_nested: 0
   restui: 0
   robotstxt: 0
   schema_article: 0
@@ -137,6 +138,7 @@ module:
   system: 0
   taxonomy: 0
   taxonomy_menu: 0
+  taxonomy_term_depth: 0
   term_reference_fancytree: 0
   text: 0
   token: 0

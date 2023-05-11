@@ -9,7 +9,6 @@ dependencies:
     - field.field.commerce_product.default.field_categories
     - field.field.commerce_product.default.field_delivery
     - field.field.commerce_product.default.field_size_fit
-    - field.field.commerce_product.default.field_wear_it_with
     - field.field.commerce_product.default.field_wear_it_with_product
   module:
     - commerce
@@ -73,16 +72,6 @@ content:
       summary_rows: 3
       placeholder: ''
       show_summary: false
-    third_party_settings: {  }
-  field_wear_it_with:
-    type: entity_reference_autocomplete
-    weight: 11
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_wear_it_with_product:
     type: entity_reference_autocomplete

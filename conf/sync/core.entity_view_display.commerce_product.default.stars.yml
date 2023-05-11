@@ -10,7 +10,6 @@ dependencies:
     - field.field.commerce_product.default.field_categories
     - field.field.commerce_product.default.field_delivery
     - field.field.commerce_product.default.field_size_fit
-    - field.field.commerce_product.default.field_wear_it_with
     - field.field.commerce_product.default.field_wear_it_with_product
   module:
     - commerce_product_review
@@ -56,7 +55,6 @@ hidden:
   field_categories: true
   field_delivery: true
   field_size_fit: true
-  field_wear_it_with: true
   field_wear_it_with_product: true
   search_api_excerpt: true
   stores: true
