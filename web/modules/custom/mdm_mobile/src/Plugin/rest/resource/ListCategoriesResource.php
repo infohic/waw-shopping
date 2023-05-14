@@ -13,7 +13,7 @@ use Drupal\rest\ResourceResponse;
  *   id = "categories_resource",
  *   label = @Translation("List categories resource"),
  *   uri_paths = {
- *     "canonical" = "/api/categories"
+ *     "canonical" = "/api/v1/categories"
  *   }
  * )
  */

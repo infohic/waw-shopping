@@ -308,8 +308,8 @@ display:
           label: ''
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: '{{ field_category__target_id }}'
             make_link: false
             path: ''
             absolute: false
@@ -358,7 +358,7 @@ display:
           delta_reversed: false
           delta_first_last: false
           multi_type: separator
-          separator: ', '
+          separator: ','
           field_api_classes: false
         field_collection:
           id: field_collection
@@ -1352,18 +1352,7 @@ display:
           distinct: false
           replica: false
           query_tags: {  }
-      relationships:
-        product_id:
-          id: product_id
-          table: commerce_product_variation_field_data
-          field: product_id
-          relationship: none
-          group_type: group
-          admin_label: Product
-          entity_type: commerce_product_variation
-          entity_field: product_id
-          plugin_id: standard
-          required: true
+      relationships: {  }
       header: {  }
       footer: {  }
       display_extenders: {  }
