@@ -40,8 +40,11 @@ class ListProductsResource extends ResourceBase
       $data[$k]['advice'] = $product_advice[0]['value'];
       $data[$k]['size_fit'] = $product_size_fit[0]['value'];
       $data[$k]['delivery'] = $product_delivery[0]['value'];
-      $data[$k]['rating'] = $product->overall_rating->getValue();
 
+      $data[$k]['rating']['score'] = $product->overall_rating->score;
+      $data[$k]['rating']['count'] = $product->overall_rating->count;
+
+      // Loading product variations
       $variations = $product->getVariations();
       foreach ($variations as $key => $variation) {
         $data[$k]['variations'][$key]['variation_id'] = $variation->id();
@@ -83,7 +86,7 @@ class ListProductsResource extends ResourceBase
         $style = $variation->getAttributeValue('attribute_style');
         $data[$k]['variations'][$key]['style'] = $style->name->value;
 
-        $data[$k]['variations'][$key]['price']['amount'] = $variation->getPrice()->getNumber();
+        $data[$k]['variations'][$key]['price']['amount'] = number_format($variation->getPrice()->getNumber(), 2);
         $data[$k]['variations'][$key]['price']['currency'] = $variation->getPrice()->getCurrencyCode();
 
         $data[$k]['variations'][$key]['stock'] = $variation->field_stock_status->value;
