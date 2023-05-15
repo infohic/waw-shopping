@@ -104,7 +104,7 @@ class ListProductInfoResource extends ResourceBase
       'status' => 200,
       'type' => 'Product Info',
       'message' => t('Success'),
-      'data' => $variations,
+      'data' => $data,
     ];
 
     $build = [
