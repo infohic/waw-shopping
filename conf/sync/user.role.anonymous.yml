@@ -6,6 +6,7 @@ dependencies:
     - filter.format.restricted_html
     - rest.resource.categories_resource
     - rest.resource.colors_resource
+    - rest.resource.product_category_info_resource
     - rest.resource.product_info_resource
     - rest.resource.products_resource
     - rest.resource.sizes_resource
@@ -35,6 +36,7 @@ permissions:
   - 'access wishlist'
   - 'restful get categories_resource'
   - 'restful get colors_resource'
+  - 'restful get product_category_info_resource'
   - 'restful get product_info_resource'
   - 'restful get products_resource'
   - 'restful get sizes_resource'

@@ -33,12 +33,13 @@ class ListProductInfoResource extends ResourceBase
     $product_size_fit = $product->field_size_fit->getValue();
     $product_delivery = $product->field_delivery->getValue();
 
+    $data[0]['status'] = $product->status->getString();
     $data[0]['id'] = $product->product_id->getString();
     $data[0]['title'] = $product->title->getString();
-    $data[0]['body'] = $product_body[0]['value'];
-    $data[0]['advice'] = $product_advice[0]['value'];
-    $data[0]['size_fit'] = $product_size_fit[0]['value'];
-    $data[0]['delivery'] = $product_delivery[0]['value'];
+    $data[0]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_body[0]['value'])));
+    $data[0]['advice'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_advice[0]['value'])));
+    $data[0]['size_fit'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_size_fit[0]['value'])));
+    $data[0]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
     $data[0]['rating']['score'] = $product->overall_rating->score;
     $data[0]['rating']['count'] = $product->overall_rating->count;
 
@@ -50,7 +51,7 @@ class ListProductInfoResource extends ResourceBase
       $data[0]['variations'][$key]['sku'] = $variation->getSku();
 
       $variation_description = $variation->field_description->getValue();
-      $data[0]['variations'][$key]['description'] = $variation_description[0]['value'];
+      $data[0]['variations'][$key]['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
 
       $data[0]['variations'][$key]['categories'] = explode(', ', $variation->field_category->getString());
 
@@ -84,8 +85,12 @@ class ListProductInfoResource extends ResourceBase
       $style = $variation->getAttributeValue('attribute_style');
       $data[0]['variations'][$key]['style'] = $style->name->value;
 
-      $data[0]['variations'][$key]['price']['amount'] = number_format($variation->getPrice()->getNumber(), 2);
-      $data[0]['variations'][$key]['price']['currency'] = $variation->getPrice()->getCurrencyCode();
+      $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
+
+      $data[0]['variations'][$key]['price'][$variation->getPrice()->getCurrencyCode()]['amount'] = (float)$variation->getPrice()->getNumber();
+      $data[0]['variations'][$key]['price'][$variation->getPrice()->getCurrencyCode()]['currency'] = $variation->getPrice()->getCurrencyCode();
+      $data[0]['variations'][$key]['price'][key($rates['rates']['USD'])]['amount'] = (float)$variation->getPrice()->getNumber() * $rates['rates']['USD']['AED']['value'];
+      $data[0]['variations'][$key]['price'][key($rates['rates']['USD'])]['currency'] = key($rates['rates']['USD']);
 
       $data[0]['variations'][$key]['stock']= $variation->field_stock_status->value;
 
@@ -99,7 +104,7 @@ class ListProductInfoResource extends ResourceBase
       'status' => 200,
       'type' => 'Product Info',
       'message' => t('Success'),
-      'data' => $data,
+      'data' => $variations,
     ];
 
     $build = [
