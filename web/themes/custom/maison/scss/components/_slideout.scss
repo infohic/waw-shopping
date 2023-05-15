@@ -9,7 +9,7 @@
   }
 
   ul.menu {
-    margin-top: 10%;
+    padding: 15px 0;
     display: flex;
     flex-direction: column;
     ul {
@@ -125,9 +125,7 @@
     background-color: transparent;
   }
   .js-slideout-toggle--fixed-open {
-    left: 0;
-    right: auto;
-    transition: right 5s, left 5s;
+    right: 19rem;
   }
   .slideout-menu {
     .logo-img {
@@ -155,6 +153,8 @@
       border-left: none;
       border-right: none;
       width: 100%;
+      background-color: #ebebeb;
+      color: #000000;
     }
   }
 }

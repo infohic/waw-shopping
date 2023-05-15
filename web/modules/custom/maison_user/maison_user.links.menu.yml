@@ -1,5 +1,5 @@
 maison_user.user:
-  title: 'User'
+  title: 'Log in / Register'
   weight: -100
   parent: account
   menu_name: account

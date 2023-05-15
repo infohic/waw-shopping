@@ -363,6 +363,7 @@ ul.sf-menu .sf-with-ul {
       max-width: none;
     }
   }
+
   .search {
     padding-top: 0.3rem;
     .search-toggle:before {
@@ -404,14 +405,23 @@ ul.sf-menu .sf-with-ul {
     }
   }
   .menu--account {
-
+    background-color: #ebebeb;
     ul.menu {
       margin: 0;
       .menu-item--expanded {
         height: 19px;
+        a {
+          font-size: 14px;
+          color: #000000;
+          display: flex;
+          gap: 10px;
+        }
         a:before {
-          filter: invert(100%);
+          filter: invert(0%);
           padding: 0;
+        }
+        ul.menu {
+          display: none;
         }
       }
     }

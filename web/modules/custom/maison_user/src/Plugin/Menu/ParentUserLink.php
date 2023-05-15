@@ -71,4 +71,12 @@ class ParentUserLink extends MenuLinkDefault {
     return ['user.roles:authenticated'];
   }
 
+  public function getTitle() {
+    if ($this->currentUser->isAuthenticated()) {
+      return 'Manage Account';
+    }
+    else {
+      return 'Log in / Register';
+    }
+  }
 }

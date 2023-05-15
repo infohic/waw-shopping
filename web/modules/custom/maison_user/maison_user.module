@@ -18,7 +18,9 @@ function maison_user_theme($existing, $type, $theme, $path)
  */
 function maison_user_preprocess_page(&$variables)
 {
-  if(!$variables['is_admin']) {
+  $current_path = \Drupal::service('path.current')->getPath();
+
+  if(!$variables['is_admin'] && !str_contains($current_path, '/user')) {
     unset($variables['page']['content']['maison_local_tasks']);
   }
 }
