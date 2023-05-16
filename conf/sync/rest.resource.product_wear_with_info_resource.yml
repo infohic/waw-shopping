@@ -1,0 +1,18 @@
+uuid: b49d4eba-ad59-44fb-8d80-5d03c41da1f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: product_wear_with_info_resource
+plugin_id: product_wear_with_info_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

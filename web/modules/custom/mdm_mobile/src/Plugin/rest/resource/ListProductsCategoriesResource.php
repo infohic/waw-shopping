@@ -25,7 +25,7 @@ class ListProductsCategoriesResource extends ResourceBase
   /**
    * Responds to GET requests.
    */
-  public function get($category_id) {
+  public function get($category_id = null) {
     $data = [];
 
     $category = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($category_id);

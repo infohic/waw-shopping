@@ -120,7 +120,7 @@
 
       $(context).find('.products-slider .view-content').slick({
         slidesToShow: 5,
-        slidesToScroll: 5,
+        slidesToScroll: 1,
         arrows: true,
         fade: false,
         adaptiveHeight: false,
@@ -136,7 +136,7 @@
           breakpoint: 992,
           settings: {
             slidesToShow: 3,
-            slidesToScroll: 3,
+            slidesToScroll: 1,
           }
         },
           {

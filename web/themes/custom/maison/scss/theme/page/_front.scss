@@ -1,0 +1,61 @@
+#block-views-block-product-blocks-block-3 {
+  margin-top: 35px;
+  .new-products {
+
+    .product-info-section .field--name-variations {
+
+      fieldset {
+        label {
+          margin: 0;
+          cursor: pointer;
+        }
+
+        .form-radios {
+          display: inline-flex;
+          flex-wrap: wrap;
+          gap: 5px;
+
+          .form-item {
+            text-align: center;
+
+            .field--name-name {
+              display: none;
+            }
+          }
+
+          input[checked="checked"] {
+            background: none;
+          }
+        }
+      }
+
+      fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-color"] {
+        .form-radios {
+          input[checked="checked"] {
+            display: inline-block;
+            position: absolute;
+            border: none;
+            padding: 3px 42px 3px 3px;
+            border-radius: unset;
+            border-bottom: black 2px solid;
+          }
+
+          input[checked="checked"]:after {
+            content: '';
+          }
+        }
+      }
+    }
+
+    .form-item-purchased-entity-0-attributes-attribute-size {
+      input {
+        display: none;
+      }
+
+      input:checked + label {
+        font-weight: bold;
+        color: #000000;
+      }
+    }
+  }
+}

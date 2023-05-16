@@ -8,6 +8,7 @@ dependencies:
     - rest.resource.colors_resource
     - rest.resource.product_category_info_resource
     - rest.resource.product_info_resource
+    - rest.resource.product_wear_with_info_resource
     - rest.resource.products_resource
     - rest.resource.sizes_resource
   module:
@@ -38,6 +39,7 @@ permissions:
   - 'restful get colors_resource'
   - 'restful get product_category_info_resource'
   - 'restful get product_info_resource'
+  - 'restful get product_wear_with_info_resource'
   - 'restful get products_resource'
   - 'restful get sizes_resource'
   - 'search content'
