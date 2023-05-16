@@ -105,10 +105,10 @@ class ListProductsCategoriesResource extends ResourceBase
 
           $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
-          $data[$k]['variations'][$key]['price'][$variation->getPrice()->getCurrencyCode()]['amount'] = (float)$variation->getPrice()->getNumber();
-          $data[$k]['variations'][$key]['price'][$variation->getPrice()->getCurrencyCode()]['currency'] = $variation->getPrice()->getCurrencyCode();
-          $data[$k]['variations'][$key]['price'][key($rates['rates']['USD'])]['amount'] = (float)$variation->getPrice()->getNumber() * $rates['rates']['USD']['AED']['value'];
-          $data[$k]['variations'][$key]['price'][key($rates['rates']['USD'])]['currency'] = key($rates['rates']['USD']);
+          $data[$k]['variations'][$key]['price'][0]['amount'] = (float)$variation->getPrice()->getNumber();
+          $data[$k]['variations'][$key]['price'][0]['currency'] = $variation->getPrice()->getCurrencyCode();
+          $data[$k]['variations'][$key]['price'][1]['amount'] = (float)$variation->getPrice()->getNumber() * $rates['rates']['USD']['AED']['value'];
+          $data[$k]['variations'][$key]['price'][1]['currency'] = key($rates['rates']['USD']);
 
           $data[$k]['variations'][$key]['stock'] = $variation->field_stock_status->value;
 
