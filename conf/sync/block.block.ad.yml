@@ -16,7 +16,7 @@ third_party_settings:
 id: ad
 theme: maison
 region: highlighted
-weight: -14
+weight: -36
 provider: null
 plugin: 'block_content:951a46d4-9d4c-48bb-8135-5c9dbf3c326f'
 settings:

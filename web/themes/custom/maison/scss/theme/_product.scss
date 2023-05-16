@@ -89,7 +89,6 @@
     }
 
     .product-info-section {
-      padding-left: 50px;
 
       h1 {
         line-height: 24px;
@@ -331,7 +330,7 @@
     }
 
     .block-product-details {
-      margin: 70px 3rem 0 3rem;
+      margin-top: 70px;
 
       .nav-tabs {
         border-bottom: 2px solid #ebebeb;
@@ -421,7 +420,7 @@
         display: none;
       }
     }
-  .slick-slide:not(:last-child) {
+  .slick-slide {
     padding: 0 15px;
   }
   .prev-arrow {

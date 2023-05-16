@@ -81,7 +81,7 @@ display:
         type: full
         options:
           offset: 0
-          items_per_page: 15
+          items_per_page: 16
           total_pages: null
           id: 0
           tags:
@@ -104,8 +104,8 @@ display:
           submit_button: Apply
           reset_button: false
           reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
-          expose_sort_order: true
+          exposed_sorts_label: 'Sort by:'
+          expose_sort_order: false
           sort_asc_label: 'low to high'
           sort_desc_label: 'high to low'
           text_input_required: 'Select any filter and click on Apply to see results'
@@ -120,10 +120,11 @@ display:
               allow_secondary: false
               secondary_label: 'Advanced options'
               secondary_open: false
+              reset_button_always_show: false
             sort:
               plugin_id: default
               advanced:
-                combine: true
+                combine: false
                 combine_rewrite: ''
                 reset: false
                 reset_label: ''
@@ -134,6 +135,7 @@ display:
               search_api_fulltext:
                 plugin_id: default
                 advanced:
+                  placeholder_text: ''
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
@@ -159,7 +161,33 @@ display:
             value: 'No results found.'
             format: full_html
           tokenize: false
-      sorts: {  }
+      sorts:
+        number:
+          id: number
+          table: search_api_index_products
+          field: number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api
+          order: DESC
+          expose:
+            label: 'Highest Price'
+            field_identifier: highest_price
+          exposed: true
+        number_1:
+          id: number_1
+          table: search_api_index_products
+          field: number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api
+          order: ASC
+          expose:
+            label: 'Lowest Price'
+            field_identifier: lowest_price
+          exposed: true
       arguments: {  }
       filters:
         status:
@@ -266,7 +294,7 @@ display:
         options:
           bypass_access: false
           skip_access: false
-          preserve_facet_query_args: false
+          preserve_facet_query_args: true
           query_tags: {  }
       relationships: {  }
       css_class: products
@@ -303,6 +331,7 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - 'url.query_args:sort_by'
         - user.permissions
       tags:
         - 'config:search_api.index.products'
@@ -331,6 +360,7 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - 'url.query_args:sort_by'
         - user.permissions
       tags:
         - 'config:search_api.index.products'

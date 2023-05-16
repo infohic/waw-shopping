@@ -12,7 +12,7 @@ dependencies:
 id: concacthighlight
 theme: maison
 region: highlighted
-weight: 0
+weight: -39
 provider: null
 plugin: 'block_content:57b35272-79ea-4963-a182-a89d5449bf38'
 settings:
