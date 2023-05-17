@@ -1,6 +1,6 @@
 uuid: 987ca4e5-fc37-48e3-a4e9-b482cff1ed7c
 langcode: en
-status: true
+status: false
 dependencies:
   content:
     - 'block_content:slider:400975c8-4293-4fc1-b1a8-4650396d867b'
