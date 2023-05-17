@@ -20,7 +20,7 @@ function maison_user_preprocess_page(&$variables)
 {
   $anonymous = \Drupal::currentUser()->isAnonymous();
 
-  if(!$variables['is_admin'] && !$anonymous) {
+  if (!$variables['is_admin'] && !$anonymous) {
     unset($variables['page']['content']['maison_local_tasks']);
   }
 }
@@ -38,4 +38,13 @@ function maison_user_form_user_login_form_alter(&$form, \Drupal\Core\Form\FormSt
       '#markup' => render($link),
     '#weight' => 100
   ];
+}
+
+/**
+ * Implements hook_menu_local_tasks_alter().
+ */
+function maison_user_menu_local_tasks_alter(&$data, $route_name) {
+  if ($route_name === 'user.login') {
+    $data['tabs'][0]['user.pass']['#access'] = FALSE;
+  }
 }

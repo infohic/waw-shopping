@@ -149,12 +149,18 @@
       }
     }
     select {
-      border: 1px solid #ebebeb;
-      border-left: none;
-      border-right: none;
+      border: none;
       width: 100%;
-      background-color: #ebebeb;
-      color: #000000;
+      color: #ffffff;
+      padding-left: 10px;
+      }
+    select:has(option[value="AED"][selected="selected"]) {
+      background-image: url("/themes/custom/maison/images/dihram.png");
+      background-position-x: calc(100% - 12px);
+    }
+    select:has(option[value="USD"][selected="selected"]) {
+      background-image: url("/themes/custom/maison/images/usd.png");
+      background-position-x: calc(100% - 12px);
     }
   }
 }
