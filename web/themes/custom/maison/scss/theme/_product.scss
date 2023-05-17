@@ -159,7 +159,7 @@
           .form-radios {
             display: inline-flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 10px;
 
             .form-item {
               text-align: center;
@@ -287,11 +287,11 @@
         }
 
         .field--label-inline:nth-child(2n+1) {
-          width: 40%;
+          width: 50%;
         }
 
         .field--label-inline:nth-child(2n) {
-          width: 60%;
+          width: 50%;
         }
       }
 
@@ -416,12 +416,24 @@
       .field--name-quantity, .form-actions {
         display: none;
       }
-      .form-type-radio:only-child {
+      fieldset {
+        margin: 5px 0;
+      }
+      fieldset:has(.form-type-radio:only-child) {
         display: none;
+      }
+      p {
+        gap: 5px;
+        display: inline-flex;
+        font-size: 12px;
+        font-weight: 500;
+        color: #6c757d;
+        text-transform: uppercase;
+        text-align: center;
       }
     }
   .slick-slide {
-    padding: 0 15px;
+    padding: 0 20px;
   }
   .prev-arrow {
     left: -1%;

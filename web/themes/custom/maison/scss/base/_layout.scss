@@ -4,8 +4,9 @@
   }
 }
 .block h2 {
-  margin: 10px 0 30px 0;
+  margin: 50px 0 30px 0;
   text-align: center;
+  font-size: 20px;
 }
 .top-header {
   color: #ebebeb;
@@ -133,13 +134,7 @@
     padding: 50px 0;
   }
 }
-.footer-bottom {
-  margin-top: 50px;
-}
-//.path-contact .footer-bottom,
-.page-node-type-page .footer-bottom {
-  margin-top: 0;
-}
+
 .path-frontpage .footer-bottom {
   //margin-top: 10px;
 }
@@ -156,7 +151,8 @@
 //  margin-top: 100px;
 //}
 .footer-bottom {
-  padding: 50px 0;
+  padding: 30px 0;
+  margin-top: 50px;
   .footer-bottom-content {
     padding: 0 300px;
   }
@@ -166,6 +162,10 @@
     .block {
       flex: 1;
     }
+  }
+  h2 {
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 }
 .footer-second {

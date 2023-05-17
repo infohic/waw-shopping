@@ -53,7 +53,7 @@ content:
     region: content
   attribute_color:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: false
     third_party_settings:
@@ -63,7 +63,7 @@ content:
     region: content
   attribute_material:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: false
     third_party_settings:
@@ -73,7 +73,7 @@ content:
     region: content
   attribute_occasion:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: false
     third_party_settings:
@@ -83,7 +83,7 @@ content:
     region: content
   attribute_size:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: false
     third_party_settings:
@@ -93,7 +93,7 @@ content:
     region: content
   attribute_style:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: false
     third_party_settings:

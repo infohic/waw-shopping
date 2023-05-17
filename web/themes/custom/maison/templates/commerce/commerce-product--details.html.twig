@@ -32,7 +32,13 @@
       </div>
     </section>
     <section class="product-info-section col-md-12">
-      <h3 class="product-title">{{- product.variation_title -}}</h3>
+      <h3 class="product-title">{{ product.title }}</h3>
+      <h4 class="product-attributes">
+        {{ product.variation_attributes.variation_attribute_color }}
+        {{ product.variation_attributes.variation_attribute_size }}
+        {{ product.variation_attributes.variation_attribute_material }}
+      </h4>
+      {{- product.variations -}}
       <div class="price">
       <span class="original-price">
         {{ product.variation_price.0['#original_price'] }}
@@ -41,7 +47,6 @@
         {{ product.variation_price.0['#final_price'] }}
       </span>
       </div>
-      {{- product.variations -}}
     </section>
   </div>
 </article>
