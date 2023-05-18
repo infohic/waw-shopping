@@ -41,7 +41,7 @@
     width: 19vw;
   }
 }
-.footer-description {
+.footer-description, .footer-info-block {
   line-height: 30px;
   color: #ebebeb;
   font-weight: bold;
@@ -66,6 +66,9 @@
       li:first-child {
         margin-left: 0;
       }
+    }
+    p {
+      text-align: center;
     }
   }
 }
@@ -117,8 +120,12 @@
   }
   .footer-description, .footer-social-bookmarks {
     margin: 0;
+    color: #ffffff;
     .field--name-body ul li {
       margin: 0;
+      a {
+        color: #ffffff;
+      }
     }
   }
 }

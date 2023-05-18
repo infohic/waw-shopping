@@ -12,14 +12,16 @@
           $('.menu--main').toggleClass('open');
         });
         // Move menu blocks to mobile menu
-        const currency = $("#block-currencyblock");
         const logo = $("#block-maison-branding").once().clone();
         const user = $("#block-useraccountmenu");
+        const currency = $("#block-currencyblock");
+        const social = $("#block-footersocialbookmarks");
 
         logo.once().prependTo('.region-slideout');
         user.once().appendTo('.region-slideout');
         currency.once().appendTo('.region-slideout');
-        // Overriding cloned parent menu links
+        $('.region-slideout').append(social);
+
 
       }
     }
