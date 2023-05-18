@@ -72,7 +72,42 @@
     .slogan-two {
       width: 90%;
     }
-
+  }
+  .highlights {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+    padding-top: 20px;
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 0;
+      justify-content: space-around;
+      list-style: none;
+      li a {
+        display: block;
+        width: 80%;
+        max-width: 240px;
+        margin: 0 auto;
+        text-align: center;
+        text-decoration: none;
+        b {
+          display: inline-block;
+          width: 100%;
+          font-size: 14px;
+          line-height: 1em;
+          text-transform: uppercase;
+          font-weight: 600;
+        }
+        span {
+          display: inline-block;
+          width: 100%;
+          padding: 0;
+          font-size: 12px;
+          line-height: 17px;
+        }
+      }
+    }
   }
 }
 
