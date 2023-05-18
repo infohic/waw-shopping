@@ -55,7 +55,13 @@ class ListProductsResource extends ResourceBase
         $variation_description = $variation->field_description->getValue();
         $data[$k]['variations'][$key]['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
 
-        $data[$k]['variations'][$key]['categories'] = explode(', ', $variation->field_category->getString());
+        $categories = $variation->field_category->getValue();
+        foreach ($categories as $count => $category_info) {
+          $category_data[$count]['id'] = $category_info['target_id'];
+          $category_data[$count]['name'] = \Drupal\taxonomy\Entity\Term::load($category_info['target_id'])->get('name')->value;
+        }
+        $data[$k]['variations'][$key]['categories'] = $category_data;
+        unset($category_data);
 
         $image_field = $variation->field_image;
         $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
