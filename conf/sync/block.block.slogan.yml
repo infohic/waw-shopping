@@ -1,0 +1,35 @@
+uuid: 61e171ea-65f4-4948-9f56-e20e0af5d0d5
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:3e0a68a9-9e1a-4d1a-a17a-5744623fc1e8'
+  module:
+    - block_classes
+    - block_content
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    content_class: mx-5
+    block_class: mt-5
+id: slogan
+theme: maison
+region: content_bottom
+weight: 0
+provider: null
+plugin: 'block_content:3e0a68a9-9e1a-4d1a-a17a-5744623fc1e8'
+settings:
+  id: 'block_content:3e0a68a9-9e1a-4d1a-a17a-5744623fc1e8'
+  label: Slogan
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -684,12 +684,17 @@ display:
           hide_empty: false
       defaults:
         title: false
+        css_class: false
         pager: false
         style: false
         row: false
         fields: false
+      css_class: articles-content
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       block_description: 'Homepage articles'
     cache_metadata:
       max-age: -1

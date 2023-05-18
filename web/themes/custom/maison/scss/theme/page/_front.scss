@@ -59,3 +59,35 @@
     }
   }
 }
+
+#block-slogan {
+  .slogan {
+    h5 {
+      font-size: 48px;
+    }
+  }
+  .slogan-info {
+    display: flex;
+    justify-content: space-between;
+    .slogan-two {
+      width: 90%;
+    }
+
+  }
+}
+
+@media (max-width: 992px) {
+  #block-slogan {
+    .slogan {
+      h5 {
+        font-size: 24px;
+      }
+    }
+    .slogan-info {
+      display: block;
+      .slogan-two {
+        width: 100%;
+      }
+    }
+  }
+}
