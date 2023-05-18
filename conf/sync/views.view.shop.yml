@@ -273,7 +273,7 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           parse_mode: direct
-          min_length: 3
+          min_length: 2
           fields:
             - title
       style:

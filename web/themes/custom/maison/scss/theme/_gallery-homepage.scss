@@ -49,6 +49,9 @@
       margin: 0;
     }
   }
+  .slick-dots {
+    top: 87%;
+  }
 }
 .node--type-gallery {
   .main-gallery-img {
@@ -225,7 +228,6 @@
         }
         .node-title {
           text-align: center;
-          margin-bottom: 20px;
           margin-top: 5px;
           display: inline-block;
           width: 100%;

@@ -16,6 +16,7 @@ dependencies:
     - filter
     - profile
     - search
+    - search_api_autocomplete
     - simplenews
     - system
 _core:
@@ -39,6 +40,7 @@ permissions:
   - 'skip comment approval'
   - 'subscribe to newsletters'
   - 'update own customer profile'
+  - 'use search_api_autocomplete for shop'
   - 'use text format basic_html'
   - 'view commerce_product'
   - 'view commerce_product_review'

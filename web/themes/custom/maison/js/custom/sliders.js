@@ -188,6 +188,21 @@
           speed: 400,
           cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
         });
+
+        $(context).find('.view-gallery .row').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
+          nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
+          dots: true,
+          speed: 400,
+          infinite: false,
+          useTransform: true,
+          variableWidth: false,
+          fade: true,
+          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        });
       }
       if (screen.width < 992) {
         $('.view-collections > .view-content > .views-row').addClass('container-fluid');
