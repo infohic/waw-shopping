@@ -1,0 +1,34 @@
+uuid: 059f1bef-25bf-441a-904c-4a27b468912d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:31b1aff7-4cfb-4acd-9d89-32b0bdffa551'
+  module:
+    - block_classes
+    - block_content
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: copyright
+id: copyright
+theme: maison
+region: footer_second
+weight: 0
+provider: null
+plugin: 'block_content:31b1aff7-4cfb-4acd-9d89-32b0bdffa551'
+settings:
+  id: 'block_content:31b1aff7-4cfb-4acd-9d89-32b0bdffa551'
+  label: Copyright
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
