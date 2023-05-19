@@ -1,0 +1,29 @@
+uuid: bd838927-71fd-4d38-90cd-f5fd7a487a5f
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_classes
+    - social_auth
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: social-login
+id: socialauthlogin
+theme: maison
+region: content
+weight: 0
+provider: null
+plugin: social_auth_login
+settings:
+  id: social_auth_login
+  label: 'Social Auth Login'
+  label_display: '0'
+  provider: social_auth
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /user/login
