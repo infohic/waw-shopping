@@ -1,0 +1,18 @@
+uuid: e988d2b3-15ea-4e8e-a679-607bab97edaf
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: related_products_resource
+plugin_id: related_products_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
