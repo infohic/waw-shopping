@@ -15,3 +15,32 @@
     margin-top: 30px;
   }
 }
+
+.social-login {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+
+  .social-auth {
+    color: #ffffff;
+    .auth-icon {
+      width: auto;
+      margin-right: 0;
+    }
+    .auth-icon:hover {
+      animation-name: black;
+      filter: saturate(0%) brightness(70%) contrast(200%);
+    }
+  }
+}
+
+@keyframes black {
+  0% {
+    filter: saturate(100%) brightness(100%) contrast(100%);
+  }
+  100% {
+    filter: saturate(0%) brightness(70%) contrast(200%);
+  }
+}

@@ -214,6 +214,7 @@
         "drupal/site_settings": "^1.19",
         "drupal/social_api": "^4.0",
         "drupal/social_auth": "^4.0",
+        "drupal/social_auth_facebook": "^4.0",
         "drupal/social_auth_google": "^4.0",
         "drupal/superfish": "^1.4",
         "drupal/swiftmailer": "^2.0",

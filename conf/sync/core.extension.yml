@@ -134,6 +134,7 @@ module:
   site_settings: 0
   social_api: 0
   social_auth: 0
+  social_auth_facebook: 0
   social_auth_google: 0
   state_machine: 0
   superfish: 0
