@@ -7,8 +7,14 @@
       font-weight: 800;
       font-size: 20px;
       display: inline-block;
-      padding-top: 10px;
+      padding-top: 30px;
       margin: 0;
+    }
+    img {
+      transition: transform .2s;
+    }
+    img:hover {
+      transform: scale(1.1);
     }
   }
 }

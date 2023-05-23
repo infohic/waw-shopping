@@ -1,0 +1,18 @@
+uuid: 0193017e-0bb5-4003-8402-b472b97fd48d
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: currency_resource
+plugin_id: currency_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
