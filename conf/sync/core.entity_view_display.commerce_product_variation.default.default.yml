@@ -28,6 +28,7 @@ dependencies:
     - ds
     - field_formatter_class
     - mdm_product_page
+    - options
     - price_difference_formatter
     - text
 third_party_settings:
@@ -41,12 +42,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 16
+    weight: 17
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 18
     region: content
   attribute_color:
     type: entity_reference_label
@@ -106,7 +107,7 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 19
+    weight: 20
     region: content
   field_ad_text:
     type: string
@@ -120,16 +121,24 @@ content:
     type: entity_reference_label
     label: inline
     settings:
-      link: true
-    third_party_settings: {  }
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 7
     region: content
   field_collection:
     type: entity_reference_label
-    label: above
+    label: inline
     settings:
-      link: true
-    third_party_settings: {  }
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 15
     region: content
   field_description:
@@ -165,7 +174,7 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 18
+    weight: 19
     region: content
   field_image:
     type: colorbox
@@ -182,6 +191,13 @@ content:
       field_formatter_class:
         class: ''
     weight: 1
+    region: content
+  field_stock_status:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
     region: content
   field_tags:
     type: tags_field_formatter
@@ -242,7 +258,6 @@ content:
 hidden:
   commerce_variation_cart_form: true
   field_featured: true
-  field_stock_status: true
   list_price: true
   search_api_excerpt: true
   weight: true

@@ -56,9 +56,16 @@ class ListProductInfoResource extends ResourceBase
       $categories = $variation->field_category->getValue();
       foreach ($categories as $count => $category_info) {
         $category_data[$count]['id'] = $category_info['target_id'];
-        $category_data[$count]['name'] = \Drupal\taxonomy\Entity\Term::load($category_info['target_id'])->get('name')->value;
+        $category_data[$count]['name'] = Term::load($category_info['target_id'])->get('name')->value;
       }
       $data[0]['variations'][$key]['categories'] = $category_data;
+
+      $collections = $variation->field_collection->getValue();
+      foreach ($collections as $count => $collection_info) {
+        $collection_data[$count]['id'] = $collection_info['target_id'];
+        $collection_data[$count]['name'] = Term::load($collection_info['target_id'])->get('name')->value;
+      }
+      $data[0]['variations'][$key]['collections'] = $collection_data;
 
       $image_field = $variation->field_image;
       $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
@@ -103,6 +110,8 @@ class ListProductInfoResource extends ResourceBase
       foreach ($tags as $tag) {
         $data[0]['variations'][$key]['tags'][] = Term::load($tag->target_id)->get('name')->value;
       }
+
+      $data[0]['variations'][$key]['weight'] = $variation->weight->getValue();
     }
 
     $response = [

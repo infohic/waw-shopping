@@ -79,6 +79,14 @@ class ListRelatedProducts extends ResourceBase
           $data[$k]['variations'][$key]['categories'] = $category_data;
           unset($category_data);
 
+          $collections = $variation->field_collection->getValue();
+          foreach ($collections as $count => $collection_info) {
+            $collection_data[$count]['id'] = $collection_info['target_id'];
+            $collection_data[$count]['name'] = Term::load($collection_info['target_id'])->get('name')->value;
+          }
+          $data[$k]['variations'][$key]['collections'] = $collection_data;
+          unset($collection_data);
+
           $image_field = $variation->field_image;
           $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
           $data[$k]['variations'][$key]['image'] = $image->uri->url;
@@ -122,6 +130,8 @@ class ListRelatedProducts extends ResourceBase
           foreach ($tags as $tag) {
             $data[$k]['variations'][$key]['tags'][] = Term::load($tag->target_id)->get('name')->value;
           }
+
+          $data[$k]['variations'][$key]['weight'] = $variation->weight->getValue();
         }
       }
     }
