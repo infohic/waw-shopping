@@ -42,6 +42,8 @@ class ListProductReviews extends ResourceBase
        $data[$key]['author']['id'] = $review->getOwnerId();
        $data[$key]['author']['name'] = $review->getOwner()->getDisplayName();
 
+       $data[$key]['rate'] = $review->getRatingValue();
+
        $data[$key]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($review->getDescription())));
      }
    }
