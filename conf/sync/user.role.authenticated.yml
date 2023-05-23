@@ -11,6 +11,7 @@ dependencies:
     - commerce_payment
     - commerce_product
     - commerce_product_review
+    - commerce_promotion
     - commerce_wishlist
     - contact
     - filter
@@ -44,6 +45,7 @@ permissions:
   - 'use text format basic_html'
   - 'view commerce_product'
   - 'view commerce_product_review'
+  - 'view commerce_promotion'
   - 'view own commerce_order'
   - 'view own customer profile'
   - 'view own profile'

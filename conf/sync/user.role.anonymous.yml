@@ -18,6 +18,7 @@ dependencies:
     - commerce_checkout
     - commerce_product
     - commerce_product_review
+    - commerce_promotion
     - commerce_wishlist
     - contact
     - filter
@@ -53,3 +54,4 @@ permissions:
   - 'use text format restricted_html'
   - 'view commerce_product'
   - 'view commerce_product_review'
+  - 'view commerce_promotion'
