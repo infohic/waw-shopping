@@ -82,8 +82,8 @@ display:
           type: link
           settings:
             trim_length: 80
-            url_only: false
-            url_plain: false
+            url_only: true
+            url_plain: true
             rel: '0'
             target: '0'
           group_column: ''
@@ -304,7 +304,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<article>\r\n  <div>\r\n    <a href=\"{{ field_link_1.uri }}\">\r\n      {{ field_image_1 }}\r\n      <h2>{{ name }}</h2>\r\n      {{ description__value }}\r\n    </a>\r\n  </div>\r\n</article>"
+            text: "<article>\r\n  <div>\r\n    <a href=\"{{ field_link_1 }}\">\r\n      {{ field_image_1 }}\r\n      <h2>{{ name }}</h2>\r\n      {{ description__value }}\r\n    </a>\r\n  </div>\r\n</article>"
             make_link: false
             path: ''
             absolute: false
