@@ -1,0 +1,10 @@
+uuid: 8f2ed3f8-7f2b-4eb4-a960-f49ad4288b7d
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.front
+label: Front
+targetEntityType: taxonomy_term
+cache: true

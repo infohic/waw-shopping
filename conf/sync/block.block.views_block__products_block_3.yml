@@ -16,7 +16,7 @@ third_party_settings:
 id: views_block__products_block_3
 theme: maison
 region: sitebar_first
-weight: -12
+weight: -34
 provider: null
 plugin: 'views_block:products-block_3'
 settings:

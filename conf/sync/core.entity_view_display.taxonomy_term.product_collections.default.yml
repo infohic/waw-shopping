@@ -28,18 +28,20 @@ content:
     region: content
   field_image_1:
     type: image
-    label: above
+    label: hidden
     settings:
       image_link: ''
       image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 1
     region: content
   field_image_2:
     type: image
-    label: above
+    label: hidden
     settings:
       image_link: ''
       image_style: ''
@@ -61,19 +63,21 @@ content:
     region: content
   field_link_1:
     type: link
-    label: above
+    label: hidden
     settings:
       trim_length: 80
-      url_only: false
+      url_only: true
       url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
+      rel: '0'
+      target: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 4
     region: content
   field_link_2:
     type: link
-    label: above
+    label: hidden
     settings:
       trim_length: 80
       url_only: false
@@ -85,7 +89,7 @@ content:
     region: content
   field_link_3:
     type: link
-    label: above
+    label: hidden
     settings:
       trim_length: 80
       url_only: false

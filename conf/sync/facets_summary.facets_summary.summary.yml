@@ -10,6 +10,7 @@ dependencies:
 id: summary
 name: Summary
 facet_source_id: 'search_api:views_page__shop__page_1'
+search_filter_identifier: ''
 processor_configs:
   hide_when_not_rendered:
     processor_id: hide_when_not_rendered
@@ -22,6 +23,7 @@ processor_configs:
       build: '30'
     settings:
       link_text: 'Remove All'
+      clear_string: 0
 facets:
   category:
     checked: true
@@ -44,6 +46,12 @@ facets:
   size:
     checked: true
     label: Size
+    separator: ', '
+    show_count: false
+    weight: 0
+  collection:
+    checked: true
+    label: Collection
     separator: ', '
     show_count: false
     weight: 0

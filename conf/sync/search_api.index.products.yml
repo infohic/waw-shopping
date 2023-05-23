@@ -3,12 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.field_collection
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.attribute_material
     - field.storage.commerce_product_variation.attribute_occasion
     - field.storage.commerce_product_variation.attribute_size
     - field.storage.commerce_product_variation.attribute_style
-    - field.storage.commerce_product_variation.field_category
     - field.storage.commerce_product_variation.field_tags
     - search_api.server.shop
   module:
@@ -85,6 +86,16 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product_variation.field_category
+      module:
+        - commerce_product
+  field_collection:
+    label: 'Variations » Product variation » Collection'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_collection'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_collection
       module:
         - commerce_product
   field_tags:

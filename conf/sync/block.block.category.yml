@@ -16,7 +16,7 @@ third_party_settings:
 id: category
 theme: maison
 region: sitebar_first
-weight: -19
+weight: -41
 provider: null
 plugin: 'facet_block:category'
 settings:

@@ -16,7 +16,7 @@ third_party_settings:
 id: material
 theme: maison
 region: sitebar_first
-weight: -15
+weight: -29
 provider: null
 plugin: 'facet_block:material'
 settings:
