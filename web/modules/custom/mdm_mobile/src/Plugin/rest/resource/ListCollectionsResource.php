@@ -2,8 +2,6 @@
 
 namespace Drupal\mdm_mobile\Plugin\rest\resource;
 
-use Drupal\commerce_product\Entity\ProductVariation;
-use Drupal\Core\Url;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 

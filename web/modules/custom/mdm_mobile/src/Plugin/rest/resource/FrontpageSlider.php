@@ -3,8 +3,6 @@
 namespace Drupal\mdm_mobile\Plugin\rest\resource;
 
 use Drupal;
-use Drupal\commerce_price\Entity\Currency;
-use Drupal\Core\Url;
 use Drupal\node\Entity\Node;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
@@ -37,7 +35,7 @@ class FrontpageSlider extends ResourceBase
      $paragraph = Drupal\paragraphs\Entity\Paragraph::load($slide['target_id']);
 
      if (!empty($paragraph->get('field_image')->entity)) {
-       $data[$key]['image'] = \Drupal::service('file_url_generator')->generateAbsoluteString($paragraph->get('field_image')->entity->getFileUri());
+       $data[$key]['image'] = Drupal::service('file_url_generator')->generateAbsoluteString($paragraph->get('field_image')->entity->getFileUri());
      } else {
        $data[$key]['image'] = null;
      }

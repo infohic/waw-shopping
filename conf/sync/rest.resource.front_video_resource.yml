@@ -1,0 +1,18 @@
+uuid: e9f0e85b-8ef2-423c-b1f8-97bcab781e50
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: front_video_resource
+plugin_id: front_video_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
