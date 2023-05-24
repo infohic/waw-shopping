@@ -5,14 +5,18 @@ dependencies:
   config:
     - views.view.promotions_ad
   module:
+    - block_classes
     - system
     - views
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: promo-block
 id: views_block__promotions_ad_block_1
 theme: maison
-region: content_top
-weight: -38
+region: breadcrumbs
+weight: -37
 provider: null
 plugin: 'views_block:promotions_ad-block_1'
 settings:

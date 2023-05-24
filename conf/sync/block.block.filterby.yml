@@ -16,7 +16,7 @@ third_party_settings:
 id: filterby
 theme: maison
 region: breadcrumbs
-weight: -30
+weight: -36
 provider: null
 plugin: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
 settings:

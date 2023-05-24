@@ -16,7 +16,7 @@ third_party_settings:
 id: price_2
 theme: maison
 region: breadcrumbs
-weight: -28
+weight: -34
 provider: null
 plugin: 'facet_block:price'
 settings:

@@ -16,7 +16,7 @@ third_party_settings:
 id: color_2
 theme: maison
 region: breadcrumbs
-weight: -27
+weight: -33
 provider: null
 plugin: 'facet_block:color'
 settings:
