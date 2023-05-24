@@ -1,6 +1,28 @@
-.promo-ad {
-  text-align: center;
-  .view-content {
-    justify-content: center;
+.promo-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: #ffffff;
+  .promo-ad {
+    text-align: center;
+
+    .view-content {
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .promo-block {
+    position: relative;
+    color: #000000;
+    .promo-ad {
+      text-align: center;
+
+      .view-content {
+        justify-content: center;
+      }
+    }
   }
 }
