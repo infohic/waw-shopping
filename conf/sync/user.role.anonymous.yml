@@ -7,6 +7,7 @@ dependencies:
     - rest.resource.categories_resource
     - rest.resource.colors_resource
     - rest.resource.currency_resource
+    - rest.resource.frontpage_slider_resource
     - rest.resource.product_category_info_resource
     - rest.resource.product_info_resource
     - rest.resource.product_reviews_resource
@@ -43,6 +44,7 @@ permissions:
   - 'restful get categories_resource'
   - 'restful get colors_resource'
   - 'restful get currency_resource'
+  - 'restful get frontpage_slider_resource'
   - 'restful get product_category_info_resource'
   - 'restful get product_info_resource'
   - 'restful get product_reviews_resource'

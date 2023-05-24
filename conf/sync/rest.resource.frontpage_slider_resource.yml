@@ -1,0 +1,18 @@
+uuid: 8f723ac5-1d3f-485e-9607-6e284ad8fd49
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: frontpage_slider_resource
+plugin_id: frontpage_slider_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
