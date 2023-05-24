@@ -1,0 +1,18 @@
+uuid: f7f5df26-6497-41ab-97c8-d20fabe4c87e
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: collections_resource
+plugin_id: collections_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
