@@ -1,6 +1,6 @@
 uuid: 135168e3-a72e-4fb2-85cb-2db4d167ca18
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - views.view.products
