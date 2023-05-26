@@ -41,6 +41,7 @@ module:
   commerce_product_review: 0
   commerce_promotion: 0
   commerce_shipping: 0
+  commerce_shipping_zones: 0
   commerce_store: 0
   commerce_variation_cart_form: 0
   commerce_wishlist: 0

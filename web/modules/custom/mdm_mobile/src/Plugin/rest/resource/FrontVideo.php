@@ -32,19 +32,35 @@ class FrontVideo extends ResourceBase
    $uuid = $block->getPlugin()->getDerivativeId();
    $block_content = \Drupal::service('entity.repository')->loadEntityByUuid('block_content', $uuid);
    if ($block_content) {
-      $field_value = $block_content->field_slider->getValue();
-      $paragraph = Drupal\paragraphs\Entity\Paragraph::load($field_value[0]['target_id']);
-      $link = $paragraph->field_video->getString();
+     $slider = $block_content->field_slider->getValue();
+     foreach ($slider as $key => $slide) {
+       $paragraph = Drupal\paragraphs\Entity\Paragraph::load($slide['target_id']);
 
-      $data[0]['link'] = $link;
+       if (!empty($paragraph->get('field_image')->entity)) {
+         $data[$key]['image'] = Drupal::service('file_url_generator')->generateAbsoluteString($paragraph->get('field_image')->entity->getFileUri());
+       } else {
+         $data[$key]['image'] = null;
+       }
 
-      if (str_contains($link, 'youtube')) {
-        $data[0]['provider'] = 'youtube';
-      } elseif (str_contains($link, 'vimeo')) {
-        $data[0]['provider'] = 'vimeo';
-      } else {
-        $data[0]['provider'] = 'server';
-      }
+       $link = $paragraph->field_video->getString();
+       if (!empty($link)) {
+         $data[$key]['video'] = $link;
+       } else {
+         $data[$key]['video'] = null;
+       }
+
+       if (str_contains($link, 'youtube')) {
+         $data[$key]['provider'] = 'youtube';
+       } elseif (str_contains($link, 'vimeo')) {
+         $data[$key]['provider'] = 'vimeo';
+       } elseif (empty($link)) {
+         $data[$key]['provider'] = null;
+       } else {
+         $data[$key]['provider'] = 'server';
+       }
+
+       $data[$key]['link'] = $paragraph->field_slide_link->uri;
+     }
    }
 
    $response = [

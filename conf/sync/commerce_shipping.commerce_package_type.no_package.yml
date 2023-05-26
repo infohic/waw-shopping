@@ -1,0 +1,14 @@
+uuid: a578c98d-7f9e-4763-aa25-0e3b1318b5e7
+langcode: en
+status: true
+dependencies: {  }
+id: no_package
+label: 'No Package'
+dimensions:
+  length: '1'
+  width: '1'
+  height: '1'
+  unit: mm
+weight:
+  number: '0'
+  unit: g

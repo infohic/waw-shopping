@@ -40,10 +40,21 @@ class FrontpageSlider extends ResourceBase
        $data[$key]['image'] = null;
      }
 
-     if (!empty($paragraph->field_video->getString())) {
-       $data[$key]['video'] = $paragraph->field_video->getString();
+     $link = $paragraph->field_video->getString();
+     if (!empty($link)) {
+       $data[$key]['video'] = $link;
      } else {
        $data[$key]['video'] = null;
+     }
+
+     if (str_contains($link, 'youtube')) {
+       $data[$key]['provider'] = 'youtube';
+     } elseif (str_contains($link, 'vimeo')) {
+       $data[$key]['provider'] = 'vimeo';
+     } elseif (empty($link)) {
+       $data[$key]['provider'] = null;
+     } else {
+       $data[$key]['provider'] = 'server';
      }
 
      $data[$key]['link'] = $paragraph->field_slide_link->uri;
