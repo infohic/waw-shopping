@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "abac272d4f0b21c43a3808dcb8f13e51",
+    "content-hash": "6c5afa831010d5ffee3abc137ca65310",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -5228,6 +5228,75 @@
                 "source": "https://cgit.drupalcode.org/devel_entity_updates",
                 "issues": "https://drupal.org/project/issues/devel_entity_updates",
                 "irc": "irc://irc.freenode.org/drupal-contribute"
+            }
+        },
+        {
+            "name": "drupal/devel_generate_commerce",
+            "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/devel_generate_commerce.git",
+                "reference": "1.1.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/devel_generate_commerce-1.1.0.zip",
+                "reference": "1.1.0",
+                "shasum": "56fcf4d71d6d7729096f63850221cbdc0c45a90e"
+            },
+            "require": {
+                "drupal/commerce": "^2.30",
+                "drupal/core": "^8.8 || ^9 || ^10",
+                "drupal/devel": "^4.1 || ^5.0"
+            },
+            "require-dev": {
+                "drush/drush": "^10 || ^11"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.1.0",
+                    "datestamp": "1676671978",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                },
+                "drush": {
+                    "services": {
+                        "drush.services.yml": "^9 || ^10 || ^11"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Andrei Vesterli (andrei.vesterli)",
+                    "homepage": "https://github.com/weitzman",
+                    "email": "vesterli.andrei@gmail.com",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "dan.golovatic",
+                    "homepage": "https://www.drupal.org/user/3668783"
+                },
+                {
+                    "name": "indrivoltd",
+                    "homepage": "https://www.drupal.org/user/3635439"
+                },
+                {
+                    "name": "nick.murza",
+                    "homepage": "https://www.drupal.org/user/3695934"
+                }
+            ],
+            "description": "Generate dummy commerce products, product types, product variations, orders",
+            "homepage": "http://drupal.org/project/devel_generate_commerce",
+            "support": {
+                "source": "http://cgit.drupalcode.org/devel_generate_commerce",
+                "issues": "http://drupal.org/project/devel_generate_commerce"
             }
         },
         {

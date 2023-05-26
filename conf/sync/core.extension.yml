@@ -52,6 +52,9 @@ module:
   ctools: 0
   datetime: 0
   dblog: 0
+  devel: 0
+  devel_generate: 0
+  devel_generate_commerce: 0
   display_field_copy: 0
   dynamic_page_cache: 0
   easy_breadcrumb: 0
