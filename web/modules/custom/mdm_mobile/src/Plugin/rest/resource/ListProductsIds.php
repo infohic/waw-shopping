@@ -23,12 +23,12 @@ class ListProductsIds extends ResourceBase
    * Responds to GET requests.
    */
   public function get() {
-    $data = [];
+
     $query = \Drupal::entityQuery('commerce_product')
       ->condition('status', 1)
       ->accessCheck(false);
-    $vids = $query->execute();
-    $data[] = implode(',', $vids);
+    $data = $query->execute();
+    $data = array_values($data);
 
     $response = [
       'status' => 200,
