@@ -10,7 +10,9 @@ dependencies:
     - rest.resource.currency_resource
     - rest.resource.front_video_resource
     - rest.resource.frontpage_slider_resource
+    - rest.resource.product_by_ids_resource
     - rest.resource.product_category_info_resource
+    - rest.resource.product_ids_resource
     - rest.resource.product_info_resource
     - rest.resource.product_reviews_resource
     - rest.resource.product_wear_with_info_resource
@@ -49,7 +51,9 @@ permissions:
   - 'restful get currency_resource'
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
+  - 'restful get product_by_ids_resource'
   - 'restful get product_category_info_resource'
+  - 'restful get product_ids_resource'
   - 'restful get product_info_resource'
   - 'restful get product_reviews_resource'
   - 'restful get product_wear_with_info_resource'
