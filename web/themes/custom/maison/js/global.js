@@ -19,6 +19,9 @@
         $('.search-toggle').toggleClass('active');
         $('.search form').toggleClass('active');
       });
+      $('#edit-search-api-fulltext').attr('minlength', 3);
+      $('#edit-search-api-fulltext--2').attr('minlength', 3);
+
 
       if (screen.width < 992) {
         // Operations with classes
