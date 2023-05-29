@@ -1,0 +1,23 @@
+uuid: 98713480-90bb-4df8-9218-ae246d6551c7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_on_mobile
+    - paragraphs.paragraphs_type.slide
+id: paragraph.slide.field_show_on_mobile
+field_name: field_show_on_mobile
+entity_type: paragraph
+bundle: slide
+label: 'Show On Mobile'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

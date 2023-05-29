@@ -58,6 +58,21 @@ class FrontpageSlider extends ResourceBase
      }
 
      $data[$key]['link'] = $paragraph->field_slide_link->uri;
+
+     // Mobile link info
+     $data[$key]['showOnMobile'] = (bool) $paragraph->field_show_on_mobile->getString();
+     $url_components = parse_url($data[$key]['link']);
+     parse_str($url_components['query'], $params);
+     if ($params['v']) {
+       $data[$key]['linkType'] = 'product';
+       $data[$key]['linkId'] = Drupal\commerce_product\Entity\ProductVariation::load($params['v'])->getProductId();
+     } elseif (str_contains($url_components['path'], 'category')) {
+       $data[$key]['linkType'] = 'category';
+       $data[$key]['linkId'] = preg_replace('/[^0-9]/', '', $url_components['path']);
+     } elseif (str_contains($url_components['path'], 'collection')) {
+       $data[$key]['linkType'] = 'collection';
+       $data[$key]['linkId'] = preg_replace('/[^0-9]/', '', $url_components['path']);
+     }
    }
 
    $response = [

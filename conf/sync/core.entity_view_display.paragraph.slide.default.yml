@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.slide.field_image
+    - field.field.paragraph.slide.field_show_on_mobile
     - field.field.paragraph.slide.field_slide_link
     - field.field.paragraph.slide.field_slide_text
     - field.field.paragraph.slide.field_video
@@ -23,7 +24,7 @@ third_party_settings:
       label: 'Slider content'
       parent_name: ''
       region: content
-      weight: 4
+      weight: 3
       format_type: html_element
       format_settings:
         classes: slider-content
@@ -63,7 +64,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: 'button button-red'
-    weight: 3
+    weight: 2
     region: content
   field_slide_text:
     type: text_default
@@ -86,4 +87,5 @@ content:
     weight: 1
     region: content
 hidden:
+  field_show_on_mobile: true
   search_api_excerpt: true

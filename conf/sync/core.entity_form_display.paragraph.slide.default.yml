@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.slide.field_image
+    - field.field.paragraph.slide.field_show_on_mobile
     - field.field.paragraph.slide.field_slide_link
     - field.field.paragraph.slide.field_slide_text
     - field.field.paragraph.slide.field_video
@@ -26,6 +27,13 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_show_on_mobile:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_slide_link:
     type: link_default
