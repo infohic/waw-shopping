@@ -39,6 +39,14 @@ class ListProductsByIds extends ResourceBase
         $product_advice = $product->field_advice->getValue();
         $product_size_fit = $product->field_size_fit->getValue();
         $product_delivery = $product->field_delivery->getValue();
+        $wear_with = $product->field_wear_it_with_product;
+        $category_id = $product->field_categories->getString();
+        $related_products_query = \Drupal::entityQuery('commerce_product')
+          ->condition('field_categories', $category_id)
+          ->condition('status', 1)
+          ->range(0, 10)
+          ->sort('created', 'DESC')
+          ->accessCheck(false);
 
         $data[$k]['status'] = $product->status->getString();
         $data[$k]['id'] = $product->product_id->getString();
@@ -50,6 +58,16 @@ class ListProductsByIds extends ResourceBase
 
         $data[$k]['rating']['score'] = $product->overall_rating->score;
         $data[$k]['rating']['count'] = $product->overall_rating->count;
+
+        foreach ($wear_with as $item) {
+          $data[$k]['wearWithProducts'][] = $item->target_id;
+        }
+
+        $data[$k]['relatedProducts'] = $related_products_query->execute();
+        // Excluding current product id from related products
+        unset($data[$k]['relatedProducts'][$product->product_id->getString()]);
+
+        $data[$k]['relatedProducts'] = array_values($data[$k]['relatedProducts']);
 
         // Loading product variations
         $variations = $product->getVariations();

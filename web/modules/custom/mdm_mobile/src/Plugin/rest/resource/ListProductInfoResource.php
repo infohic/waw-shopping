@@ -26,12 +26,19 @@ class ListProductInfoResource extends ResourceBase
    */
   public function get($product_id = null) {
     $data = [];
-    $product_id =  (int) $product_id;
     $product = Product::load($product_id);
     $product_body = $product->body->getValue();
     $product_advice = $product->field_advice->getValue();
     $product_size_fit = $product->field_size_fit->getValue();
     $product_delivery = $product->field_delivery->getValue();
+    $wear_with = $product->field_wear_it_with_product;
+    $category_id = $product->field_categories->getString();
+    $related_products_query = \Drupal::entityQuery('commerce_product')
+      ->condition('field_categories', $category_id)
+      ->condition('status', 1)
+      ->range(0, 10)
+      ->sort('created', 'DESC')
+      ->accessCheck(false);
 
     $data[0]['status'] = $product->status->getString();
     $data[0]['id'] = $product->product_id->getString();
@@ -42,6 +49,16 @@ class ListProductInfoResource extends ResourceBase
     $data[0]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
     $data[0]['rating']['score'] = $product->overall_rating->score;
     $data[0]['rating']['count'] = $product->overall_rating->count;
+
+    foreach ($wear_with as $item) {
+      $data[0]['wearWithProducts'][] = $item->target_id;
+    }
+
+    $data[0]['relatedProducts'] = $related_products_query->execute();
+    // Excluding current product id from related products
+    unset($data[0]['relatedProducts'][$product_id]);
+
+    $data[0]['relatedProducts'] = array_values($data[0]['relatedProducts']);
 
     // Loading product variations
     $variations = $product->getVariations();
