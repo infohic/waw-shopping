@@ -8,11 +8,11 @@ definitions:
     expanded: false
     enabled: true
   standard__front_page:
+    weight: -56
     menu_name: main
     parent: ''
-    weight: -50
-    expanded: false
     enabled: false
+    expanded: false
   user__page:
     menu_name: account
     parent: maison_user.user
@@ -38,9 +38,9 @@ definitions:
     expanded: true
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__2':
+    weight: -55
     menu_name: main
     parent: ''
-    weight: 50
     expanded: true
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__4':
@@ -56,15 +56,15 @@ definitions:
     expanded: false
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__3':
+    weight: -54
     menu_name: main
     parent: ''
-    weight: 51
     expanded: true
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1':
+    weight: -53
     menu_name: main
     parent: ''
-    weight: 52
     expanded: true
     enabled: true
   'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__17':
