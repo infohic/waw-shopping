@@ -4,6 +4,25 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - rest.resource.categories_resource
+    - rest.resource.collections_resource
+    - rest.resource.colors_resource
+    - rest.resource.currency_resource
+    - rest.resource.featured_products_resource
+    - rest.resource.front_video_resource
+    - rest.resource.frontpage_slider_resource
+    - rest.resource.new_products_resource
+    - rest.resource.product_by_ids_resource
+    - rest.resource.product_category_info_resource
+    - rest.resource.product_ids_resource
+    - rest.resource.product_info_resource
+    - rest.resource.product_reviews_resource
+    - rest.resource.product_search_resource
+    - rest.resource.product_wear_with_info_resource
+    - rest.resource.products_resource
+    - rest.resource.related_products_resource
+    - rest.resource.sizes_resource
+    - rest.resource.user_profile_resource
   module:
     - comment
     - commerce_checkout
@@ -16,6 +35,7 @@ dependencies:
     - contact
     - filter
     - profile
+    - rest
     - search
     - search_api_autocomplete
     - simplenews
@@ -37,6 +57,25 @@ permissions:
   - 'delete own customer profile'
   - 'manage own commerce_payment_method'
   - 'post comments'
+  - 'restful get categories_resource'
+  - 'restful get collections_resource'
+  - 'restful get colors_resource'
+  - 'restful get currency_resource'
+  - 'restful get featured_products_resource'
+  - 'restful get front_video_resource'
+  - 'restful get frontpage_slider_resource'
+  - 'restful get new_products_resource'
+  - 'restful get product_by_ids_resource'
+  - 'restful get product_category_info_resource'
+  - 'restful get product_ids_resource'
+  - 'restful get product_info_resource'
+  - 'restful get product_reviews_resource'
+  - 'restful get product_search_resource'
+  - 'restful get product_wear_with_info_resource'
+  - 'restful get products_resource'
+  - 'restful get related_products_resource'
+  - 'restful get sizes_resource'
+  - 'restful get user_profile_resource'
   - 'search content'
   - 'skip comment approval'
   - 'subscribe to newsletters'
