@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_featured_products
+    - field.field.node.page.field_fresh_collections
     - field.field.node.page.field_image
     - field.field.node.page.field_new_products
     - field.field.node.page.field_slider
@@ -51,6 +52,7 @@ content:
     region: content
 hidden:
   field_featured_products: true
+  field_fresh_collections: true
   field_new_products: true
   field_slider: true
   search_api_excerpt: true

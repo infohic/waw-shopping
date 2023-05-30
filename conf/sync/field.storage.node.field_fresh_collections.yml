@@ -1,0 +1,20 @@
+uuid: c5fde7b1-9ca4-4aaa-83c0-83d32a6474f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_fresh_collections
+field_name: field_fresh_collections
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 3
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

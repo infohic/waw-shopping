@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_featured_products
+    - field.field.node.page.field_fresh_collections
     - field.field.node.page.field_image
     - field.field.node.page.field_new_products
     - field.field.node.page.field_slider
@@ -39,6 +40,16 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_featured_products:
+    type: entity_reference_autocomplete
+    weight: 13
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_fresh_collections:
     type: entity_reference_autocomplete
     weight: 12
     region: content
