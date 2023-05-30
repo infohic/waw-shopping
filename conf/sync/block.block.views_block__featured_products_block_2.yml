@@ -1,22 +1,22 @@
-uuid: 4071df1c-420b-4075-8717-8485f5c8b63a
+uuid: c1cd9ee9-2406-4a57-9f5f-39c3fcca968d
 langcode: en
 status: true
 dependencies:
   config:
-    - views.view.product_blocks
+    - views.view.featured_products
   module:
     - system
     - views
   theme:
     - maison
-id: views_block__product_blocks_block_3
+id: views_block__featured_products_block_2
 theme: maison
 region: content_top
-weight: -40
+weight: -41
 provider: null
-plugin: 'views_block:product_blocks-block_3'
+plugin: 'views_block:featured_products-block_2'
 settings:
-  id: 'views_block:product_blocks-block_3'
+  id: 'views_block:featured_products-block_2'
   label: ''
   label_display: visible
   provider: views

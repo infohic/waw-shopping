@@ -1,4 +1,4 @@
-uuid: 4c610505-b25c-4216-84bd-8cd7d06abfae
+uuid: 28c9bf45-42ab-4c25-9373-686b100a9371
 langcode: en
 status: true
 dependencies:
@@ -12,7 +12,7 @@ dependencies:
 id: views_block__featured_products_block_1
 theme: maison
 region: content_top
-weight: 0
+weight: -39
 provider: null
 plugin: 'views_block:featured_products-block_1'
 settings:

@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.page.body
     - field.field.node.page.field_featured_products
     - field.field.node.page.field_image
+    - field.field.node.page.field_new_products
     - field.field.node.page.field_slider
     - image.style.thumbnail
     - node.type.page
@@ -39,7 +40,7 @@ content:
     third_party_settings: {  }
   field_featured_products:
     type: entity_reference_autocomplete
-    weight: 51
+    weight: 12
     region: content
     settings:
       match_operator: CONTAINS
@@ -54,6 +55,16 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_new_products:
+    type: entity_reference_autocomplete
+    weight: 11
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_slider:
     type: entity_reference_paragraphs
@@ -113,7 +124,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   url_redirects:
-    weight: 50
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
