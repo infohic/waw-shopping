@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.page.body
+    - field.field.node.page.field_featured_products
     - field.field.node.page.field_image
     - field.field.node.page.field_slider
     - node.type.page
@@ -27,6 +28,7 @@ content:
     weight: 0
     region: content
 hidden:
+  field_featured_products: true
   field_image: true
   field_slider: true
   links: true

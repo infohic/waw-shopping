@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.page.body
+    - field.field.node.page.field_featured_products
     - field.field.node.page.field_image
     - field.field.node.page.field_slider
     - node.type.page
@@ -48,5 +49,6 @@ content:
     weight: 2
     region: content
 hidden:
+  field_featured_products: true
   field_slider: true
   search_api_excerpt: true

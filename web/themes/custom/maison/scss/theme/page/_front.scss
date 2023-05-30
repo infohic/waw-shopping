@@ -1,6 +1,6 @@
-#block-views-block-product-blocks-block-3 {
+#block-views-block-product-blocks-block-3, #block-views-block-featured-products-block-1 {
   margin-top: 35px;
-  .new-products {
+  .new-products, .featured-products {
 
     .product-info-section .field--name-variations {
 
@@ -20,6 +20,12 @@
 
             .field--name-name {
               display: none;
+            }
+
+            .field--name-field-color {
+              .color_field__swatch {
+                outline: 1px solid #ebebeb;
+              }
             }
           }
 
