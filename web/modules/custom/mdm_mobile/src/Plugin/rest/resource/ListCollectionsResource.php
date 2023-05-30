@@ -2,6 +2,7 @@
 
 namespace Drupal\mdm_mobile\Plugin\rest\resource;
 
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 
@@ -36,6 +37,17 @@ class ListCollectionsResource extends ResourceBase {
       $termDataAll[$key]["body"] = trim(preg_replace('/\s+/', ' ', strip_tags($term_obj->description->value)));
       $termDataAll[$key]["image"] = $image;
       $termDataAll[$key]["link"] = $link;
+
+      $query = \Drupal::entityQuery('commerce_product_variation')
+        ->condition('field_collection', $term->tid)
+        ->condition('status', 1)
+        ->accessCheck(false);
+      $vids = $query->execute();
+      $variations = ProductVariation::loadMultiple($vids);
+      foreach ($variations as $variation) {
+        $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
+        $termDataAll[$key]["product_ids"] = array_unique($termDataAll[$key]["product_ids"]);
+      }
     }
     $response = [
       'status' => 200,
