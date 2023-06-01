@@ -70,6 +70,10 @@ class UserProfile extends ResourceBase
         if (!$order->cart->value) {
           $shipping = $order->shipments->first()->entity;
 
+          $item_ids[] = $order->order_items->target_id;
+          $purchased_products = Drupal\commerce_order\Entity\OrderItem::loadMultiple($item_ids);
+          $purchased_products = array_values($purchased_products);
+
           $data['orders'][$n]['orderId'] = $order->order_id->value;
           $data['orders'][$n]['orderNumber'] = $order->order_number->value;
           $data['orders'][$n]['email'] = Order::load($order->order_id->value)->getEmail();
@@ -84,6 +88,10 @@ class UserProfile extends ResourceBase
           $data['orders'][$n]['orderBillingInfo'] = Order::load($order->order_id->value)->getBillingProfile()->address;
           $data['orders'][$n]['orderShippingInfo'] = $shipping->shipping_profile->first()->entity->address;
           $data['orders'][$n]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
+          foreach ($purchased_products as $i => $purchased_product) {
+            $data['orders'][$n]['orderItems'][$i]['variationId'] = $purchased_product->getPurchasedEntityId();
+            $data['orders'][$n]['orderItems'][$i]['productId'] = $purchased_product->getPurchasedEntity()->product_id->target_id;
+          }
         }
       }
 
