@@ -5,12 +5,14 @@ namespace Drupal\mdm_mobile\Plugin\rest\resource;
 use Drupal;
 use Drupal\commerce_order\AddressBook;
 use Drupal\commerce_order\Entity\Order;
+use Drupal\commerce_product\Entity\Product;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
+use Drupal\taxonomy\Entity\Term;
 use Drupal\user\Entity\User;
 
 /**
- * Provides a resource to search products
+ * Provides a resource for profile information
  *
  * @RestResource(
  *   id = "user_profile_resource",
@@ -69,10 +71,17 @@ class UserProfile extends ResourceBase
         // Listing orders without the one referenced to current cart order
         if (!$order->cart->value) {
           $shipping = $order->shipments->first()->entity;
+          $shipping_address = $shipping->shipping_profile->first()->entity->address[0];
+          $billing_address = Order::load($order->order_id->value)->getBillingProfile()->address[0];
 
-          $item_ids[] = $order->order_items->target_id;
+          $order_items = Order::load($order->order_id->value)->getItems();
+
+          foreach ($order_items as $order_item) {
+            $item_ids[] = $order_item->order_item_id->getString();
+          }
           $purchased_products = Drupal\commerce_order\Entity\OrderItem::loadMultiple($item_ids);
           $purchased_products = array_values($purchased_products);
+          unset($item_ids);
 
           $data['orders'][$n]['orderId'] = $order->order_id->value;
           $data['orders'][$n]['orderNumber'] = $order->order_number->value;
@@ -80,17 +89,125 @@ class UserProfile extends ResourceBase
           $data['orders'][$n]['orderPlaced'] = Drupal::service('date.formatter')->format($order->placed->value, 'short');
           $data['orders'][$n]['orderCompleted'] = $order->completed->value ? Drupal::service('date.formatter')->format($order->completed->value, 'short') : null;
           $data['orders'][$n]['orderStatus'] = $order->state->value;
-          $data['orders'][$n]['orderShippingPrice'] = $shipping->amount;
-          $data['orders'][$n]['orderSubtotalPrice'][0]['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
-          $data['orders'][$n]['orderSubtotalPrice'][0]['currency_code'] = Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
-          $data['orders'][$n]['orderTotalPrice'] = $order->total_price;
-          $data['orders'][$n]['orderTotalPaid'] = $order->total_paid;
-          $data['orders'][$n]['orderBillingInfo'] = Order::load($order->order_id->value)->getBillingProfile()->address;
-          $data['orders'][$n]['orderShippingInfo'] = $shipping->shipping_profile->first()->entity->address;
+          $data['orders'][$n]['orderShippingPrice']['number'] = $shipping->amount->number;
+          $data['orders'][$n]['orderShippingPrice']['currency_code'] = $shipping->amount->currency_code;
+          $data['orders'][$n]['orderSubtotalPrice']['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
+          $data['orders'][$n]['orderSubtotalPrice']['currency_code'] = Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
+          $data['orders'][$n]['orderTotalPrice']['number'] = Order::load($order->order_id->value)->getTotalPrice()->getNumber();
+          $data['orders'][$n]['orderTotalPrice']['currency_code'] = Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode();
+          $data['orders'][$n]['orderTotalPaid']['number'] = Order::load($order->order_id->value)->getTotalPaid()->getNumber();
+          $data['orders'][$n]['orderTotalPaid']['currency_code'] = Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode();
+          $data['orders'][$n]['orderBillingInfo'] = $billing_address;
+          $data['orders'][$n]['orderShippingInfo'] = $shipping_address;
           $data['orders'][$n]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
           foreach ($purchased_products as $i => $purchased_product) {
-            $data['orders'][$n]['orderItems'][$i]['variationId'] = $purchased_product->getPurchasedEntityId();
-            $data['orders'][$n]['orderItems'][$i]['productId'] = $purchased_product->getPurchasedEntity()->product_id->target_id;
+            $quantity = $purchased_product->getQuantity();
+            $variatiaon_id = $purchased_product->getPurchasedEntityId();
+            $product_id = $purchased_product->getPurchasedEntity()->product_id->target_id;
+            $product = Product::load($product_id);
+            $product_body = $product->body->getValue();
+            $product_advice = $product->field_advice->getValue();
+            $product_size_fit = $product->field_size_fit->getValue();
+            $product_delivery = $product->field_delivery->getValue();
+            $wear_with = $product->field_wear_it_with_product;
+            $category_id = $product->field_categories->getString();
+            $related_products_query = \Drupal::entityQuery('commerce_product')
+              ->condition('field_categories', $category_id)
+              ->condition('status', 1)
+              ->range(0, 10)
+              ->sort('created', 'DESC')
+              ->accessCheck(false);
+
+            $data['orders'][$n]['orderItems'][$i]['quantity'] = $quantity;
+            $data['orders'][$n]['orderItems'][$i]['status'] = $product->status->getString();
+            $data['orders'][$n]['orderItems'][$i]['id'] = $product->product_id->getString();
+            $data['orders'][$n]['orderItems'][$i]['title'] = $product->title->getString();
+            $data['orders'][$n]['orderItems'][$i]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_body[0]['value'])));
+            $data['orders'][$n]['orderItems'][$i]['advice'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_advice[0]['value'])));
+            $data['orders'][$n]['orderItems'][$i]['size_fit'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_size_fit[0]['value'])));
+            $data['orders'][$n]['orderItems'][$i]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
+            $data['orders'][$n]['orderItems'][$i]['rating']['score'] = $product->overall_rating->score;
+            $data['orders'][$n]['orderItems'][$i]['rating']['count'] = $product->overall_rating->count;
+
+            foreach ($wear_with as $item) {
+              $data['orders'][$n]['orderItems'][$i]['wearWithProducts'][] = $item->target_id;
+            }
+
+            $data['orders'][$n]['orderItems'][$i]['relatedProducts'] = $related_products_query->execute();
+            // Excluding current product id from related products
+            unset($data['orders'][$n]['orderItems'][$i]['relatedProducts'][$product_id]);
+
+            $data['orders'][$n]['orderItems'][$i]['relatedProducts'] = array_values($data['orders'][$n]['orderItems'][$i]['relatedProducts']);
+
+            // Loading product variation
+            $variation = Drupal\commerce_product\Entity\ProductVariation::load($variatiaon_id);
+
+            $data['orders'][$n]['orderItems'][$i]['variation']['variation_id'] = $variation->id();
+            $data['orders'][$n]['orderItems'][$i]['variation']['title'] = $variation->getTitle();
+            $data['orders'][$n]['orderItems'][$i]['variation']['sku'] = $variation->getSku();
+
+            $variation_description = $variation->field_description->getValue();
+            $data['orders'][$n]['orderItems'][$i]['variation']['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+
+            $categories = $variation->field_category->getValue();
+            foreach ($categories as $count => $category_info) {
+              $category_data[$count]['id'] = $category_info['target_id'];
+              $category_data[$count]['name'] = Term::load($category_info['target_id'])->get('name')->value;
+            }
+            $data['orders'][$n]['orderItems'][$i]['variation']['categories'] = $category_data;
+
+            $collections = $variation->field_collection->getValue();
+            foreach ($collections as $count => $collection_info) {
+              $collection_data[$count]['id'] = $collection_info['target_id'];
+              $collection_data[$count]['name'] = Term::load($collection_info['target_id'])->get('name')->value;
+            }
+            $data['orders'][$n]['orderItems'][$i]['variation']['collections'] = $collection_data;
+
+            $image_field = $variation->field_image;
+            $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
+            $data['orders'][$n]['orderItems'][$i]['variation']['image'] = $image->uri->url;
+
+            $gallery_field = $variation->field_gallery;
+            if (count($gallery_field) === 0) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['gallery'] = null;
+            } else {
+              foreach ($gallery_field as $gallery) {
+                $item = \Drupal::entityTypeManager()->getStorage('file')->load($gallery->target_id);
+                $data['orders'][$n]['orderItems'][$i]['variation']['gallery'][] = $item->uri->url;
+              }
+            }
+
+            $color = $variation->getAttributeValue('attribute_color');
+            $data['orders'][$n]['orderItems'][$i]['variation']['color']['name'] = $color->name->value;
+            $data['orders'][$n]['orderItems'][$i]['variation']['color']['code'] = $color->field_color->color;
+
+            $size = $variation->getAttributeValue('attribute_size');
+            $data['orders'][$n]['orderItems'][$i]['variation']['size'] = $size->name->value;
+
+            $material = $variation->getAttributeValue('attribute_material');
+            $data['orders'][$n]['orderItems'][$i]['variation']['material'] = $material->name->value;
+
+            $occasion = $variation->getAttributeValue('attribute_occasion');
+            $data['orders'][$n]['orderItems'][$i]['variation']['occasion'] = $occasion->name->value;
+
+            $style = $variation->getAttributeValue('attribute_style');
+            $data['orders'][$n]['orderItems'][$i]['variation']['style'] = $style->name->value;
+
+            $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
+
+            $data['orders'][$n]['orderItems'][$i]['variation']['price'][0]['amount'] = (float)$variation->getPrice()->getNumber();
+            $data['orders'][$n]['orderItems'][$i]['variation']['price'][0]['currency'] = $variation->getPrice()->getCurrencyCode();
+            $data['orders'][$n]['orderItems'][$i]['variation']['price'][1]['amount'] = (float)$variation->getPrice()->getNumber() * $rates['rates']['USD']['AED']['value'];
+            $data['orders'][$n]['orderItems'][$i]['variation']['price'][1]['currency'] = key($rates['rates']['USD']);
+
+            $data['orders'][$n]['orderItems'][$i]['variation']['stock']= $variation->field_stock_status->value;
+
+            $tags = $variation->field_tags;
+            foreach ($tags as $tag) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['tags'][] = Term::load($tag->target_id)->get('name')->value;
+            }
+
+            $data['orders'][$n]['orderItems'][$i]['variation']['weight'] = $variation->weight->getValue();
           }
         }
       }
@@ -101,8 +218,6 @@ class UserProfile extends ResourceBase
         $data['addressBook'][$k]['address'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->address;
         $data['addressBook'][$k]['phoneNumber'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->field_phone->value;
       }
-
-      // Payment methods
     }
 
     $response = [
