@@ -47,7 +47,7 @@
       background-color: #ffffff;
       text-decoration: none;
       font-size: 14px;
-      line-height: 24px;
+      line-height: 16px;
       padding: 15px 32px;
 
       &:hover {
@@ -55,9 +55,6 @@
         background: #000000;
         color: #ffffff;
       }
-    }
-    a.button {
-      padding: 19px 41px;
     }
     [data-drupal-selector="edit-checkout"] {
       display: none;
@@ -68,11 +65,11 @@
   }
   .form-wrapper,
   .paypal-buttons-container {
-    margin-top: 30px;
     position: relative;
-    display: inline-block;
+    display: flex;
+    gap: 5px;
     float: left;
-    margin-bottom: 0;
+    margin: 20px 5px;
     .messages {
       top: 32%;
     }
@@ -88,7 +85,7 @@
     #edit-coupon-redemption-apply,
     input[data-drupal-selector="edit-coupon-redemption-apply"] {
       position: absolute;
-      top: 6%;
+      top: 0;
       right: 0;
       background-color: transparent;
       color: #000000;
@@ -243,9 +240,7 @@ td.views-field-edit-quantity {
   }
   td {
     .field--name-title {
-      float: right;
-      margin-left: 20px;
-      padding: 43px 0;
+      margin-left: 0;
     }
   }
   .view-commerce-cart-form {
@@ -254,7 +249,9 @@ td.views-field-edit-quantity {
       padding: 0 10px;
     }
     .form-wrapper {
-      padding: 0 10px;
+      display: block;
+      margin-right: 5px;
+      margin-left: 5px;
     }
     .total-container {
       padding: 0;

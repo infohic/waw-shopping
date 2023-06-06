@@ -5,7 +5,7 @@
     }
   }
   fieldset {
-    margin: 0;
+
     .address-book-edit-button {
       margin: 0;
     }
@@ -19,6 +19,9 @@
   }
   .form-item-contact-information-email {
     margin-top: 17px;
+  }
+  .layout-region-checkout-main, .layout-region-checkout-secondary {
+    width: 50%;
   }
 }
 .checkout-pane-coupon-redemption {
@@ -46,17 +49,29 @@
 .checkout-pane-payment-information {
   width: 100%;
   legend {
-    padding-top: 50px;
+    display: none;
+  }
+  .fieldset-wrapper {
+    legend {
+      display: block;
+    }
+  }
+  .address-line1, .address-line2 {
+    width: 100%;
   }
 }
+
+.checkout-pane-shipping-information {
+  margin-top: 50px;
+}
+
 .checkout-pane-shipping-information,
-[data-drupal-selector="edit-order-fieldscheckout"] {
+[data-drupal-selector="edit-order-fieldscheckout"],
+.checkout-pane-payment-information {
   position: relative;
   z-index: 1;
-  margin-top: 50px;
-  width: 50%;
+  width: 100%;
   float: left;
-  padding: 0 10px;
   .field--name-address {
     margin-top: 32px;
     p {
@@ -69,11 +84,17 @@
         margin-bottom: 10px;
       }
     }
+    .address-line1, .address-line2 {
+      width: 100%;
+    }
   }
   .field--name-field-phone {
     .field__item {
       margin: 10px 0;
       color: #777777;
+    }
+    input {
+      width: 100%;
     }
   }
   .form-type-select {
@@ -82,7 +103,7 @@
     }
     .country,
     .available-profiles {
-      width: 537px;
+      width: 100%
     }
   }
   .address-container-inline {
@@ -111,6 +132,20 @@
 }
 .checkout-order-summary {
   width: 100%;
+  .variation-checkout {
+    display: flex;
+    align-items: center;
+    .variation-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      .field--name-product-id {
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+    }
+  }
 }
 .checkout-pane-payment-information,
 .checkout-pane-shipping-information,
@@ -122,6 +157,9 @@
       color: #111111;
       font-weight: 400;
     }
+  }
+  input[type="radio"] {
+    display: inline-block;
   }
 }
 .commerce-checkout-flow-multistep-default {
@@ -166,6 +204,10 @@
   }
 }
 
+.stripe-form #card-number-element {
+  width: 15em;
+}
+
 @media (max-width: 1200px) {
   .path-checkout {
     legend {
@@ -175,8 +217,6 @@
   .checkout-pane-payment-information,
   .checkout-pane-contact-information {
     width: 100%;
-    padding: 0 10px;
-    margin-top: 30px;
   }
   .checkout-pane-contact-information {
     label {
@@ -189,6 +229,7 @@
   .checkout-pane-shipping-information,
   [data-drupal-selector="edit-order-fieldscheckout"] {
     width: 100%;
+    margin-top: 0;
     .form-item-payment-information-billing-information-address-0-address-country-code,
     .form-type-select {
       .country,
@@ -221,6 +262,18 @@
     .checkout-pane-coupon-redemption {
       input[value="Apply coupon"] {
         top: 5%;
+      }
+    }
+    .layout-region-checkout-main, .layout-region-checkout-secondary {
+      width: 100%;
+    }
+    .checkout-order-summary {
+
+      .variation-checkout {
+
+        .variation-image {
+          margin: 0 5px;
+        }
       }
     }
   }

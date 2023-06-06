@@ -5,6 +5,7 @@ dependencies:
   config:
     - filter.format.restricted_html
     - rest.resource.categories_resource
+    - rest.resource.clear_cart_resource
     - rest.resource.collections_resource
     - rest.resource.colors_resource
     - rest.resource.currency_resource
@@ -22,6 +23,7 @@ dependencies:
     - rest.resource.products_resource
     - rest.resource.related_products_resource
     - rest.resource.sizes_resource
+    - rest.resource.user_cart_resource
     - rest.resource.user_profile_resource
   module:
     - comment
@@ -49,6 +51,7 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access wishlist'
+  - 'restful delete clear_cart_resource'
   - 'restful get categories_resource'
   - 'restful get collections_resource'
   - 'restful get colors_resource'
@@ -67,6 +70,7 @@ permissions:
   - 'restful get products_resource'
   - 'restful get related_products_resource'
   - 'restful get sizes_resource'
+  - 'restful get user_cart_resource'
   - 'restful get user_profile_resource'
   - 'search content'
   - 'subscribe to newsletters'
