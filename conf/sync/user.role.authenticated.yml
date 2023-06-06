@@ -54,6 +54,7 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access wishlist'
+  - 'change own username'
   - 'create customer profile'
   - 'create default commerce_product_review'
   - 'delete own customer profile'

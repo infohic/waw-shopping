@@ -1,0 +1,17 @@
+uuid: 493c66d8-47cc-43b5-a52e-93e3e4308309
+langcode: en
+status: true
+dependencies:
+  module:
+    - serialization
+    - user
+id: user_registration
+plugin_id: user_registration
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

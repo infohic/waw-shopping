@@ -25,6 +25,7 @@ dependencies:
     - rest.resource.sizes_resource
     - rest.resource.user_cart_resource
     - rest.resource.user_profile_resource
+    - rest.resource.user_registration
   module:
     - comment
     - commerce_checkout
@@ -72,6 +73,7 @@ permissions:
   - 'restful get sizes_resource'
   - 'restful get user_cart_resource'
   - 'restful get user_profile_resource'
+  - 'restful post user_registration'
   - 'search content'
   - 'subscribe to newsletters'
   - 'use search_api_autocomplete for shop'
