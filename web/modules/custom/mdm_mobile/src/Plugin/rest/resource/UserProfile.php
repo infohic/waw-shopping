@@ -218,6 +218,8 @@ class UserProfile extends ResourceBase
         $data['addressBook'][$k]['address'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->address;
         $data['addressBook'][$k]['phoneNumber'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->field_phone->value;
       }
+    } else {
+      $data = null;
     }
 
     $response = [
