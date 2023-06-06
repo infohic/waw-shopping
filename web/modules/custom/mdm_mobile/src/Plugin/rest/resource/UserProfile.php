@@ -50,13 +50,15 @@ class UserProfile extends ResourceBase
 
       // Newsletter subscription
       $subscriber = Drupal\simplenews\Entity\Subscriber::loadByUid($user->id());
-      $subscriptions = $subscriber->getSubscribedNewsletterIds();
-      if (empty($subscriptions)) {
-        $data['subscriptions'] = [];
-      } else {
-        foreach ($subscriptions as $key => $subscription) {
-          $data['subscriptions'][$key]['id'] = $subscription;
-          $data['subscriptions'][$key]['status'] = (bool)$subscriber->getSubscription($subscription)->status;
+      if ($subscriber) {
+        $subscriptions = $subscriber->getSubscribedNewsletterIds();
+        if (empty($subscriptions)) {
+          $data['subscriptions'] = [];
+        } else {
+          foreach ($subscriptions as $key => $subscription) {
+            $data['subscriptions'][$key]['id'] = $subscription;
+            $data['subscriptions'][$key]['status'] = (bool)$subscriber->getSubscription($subscription)->status;
+          }
         }
       }
 
