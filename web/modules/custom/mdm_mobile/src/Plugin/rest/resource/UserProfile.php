@@ -218,6 +218,7 @@ class UserProfile extends ResourceBase
       $profiles = $user->customer_profiles;
       foreach ($profiles as $k => $profile) {
         $data['addressBook'][$k]['id'] = $profile->target_id;
+        $data['addressBook'][$k]['is_default'] = (bool) Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->is_default->value;
         $data['addressBook'][$k]['address'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->address[0];
         $data['addressBook'][$k]['phoneNumber'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->field_phone->value;
 

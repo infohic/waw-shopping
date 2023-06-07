@@ -1,0 +1,20 @@
+uuid: a1fad18a-f2a6-43bd-9eb4-0c4b4a3966c1
+langcode: en
+status: true
+dependencies:
+  module:
+    - profile
+    - serialization
+    - user
+id: entity.profile
+plugin_id: 'entity:profile'
+granularity: resource
+configuration:
+  methods:
+    - POST
+    - DELETE
+    - PATCH
+  formats:
+    - json
+  authentication:
+    - cookie
