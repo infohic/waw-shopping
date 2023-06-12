@@ -301,6 +301,9 @@
                 "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch",
                 "Facete range widget patch": "web/modules/patches/facet-slider.patch",
                 "Facets summary range slider fix": "https://www.drupal.org/files/issues/2023-01-09/3008561-7.patch"
+            },
+            "drupal/address": {
+                "Fix for postal code validation": "https://www.drupal.org/files/issues/2023-06-12/3091072-18.patch"
             }
         },
         "drupal-core-project-message": {

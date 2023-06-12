@@ -26,4 +26,5 @@ settings:
     organization:
       override: hidden
   fields: {  }
+  disable_postal_code_validation: true
 field_type: address

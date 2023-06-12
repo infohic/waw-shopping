@@ -1,0 +1,18 @@
+uuid: cac3ba96-3603-4ced-8cf5-bee7b12180a3
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_mobile
+    - serialization
+    - user
+id: countries_all_resource
+plugin_id: countries_all_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

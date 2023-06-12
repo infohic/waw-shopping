@@ -8,6 +8,8 @@ dependencies:
     - rest.resource.clear_cart_resource
     - rest.resource.collections_resource
     - rest.resource.colors_resource
+    - rest.resource.countries_all_resource
+    - rest.resource.countries_resource
     - rest.resource.currency_resource
     - rest.resource.featured_products_resource
     - rest.resource.front_video_resource
@@ -56,6 +58,8 @@ permissions:
   - 'restful get categories_resource'
   - 'restful get collections_resource'
   - 'restful get colors_resource'
+  - 'restful get countries_all_resource'
+  - 'restful get countries_resource'
   - 'restful get currency_resource'
   - 'restful get featured_products_resource'
   - 'restful get front_video_resource'
