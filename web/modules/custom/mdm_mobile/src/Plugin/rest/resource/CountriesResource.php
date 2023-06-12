@@ -2,7 +2,10 @@
 
 namespace Drupal\mdm_mobile\Plugin\rest\resource;
 
+use CommerceGuys\Addressing\Country\Country;
+use CommerceGuys\Addressing\Country\CountryRepository;
 use CommerceGuys\Addressing\Subdivision\SubdivisionRepository;
+use Drupal\address\LabelHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 
@@ -35,7 +38,12 @@ class CountriesResource extends ResourceBase
 
       $states = $subdivisionRepository->getAll([$k]);
       foreach ($states as $key => $state) {
-        $data[$k]['subdivisions'][$key] = $state->getChildren()->getKeys();
+        $data[$k]['subdivisions'][$key]['code'] = $state->getCode();
+        $data[$k]['subdivisions'][$key]['name'] = $state->getName();
+        $data[$k]['subdivisions'][$key]['cities'] = $state->getChildren()->getKeys();
+      }
+      if ($data[$k]['subdivisions']) {
+        $data[$k]['subdivisions'] = array_values($data[$k]['subdivisions']);
       }
     }
     $data = array_values($data);
