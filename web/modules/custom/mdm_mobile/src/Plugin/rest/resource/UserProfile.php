@@ -120,6 +120,7 @@ class UserProfile extends ResourceBase
               ->sort('created', 'DESC')
               ->accessCheck(false);
 
+            $data['orders'][$n]['orderItems'][$i]['order_item_id'] = $purchased_product->order_item_id->getString();
             $data['orders'][$n]['orderItems'][$i]['quantity'] = $quantity;
             $data['orders'][$n]['orderItems'][$i]['status'] = $product->status->getString();
             $data['orders'][$n]['orderItems'][$i]['id'] = $product->product_id->getString();
