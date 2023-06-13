@@ -44,10 +44,15 @@ class UserCart extends ResourceBase
       if ($order->cart->value) {
         $shipping = $order->shipments->first()->entity;
 
-        $item_ids[] = $order->order_items->target_id;
+        $order_items = Order::load($order->order_id->value)->getItems();
+
+        foreach ($order_items as $order_item) {
+          $item_ids[] = $order_item->order_item_id->getString();
+        }
+
         $purchased_products = Drupal\commerce_order\Entity\OrderItem::loadMultiple($item_ids);
         $purchased_products = array_values($purchased_products);
-
+        
         $data[0]['orderId'] = $order->order_id->value;
         $data[0]['orderNumber'] = $order->order_number->value;
         $data[0]['email'] = Order::load($order->order_id->value)->getEmail();
