@@ -73,10 +73,10 @@ class UserCart extends ResourceBase
         $data[0]['orderShippingPrice']['currency_code'] = $shipping->amount->currency_code;
 //        $data[0]['orderSubtotalPrice']['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
 //        $data[0]['orderSubtotalPrice']['currency_code'] = $order->Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
-        $data[0]['orderTotalPrice']['number'] = $order->total_price->value == null ? Order::load($order->order_id->value)->getTotalPrice()->getNumber() : null;
-        $data[0]['orderTotalPrice']['currency_code'] = $order->total_price->value == null ? Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode() : null;
-        $data[0]['orderTotalPaid']['number'] = $order->total_paid->value == null ? Order::load($order->order_id->value)->getTotalPaid()->getNumber() : null;
-        $data[0]['orderTotalPaid']['currency_code'] = $order->total_paid->value == null ? Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode() : null;
+        $data[0]['orderTotalPrice']['number'] = Order::load($order->order_id->value)->getTotalPrice() !== null ? Order::load($order->order_id->value)->getTotalPrice()->getNumber() : null;
+        $data[0]['orderTotalPrice']['currency_code'] = Order::load($order->order_id->value)->getTotalPrice() !== null ? Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode() : null;
+        $data[0]['orderTotalPaid']['number'] = Order::load($order->order_id->value)->getTotalPaid() !== null ? Order::load($order->order_id->value)->getTotalPaid()->getNumber() : null;
+        $data[0]['orderTotalPaid']['currency_code'] = Order::load($order->order_id->value)->getTotalPaid() !== null ? Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode() : null;
 //        $data[0]['orderBillingInfo'] = Order::load($order->order_id->value)->getBillingProfile()->address;
 //        $data[0]['orderShippingInfo'] = $shipping->shipping_profile->first()->entity->address;
 //        $data[0]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
