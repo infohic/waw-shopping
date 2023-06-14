@@ -71,16 +71,16 @@ class UserCart extends ResourceBase
         $data[0]['orderStatus'] = $order->state->value;
         $data[0]['orderShippingPrice']['number'] = $shipping->amount->number;
         $data[0]['orderShippingPrice']['currency_code'] = $shipping->amount->currency_code;
-        $data[0]['orderSubtotalPrice']['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
-        $data[0]['orderSubtotalPrice']['currency_code'] = Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
-        $data[0]['orderTotalPrice']['number'] = Order::load($order->order_id->value)->getTotalPrice()->getNumber();
-        $data[0]['orderTotalPrice']['currency_code'] = Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode();
-        $data[0]['orderTotalPaid']['number'] = Order::load($order->order_id->value)->getTotalPaid()->getNumber();
-        $data[0]['orderTotalPaid']['currency_code'] = Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode();
+//        $data[0]['orderSubtotalPrice']['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
+//        $data[0]['orderSubtotalPrice']['currency_code'] = $order->Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
+        $data[0]['orderTotalPrice']['number'] = $order->total_price->value ? Order::load($order->order_id->value)->getTotalPrice()->getNumber() : null;
+        $data[0]['orderTotalPrice']['currency_code'] = $order->total_price->value ? Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode() : null;
+        $data[0]['orderTotalPaid']['number'] = $order->total_paid->value ? Order::load($order->order_id->value)->getTotalPaid()->getNumber() : null;
+        $data[0]['orderTotalPaid']['currency_code'] = $order->total_paid->value ? Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode() : null;
 //        $data[0]['orderBillingInfo'] = Order::load($order->order_id->value)->getBillingProfile()->address;
 //        $data[0]['orderShippingInfo'] = $shipping->shipping_profile->first()->entity->address;
 //        $data[0]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
-        $data[0]['coupons'] = $couponsData;
+        $data[0]['coupons'] = $couponData;
 
         if (!empty($item_ids)) {
           $purchased_products = Drupal\commerce_order\Entity\OrderItem::loadMultiple($item_ids);
