@@ -33,18 +33,31 @@ class UserCart extends ResourceBase
     $data = [];
 
     $user = User::load(Drupal::currentUser()->id());
-
-    $orders = Drupal::entityTypeManager()
-      ->getStorage('commerce_order')
-      ->loadByProperties(['uid' => $user->id()]);
-
-    $orders = array_values($orders);
+    $entity_manager = \Drupal::entityTypeManager();
+    $store = $entity_manager->getStorage('commerce_store')->loadDefault();
+    $cart_provider = \Drupal::service('commerce_cart.cart_provider');
+    $orders[] = $cart_provider->getCart('default', $store, $user);
 
     foreach ($orders as $order) {
       if ($order->cart->value) {
         $shipping = $order->shipments->first()->entity;
 
         $order_items = Order::load($order->order_id->value)->getItems();
+
+        foreach ($order->coupons as $i => $coupon) {
+          $couponsIds[$i] = $coupon->target_id;
+          $coupons = Drupal\commerce_promotion\Entity\Coupon::loadMultiple($couponsIds);
+          $coupons = array_values($coupons);
+          foreach ($coupons as $couponData) {
+            $promotion = Drupal\commerce_promotion\Entity\Promotion::load($couponData->getPromotionId());
+            $couponsData[$i]['status'] = (bool) $couponData->status->value;
+            $couponsData[$i]['code'] = $couponData->getCode();
+            $couponsData[$i]['startDate'] = $couponData->start_date->value;
+            $couponsData[$i]['endDate'] = $couponData->end_date->value;
+            $couponsData[$i]['usageLimit'] = $couponData->usage_limit->value;
+            $couponsData[$i]['usageLimitCustomer'] = $couponData->usage_limit_customer->value;
+          }
+        }
 
         foreach ($order_items as $order_item) {
           $item_ids[] = $order_item->order_item_id->getString();
@@ -56,21 +69,25 @@ class UserCart extends ResourceBase
         $data[0]['orderPlaced'] = $order->placed->value ? Drupal::service('date.formatter')->format($order->placed->value, 'short') : null;
         $data[0]['orderCompleted'] = $order->completed->value ? Drupal::service('date.formatter')->format($order->completed->value, 'short') : null;
         $data[0]['orderStatus'] = $order->state->value;
-        $data[0]['orderShippingPrice'] = $shipping->amount;
-//        $data[0]['orderSubtotalPrice'][0]['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
-//        $data[0]['orderSubtotalPrice'][0]['currency_code'] = Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
-        $data[0]['orderTotalPrice'] = $order->total_price;
-        $data[0]['orderTotalPaid'] = $order->total_paid;
+        $data[0]['orderShippingPrice']['number'] = $shipping->amount->number;
+        $data[0]['orderShippingPrice']['currency_code'] = $shipping->amount->currency_code;
+        $data[0]['orderSubtotalPrice']['number'] = Order::load($order->order_id->value)->getSubtotalPrice()->getNumber();
+        $data[0]['orderSubtotalPrice']['currency_code'] = Order::load($order->order_id->value)->getSubtotalPrice()->getCurrencyCode();
+        $data[0]['orderTotalPrice']['number'] = Order::load($order->order_id->value)->getTotalPrice()->getNumber();
+        $data[0]['orderTotalPrice']['currency_code'] = Order::load($order->order_id->value)->getTotalPrice()->getCurrencyCode();
+        $data[0]['orderTotalPaid']['number'] = Order::load($order->order_id->value)->getTotalPaid()->getNumber();
+        $data[0]['orderTotalPaid']['currency_code'] = Order::load($order->order_id->value)->getTotalPaid()->getCurrencyCode();
 //        $data[0]['orderBillingInfo'] = Order::load($order->order_id->value)->getBillingProfile()->address;
 //        $data[0]['orderShippingInfo'] = $shipping->shipping_profile->first()->entity->address;
 //        $data[0]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
+        $data[0]['coupons'] = $couponsData;
 
         if (!empty($item_ids)) {
           $purchased_products = Drupal\commerce_order\Entity\OrderItem::loadMultiple($item_ids);
           $purchased_products = array_values($purchased_products);
-          
+
           foreach ($purchased_products as $i => $purchased_product) {
-            $quantity = $purchased_product->getQuantity();
+            $quantity = (int) $purchased_product->getQuantity();
             $variatiaon_id = $purchased_product->getPurchasedEntityId();
             $product_id = $purchased_product->getPurchasedEntity()->product_id->target_id;
             $product = Product::load($product_id);

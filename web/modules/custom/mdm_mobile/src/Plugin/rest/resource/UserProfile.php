@@ -76,6 +76,21 @@ class UserProfile extends ResourceBase
           $shipping_address = $shipping->shipping_profile->first()->entity->address[0];
           $billing_address = Order::load($order->order_id->value)->getBillingProfile()->address[0];
 
+          foreach ($order->coupons as $i => $coupon) {
+            $couponsIds[$i] = $coupon->target_id;
+            $coupons = Drupal\commerce_promotion\Entity\Coupon::loadMultiple($couponsIds);
+            $coupons = array_values($coupons);
+            foreach ($coupons as $couponData) {
+              $promotion = Drupal\commerce_promotion\Entity\Promotion::load($couponData->getPromotionId());
+              $couponsData[$i]['status'] = (bool) $couponData->status->value;
+              $couponsData[$i]['code'] = $couponData->getCode();
+              $couponsData[$i]['startDate'] = $couponData->start_date->value;
+              $couponsData[$i]['endDate'] = $couponData->end_date->value;
+              $couponsData[$i]['usageLimit'] = $couponData->usage_limit->value;
+              $couponsData[$i]['usageLimitCustomer'] = $couponData->usage_limit_customer->value;
+            }
+          }
+
           $order_items = Order::load($order->order_id->value)->getItems();
 
           foreach ($order_items as $order_item) {
@@ -102,6 +117,8 @@ class UserProfile extends ResourceBase
           $data['orders'][$n]['orderBillingInfo'] = $billing_address;
           $data['orders'][$n]['orderShippingInfo'] = $shipping_address;
           $data['orders'][$n]['orderShippingMethod'] = $shipping->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
+          $data['orders'][$n]['coupons'] = $couponsData;
+
           foreach ($purchased_products as $i => $purchased_product) {
             $quantity = $purchased_product->getQuantity();
             $variatiaon_id = $purchased_product->getPurchasedEntityId();
