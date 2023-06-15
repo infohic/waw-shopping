@@ -1,6 +1,6 @@
 .top-footer-form {
   .form-item-message {
-    color: #ebebeb;
+    color: #383739;
     font-weight: bold;
     max-width: 500px;
     margin: auto;
@@ -28,8 +28,7 @@
       display: none;
     }
     input.form-email {
-      background: #000000;
-      border: 2px solid #ebebeb;
+      border: 2px solid #f0efef;
       padding: 20px;
       width: 100%;
     }
@@ -38,12 +37,12 @@
 
 .footer-logo {
   img {
-    width: 19vw;
+    width: 12vw;
   }
 }
 .footer-description, .footer-info-block {
   line-height: 30px;
-  color: #ebebeb;
+  color: #383739;
   font-weight: bold;
   margin: 0 0 40px 0.9rem;
 }
@@ -57,7 +56,7 @@
       li {
         list-style-type: none;
         margin: 0 0.9rem;
-        color: #ebebeb;
+        color: #383739;
         a {
           font-weight: bold;
           text-transform: uppercase;
@@ -75,7 +74,7 @@
 .footer-info-block {
   .field--name-body {
     p {
-      color: #ebebeb;
+      color: #383739;
       font-weight: bold;
       margin-bottom: 0.5rem;
       i {
@@ -120,11 +119,11 @@
   }
   .footer-description, .footer-social-bookmarks {
     margin: 0;
-    color: #ffffff;
+    color: #383739;
     .field--name-body ul li {
       margin: 0;
       a {
-        color: #ffffff;
+        color: #383739;
       }
     }
   }

@@ -1,6 +1,6 @@
 body {
   font-family: Raleway;
-  color: #111111;
+  color: #383739;
   font-size: 14px;
   line-height: 1.2;
   font-weight: 400;
@@ -16,7 +16,7 @@ h1 {
     font-size: 24px;
     line-height: 24px;
     letter-spacing: 2px;
-    color: #111111;
+    color: #383739;
   }
 }
 h2 {
@@ -29,17 +29,17 @@ h4 {
   font-size: 18px;
 }
 a {
-  color: #111111;
+  color: #383739;
   &:hover {
-    color: #111111;
+    color: #383739;
   }
 }
 .menu .is-active {
   font-size: 16px;
-  border-bottom: 1px solid #111111;
+  border-bottom: 1px solid #383739;
   &:hover {
     text-decoration: none;
-    border-bottom: 1px solid #111111;
+    border-bottom: 1px solid #383739;
   }
 }
 img {
@@ -47,12 +47,23 @@ img {
   height: auto;
 }
 .dark-background {
-  background: #000000;
-  color: #ebebeb;
+  background: #c2acd3;
+  color: #383739;
   a {
-    color: #ebebeb;
+    color: #383739;
     &:hover {
-      color: #ebebeb;
+      color: #383739;
+    }
+  }
+}
+
+.pink-background {
+  background: #facacb;
+  color: #383739;
+  a {
+    color: #383739;
+    &:hover {
+      color: #383739;
     }
   }
 }

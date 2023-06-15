@@ -10,7 +10,6 @@ dependencies:
 id: summary
 name: Summary
 facet_source_id: 'search_api:views_page__shop__page_1'
-search_filter_identifier: ''
 processor_configs:
   hide_when_not_rendered:
     processor_id: hide_when_not_rendered

@@ -46,7 +46,7 @@
   margin: auto;
   width: 100%;
   img {
-    width: 25vw;
+    width: 12vw;
   }
 }
 .menu--main,
@@ -99,7 +99,7 @@
       > ul {
         margin: 0 -50px 0 0;
         padding: 10px;
-        background: #000000;
+        background: #facacb;
         top: 65% !important;
         bottom: auto !important;
         display: none;
@@ -143,7 +143,7 @@
           margin-left: 0;
         }
         a {
-          color: #ffffff;
+          color: #383739;
           display: inline-block;
           width: max-content;
           &:hover {
@@ -188,7 +188,7 @@
     }
   }
   .menuparent {
-    a::after {
+    a.sf-depth-1::after {
       content: url("/themes/custom/maison/images/arr.png");
       filter: brightness(0);
       margin: 0 0 0 5px;
@@ -286,8 +286,7 @@ ul.sf-menu .sf-with-ul {
     cursor: pointer;
   }
   .search-toggle:before {
-    content: url(/themes/custom/maison/images/search.png);
-    max-width: none;
+
   }
   form {
     position: absolute;
