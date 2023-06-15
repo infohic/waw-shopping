@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the completion message.
+ *
+ * Available variables:
+ * - order_entity: The order entity.
+ * - message: The completion message.
+ * - payment_instructions: The payment instructions, if provided.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="checkout-complete">
+  <div class="container">
+    <div class="card order-card">
+      <img src="/themes/custom/maison/images/order-complete.png" class="card-img-top" alt="cart">
+      <div class="card-body">
+        <h2 class="card-text">{{'Congratulations! Enjoy your purchase!'|t }}</h2>
+        <p class="card-text">{{- message -}}</p>
+        <p><a href='/shop'><button>{{'CONTINUE SHOPPING'|t }}</button></a></p>
+      </div>
+    </div>
+
+
+  {% if payment_instructions %}
+    <div class="checkout-complete__payment-instructions">
+      <h2>{{ 'Payment instructions'|t }}</h2>
+      {{ payment_instructions }}
+    </div>
+  {% endif %}
+  </div>
+</div>

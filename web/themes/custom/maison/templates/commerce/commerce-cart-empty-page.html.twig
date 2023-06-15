@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ *
+ * Empty cart page template.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="cart-empty-page mt-5">
+  <div class="container">
+    <div class="card cart-card">
+      <img src="/themes/custom/maison/images/empty-cart.png" class="card-img-top" alt="cart">
+      <div class="card-body">
+        <p class="card-text">{{ 'Oops! Looks like Your cart is currently empty.'|t }}</p>
+        <p class="card-text">{{ 'Start shopping right now!'|t }}</p>
+        <p><a href='/shop'><button>{{ 'SHOP NOW'|t }}</button></a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+

@@ -38,6 +38,31 @@ td.wishlist-item__stock {
     color: #43d082;
   }
 }
+.wishlist-empty-page {
+  .wishlist-card {
+    text-align: center;
+    align-items: center;
+    border: none;
+    .card-body {
+      button {
+        border: none;
+        outline: 0;
+        display: inline-block;
+        padding: 8px;
+        color: #ffffff;
+        background-color: #000000;
+        text-align: center;
+        cursor: pointer;
+        width: 100%;
+        font-size: 18px;
+      }
+    }
+
+    img {
+      width: 25%;
+    }
+  }
+}
 @media (max-width: 768px) {
   .wishlist-user-form {
     tbody tr td {

@@ -175,7 +175,7 @@
       .namings {
         position: absolute;
         top: 0;
-        color: #ffffff;
+        color: #383739;
         padding: 15px 10px;
         .category-name {
           font-size: 22px;
@@ -254,9 +254,18 @@ ul.sf-menu .sf-with-ul {
 .block-commerce-cart {
   padding: 10px 20px;
   position: relative;
-  img {
-    filter: invert(100%);
-    max-width: none;
+
+  .cart-block--summary__icon {
+    img {
+      filter: invert(100%);
+      max-width: none;
+    }
+  }
+  .wishlist-block--summary__icon {
+    img {
+      filter: invert(100%);
+      max-width: none;
+    }
   }
   .wishlist-block__count,
   .cart-block--summary__count {

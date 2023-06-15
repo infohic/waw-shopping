@@ -24,18 +24,18 @@ configuration:
       allow_guest_checkout: true
       allow_registration: false
       registration_form_mode: register
-    payment_information:
-      step: order_information
-      weight: 3
     shipping_information:
       step: order_information
-      weight: 1
+      weight: 2
       auto_recalculate: true
       require_shipping_profile: true
     contact_information:
       step: order_information
-      weight: 2
+      weight: 1
       double_entry: false
+    payment_information:
+      step: order_information
+      weight: 3
     review:
       step: review
       weight: 4
