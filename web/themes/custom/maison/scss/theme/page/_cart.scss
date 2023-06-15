@@ -205,7 +205,7 @@ td.views-field-edit-quantity {
         display: inline-block;
         padding: 8px;
         color: #ffffff;
-        background-color: #000000;
+        background-color: #383739;
         text-align: center;
         cursor: pointer;
         width: 100%;
@@ -224,7 +224,8 @@ td.views-field-edit-quantity {
     right: 0;
     width: 500px;
     top: 97%;
-    border: 1px solid;
+    border: #d2e8c1 1px solid;
+    border-top: #facacb 1px solid;
     .cart-block--contents__inner {
       .cart-block--contents__items {
         max-height: 450px;
@@ -255,8 +256,8 @@ td.views-field-edit-quantity {
         }
       }
       .cart-block--contents__links {
-        background-color: #000000;
-        color: #ffffff;
+        background-color: #d2e8c1;
+        color: #383739;
         text-align: center;
         font-weight: bold;
         margin: 80px 0 10px 0;
@@ -265,6 +266,7 @@ td.views-field-edit-quantity {
           display: block;
           width: 100%;
           text-transform: uppercase;
+          text-decoration: none;
         }
       }
     }

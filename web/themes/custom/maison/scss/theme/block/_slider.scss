@@ -10,11 +10,11 @@
   }
   .field--name-field-image img,
   .field--name-field-video iframe {
-    height: 600px;
+    height: 400px;
     object-fit: cover;
   }
   .field--name-field-video {
-    height: 600px;
+    height: 400px;
   }
   .video-embed-field-responsive-video:after {
     padding: 0;
@@ -56,7 +56,7 @@
   left: 50%;
   top: 95%;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: 1;
   li {
     margin: 0 10px;
     button {

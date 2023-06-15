@@ -228,12 +228,12 @@
 .menu--account ul.menu:hover ul {
   display: inline-block;
   border-radius: 0;
-  background: #000000;
+  background: #d2e8c1;
   list-style-type: none;
   grid-template-columns: 1fr 1fr;
   position: absolute;
   z-index: 500;
-  top: 35px;
+  top: 44px;
   left: -65px;
   margin: 0;
   width: 8vw;
@@ -242,7 +242,7 @@
   li {
     margin: 0.4rem 1rem;
     a {
-      color: #ffffff;
+      color: #383739;
       line-height: 18px;
     }
   }
