@@ -70,3 +70,15 @@ img {
 .fa:before {
   font-family: FontAwesome;
 }
+//scrollbars
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ebebeb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+}
