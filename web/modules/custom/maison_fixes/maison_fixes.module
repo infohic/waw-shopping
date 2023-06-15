@@ -79,8 +79,10 @@ function maison_fixes_preprocess_superfish_menu_items(array &$variables) {
     foreach ($terms as $term) {
       if (!$term->get('field_image')->isEmpty()) {
         $image = $term->get('field_image');
+        $color = $term->get('field_color');
         $url = \Drupal::service('file_url_generator')->generateString($image->entity->getFileUri());
         $menu_item['link']['#image'] = $url;
+        $menu_item['link']['#color'] = $color->color;
       }
     }
   }

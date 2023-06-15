@@ -44,7 +44,7 @@
     {% else %}
       {{ item.link }}
     {% endif %}
-    {% if item.multicolumn_wrapper %}<ul class="sf-multicolumn">
+    {% if item.multicolumn_wrapper %}<ul class="sf-multicolumn" style="background-color: {{ item.link['#color'] }}">
         <div class="category-image">
           <a href="{{ item.link['#url'] }}">
             <img alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">

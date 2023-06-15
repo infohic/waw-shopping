@@ -8,13 +8,16 @@
     width: 100%;
     display: block;
   }
-  .field--name-field-image img,
-  .field--name-field-video iframe {
+  .field--name-field-image img {
     height: 400px;
     object-fit: cover;
   }
+  .field--name-field-video iframe {
+    height: 600px;
+    object-fit: cover;
+  }
   .field--name-field-video {
-    height: 400px;
+    height: 600px;
   }
   .video-embed-field-responsive-video:after {
     padding: 0;

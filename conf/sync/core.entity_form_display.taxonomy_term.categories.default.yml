@@ -3,11 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.taxonomy_term.categories.field_color
     - field.field.taxonomy_term.categories.field_display_on_homepage
     - field.field.taxonomy_term.categories.field_image
     - image.style.thumbnail
     - taxonomy.vocabulary.categories
   module:
+    - color_field
     - image
     - path
     - text
@@ -23,6 +25,14 @@ content:
     settings:
       rows: 5
       placeholder: ''
+    third_party_settings: {  }
+  field_color:
+    type: color_field_widget_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_color: ''
+      placeholder_opacity: ''
     third_party_settings: {  }
   field_display_on_homepage:
     type: boolean_checkbox
