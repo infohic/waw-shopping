@@ -229,6 +229,7 @@ td.views-field-edit-quantity {
     .cart-block--contents__inner {
       .cart-block--contents__items {
         max-height: 450px;
+        overflow:auto;
         .cart-block {
           padding: 15px;
 
@@ -253,7 +254,14 @@ td.views-field-edit-quantity {
             bottom: 19%;
             right: 5%;
           }
+          tbody tr {
+            border-top: 2px solid #d2e8c1;
+            border-bottom: 2px solid #d2e8c1;
+          }
         }
+      }
+      .cart-block--contents__items::-webkit-scrollbar-thumb {
+        background-color: #d2e8c1;
       }
       .cart-block--contents__links {
         background-color: #d2e8c1;

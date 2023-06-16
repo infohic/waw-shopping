@@ -1,0 +1,20 @@
+uuid: 0adbc4f4-8c46-4ef9-9a60-ed4581abacb7
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_checkout
+  theme:
+    - maison
+id: checkoutprogress
+theme: maison
+region: breadcrumbs
+weight: 0
+provider: null
+plugin: commerce_checkout_progress
+settings:
+  id: commerce_checkout_progress
+  label: 'Checkout progress'
+  label_display: '0'
+  provider: commerce_checkout
+visibility: {  }

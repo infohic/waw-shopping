@@ -10,7 +10,7 @@ field_name: field_color
 entity_type: taxonomy_term
 type: color_field_type
 settings:
-  format: '#HEXHEX'
+  format: '#hexhex'
 module: color_field
 locked: false
 cardinality: 1
