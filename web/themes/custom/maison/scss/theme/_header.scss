@@ -65,7 +65,7 @@
         font-size: 16px;
         &:hover {
           text-decoration: none;
-          border-bottom: 1px solid #111111;
+          border-bottom: 1px solid #383739;
         }
       }
     }
@@ -309,9 +309,9 @@ ul.sf-menu .sf-with-ul {
       padding: 9px;
       margin: 20px 0;
       background-image: none;
-      color: #000000;
+      color: #383739;
       border: none;
-      border-bottom: 1px solid #000000;
+      border-bottom: 1px solid #383739;
     }
   }
   .form-actions {
@@ -390,7 +390,7 @@ ul.sf-menu .sf-with-ul {
       .form-text {
         background-image: none;
         color: #ffffff;
-        background-color: #000000;
+        background-color: #383739;
         width: 180px;
         margin: 0;
       }
@@ -446,7 +446,7 @@ ul.sf-menu .sf-with-ul {
   .menu--account ul.menu:hover ul {
     width: 24vw;
     a {
-      color: #000000;
+      color: #383739;
     }
   }
 

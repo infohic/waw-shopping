@@ -87,6 +87,7 @@ module:
   jquery_ui_touch_punch: 0
   layout_discovery: 0
   link: 0
+  locker: 0
   mailsystem: 0
   maison_fixes: 0
   maison_user: 0

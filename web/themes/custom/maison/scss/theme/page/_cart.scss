@@ -14,7 +14,7 @@
     .order-total-line-value {
       font-size: 18px;
       line-height: 24px;
-      color: #111111;
+      color: #383739;
       font-weight: bold;
       text-align: center;
       text-transform: uppercase;
@@ -32,7 +32,7 @@
 
     [data-drupal-selector="edit-checkout"] {
       width: 100%;
-      background: #111111;
+      background: #383739;
       font-size: 14px;
       line-height: 24px;
       color: #ffffff;
@@ -51,8 +51,8 @@
       padding: 15px 32px;
 
       &:hover {
-        border: 2px solid #000000;
-        background: #000000;
+        border: 2px solid #383739;
+        background: #383739;
         color: #ffffff;
       }
     }
@@ -88,7 +88,7 @@
       top: 0;
       right: 0;
       background-color: transparent;
-      color: #000000;
+      color: #383739;
       padding: 0.9rem 1rem;
     }
   }
@@ -105,7 +105,7 @@
     td {
       font-size: 18px;
       line-height: 48px;
-      color: #111111;
+      color: #383739;
     }
   }
   .views-field-remove-button {
@@ -153,7 +153,7 @@ td {
   .field--name-title {
     font-size: 18px;
     line-height: 24px;
-    color: #111111;
+    color: #383739;
     font-weight: bold;
     padding: 43px 0;
     text-align: left;
@@ -163,7 +163,7 @@ td.views-field-unit-price__number,
 td.views-field-total-price__number {
   font-size: 18px;
   line-height: 24px;
-  color: #111111;
+  color: #383739;
 }
 td.views-field-edit-quantity {
   input {
@@ -171,7 +171,7 @@ td.views-field-edit-quantity {
     background: none;
     font-size: 22px;
     line-height: 24px;
-    color: #111111;
+    color: #383739;
     text-align: center;
   }
 }
@@ -229,7 +229,7 @@ td.views-field-edit-quantity {
     .cart-block--contents__inner {
       .cart-block--contents__items {
         max-height: 450px;
-        overflow:auto;
+        overflow: auto;
         .cart-block {
           padding: 15px;
 
