@@ -82,7 +82,7 @@ class UserProfile extends ResourceBase
             $coupons = array_values($coupons);
             foreach ($coupons as $couponData) {
               $promotion = Drupal\commerce_promotion\Entity\Promotion::load($couponData->getPromotionId());
-              $couponsData[$i]['status'] = (bool) $couponData->status->value;
+//              $couponsData[$i]['status'] = (bool) $couponData->status->value;
               $couponsData[$i]['code'] = $couponData->getCode();
               $couponsData[$i]['startDate'] = $couponData->start_date->value;
               $couponsData[$i]['endDate'] = $couponData->end_date->value;
@@ -142,10 +142,18 @@ class UserProfile extends ResourceBase
             $data['orders'][$n]['orderItems'][$i]['status'] = $product->status->getString();
             $data['orders'][$n]['orderItems'][$i]['id'] = $product->product_id->getString();
             $data['orders'][$n]['orderItems'][$i]['title'] = $product->title->getString();
-            $data['orders'][$n]['orderItems'][$i]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_body[0]['value'])));
-            $data['orders'][$n]['orderItems'][$i]['advice'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_advice[0]['value'])));
-            $data['orders'][$n]['orderItems'][$i]['size_fit'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_size_fit[0]['value'])));
-            $data['orders'][$n]['orderItems'][$i]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
+            if ($product_body) {
+              $data['orders'][$n]['orderItems'][$i]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_body[0]['value'])));
+            }
+            if ($product_advice) {
+              $data['orders'][$n]['orderItems'][$i]['advice'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_advice[0]['value'])));
+            }
+            if ($product_size_fit) {
+              $data['orders'][$n]['orderItems'][$i]['size_fit'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_size_fit[0]['value'])));
+            }
+            if ($product_delivery) {
+              $data['orders'][$n]['orderItems'][$i]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
+            }
             $data['orders'][$n]['orderItems'][$i]['rating']['score'] = $product->overall_rating->score;
             $data['orders'][$n]['orderItems'][$i]['rating']['count'] = $product->overall_rating->count;
 
@@ -167,7 +175,9 @@ class UserProfile extends ResourceBase
             $data['orders'][$n]['orderItems'][$i]['variation']['sku'] = $variation->getSku();
 
             $variation_description = $variation->field_description->getValue();
-            $data['orders'][$n]['orderItems'][$i]['variation']['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+            if ($variation_description) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+            }
 
             $categories = $variation->field_category->getValue();
             foreach ($categories as $count => $category_info) {
@@ -202,16 +212,24 @@ class UserProfile extends ResourceBase
             $data['orders'][$n]['orderItems'][$i]['variation']['color']['code'] = $color->field_color->color;
 
             $size = $variation->getAttributeValue('attribute_size');
-            $data['orders'][$n]['orderItems'][$i]['variation']['size'] = $size->name->value;
+            if ($size) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['size'] = $size->name->value;
+            }
 
             $material = $variation->getAttributeValue('attribute_material');
-            $data['orders'][$n]['orderItems'][$i]['variation']['material'] = $material->name->value;
+            if ($material) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['material'] = $material->name->value;
+            }
 
             $occasion = $variation->getAttributeValue('attribute_occasion');
-            $data['orders'][$n]['orderItems'][$i]['variation']['occasion'] = $occasion->name->value;
+            if ($occasion) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['occasion'] = $occasion->name->value;
+            }
 
             $style = $variation->getAttributeValue('attribute_style');
-            $data['orders'][$n]['orderItems'][$i]['variation']['style'] = $style->name->value;
+            if ($style) {
+              $data['orders'][$n]['orderItems'][$i]['variation']['style'] = $style->name->value;
+            }
 
             $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
@@ -241,6 +259,33 @@ class UserProfile extends ResourceBase
         $data['addressBook'][$k]['phoneNumber'] = Drupal::entityTypeManager()->getStorage('profile')->load($profile->target_id)->field_phone->value;
 
       }
+
+      $wishlistId = \Drupal::entityQuery('commerce_wishlist')
+        ->condition('uid', $user->id())
+        ->accessCheck(false)
+        ->execute();
+      $wishlistId = array_values($wishlistId);
+      $wishlist = Drupal\commerce_wishlist\Entity\Wishlist::load($wishlistId[0]);
+
+      $data['wishlist']['id'] = $wishlist->id();
+      $data['wishlist']['code'] = $wishlist->getCode();
+
+      $wishlistItems = $wishlist->getItems();
+      foreach ($wishlistItems as $n => $wishlistItem) {
+        $wishlistItemId = $wishlistItem->getPurchasableEntityId();
+        $item_entity = Drupal\commerce_product\Entity\ProductVariation::load($wishlistItemId);
+
+        $data['wishlist']['items'][$n]['variation_id'] = $item_entity->id();
+        $data['wishlist']['items'][$n]['title'] = $item_entity->getTitle();
+        $data['wishlist']['items'][$n]['sku'] = $item_entity->getSku();
+        $data['wishlist']['items'][$n]['stock']= $item_entity->field_stock_status->value;
+
+        $image_field = $item_entity->field_image;
+        $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
+        $data['wishlist']['items'][$n]['image'] = $image->uri->url;
+
+      }
+
     } else {
       $data = null;
     }

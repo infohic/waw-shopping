@@ -50,7 +50,10 @@ class UserCart extends ResourceBase
           $coupons = array_values($coupons);
           foreach ($coupons as $couponData) {
             $promotion = Drupal\commerce_promotion\Entity\Promotion::load($couponData->getPromotionId());
+            $couponsData[$i]['id'] = $couponData->id();
             $couponsData[$i]['status'] = (bool) $couponData->status->value;
+            $couponsData[$i]['promotionName'] = $promotion->getName();
+            $couponsData[$i]['promotionDescription'] = $promotion->getDescription();
             $couponsData[$i]['code'] = $couponData->getCode();
             $couponsData[$i]['startDate'] = $couponData->start_date->value;
             $couponsData[$i]['endDate'] = $couponData->end_date->value;
