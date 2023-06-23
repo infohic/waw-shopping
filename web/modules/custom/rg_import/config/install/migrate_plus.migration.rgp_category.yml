@@ -19,6 +19,25 @@ source:
   urls: 'http://akeneo.hicmedia.com/customapi/api/en/v1/GetCategories'
   item_selector: data
 
+  # The http fetcher plugin calls the authentication plugin (if present),
+  # which accepts plugin-specific configuration and returns the appropriate
+  # authentication headers to add to the HTTP request.
+  authentication:
+    # migrate_plus also has ‘basic’ and ‘digest’ authentication plugins.
+    plugin: oauth2
+    # The grant type used by the feed (other grant types supported in theory,
+    # but untested, are authorization_code, password, refresh_token, and
+    # urn:ietf:params:oauth:grant-type:jwt-bearer.
+    grant_type: client_credentials
+    # The base URI for retrieving the token (provided through the UI).
+    base_uri: http://akeneo.hicmedia.com
+    # The relative URL for retrieving the token.
+    token_url: /customapi/api/en_US/V1/GetToken
+    # The client ID for the service (provided through the UI).
+    client_id: wawbeauty
+    # The client secret for the service (provided through the UI).
+    client_secret: 'Sd[eW_d;YNN7'
+
   fields:
     - name: code
       label: 'Unique position identifier'
