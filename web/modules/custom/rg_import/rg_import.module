@@ -1,0 +1,123 @@
+<?php
+
+use Drupal\migrate\MigrateExecutable;
+use Drupal\migrate\MigrateMessage;
+use Drupal\migrate\Plugin\MigrationInterface;
+use Drupal\Core\Database\Database;
+
+
+const STATUS_IMPORTED = 1;
+const STATUS_NEED_IMPORT = 0;
+const WAS_PROCESSED = 1;
+/**
+ * Implements hook_schema().
+ *
+ * Defines the database tables used to store product urls.
+ *
+ * @see hook_schema()
+ *
+ * @ingroup lotus
+ */
+function rg_import_schema() {
+  $schema['product_sku'] = [
+    'description' => 'Stores urls to updating products.',
+    'fields' => [
+      'sku' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'sku to product.',
+      ],
+      'status' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'imported' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Add product type column
+ */
+function rg_import_update_8003(&$sandbox)
+{
+  \Drupal::database()->delete('product_sku')->execute();
+  $spec = array(
+    'type' => 'varchar',
+    'description' => "Product type",
+    'length' => 40,
+    'not null' => FALSE,
+  );
+  $schema = Database::getConnection()->schema();
+  $schema->addField('product_sku', 'type', $spec);
+}
+
+/**
+ * Add product type column
+ */
+function rg_import_update_8005(&$sandbox)
+{
+  \Drupal::database()->delete('product_sku')->execute();
+  $timestamp = [
+    'description' => 'Changed',
+    'type' => 'int',
+    'not null' => TRUE,
+    'default' => 0,
+  ];
+  $id = [
+    'type' => 'int',
+    'unsigned' => TRUE,
+    'not null' => TRUE,
+    'description' => 'id',
+  ];
+  $schema = Database::getConnection()->schema();
+  $schema->addField('product_sku', 'timestamp', $timestamp);
+  $schema->addField('product_sku', 'id', $id);
+  $schema->addUniqueKey('product_sku', 'id', ['id']);
+  $schema->addPrimaryKey('product_sku', ['id']);
+  $id['type'] = 'serial';
+  $schema->changeField('product_sku', 'id', 'id', $id);
+}
+
+
+
+/**
+ * Implements hook_cron().
+ */
+function rg_import_cron() {
+  $migration_ids = [
+    'rgp_category',
+//    'rgp_collection',
+//    'rgp_trim',
+//    'rgp_color',
+//    'rgp_delete_sku',
+  ];
+  foreach ($migration_ids as $migration_id) {
+    $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
+    if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
+      $migration->setStatus(MigrationInterface::STATUS_IDLE);
+    }
+    if ($migration_id == 'rgp_delete_sku') {
+      $migration->getIdMap()->prepareUpdate();
+    }
+    $executable = new MigrateExecutable($migration, new MigrateMessage());
+    $executable->import();
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the system_cron_settings() form.
+ */
+function rg_import_form_system_cron_settings_alter(&$form, &$form_state) {
+  $options = [300, 600, 900, 3600, 10800, 21600, 43200, 86400, 604800];
+  $form['cron']['interval']['#options'] = [0 => t('Never')] + array_map([\Drupal::service('date.formatter'), 'formatInterval'], array_combine($options, $options));
+}

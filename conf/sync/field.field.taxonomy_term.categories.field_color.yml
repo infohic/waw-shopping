@@ -15,10 +15,7 @@ label: Color
 description: ''
 required: false
 translatable: false
-default_value:
-  -
-    color: '#facacb'
-    opacity: !!float 1
+default_value: {  }
 default_value_callback: ''
 settings:
   opacity: 0

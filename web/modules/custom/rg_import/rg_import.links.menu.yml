@@ -1,0 +1,5 @@
+rg_import.admin_item_1:
+  title: 'Import all'
+  parent: migrate_tools.menu
+  description: 'Description of link goes here.'
+  route_name: rg_import.import_form

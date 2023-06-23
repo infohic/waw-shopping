@@ -1,0 +1,7 @@
+rg_import.import_form:
+  path: '/admin/structure/migrate/import-all'
+  defaults:
+    _form: '\Drupal\rg_import\Form\ImportBatchForm'
+    _title: 'Batch Example'
+  requirements:
+    _role: 'administrator'

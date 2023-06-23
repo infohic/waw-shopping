@@ -47,6 +47,7 @@ module:
   commerce_variation_cart_form: 0
   commerce_wishlist: 0
   config: 0
+  config_devel: 0
   contact: 0
   contextual: 0
   ctools: 0
@@ -106,6 +107,10 @@ module:
   metatag_open_graph_products: 0
   metatag_verification: 0
   metatag_views: 0
+  migrate: 0
+  migrate_file: 0
+  migrate_plus: 0
+  migrate_tools: 0
   mysql: 0
   node: 0
   options: 0
@@ -123,6 +128,7 @@ module:
   rest: 0
   rest_export_nested: 0
   restui: 0
+  rg_import: 0
   robotstxt: 0
   schema_article: 0
   schema_item_list: 0
