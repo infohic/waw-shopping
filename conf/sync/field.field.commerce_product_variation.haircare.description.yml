@@ -1,0 +1,21 @@
+uuid: 32473869-5b92-479d-a11b-03177ee0c9e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.haircare.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: haircare
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,18 @@
+uuid: 63a0cfb6-f26e-4a07-815c-a24ba2c72f1c
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

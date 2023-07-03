@@ -1,0 +1,20 @@
+uuid: d4925341-728e-4d90-b9f1-d61be530efc1
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.costprice
+field_name: costprice
+entity_type: commerce_product_variation
+type: decimal
+settings:
+  precision: 10
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

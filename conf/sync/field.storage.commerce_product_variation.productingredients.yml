@@ -1,0 +1,19 @@
+uuid: 9afa74f0-6070-4bf1-a316-de3f23149a13
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.productingredients
+field_name: productingredients
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

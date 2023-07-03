@@ -1,0 +1,19 @@
+uuid: 0288fdf9-e1ac-43bc-b76a-a86495bc2463
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.haircare
+    - field.storage.commerce_product.field_parent_code
+id: commerce_product.haircare.field_parent_code
+field_name: field_parent_code
+entity_type: commerce_product
+bundle: haircare
+label: 'Parent Code'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

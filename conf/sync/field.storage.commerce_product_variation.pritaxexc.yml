@@ -1,0 +1,20 @@
+uuid: 168a6ffb-acc5-4549-84b1-de4ae62dc0c7
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+type: decimal
+settings:
+  precision: 10
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -4,13 +4,6 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_product_variation.field_category
-    - field.storage.commerce_product_variation.field_collection
-    - field.storage.commerce_product_variation.attribute_color
-    - field.storage.commerce_product_variation.attribute_material
-    - field.storage.commerce_product_variation.attribute_occasion
-    - field.storage.commerce_product_variation.attribute_size
-    - field.storage.commerce_product_variation.attribute_style
-    - field.storage.commerce_product_variation.field_tags
     - search_api.server.shop
   module:
     - commerce_product
@@ -20,64 +13,6 @@ name: Products
 description: ''
 read_only: false
 field_settings:
-  attribute_color:
-    label: 'Variations » Product variation » Color'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:attribute_color'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.attribute_color
-      module:
-        - commerce_product
-  attribute_material:
-    label: 'Variations » Product variation » Material'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:attribute_material'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.attribute_material
-      module:
-        - commerce_product
-  attribute_occasion:
-    label: 'Variations » Product variation » Occasion'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:attribute_occasion'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.attribute_occasion
-      module:
-        - commerce_product
-  attribute_size:
-    label: 'Variations » Product variation » Size'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:attribute_size'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.attribute_size
-      module:
-        - commerce_product
-  attribute_style:
-    label: 'Variations » Product variation » Style'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:attribute_style'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.attribute_style
-      module:
-        - commerce_product
-  currency_code:
-    label: 'Variations » Product variation » Price » Currency code'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:price:currency_code'
-    type: string
-    dependencies:
-      module:
-        - commerce_product
   field_category:
     label: 'Variations » Product variation » Category'
     datasource_id: 'entity:commerce_product'
@@ -88,31 +23,11 @@ field_settings:
         - field.storage.commerce_product_variation.field_category
       module:
         - commerce_product
-  field_collection:
-    label: 'Variations » Product variation » Collection'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:field_collection'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.field_collection
-      module:
-        - commerce_product
-  field_tags:
-    label: 'Variations » Product variation » Tags'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:field_tags'
-    type: integer
-    dependencies:
-      config:
-        - field.storage.commerce_product_variation.field_tags
-      module:
-        - commerce_product
   number:
     label: 'Variations » Product variation » Price » Number'
     datasource_id: 'entity:commerce_product'
     property_path: 'variations:entity:price:number'
-    type: decimal
+    type: integer
     dependencies:
       module:
         - commerce_product
@@ -159,7 +74,6 @@ processor_settings:
       preprocess_query: -15
     all_fields: false
     fields:
-      - currency_code
       - sku
       - title
     title: true
@@ -176,7 +90,6 @@ processor_settings:
       preprocess_query: -10
     all_fields: false
     fields:
-      - currency_code
       - sku
       - title
     ignorable: '[''¿¡!?,.:;]'
@@ -194,7 +107,6 @@ processor_settings:
       preprocess_query: -20
     all_fields: false
     fields:
-      - currency_code
       - sku
       - title
   language_with_fallback: {  }
@@ -269,7 +181,6 @@ processor_settings:
       preprocess_query: -20
     all_fields: false
     fields:
-      - currency_code
       - sku
       - title
   type_boost:

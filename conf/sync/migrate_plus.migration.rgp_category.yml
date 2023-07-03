@@ -1,17 +1,19 @@
-uuid: d19a454b-258f-45e6-b4de-499c4e091927
+uuid: debf4e7f-2380-403e-97f4-174f44b3941a
 langcode: en
 status: true
 dependencies:
   enforced:
     module:
       - rg_import
+_core:
+  default_config_hash: mTHo4UQZ4kAFtKmg-2VI6eVSolXUuY3sGcOjuAuDuAM
 id: rgp_category
 class: null
 field_plugin_method: null
 cck_plugin_method: null
 migration_tags: null
 migration_group: product
-label: 'Product tags'
+label: 'Product categories'
 source:
   plugin: multiple_urls
   data_fetcher_plugin: http
@@ -23,6 +25,13 @@ source:
   track_changes: true
   urls: 'http://akeneo.hicmedia.com/customapi/api/en/v1/GetCategories'
   item_selector: data
+  authentication:
+    plugin: oauth2
+    grant_type: client_credentials
+    base_uri: 'http://akeneo.hicmedia.com'
+    token_url: /customapi/api/en_US/V1/GetToken
+    client_id: wawbeauty
+    client_secret: 'Sd[eW_d;YNN7'
   fields:
     -
       name: code

@@ -1,0 +1,19 @@
+uuid: 90475555-5a25-47cd-a361-ddbca830f755
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.typofpro
+id: commerce_product_variation.haircare.typofpro
+field_name: typofpro
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'Type of product'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

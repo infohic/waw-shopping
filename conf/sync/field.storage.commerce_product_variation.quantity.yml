@@ -1,0 +1,20 @@
+uuid: 972ff6a6-b0d2-4fb2-8a95-683d9f453ff8
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+type: decimal
+settings:
+  precision: 10
+  scale: 0
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

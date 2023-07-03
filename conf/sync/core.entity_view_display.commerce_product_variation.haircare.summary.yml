@@ -1,0 +1,128 @@
+uuid: d85df5a7-691b-40ac-be06-cc5737bacc7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - core.entity_view_mode.commerce_product_variation.summary
+    - field.field.commerce_product_variation.haircare.capacity
+    - field.field.commerce_product_variation.haircare.concern
+    - field.field.commerce_product_variation.haircare.costprice
+    - field.field.commerce_product_variation.haircare.couofdis
+    - field.field.commerce_product_variation.haircare.couofori
+    - field.field.commerce_product_variation.haircare.depth
+    - field.field.commerce_product_variation.haircare.description
+    - field.field.commerce_product_variation.haircare.discountpercent
+    - field.field.commerce_product_variation.haircare.ean13
+    - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.height
+    - field.field.commerce_product_variation.haircare.isbn
+    - field.field.commerce_product_variation.haircare.manufacturer
+    - field.field.commerce_product_variation.haircare.metadescription
+    - field.field.commerce_product_variation.haircare.metakeywords
+    - field.field.commerce_product_variation.haircare.metatitle
+    - field.field.commerce_product_variation.haircare.mpn
+    - field.field.commerce_product_variation.haircare.name
+    - field.field.commerce_product_variation.haircare.onsale
+    - field.field.commerce_product_variation.haircare.packing
+    - field.field.commerce_product_variation.haircare.pritaxexc
+    - field.field.commerce_product_variation.haircare.productingredients
+    - field.field.commerce_product_variation.haircare.producttype
+    - field.field.commerce_product_variation.haircare.quantity
+    - field.field.commerce_product_variation.haircare.reatopub
+    - field.field.commerce_product_variation.haircare.shippingfrom
+    - field.field.commerce_product_variation.haircare.shodes
+    - field.field.commerce_product_variation.haircare.size
+    - field.field.commerce_product_variation.haircare.supplierid
+    - field.field.commerce_product_variation.haircare.suppliername
+    - field.field.commerce_product_variation.haircare.texture
+    - field.field.commerce_product_variation.haircare.typofpro
+    - field.field.commerce_product_variation.haircare.upc
+    - field.field.commerce_product_variation.haircare.use
+    - field.field.commerce_product_variation.haircare.volume
+    - field.field.commerce_product_variation.haircare.weight
+    - field.field.commerce_product_variation.haircare.width
+  module:
+    - commerce_price
+id: commerce_product_variation.haircare.summary
+targetEntityType: commerce_product_variation
+bundle: haircare
+mode: summary
+content:
+  field_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  price:
+    type: commerce_price_default
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  sku:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 30
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  capacity: true
+  commerce_variation_cart_form: true
+  concern: true
+  costprice: true
+  couofdis: true
+  couofori: true
+  depth: true
+  description: true
+  discountpercent: true
+  ean13: true
+  height: true
+  isbn: true
+  manufacturer: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  mpn: true
+  name: true
+  onsale: true
+  packing: true
+  pritaxexc: true
+  product_id: true
+  productingredients: true
+  producttype: true
+  quantity: true
+  reatopub: true
+  search_api_excerpt: true
+  shippingfrom: true
+  shodes: true
+  size: true
+  supplierid: true
+  suppliername: true
+  texture: true
+  title: true
+  typofpro: true
+  upc: true
+  use: true
+  volume: true
+  weight: true
+  width: true

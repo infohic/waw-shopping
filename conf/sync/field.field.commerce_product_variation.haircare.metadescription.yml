@@ -1,0 +1,21 @@
+uuid: 9ede7a00-8f8e-4b0f-a91d-01585ea58b0a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.haircare.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

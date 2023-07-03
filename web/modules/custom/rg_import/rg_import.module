@@ -48,7 +48,7 @@ function rg_import_schema() {
 /**
  * Add product type column
  */
-function rg_import_update_8003(&$sandbox)
+function rg_import_update_9003(&$sandbox)
 {
   \Drupal::database()->delete('product_sku')->execute();
   $spec = array(
@@ -64,7 +64,7 @@ function rg_import_update_8003(&$sandbox)
 /**
  * Add product type column
  */
-function rg_import_update_8005(&$sandbox)
+function rg_import_update_9005(&$sandbox)
 {
   \Drupal::database()->delete('product_sku')->execute();
   $timestamp = [

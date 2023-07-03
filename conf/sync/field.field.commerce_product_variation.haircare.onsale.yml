@@ -1,0 +1,19 @@
+uuid: 50ec68ce-76d3-4804-8935-4286a6ecf2ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.onsale
+id: commerce_product_variation.haircare.onsale
+field_name: onsale
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'On Sale'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

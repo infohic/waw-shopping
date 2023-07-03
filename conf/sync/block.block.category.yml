@@ -1,4 +1,4 @@
-uuid: cca459bf-b8f4-4fdf-9d42-71d64e8ed561
+uuid: 4a233a1a-c7e8-4b0d-8191-4c24c74ea4ed
 langcode: en
 status: true
 dependencies:
@@ -16,7 +16,7 @@ third_party_settings:
 id: category
 theme: maison
 region: sitebar_first
-weight: -41
+weight: -37
 provider: null
 plugin: 'facet_block:category'
 settings:

@@ -30,10 +30,10 @@ class GetAttributeValue extends ProcessPluginBase
     $result = null;
     $source = $row->getSource();
     if ($source["attr"]) {
-      foreach ($source['attr'] as $attribute) {
+      foreach ($source['attr'] as $key => $value) {
 
-        if ($attribute['key'] == $this->configuration["attribute"]) {
-          $result = $attribute['value'];
+        if ($key == $this->configuration["attribute"]) {
+          $result = $value;
           break;
         }
       }

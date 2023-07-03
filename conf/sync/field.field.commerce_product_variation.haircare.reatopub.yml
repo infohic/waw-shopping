@@ -1,0 +1,21 @@
+uuid: e14855cf-8f11-4913-9567-4891c63a7327
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.haircare.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

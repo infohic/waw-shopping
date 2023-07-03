@@ -1,0 +1,14 @@
+uuid: e20a72d0-e1c9-483d-9712-1e37fabec72b
+langcode: en
+status: true
+dependencies: {  }
+id: haircare
+label: Haircare
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - haircare
+multipleVariations: true
+injectVariationFields: true

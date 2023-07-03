@@ -1,0 +1,19 @@
+uuid: cd3d50d8-be23-4b48-8da8-255a05afc6b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.upc
+id: commerce_product_variation.haircare.upc
+field_name: upc
+entity_type: commerce_product_variation
+bundle: haircare
+label: upc
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

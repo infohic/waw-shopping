@@ -1,0 +1,19 @@
+uuid: 232c0852-25bf-4071-ba1a-26570b6b5510
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.texture
+id: commerce_product_variation.haircare.texture
+field_name: texture
+entity_type: commerce_product_variation
+bundle: haircare
+label: Texture
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

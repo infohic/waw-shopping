@@ -116,7 +116,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->transliteration = $transliteration;
     $host = Settings::get('host') ?: '';
-    $this->default_image_url = $host . '/sites/default/files/default.jpg';
+    $this->default_image_url = $host . '/sites/default/files/default.png';
   }
 
   /**
@@ -193,80 +193,52 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    * @throws \Drupal\Core\Entity\EntityStorageException
    * @throws \Drupal\Core\TypedData\Exception\ReadOnlyException
    */
-  protected function setVariationFields($value, ProductVariation $variation)
+  protected function setVariationFields(array $value, ProductVariation $variation)
   {
     $variation->set('status', $value["enabled"]);
-    $variation->set('field_sheet_url', $value["sheet_url"]);
-    $variation->set('field_energy_label_url', $value["energy_label_url"]);
-    $variation->set('field_variation_video', '');
-    if (!empty($value["dam_thumb"])) {
-      $variation->set('field_dam_thumb', $value["dam_thumb"]);
-    } else {
-      $variation->set('field_dam_thumb', $this->default_image_url);
-    }
-    if (!empty($value["dam_image"])) {
-      $variation->set('field_dam_image', $value["dam_image"]);
-    } else {
-      $variation->set('field_dam_image', $this->default_image_url);
-    }
-    $brand = $this->row->getDestinationProperty('temp_brand');
-    if (!empty($brand) && $variation->hasField('field_brand')) {
-      $variation->set('field_brand', $brand);
-    }
-    $country = $this->row->getDestinationProperty('temp_country');
-    if (!empty($country) && $variation->hasField('field_country')) {
-      $variation->set('field_country', $country);
-    }
-    $fit_models = $this->row->getDestinationProperty('temp_fits_model');
-    if (!empty($fit_models) && $variation->hasField('field_fits_model')) {
-      $fit_models_result = implode(', ', $fit_models);
-      $variation->set('field_fits_model', $fit_models_result);
-    }
-    $recirculation_kit = $this->row->getDestinationProperty('temp_recirculation_kit');
-    if (!empty($recirculation_kit) && $variation->hasField('field_recirculation_kit')) {
-      $recirculation_kit_result = implode(', ', $recirculation_kit);
-      $variation->set('field_recirculation_kit', $recirculation_kit_result);
-    }
-    $recirculation_box = $this->row->getDestinationProperty('temp_recirculation_box');
-    if (!empty($recirculation_box) && $variation->hasField('field_recirculation_box')) {
-      $recirculation_box_result = implode(', ', $recirculation_box);
-      $variation->set('field_recirculation_box', $recirculation_box_result);
-    }
-    $categories = $this->row->getDestinationProperty('field_category');
+
+//    if (!empty($value['productimage'])) {
+//      $variation->set('productimage', $value['productimage']);
+//    } else {
+//      $variation->set('productimage', $this->default_image_url);
+//    }
+
+    $categories = $this->row->getDestinationProperty('field_categories');
     if (!empty($categories)) {
       $variation->set('field_category', $categories);
     }
-    if (!empty($value["collection"])) {
-      $variation->set('field_range_cooker_collection', $value["collection"]);
-      $collection = Term::load($value["collection"]);
-      $collection_name = $collection->getName() ?: null;
-    } else {
-      $variation->set('status', false);
-    }
 
-    $value["attr"][] = [
-      'key' => 'sku_attr',
-      'main_key' => 'sku_attr',
-      'value' => $variation->getSku(),
-      'group_id' => 'General',
-    ];
+//    if (!empty($value["attr"]["Manufacturer"])) {
+//      $variation->set('manufacturer', $value["attr"]["Manufacturer"]);
+//      $collection = Term::load($value["attr"]["Manufacturer"]);
+//      $collection_name = $collection->getName() ?: null;
+//    } else {
+//      $variation->set('status', false);
+//    }
+
+//    $value["attr"][] = [
+//      'key' => 'sku_attr',
+//      'main_key' => 'sku_attr',
+//      'value' => $variation->getSku(),
+//      'group_id' => 'General',
+//    ];
 
     //to set values for fields
-    foreach ($value["attr"] as $attribute) {
+    foreach ($value["attr"] as $key => $attribute) {
       //skip field process if no value
 
 
-      $fieldName = $this->transformToMachineNumber($attribute['key']);
+      $fieldName = $this->transformToMachineNumber($key);
 
 
-      if ($attribute['key'] === 'sku_attr')  //key===24
-      {
-        $machine_name = array_search($fieldName, $this->existed_attributes);
-        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute['value']) {
-          $id = $this->getAttributeId($machine_name, $attribute['value']);
-          $variation->set("attribute_$machine_name", $id);
-        }
-      }
+//      if ($attribute['key'] === 'sku_attr')  //key===24
+//      {
+//        $machine_name = array_search($fieldName, $this->existed_attributes);
+//        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute['value']) {
+//          $id = $this->getAttributeId($machine_name, $attribute['value']);
+//          $variation->set("attribute_$machine_name", $id);
+//        }
+//      }
 
 
       if ($variation->hasField($fieldName)) {
@@ -275,52 +247,53 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         //datetime
         $field_type = $variation->get($fieldName)->getFieldDefinition()->getType();
         if ($field_type == 'datetime') {
-          $attribute['value'] = substr($attribute['value'], 0, -6);
+          $attribute = substr($attribute, 0, -6);
         } //textarea
         elseif ($field_type == 'text_long') {
           $variation->$fieldName->setValue([
-            'value' => $attribute['value'],
-            'format' => 'raw_html',
+            'value' => $attribute,
+            'format' => 'full_html',
           ]);
           continue;
         }
 
         //price field
-        if ($fieldName == 'price' && !is_float($attribute['value']) && is_numeric($attribute['value'])) {
-          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'GBP';
-          $attribute['value'] = new Price($attribute['value'], $currency);
+//        if ($fieldName == 'price' && !is_float($attribute) && is_numeric($attribute)) {
+        if ($fieldName == 'price') {
+          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
+          $attribute = new Price((float)$attribute, $currency);
         }
-        if ($fieldName == 'promotionprice' && !is_float($attribute['value']) && is_numeric($attribute['value'])) {
-          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'GBP';
-          $attribute['value'] = new Price($attribute['value'], $currency);
-          $variation->set('list_price', $attribute['value']);
+        if ($fieldName == 'promotionprice' && !is_float($attribute) && is_numeric($attribute)) {
+          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
+          $attribute = new Price($attribute, $currency);
+          $variation->set('list_price', $attribute);
           continue;
         }
 
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
-        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute['value']) {
+        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute) {
           $id = $this->getAttributeId($machine_name, $attribute['value']);
           $variation->set("attribute_$machine_name", $id);
           continue;
         }
 
-        $variation->set($fieldName, $attribute['value']);
+        $variation->set($fieldName, $attribute);
       }
     }
 
 
     //set title
-    $temp_title = $this->row->getDestinationProperty('temp_title');
+    $temp_title = $value['attr']['Name'];
     if ($temp_title) {
       $title = $temp_title;
     } else {
-      $title = $collection_name;
+      $title = 'Title';
     }
-    $variation->field_pseudo_title->setValue([
-      'value' => $title,
-      'format' => 'raw_html',
-    ]);
+//    $variation->field_pseudo_title->setValue([
+//      'value' => $title,
+//      'format' => 'raw_html',
+//    ]);
     $variation->set('title', trim(strip_tags($title)));
 
     $variation->save();

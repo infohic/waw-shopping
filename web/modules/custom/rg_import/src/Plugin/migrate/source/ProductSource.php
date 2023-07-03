@@ -40,8 +40,7 @@ class ProductSource extends SourcePluginExtension
         $configuration['apiname'],
         $configuration['version'],
         $configuration['inside_page'],
-        $destination['default_bundle'],
-        $configuration['chanel']
+        $destination['default_bundle']
       );
     }
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
@@ -94,7 +93,7 @@ class ProductSource extends SourcePluginExtension
    * @param $type
    * @return array
    */
-  public function getUrlList($domain, $apiname, $version, $inside_page, $type, $chanel): array
+  public function getUrlList($domain, $apiname, $version, $inside_page, $type): array
   {
     $languages = \Drupal::languageManager()->getLanguages();
 
@@ -118,13 +117,12 @@ class ProductSource extends SourcePluginExtension
           $url .= '/' . $version;
           $url .= '/' . $inside_page;
           $url .= '?sku=' . $item->sku;
-          $url .= '&chanel=' . $chanel;
           $urls[] = $url;
         }
       }
     }
     else {
-      $urls = ['http://akeneoce.hicmedia.com/customapi/en/V1/GetRangeMasterProducts'];
+      $urls = ['https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetProductDetails?sku=aaa'];
     }
     return $urls;
   }

@@ -45,6 +45,12 @@ class CustomFieldSettings extends ProcessPluginBase
       case 'pim_catalog_text' :
         $settings['max_length'] = 255;
         break;
+      case 'pim_catalog_metric' :
+        $settings['max_length'] = 255;
+        break;
+      case 'pim_catalog_multiselect' :
+        $settings['max_length'] = 255;
+        break;
       case 'pim_catalog_file' :
         $settings['display_field'] = true;
         $settings['display_default'] = false;

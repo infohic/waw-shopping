@@ -1,5 +1,5 @@
 id: rgp_category
-label: 'Product tags'
+label: 'Product categories'
 migration_group: product
 dependencies:
   enforced:

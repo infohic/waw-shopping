@@ -4,6 +4,7 @@ namespace Drupal\rg_import\Form;
 
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
 
 /**
  * Class KickOffBatchForm.
@@ -102,6 +103,13 @@ class ImportBatchForm extends FormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Migrations'),
       '#options' => array_combine(self::MIGRATIONS, self::MIGRATIONS),
+    ];
+
+    $form['synchronize_variations_with_products'] = [
+      '#type' => 'link',
+      '#title' => $this->t('Category'),
+      '#url' => Url::fromRoute('rg_import.category_import'),
+      '#attributes' => ['class' => 'button js-form-submit form-submit'],
     ];
 
     return $form;

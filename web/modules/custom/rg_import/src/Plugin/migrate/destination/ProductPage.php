@@ -88,14 +88,22 @@ class ProductPage extends EntityContentBase
    */
   protected function findEntityByGroup(Row $row) {
     $entityId = null;
-    $field_range_cooker_collection = $row->getDestinationProperty('field_range_cooker_collection');
+    $field_parent_code = $row->getSourceProperty('parent');
     $vid = $row->getDestinationProperty('variations');
-    $this->deleteOldRelations($row, $vid, $field_range_cooker_collection);
+
+    if ($field_parent_code === null) {
+      $variation = ProductVariation::load($vid);
+      return $variation->getProductId();
+    }
+
+    // TODO: Check if delete old variations is needed on each import
+    $this->deleteOldRelations($row, $vid);
     $query = \Drupal::entityQuery('commerce_product')
       ->condition('type', $this->configuration["default_bundle"])
-      ->condition('field_range_cooker_collection', $field_range_cooker_collection);
+      ->condition('field_parent_code', $field_parent_code);
     $query->accessCheck(FALSE);
     $pids = $query->execute();
+
     if (!empty($pids)) {
       ksort($pids);
       $entityId = array_pop($pids);
@@ -106,21 +114,21 @@ class ProductPage extends EntityContentBase
       $variation->get('product_id')->setValue($entityId);
       $variation->save();
     }
+
     return $entityId;
   }
 
   /**
    * @param Row $row
    * @param null $vid
-   * @param $variationCollection
    * @throws \Drupal\Core\Entity\EntityStorageException
    */
-  protected function deleteOldRelations(Row $row, $vid = null, $variationCollection)
+  protected function deleteOldRelations(Row $row, $vid = null)
   {
     //get all products with such variation
     $query = \Drupal::entityQuery('commerce_product')
-      ->condition('variations', $vid)
-      ->condition('field_range_cooker_collection', $variationCollection, '!=');
+      ->condition('variations', $vid);
+//      ->condition('field_range_cooker_collection', $variationCollection, '!=');
     $pids = $query->execute();
 
     foreach ($pids as $value) {
@@ -166,6 +174,7 @@ class ProductPage extends EntityContentBase
     if (isset($this->configuration['overwrite_properties'])) {
       $clone = $row->cloneWithoutDestination();
       foreach ($this->configuration['overwrite_properties'] as $property) {
+        $g = $row->getDestinationProperty($property);
         $clone->setDestinationProperty($property, $row->getDestinationProperty($property));
       }
       $row = $clone;

@@ -1,0 +1,23 @@
+uuid: 72f4a5c7-5fae-495a-ab73-20bfb21337af
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.costprice
+id: commerce_product_variation.haircare.costprice
+field_name: costprice
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'Cost Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

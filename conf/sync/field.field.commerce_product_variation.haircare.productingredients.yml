@@ -1,0 +1,21 @@
+uuid: 841899be-a31a-481e-9ed9-f9590ecde120
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.productingredients
+  module:
+    - text
+id: commerce_product_variation.haircare.productingredients
+field_name: productingredients
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'Product Ingredients'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -77,6 +77,7 @@ display:
           view_modes:
             'entity:commerce_product':
               default: details
+              haircare: details
       pager:
         type: full
         options:
@@ -343,8 +344,7 @@ display:
     position: 1
     display_options:
       cache:
-        type: search_api_tag
-        options: {  }
+        type: none
       defaults:
         cache: false
       display_description: ''
