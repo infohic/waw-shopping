@@ -1,0 +1,29 @@
+uuid: 6e5d6f12-a16d-4ccc-854c-60f3e07c424a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.makeup
+    - field.storage.commerce_product.field_categories
+    - taxonomy.vocabulary.categories
+id: commerce_product.makeup.field_categories
+field_name: field_categories
+entity_type: commerce_product
+bundle: makeup
+label: Categories
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categories: categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

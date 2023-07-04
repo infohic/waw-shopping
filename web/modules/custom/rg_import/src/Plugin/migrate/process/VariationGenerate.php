@@ -8,6 +8,8 @@ use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\file\Entity\File;
+use Drupal\image\Entity\ImageStyle;
 use Drupal\migrate\MigrateExecutableInterface;
 use Drupal\migrate\ProcessPluginBase;
 use Drupal\migrate\Row;
@@ -115,8 +117,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->transliteration = $transliteration;
-    $host = Settings::get('host') ?: '';
-    $this->default_image_url = $host . '/sites/default/files/default.png';
+    $this->default_image_url = 'public://products/default.png';
   }
 
   /**
@@ -197,24 +198,50 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   {
     $variation->set('status', $value["enabled"]);
 
-//    if (!empty($value['productimage'])) {
-//      $variation->set('productimage', $value['productimage']);
-//    } else {
-//      $variation->set('productimage', $this->default_image_url);
-//    }
+    if (!empty($value['images'])) {
+      // Main image
+      $uri = system_retrieve_file($value['images'][0], 'public://products');
+      $file = File::create([
+        'uri' => $uri,
+      ]);
+      $file->save();
+
+      $image_style_product_page = ImageStyle::load('product_page');
+      $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
+      $image_style_product_page->createDerivative($uri, $product_page_destination_uri);
+
+      $image_style_product_small = ImageStyle::load('product_small');
+      $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
+      $image_style_product_small->createDerivative($uri, $product_small_destination_uri);
+
+      $variation->field_image->setValue([
+        'target_id' => $file->id(),
+        'alt' => 'Image',
+      ]);
+    } else {
+      $file = File::create([
+        'uri' => $this->default_image_url,
+      ]);
+      $file->save();
+
+      $image_style_product_page = ImageStyle::load('product_page');
+      $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
+      $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
+
+      $image_style_product_small = ImageStyle::load('product_small');
+      $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
+      $image_style_product_small->createDerivative($file->getFileUri(), $product_small_destination_uri);
+
+      $variation->field_image->setValue([
+        'target_id' => $file->id(),
+        'alt' => 'Image'
+      ]);
+    }
 
     $categories = $this->row->getDestinationProperty('field_categories');
     if (!empty($categories)) {
       $variation->set('field_category', $categories);
     }
-
-//    if (!empty($value["attr"]["Manufacturer"])) {
-//      $variation->set('manufacturer', $value["attr"]["Manufacturer"]);
-//      $collection = Term::load($value["attr"]["Manufacturer"]);
-//      $collection_name = $collection->getName() ?: null;
-//    } else {
-//      $variation->set('status', false);
-//    }
 
 //    $value["attr"][] = [
 //      'key' => 'sku_attr',

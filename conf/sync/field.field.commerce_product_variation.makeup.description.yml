@@ -1,0 +1,21 @@
+uuid: f9947fd2-260a-40c8-b833-d683208a89a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.makeup.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: makeup
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

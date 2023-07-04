@@ -1,0 +1,20 @@
+uuid: 8f9f7a9a-a419-4fb1-a254-178abd1477ce
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+type: decimal
+settings:
+  precision: 10
+  scale: 0
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

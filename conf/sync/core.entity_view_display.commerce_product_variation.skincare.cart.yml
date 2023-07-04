@@ -1,0 +1,129 @@
+uuid: 9d00dabf-9941-4275-8514-295bb73c4eed
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - core.entity_view_mode.commerce_product_variation.cart
+    - field.field.commerce_product_variation.skincare.benefits
+    - field.field.commerce_product_variation.skincare.capacity
+    - field.field.commerce_product_variation.skincare.color
+    - field.field.commerce_product_variation.skincare.concern
+    - field.field.commerce_product_variation.skincare.costprice
+    - field.field.commerce_product_variation.skincare.couofdis
+    - field.field.commerce_product_variation.skincare.couofori
+    - field.field.commerce_product_variation.skincare.depth
+    - field.field.commerce_product_variation.skincare.description
+    - field.field.commerce_product_variation.skincare.discountamount
+    - field.field.commerce_product_variation.skincare.discountpercent
+    - field.field.commerce_product_variation.skincare.ean13
+    - field.field.commerce_product_variation.skincare.field_category
+    - field.field.commerce_product_variation.skincare.field_image
+    - field.field.commerce_product_variation.skincare.height
+    - field.field.commerce_product_variation.skincare.isbn
+    - field.field.commerce_product_variation.skincare.manufacturer
+    - field.field.commerce_product_variation.skincare.metadescription
+    - field.field.commerce_product_variation.skincare.metakeywords
+    - field.field.commerce_product_variation.skincare.metatitle
+    - field.field.commerce_product_variation.skincare.mpn
+    - field.field.commerce_product_variation.skincare.name
+    - field.field.commerce_product_variation.skincare.onsale
+    - field.field.commerce_product_variation.skincare.packing
+    - field.field.commerce_product_variation.skincare.pritaxexc
+    - field.field.commerce_product_variation.skincare.productingredients
+    - field.field.commerce_product_variation.skincare.producttype
+    - field.field.commerce_product_variation.skincare.quantity
+    - field.field.commerce_product_variation.skincare.reatopub
+    - field.field.commerce_product_variation.skincare.shippingfrom
+    - field.field.commerce_product_variation.skincare.shodes
+    - field.field.commerce_product_variation.skincare.size
+    - field.field.commerce_product_variation.skincare.supplierid
+    - field.field.commerce_product_variation.skincare.suppliername
+    - field.field.commerce_product_variation.skincare.texture
+    - field.field.commerce_product_variation.skincare.typofpro
+    - field.field.commerce_product_variation.skincare.upc
+    - field.field.commerce_product_variation.skincare.use
+    - field.field.commerce_product_variation.skincare.volume
+    - field.field.commerce_product_variation.skincare.wbskityp
+    - field.field.commerce_product_variation.skincare.weight
+    - field.field.commerce_product_variation.skincare.width
+    - image.style.product_small
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.skincare.cart
+targetEntityType: commerce_product_variation
+bundle: skincare
+mode: cart
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: product_small
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  benefits: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  concern: true
+  costprice: true
+  couofdis: true
+  couofori: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  ean13: true
+  field_category: true
+  height: true
+  isbn: true
+  list_price: true
+  manufacturer: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  mpn: true
+  name: true
+  onsale: true
+  packing: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  productingredients: true
+  producttype: true
+  quantity: true
+  reatopub: true
+  search_api_excerpt: true
+  shippingfrom: true
+  shodes: true
+  size: true
+  sku: true
+  supplierid: true
+  suppliername: true
+  texture: true
+  typofpro: true
+  upc: true
+  use: true
+  volume: true
+  wbskityp: true
+  weight: true
+  width: true

@@ -1,0 +1,21 @@
+uuid: 9e4d05d5-408c-4ec3-80c1-34fa844b0a86
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.skincare.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

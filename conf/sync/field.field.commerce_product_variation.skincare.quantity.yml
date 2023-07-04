@@ -1,0 +1,23 @@
+uuid: 0d374839-0355-4bf7-a196-c60ec4c0b1c2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.skincare.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: skincare
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

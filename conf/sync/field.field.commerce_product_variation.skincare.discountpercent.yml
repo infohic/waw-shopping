@@ -1,0 +1,23 @@
+uuid: 5fe6c4ca-2a13-41cc-8b12-20a7d93a2d4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.skincare.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

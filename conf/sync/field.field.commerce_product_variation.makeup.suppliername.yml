@@ -1,0 +1,19 @@
+uuid: e303ea3a-95ab-44c6-834b-3bbf3624e8a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.suppliername
+id: commerce_product_variation.makeup.suppliername
+field_name: suppliername
+entity_type: commerce_product_variation
+bundle: makeup
+label: 'Supplier Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

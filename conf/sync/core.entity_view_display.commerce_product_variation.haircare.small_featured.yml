@@ -15,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.discountpercent
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.isbn
     - field.field.commerce_product_variation.haircare.manufacturer
@@ -96,6 +97,7 @@ hidden:
   description: true
   discountpercent: true
   ean13: true
+  field_image: true
   height: true
   isbn: true
   manufacturer: true

@@ -1,0 +1,11 @@
+uuid: 194c9850-639b-4a25-83e4-1ff8d8eb5c9d
+langcode: en
+status: true
+dependencies: {  }
+id: makeup
+label: 'Make Up'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

@@ -23,7 +23,7 @@
   <div class="product-full product-wrapper row">
     <section class="gallery-section col-md-5">
       {{ product.variation_field_ad_text }}
-      {{ product.variation_productimage }}
+      {{ product.variation_field_image }}
       <div class="gallery-slider">
         {{ product.variation_image1 }}
         {{ product.variation_image2 }}
@@ -33,18 +33,21 @@
       </div>
     </section>
     <section class="product-info-section col-md-7">
-      <h1 class="product-title">{{- product_entity.title.0.value -}}</h1>
-      {{ product.variation_title }}
+      <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
       {{ product.variation_price }}
-      {{ product.variation_field_description }}
+      {{ product.variation_shodes }}
       {{- product.variations -}}
       {{ product.add_to_wishlist_link }}
       <div class="extra-fields">
         {{ product.variation_sku }}
         {{ product.variation_field_category }}
-        {{ product.variation_field_collection }}
-        {{ product.variation_field_tags }}
+        {{ product.variation_capacity}}
+        {{ product.variation_concern }}
+        {{ product.variation_manufacturer }}
+        {{ product.variation_suppliername }}
+        {{ product.variation_texture }}
+        {{ product.variation_typofpro }}
         {{ product.variation_attributes }}
         {{ product.variation_field_stock_status }}
 

@@ -1,0 +1,21 @@
+uuid: 19757eb5-e655-4e8e-b764-c084a8808e98
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.makeup.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: makeup
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

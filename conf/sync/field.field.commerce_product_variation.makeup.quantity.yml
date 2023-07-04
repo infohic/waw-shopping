@@ -1,0 +1,23 @@
+uuid: d36ecfb5-4a04-4a75-92dc-0500b3df8a7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.makeup.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: makeup
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,11 @@
+uuid: 5b3b405c-2a7c-4a31-8b82-9193a43f792e
+langcode: en
+status: true
+dependencies: {  }
+id: skincare
+label: 'Skin Care'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

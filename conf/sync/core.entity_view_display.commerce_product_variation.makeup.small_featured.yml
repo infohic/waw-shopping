@@ -1,0 +1,413 @@
+uuid: fde5e80b-2829-435e-bfef-374b8b0ddf4d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - core.entity_view_mode.commerce_product_variation.small_featured
+    - field.field.commerce_product_variation.makeup.benefits
+    - field.field.commerce_product_variation.makeup.capacity
+    - field.field.commerce_product_variation.makeup.color
+    - field.field.commerce_product_variation.makeup.costprice
+    - field.field.commerce_product_variation.makeup.couofdis
+    - field.field.commerce_product_variation.makeup.couofori
+    - field.field.commerce_product_variation.makeup.depth
+    - field.field.commerce_product_variation.makeup.description
+    - field.field.commerce_product_variation.makeup.discountamount
+    - field.field.commerce_product_variation.makeup.discountpercent
+    - field.field.commerce_product_variation.makeup.ean13
+    - field.field.commerce_product_variation.makeup.field_category
+    - field.field.commerce_product_variation.makeup.field_image
+    - field.field.commerce_product_variation.makeup.finish
+    - field.field.commerce_product_variation.makeup.height
+    - field.field.commerce_product_variation.makeup.isbn
+    - field.field.commerce_product_variation.makeup.manufacturer
+    - field.field.commerce_product_variation.makeup.metadescription
+    - field.field.commerce_product_variation.makeup.metakeywords
+    - field.field.commerce_product_variation.makeup.metatitle
+    - field.field.commerce_product_variation.makeup.mpn
+    - field.field.commerce_product_variation.makeup.name
+    - field.field.commerce_product_variation.makeup.onsale
+    - field.field.commerce_product_variation.makeup.packing
+    - field.field.commerce_product_variation.makeup.pritaxexc
+    - field.field.commerce_product_variation.makeup.productingredients
+    - field.field.commerce_product_variation.makeup.producttype
+    - field.field.commerce_product_variation.makeup.quantity
+    - field.field.commerce_product_variation.makeup.reatopub
+    - field.field.commerce_product_variation.makeup.shippingfrom
+    - field.field.commerce_product_variation.makeup.shodes
+    - field.field.commerce_product_variation.makeup.size
+    - field.field.commerce_product_variation.makeup.supplierid
+    - field.field.commerce_product_variation.makeup.suppliername
+    - field.field.commerce_product_variation.makeup.texture
+    - field.field.commerce_product_variation.makeup.typofpro
+    - field.field.commerce_product_variation.makeup.upc
+    - field.field.commerce_product_variation.makeup.volume
+    - field.field.commerce_product_variation.makeup.weight
+    - field.field.commerce_product_variation.makeup.width
+  module:
+    - commerce_price
+    - text
+id: commerce_product_variation.makeup.small_featured
+targetEntityType: commerce_product_variation
+bundle: makeup
+mode: small_featured
+content:
+  benefits:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  capacity:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  color:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  costprice:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  couofdis:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  couofori:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  depth:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  discountamount:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  discountpercent:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  ean13:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 41
+    region: content
+  finish:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  height:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  isbn:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  manufacturer:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  metadescription:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  metakeywords:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  metatitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 18
+    region: content
+  mpn:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 19
+    region: content
+  name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  onsale:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  packing:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  price:
+    type: commerce_price_default
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 23
+    region: content
+  pritaxexc:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 24
+    region: content
+  productingredients:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 25
+    region: content
+  producttype:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 26
+    region: content
+  quantity:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 27
+    region: content
+  reatopub:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 28
+    region: content
+  shippingfrom:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 29
+    region: content
+  shodes:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  size:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 31
+    region: content
+  sku:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 32
+    region: content
+  supplierid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 33
+    region: content
+  suppliername:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 34
+    region: content
+  texture:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 35
+    region: content
+  typofpro:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 36
+    region: content
+  upc:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 37
+    region: content
+  volume:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 38
+    region: content
+  weight:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 39
+    region: content
+  width:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 40
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  commerce_variation_cart_form: true
+  field_image: true
+  product_id: true
+  search_api_excerpt: true
+  title: true

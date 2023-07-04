@@ -1,0 +1,14 @@
+uuid: e47c426d-30d1-41eb-99a9-a9859399deb6
+langcode: en
+status: true
+dependencies: {  }
+id: makeup
+label: 'Make Up'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - makeup
+multipleVariations: true
+injectVariationFields: true

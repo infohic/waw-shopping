@@ -1,0 +1,51 @@
+uuid: 657a09ef-a3a4-4457-9432-ee74b3ef09db
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.skincare
+    - field.field.commerce_product.skincare.field_categories
+    - field.field.commerce_product.skincare.field_parent_code
+  module:
+    - commerce_product
+    - commerce_product_review
+    - field_formatter_class
+id: commerce_product.skincare.default
+targetEntityType: commerce_product
+bundle: skincare
+mode: default
+content:
+  add_to_wishlist_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  overall_rating:
+    type: commerce_product_review_overall_rating_stars
+    label: above
+    settings:
+      show_overview_link: true
+      show_review_form_link: false
+      empty_text: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 2
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  add_to_cart_link: true
+  created: true
+  field_categories: true
+  field_parent_code: true
+  search_api_excerpt: true
+  stores: true
+  title: true
+  uid: true

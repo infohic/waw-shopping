@@ -1,0 +1,90 @@
+id: rgp_makeup_field_instance
+label: 'Import fields instance'
+migration_group: makeup
+
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetMakeUpAttributes'
+  item_selector: data
+  track_changes: true
+
+  authentication:
+    plugin: oauth2
+    grant_type: client_credentials
+    base_uri: https://akeneo.hicmedia.com
+    token_url: /customapi/api/en_US/V1/GetToken
+    client_id: wawbeauty
+    client_secret: 'Sd[eW_d;YNN7'
+
+  fields:
+    - name: code
+      label: 'Machine name'
+      selector: code
+    - name: label
+      label: 'Name'
+      selector: label
+    - name: type
+      label: 'Type'
+      selector: type
+    - name: group_id
+      label: 'Group'
+      selector: group_id
+    - name: description
+      label: 'Group'
+      selector: description
+  ids:
+    code:
+      type: string
+  constants:
+    entity_type: commerce_product_variation
+    bundle: makeup
+    translatable: true
+
+process:
+  entity_type: constants/entity_type
+
+  machine_code:
+    -
+      plugin: machine_name
+      source: code
+    -
+      plugin: substr
+      start: 0
+      length: 32
+
+  field_name:
+    -
+      plugin: skip_on_value
+      source: code
+      method: row
+      value:
+        - sku
+        - title
+        - Price
+    -
+      plugin: default_value
+      source: '@machine_code'
+
+  bundle: constants/bundle
+  label: label
+  translatable: constants/translatable
+
+  description: description
+
+destination:
+  destination_module: rg_import
+  plugin: entity:field_config
+  overwrite_properties:
+    - label
+    - description
+
+migration_dependencies:
+  required:
+    - rgp_makeup_field_storage
+
+dependencies:
+  enforced:
+    module:
+      - rg_import

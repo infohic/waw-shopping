@@ -1,0 +1,19 @@
+uuid: 82dac31a-ac22-4a17-b1dc-25035a6ed799
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.isbn
+id: commerce_product_variation.makeup.isbn
+field_name: isbn
+entity_type: commerce_product_variation
+bundle: makeup
+label: isbn
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

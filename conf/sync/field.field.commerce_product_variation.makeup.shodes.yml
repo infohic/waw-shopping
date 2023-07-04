@@ -1,0 +1,21 @@
+uuid: 66402b7a-abf6-4612-bed2-d9284670207d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.makeup.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: makeup
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

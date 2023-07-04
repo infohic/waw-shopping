@@ -1,0 +1,87 @@
+id: rgp_skincare_page
+label: 'Product page'
+migration_group: skincare
+dependencies:
+  enforced:
+    module:
+      - rg_import
+
+source:
+  plugin: product_source
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  track_changes: false
+  skip_count: true
+  domain: 'akeneo.hicmedia.com'
+  apiname: 'customapi/api'
+  version: 'V1'
+  inside_page: 'GetProductDetails'
+
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetProductDetails?sku=aaa'
+  item_selector: data
+  authentication:
+    plugin: oauth2
+    grant_type: client_credentials
+    base_uri: https://akeneo.hicmedia.com
+    token_url: /customapi/api/en_US/V1/GetToken
+    client_id: wawbeauty
+    client_secret: 'Sd[eW_d;YNN7'
+
+  fields:
+    - name: sku
+      label: 'Sku'
+      selector: sku
+    - name: enabled
+      label: 'Status'
+      selector: enabled
+    - name: categories
+      label: 'categories'
+      selector: categories
+    - name: parent
+      label: 'Parent Code'
+      selector: parent
+    - name: images
+      label: 'Images'
+      selector: images
+    - name: attr
+      label: 'attr'
+      selector: attr
+  ids:
+    sku:
+      type: string
+  constants:
+    store: 1
+
+process:
+
+  stores: constants/store
+
+  field_parent_code: parent
+
+  title:
+    - plugin: get_attribute_value
+      attribute: Name
+
+  field_categories:
+    - plugin: skip_on_empty
+      source: categories
+      method: process
+    - plugin: migration_lookup
+      migration: rgp_category
+      no_stub: true
+
+  variations:
+    plugin: variation_generate
+    source:
+      - sku
+      - images
+    type: skincare
+
+
+destination:
+  plugin: product_page
+  default_bundle: skincare
+  overwrite_properties:
+    - variations
+    - title
+    - field_categories

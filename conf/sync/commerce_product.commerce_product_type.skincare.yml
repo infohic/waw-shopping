@@ -1,0 +1,14 @@
+uuid: 2b867cc7-9ca4-47a4-862d-ca2b1ed5bec8
+langcode: en
+status: true
+dependencies: {  }
+id: skincare
+label: 'Skin Care'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - skincare
+multipleVariations: true
+injectVariationFields: true

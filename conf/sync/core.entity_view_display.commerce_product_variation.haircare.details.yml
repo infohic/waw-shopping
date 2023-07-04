@@ -15,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.discountpercent
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.isbn
     - field.field.commerce_product_variation.haircare.manufacturer
@@ -42,8 +43,10 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
+    - image.style.product_page
   module:
     - field_formatter_class
+    - image
     - price_difference_formatter
     - text
 id: commerce_product_variation.haircare.details
@@ -54,12 +57,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 12
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 13
     region: content
   capacity:
     type: string
@@ -84,6 +87,19 @@ content:
       link: true
     third_party_settings: {  }
     weight: 4
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: product_page
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 11
     region: content
   manufacturer:
     type: string

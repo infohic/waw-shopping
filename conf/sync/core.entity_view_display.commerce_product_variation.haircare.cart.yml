@@ -15,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.discountpercent
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.isbn
     - field.field.commerce_product_variation.haircare.manufacturer
@@ -42,18 +43,35 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
+    - image.style.product_small
+  module:
+    - field_formatter_class
+    - image
 id: commerce_product_variation.haircare.cart
 targetEntityType: commerce_product_variation
 bundle: haircare
 mode: cart
 content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: product_small
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
   title:
     type: string
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true

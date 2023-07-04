@@ -1,0 +1,84 @@
+uuid: cf06cf5c-bc78-44c8-a0e6-fd55842c2bf0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.makeup
+    - field.field.commerce_product.makeup.field_categories
+    - field.field.commerce_product.makeup.field_parent_code
+  module:
+    - commerce
+    - path
+    - term_reference_fancytree
+id: commerce_product.makeup.default
+targetEntityType: commerce_product
+bundle: makeup
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_categories:
+    type: term_reference_fancytree
+    weight: 91
+    region: content
+    settings:
+      select_all: false
+      select_children: false
+      select_parents: false
+      selection_mode: '2'
+    third_party_settings: {  }
+  field_parent_code:
+    type: string_textfield
+    weight: 92
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 90
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  stores:
+    type: commerce_entity_select
+    weight: -10
+    region: content
+    settings:
+      hide_single_entity: true
+      autocomplete_threshold: 7
+      autocomplete_size: 60
+      autocomplete_placeholder: ''
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  variations: true

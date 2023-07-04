@@ -76,8 +76,9 @@ display:
           hide_alter_empty: true
           view_modes:
             'entity:commerce_product':
-              default: details
               haircare: details
+              makeup: details
+              skincare: details
       pager:
         type: full
         options:

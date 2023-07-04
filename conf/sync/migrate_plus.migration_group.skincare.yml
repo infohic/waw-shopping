@@ -1,0 +1,10 @@
+uuid: cd7c82aa-6389-472c-b086-19c8565ba7ac
+langcode: en
+status: true
+dependencies: {  }
+id: skincare
+label: skincare
+description: ''
+source_type: null
+module: null
+shared_configuration: null
