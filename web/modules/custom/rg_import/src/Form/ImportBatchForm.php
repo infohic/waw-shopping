@@ -26,59 +26,23 @@ class ImportBatchForm extends FormBase {
 //    'rgp_design_style',
 //    'rgp_delete_sku',
 //
-//    'rgp_cooker_field_storage',
-//    'rgp_cooker_field_instance',
-//    'rgp_cooker_field_form_mode',
-//    'rgp_cooker_sku',
-//    'rgp_cooker_page',
-//
-//    'rgp_stove_field_storage',
-//    'rgp_stove_field_instance',
-//    'rgp_stove_field_form_mode',
-//    'rgp_stove_sku',
-//    'rgp_stove_page',
-//
-//    'rgp_cooker_usa_field_storage',
-//    'rgp_cooker_usa_field_instance',
-//    'rgp_cooker_usa_field_form_mode',
-//    'rgp_cooker_usa_sku',
-//    'rgp_cooker_usa_page',
-//
-//    'rgp_fridge_field_storage',
-//    'rgp_fridge_field_instance',
-//    'rgp_fridge_field_form_mode',
-//    'rgp_fridge_sku',
-//    'rgp_fridge_page',
-//
-//    'rgp_hood_field_storage',
-//    'rgp_hood_field_instance',
-//    'rgp_hood_field_form_mode',
-//    'rgp_hood_sku',
-//    'rgp_hood_page',
-//
-//    'rgp_splashback_field_storage',
-//    'rgp_splashback_field_instance',
-//    'rgp_splashback_field_form_mode',
-//    'rgp_splashback_sku',
-//    'rgp_splashback_page',
-//
-//    'rgp_tap_field_storage',
-//    'rgp_tap_field_instance',
-//    'rgp_tap_field_form_mode',
-//    'rgp_tap_sku',
-//    'rgp_tap_page',
-//
-//    'rgp_outdoors_field_storage',
-//    'rgp_outdoors_field_instance',
-//    'rgp_outdoors_field_form_mode',
-//    'rgp_outdoors_sku',
-//    'rgp_outdoors_page',
-//
-//    'rgp_hobs_field_storage',
-//    'rgp_hobs_field_instance',
-//    'rgp_hobs_field_form_mode',
-//    'rgp_hobs_sku',
-//    'rgp_hobs_page',
+    'rgp_haircare_field_storage',
+    'rgp_haircare_field_instance',
+    'rgp_haircare_field_form_mode',
+    'rgp_haircare_sku',
+    'rgp_haircare_page',
+
+    'rgp_makeup_field_storage',
+    'rgp_makeup_field_instance',
+    'rgp_makeup_field_form_mode',
+    'rgp_makeup_sku',
+    'rgp_makeup_page',
+
+    'rgp_skincare_field_storage',
+    'rgp_skincare_field_instance',
+    'rgp_skincare_field_form_mode',
+    'rgp_skincare_sku',
+    'rgp_skincare_page',
   ];
 
   /**
@@ -103,13 +67,6 @@ class ImportBatchForm extends FormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Migrations'),
       '#options' => array_combine(self::MIGRATIONS, self::MIGRATIONS),
-    ];
-
-    $form['synchronize_variations_with_products'] = [
-      '#type' => 'link',
-      '#title' => $this->t('Category'),
-      '#url' => Url::fromRoute('rg_import.category_import'),
-      '#attributes' => ['class' => 'button js-form-submit form-submit'],
     ];
 
     return $form;
