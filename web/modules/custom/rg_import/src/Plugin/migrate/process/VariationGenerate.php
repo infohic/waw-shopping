@@ -6,6 +6,7 @@ use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Component\Transliteration\TransliterationInterface;
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\file\Entity\File;
@@ -200,7 +201,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     if (!empty($value['images'])) {
       // Main image
-      $uri = system_retrieve_file($value['images'][0], 'public://products');
+      $uri = system_retrieve_file($value['images'][0], 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
       $file = File::create([
         'uri' => $uri,
       ]);
@@ -216,8 +217,32 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $variation->field_image->setValue([
         'target_id' => $file->id(),
-        'alt' => 'Image',
+        'alt' => $value['attr']['Name']
       ]);
+
+      // Gallery images
+      // Deleting first image as it is main one
+      array_shift($value['images']);
+      $gallery = [];
+      if (!empty($value['images'])) {
+        foreach ($value['images'] as $k => $image) {
+          $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
+          $gallery_file = File::create([
+            'uri' => $gallery_uri,
+          ]);
+          $gallery_file->save();
+
+          $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);
+          $image_style_product_small->createDerivative($gallery_uri, $product_small_gallery_uri);
+
+          $gallery[$k] = [
+            'target_id' => $gallery_file->id(),
+            'alt' => $value['attr']['Name']
+          ];
+        }
+      }
+
+      $variation->field_gallery->setValue($gallery);
     } else {
       $file = File::create([
         'uri' => $this->default_image_url,

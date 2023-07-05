@@ -17,11 +17,14 @@
       }
 
       .gallery-slider {
-        margin-top: 10px;
-        display: flex;
+        margin: 10px 0;
 
         .field--type-image {
-          margin: 0 5px;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          gap: 15px;
         }
 
         img {

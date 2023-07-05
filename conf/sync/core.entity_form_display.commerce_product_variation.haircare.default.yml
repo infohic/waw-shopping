@@ -14,6 +14,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.discountpercent
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.field_gallery
     - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.isbn
@@ -125,6 +126,14 @@ content:
       select_children: false
       select_parents: false
       selection_mode: '2'
+    third_party_settings: {  }
+  field_gallery:
+    type: image_image
+    weight: 154
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings: {  }
   field_image:
     type: image_image

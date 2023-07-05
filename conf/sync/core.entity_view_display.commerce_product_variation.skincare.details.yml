@@ -18,6 +18,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.discountpercent
     - field.field.commerce_product_variation.skincare.ean13
     - field.field.commerce_product_variation.skincare.field_category
+    - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
     - field.field.commerce_product_variation.skincare.height
     - field.field.commerce_product_variation.skincare.isbn
@@ -468,5 +469,6 @@ content:
     region: content
 hidden:
   commerce_variation_cart_form: true
+  field_gallery: true
   product_id: true
   search_api_excerpt: true

@@ -17,6 +17,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.discountpercent
     - field.field.commerce_product_variation.makeup.ean13
     - field.field.commerce_product_variation.makeup.field_category
+    - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
@@ -93,6 +94,7 @@ hidden:
   discountpercent: true
   ean13: true
   field_category: true
+  field_gallery: true
   finish: true
   height: true
   isbn: true

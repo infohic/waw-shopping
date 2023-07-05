@@ -148,9 +148,9 @@
           },]
       });
 
-      if ($('.gallery-slider .field--name-field-gallery .field__item').length > 4) {
+      if ($('.gallery-slider .field--name-field-gallery .field__item').length > 5) {
         $(context).find('.gallery-slider .field--name-field-gallery').slick({
-          slidesToShow: 4,
+          slidesToShow: 5,
           slidesToScroll: 1,
           arrows: true,
           prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
