@@ -49,6 +49,10 @@ source:
       label: 'Parent Code'
       selector: parent
     -
+      name: images
+      label: Images
+      selector: images
+    -
       name: attr
       label: attr
       selector: attr
@@ -77,6 +81,7 @@ process:
     plugin: variation_generate
     source:
       - sku
+      - images
     type: haircare
 destination:
   plugin: product_page
