@@ -8,9 +8,9 @@ definitions:
     expanded: false
     enabled: true
   standard__front_page:
+    weight: -52
     menu_name: main
     parent: ''
-    weight: -51
     expanded: false
     enabled: false
   user__page:
@@ -540,4 +540,22 @@ definitions:
     parent: 'taxonomy_menu.menu_link:taxonomy_menu.menu_link.categories.1496'
     weight: 0
     menu_name: main
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1735':
+    weight: -51
+    menu_name: main
+    parent: ''
+    expanded: true
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1733':
+    weight: -50
+    menu_name: main
+    parent: ''
+    expanded: true
+    enabled: true
+  'taxonomy_menu__menu_link:taxonomy_menu__menu_link__categories__1734':
+    weight: -49
+    menu_name: main
+    parent: ''
+    expanded: true
     enabled: true
