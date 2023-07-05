@@ -37,6 +37,7 @@ function mdm_product_page_theme()
         'review' => NULL,
         'review_count' => NULL,
         'product' => NULL,
+        'product_variation' => NULL,
       ]
     ],
   ];

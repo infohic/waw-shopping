@@ -3,6 +3,7 @@
 namespace Drupal\mdm_product_page\Plugin\Block;
 
 use Drupal\commerce_product\Entity\Product;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product_review\Form\ProductReviewForm;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Entity\EntityTypeManager;
@@ -30,7 +31,14 @@ class ProductDetailsBlock extends BlockBase
 
     $product = \Drupal::request()->attributes->get('commerce_product');
     if ($product instanceof Product) {
+      $requestStack = \Drupal::service('request_stack');
+      $request = $requestStack->getCurrentRequest();
+
+      $variationId = $request->query->get('v');
+      $variation = ProductVariation::load($variationId);
+
       $build['#product'] = $product;
+      $build['#product_variation'] = $variation;
 
       if ($isAuthenticated = \Drupal::currentUser()->isAuthenticated()) {
         $review = \Drupal::entityTypeManager()->getStorage('commerce_product_review')->create([

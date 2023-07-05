@@ -47,6 +47,7 @@ dependencies:
   module:
     - colorbox
     - commerce_price
+    - ds
     - field_formatter_class
     - price_difference_formatter
     - text
@@ -136,8 +137,12 @@ content:
     type: entity_reference_label
     label: inline
     settings:
-      link: true
-    third_party_settings: {  }
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 1
     region: content
   field_gallery:
