@@ -88,7 +88,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    * @var array of available filters
    */
   protected $existed_attributes = [
-    'color' => 'colour',
+    'color' => 'color',
     'design_style' => 'tapdessty',
     'drainer_position' => 'sindrapos',
     'fuel' => 'fuel',
@@ -324,8 +324,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
-        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute) {
-          $id = $this->getAttributeId($machine_name, $attribute['value']);
+        if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName) {
+          $id = $this->getAttributeId($machine_name, $attribute);
           $variation->set("attribute_$machine_name", $id);
           continue;
         }

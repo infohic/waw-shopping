@@ -1,10 +1,12 @@
-uuid: 7c1b633f-e16d-4d9c-995d-8560334aa642
+uuid: eb963923-1e46-48bb-ab38-a4f47ba3b31d
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
     - field.storage.commerce_product_variation.couofori
+  module:
+    - text
 id: commerce_product_variation.haircare.couofori
 field_name: couofori
 entity_type: commerce_product_variation
@@ -16,4 +18,4 @@ translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
-field_type: string
+field_type: text_long

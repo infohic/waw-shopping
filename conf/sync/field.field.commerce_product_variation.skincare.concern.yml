@@ -1,10 +1,12 @@
-uuid: 55aa3521-d853-433d-9078-3e7ab5d919b9
+uuid: 35c9c7db-46f3-4fef-ad8d-2b3696242610
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.skincare
     - field.storage.commerce_product_variation.concern
+  module:
+    - text
 id: commerce_product_variation.skincare.concern
 field_name: concern
 entity_type: commerce_product_variation
@@ -16,4 +18,4 @@ translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
-field_type: string
+field_type: text_long

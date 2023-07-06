@@ -1,18 +1,16 @@
-uuid: f9f32874-4813-414f-a59b-a1fd600f2dce
+uuid: 19558a78-e5b4-47c1-8e08-c0680b20ee89
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.couofdis
 field_name: couofdis
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

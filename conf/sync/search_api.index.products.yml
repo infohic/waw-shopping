@@ -3,9 +3,10 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.commerce_product_variation.field_category
-    - field.storage.commerce_product_variation.concern
     - field.storage.commerce_product_variation.manufacturer
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.attribute_color
+    - field.storage.commerce_product_variation.concern
     - search_api.server.shop
   module:
     - commerce_product
@@ -15,6 +16,16 @@ name: Products
 description: ''
 read_only: false
 field_settings:
+  attribute_color:
+    label: 'Variations » Product variation » Color'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:attribute_color'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_color
+      module:
+        - commerce_product
   concern:
     label: 'Variations » Product variation » Concern'
     datasource_id: 'entity:commerce_product'
@@ -36,7 +47,7 @@ field_settings:
       module:
         - commerce_product
   manufacturer:
-    label: 'Variations » Product variation » Manufacturer'
+    label: 'Variations » Product variation » Brand Name'
     datasource_id: 'entity:commerce_product'
     property_path: 'variations:entity:manufacturer'
     type: string

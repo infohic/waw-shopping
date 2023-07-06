@@ -1,18 +1,16 @@
-uuid: f29aa0a1-93ef-4cf5-b3c1-95bd8a15e582
+uuid: d6c7062f-3d1b-40bf-aec0-71828e132a8f
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.shippingfrom
 field_name: shippingfrom
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

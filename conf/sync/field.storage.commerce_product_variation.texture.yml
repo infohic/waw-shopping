@@ -1,18 +1,16 @@
-uuid: 2cc4ffc2-260f-4df7-b4f2-6e98c26c8bc1
+uuid: a90d9c97-d14a-4dac-960a-90e5b3e9b369
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.texture
 field_name: texture
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

@@ -1,4 +1,4 @@
-uuid: 4842b50d-12f6-4dd1-912f-27b1f40d2a36
+uuid: 23f8c806-e2ce-4521-a8ce-b92191bde122
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,7 @@ id: commerce_product_variation.skincare.manufacturer
 field_name: manufacturer
 entity_type: commerce_product_variation
 bundle: skincare
-label: Manufacturer
+label: 'Brand Name'
 description: ''
 required: false
 translatable: true

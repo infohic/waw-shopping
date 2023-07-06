@@ -18,7 +18,6 @@ dependencies:
     - ds
     - field_formatter_class
     - image
-    - mdm_product_page
     - text
     - user
 _core:
@@ -76,16 +75,12 @@ content:
     weight: -1
     region: content
   field_tags:
-    type: tags_field_formatter
+    type: entity_reference_label
     label: above
     settings:
-      link: /blog/
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-      ds:
-        ds_limit: ''
-    weight: 10
+      link: true
+    third_party_settings: {  }
+    weight: 103
     region: content
   links:
     settings: {  }

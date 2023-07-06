@@ -1,18 +1,16 @@
-uuid: 79e1ed3d-1843-47ce-9f98-d6edec3b51ad
+uuid: 05673f1b-ce42-4d25-87f2-a017050e309c
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.wbskityp
 field_name: wbskityp
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

@@ -49,7 +49,6 @@ dependencies:
     - commerce_price
     - ds
     - field_formatter_class
-    - price_difference_formatter
     - text
 id: commerce_product_variation.haircare.default
 targetEntityType: commerce_product_variation
@@ -62,15 +61,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 2
+    weight: 42
     region: content
   concern:
-    type: string
+    type: text_default
     label: inline
-    settings:
-      link_to_entity: false
+    settings: {  }
     third_party_settings: {  }
-    weight: 3
+    weight: 43
     region: content
   costprice:
     type: number_decimal
@@ -81,38 +79,36 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 4
+    weight: 44
     region: content
   couofdis:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
+    type: text_default
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 45
     region: content
   couofori:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
+    type: text_default
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 46
     region: content
   depth:
     type: string
-    label: inline
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 47
     region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 48
     region: content
   discountpercent:
     type: number_decimal
@@ -123,7 +119,7 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 9
+    weight: 49
     region: content
   ean13:
     type: string
@@ -131,7 +127,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 10
+    weight: 50
     region: content
   field_category:
     type: entity_reference_label
@@ -185,7 +181,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 11
+    weight: 51
     region: content
   isbn:
     type: string
@@ -193,7 +189,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 12
+    weight: 52
     region: content
   list_price:
     type: commerce_price_default
@@ -210,21 +206,21 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 13
+    weight: 53
     region: content
   metadescription:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 54
     region: content
   metakeywords:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 55
     region: content
   metatitle:
     type: string
@@ -232,7 +228,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 16
+    weight: 56
     region: content
   mpn:
     type: string
@@ -240,7 +236,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 17
+    weight: 57
     region: content
   name:
     type: string
@@ -248,7 +244,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 18
+    weight: 58
     region: content
   onsale:
     type: string
@@ -256,7 +252,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 19
+    weight: 59
     region: content
   packing:
     type: string
@@ -264,27 +260,16 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 20
+    weight: 60
     region: content
   price:
-    type: price_difference_formatter
+    type: commerce_price_default
     label: hidden
     settings:
+      strip_trailing_zeroes: false
       currency_display: symbol
-      adjustment_types:
-        promotion: promotion
-        shipping_promotion: shipping_promotion
-        fee: 0
-        tax: 0
-        shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
-      strip_trailing_zeroes: 0
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 21
+    third_party_settings: {  }
+    weight: 61
     region: content
   pritaxexc:
     type: number_decimal
@@ -295,22 +280,22 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 22
+    weight: 62
     region: content
   productingredients:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 23
+    weight: 63
     region: content
   producttype:
     type: string
-    label: hidden
+    label: inline
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 24
+    weight: 64
     region: content
   quantity:
     type: number_decimal
@@ -321,7 +306,7 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 25
+    weight: 65
     region: content
   reatopub:
     type: boolean
@@ -331,22 +316,21 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 26
+    weight: 66
     region: content
   shippingfrom:
-    type: string
+    type: text_default
     label: hidden
-    settings:
-      link_to_entity: false
+    settings: {  }
     third_party_settings: {  }
-    weight: 27
+    weight: 67
     region: content
   shodes:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 28
+    weight: 68
     region: content
   size:
     type: string
@@ -354,7 +338,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 29
+    weight: 69
     region: content
   sku:
     type: string
@@ -362,7 +346,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 30
+    weight: 70
     region: content
   supplierid:
     type: string
@@ -370,7 +354,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 31
+    weight: 71
     region: content
   suppliername:
     type: string
@@ -378,15 +362,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 32
+    weight: 72
     region: content
   texture:
-    type: string
+    type: text_default
     label: inline
-    settings:
-      link_to_entity: false
+    settings: {  }
     third_party_settings: {  }
-    weight: 33
+    weight: 73
     region: content
   title:
     type: string
@@ -402,7 +385,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 34
+    weight: 74
     region: content
   upc:
     type: string
@@ -410,14 +393,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 35
+    weight: 75
     region: content
   use:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 36
+    weight: 76
     region: content
   volume:
     type: string
@@ -425,7 +408,15 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 37
+    weight: 77
+    region: content
+  weight:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 78
     region: content
   width:
     type: string
@@ -433,7 +424,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 38
+    weight: 79
     region: content
 hidden:
   add_to_cart_link: true
@@ -441,4 +432,3 @@ hidden:
   commerce_variation_cart_form: true
   product_id: true
   search_api_excerpt: true
-  weight: true

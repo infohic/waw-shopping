@@ -1,4 +1,4 @@
-uuid: 061ebf4c-1b64-4211-a111-8ad3069ac367
+uuid: 076cc3ba-9a0e-4fd9-9b13-054538a51a1c
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,7 @@ id: commerce_product_variation.makeup.manufacturer
 field_name: manufacturer
 entity_type: commerce_product_variation
 bundle: makeup
-label: Manufacturer
+label: 'Brand Name'
 description: ''
 required: false
 translatable: true

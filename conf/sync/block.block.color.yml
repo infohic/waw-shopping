@@ -1,0 +1,32 @@
+uuid: d5b15132-4211-4814-b458-2234921aa4dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.color
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'facet color-facet'
+id: color
+theme: maison
+region: sitebar_first
+weight: -34
+provider: null
+plugin: 'facet_block:color'
+settings:
+  id: 'facet_block:color'
+  label: '# Color'
+  label_display: visible
+  provider: facets
+  block_id: color
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

@@ -98,7 +98,7 @@ process:
       - "decimal"
       - "decimal"
       - "string"
-      - "string"
+      - "text_long"
   cardinality: constants/cardinality
   settings:
     plugin: custom_field_settings

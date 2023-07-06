@@ -1,18 +1,16 @@
-uuid: 409dd2e2-5d63-4611-9c5e-054d4a85122e
+uuid: c7fbaecd-0be9-41db-b480-4b991ba17e85
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.benefits
 field_name: benefits
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

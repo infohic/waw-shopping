@@ -1,4 +1,4 @@
-uuid: 73590889-7658-410a-ae78-5a2e7d75af0c
+uuid: cc9a83a2-fe3e-4480-8ec0-2c019f63208f
 langcode: en
 status: true
 dependencies:
@@ -11,9 +11,9 @@ entity_type: commerce_product_variation
 bundle: skincare
 label: Weight
 description: ''
-required: true
+required: false
 translatable: true
 default_value: {  }
-default_value_callback: null
+default_value_callback: ''
 settings: {  }
 field_type: string

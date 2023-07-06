@@ -1,4 +1,4 @@
-uuid: b848c139-40a7-4ffd-a71b-3e5acfb9f9f7
+uuid: 75e4fe43-9673-4915-84a6-cfc0cd0c584b
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,7 @@ id: commerce_product_variation.haircare.manufacturer
 field_name: manufacturer
 entity_type: commerce_product_variation
 bundle: haircare
-label: Manufacturer
+label: 'Brand Name'
 description: ''
 required: false
 translatable: true

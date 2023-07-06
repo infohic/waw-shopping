@@ -1,18 +1,16 @@
-uuid: 250c9e53-bc8e-4097-a85e-a365a19d98ef
+uuid: 8e0a1524-f7a0-4da3-9a0e-4894ceb06d4e
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.couofori
 field_name: couofori
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

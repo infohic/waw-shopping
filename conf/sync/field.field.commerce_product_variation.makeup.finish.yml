@@ -1,10 +1,12 @@
-uuid: 2ed45510-34bb-4fda-a813-102f62fabcbd
+uuid: 9f459c71-fd77-457b-b920-9135236eadec
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.makeup
     - field.storage.commerce_product_variation.finish
+  module:
+    - text
 id: commerce_product_variation.makeup.finish
 field_name: finish
 entity_type: commerce_product_variation
@@ -16,4 +18,4 @@ translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
-field_type: string
+field_type: text_long

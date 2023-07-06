@@ -1,4 +1,4 @@
-uuid: 35cb0d30-33d5-4a56-9e36-3960890394f5
+uuid: 0fa0e607-48ec-4357-a874-7984a77fc5bb
 langcode: en
 status: true
 dependencies:
@@ -10,7 +10,7 @@ dependencies:
 id: productdetails
 theme: maison
 region: content
-weight: -37
+weight: -33
 provider: null
 plugin: product_details
 settings:

@@ -28,11 +28,37 @@ class ProductListSource extends Url
       else {
         $last_imported = '1000000000';
       }
-      $configuration['urls'] = [$configuration['urls'] . '/' . $last_imported];
+      $configuration['urls'] = $this->buildUrls($configuration['urls'], $last_imported);
     }
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
 
     $this->sourceUrls = $configuration['urls'];
+  }
+
+  /**
+   * Build an array of URLs for pagination.
+   *
+   * @param string $baseUrl
+   *   The base URL of the API.
+   * @param int $lastImported
+   *   The timestamp of the last import.
+   *
+   * @return array
+   *   An array of URLs with placeholders replaced.
+   */
+  private function buildUrls($baseUrl, $lastImported) {
+    $urls = [];
+    $page = 1;
+    while (true) {
+      $url = str_replace(['{{timestamp}}', '{{page}}'], [$lastImported, $page], $baseUrl);
+      $urls[] = $url;
+      $page++;
+
+      if ($page > 10) {
+        break;
+      }
+    }
+    return $urls;
   }
 
   private function getTimeOfLastImport($migration){

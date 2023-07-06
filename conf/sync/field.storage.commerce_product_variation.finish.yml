@@ -1,18 +1,16 @@
-uuid: b0666e51-46c0-4edd-8afd-49c351175bca
+uuid: 578b5a31-f8e4-45d3-b402-e02c0985a28c
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.finish
 field_name: finish
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true

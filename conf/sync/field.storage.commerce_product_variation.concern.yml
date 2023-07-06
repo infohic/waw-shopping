@@ -1,18 +1,16 @@
-uuid: cd1bd3b0-93b3-49be-befe-e48fd5bc1450
+uuid: 0be7e721-5554-4a1d-a335-f989e34125d0
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - text
 id: commerce_product_variation.concern
 field_name: concern
 entity_type: commerce_product_variation
-type: string
-settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+type: text_long
+settings: {  }
+module: text
 locked: false
 cardinality: 1
 translatable: true
