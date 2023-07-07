@@ -245,7 +245,25 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
 
       $variation->field_gallery->setValue($gallery);
-    } 
+    } else {
+      $file = File::create([
+        'uri' => $this->default_image_url,
+      ]);
+      $file->save();
+
+      $image_style_product_page = ImageStyle::load('product_page');
+      $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
+      $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
+
+      $image_style_product_small = ImageStyle::load('product_small');
+      $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
+      $image_style_product_small->createDerivative($file->getFileUri(), $product_small_destination_uri);
+
+      $variation->field_image->setValue([
+        'target_id' => $file->id(),
+        'alt' => 'Image'
+      ]);
+    }
 
     $categories = $this->row->getDestinationProperty('field_categories');
     if (!empty($categories)) {
