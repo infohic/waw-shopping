@@ -226,19 +226,21 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $gallery = [];
       if (!empty($value['images'])) {
         foreach ($value['images'] as $k => $image) {
-          $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
-          $gallery_file = File::create([
-            'uri' => $gallery_uri,
-          ]);
-          $gallery_file->save();
+          if ($image !== null) {
+            $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
+            $gallery_file = File::create([
+              'uri' => $gallery_uri,
+            ]);
+            $gallery_file->save();
 
-          $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);
-          $image_style_product_small->createDerivative($gallery_uri, $product_small_gallery_uri);
+            $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);
+            $image_style_product_small->createDerivative($gallery_uri, $product_small_gallery_uri);
 
-          $gallery[$k] = [
-            'target_id' => $gallery_file->id(),
-            'alt' => $value['attr']['Name']
-          ];
+            $gallery[$k] = [
+              'target_id' => $gallery_file->id(),
+              'alt' => $value['attr']['Name']
+            ];
+          }
         }
       }
 
