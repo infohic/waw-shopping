@@ -298,6 +298,10 @@
             ]
         },
         "patches": {
+            "drupal/migrate_plus": {
+                "Migrate Plus pager and token": "https://www.drupal.org/files/issues/2023-01-26/migrate_plus-pager_selector_error-2640516-118.patch",
+                "Migrate Plus pager custom adjust for contrib patch": "web/modules/patches/migrate-plus-custom-pager-selector-fix-2640516.patch"
+            },
             "drupal/entity_reference_revisions": {
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
             },

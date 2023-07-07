@@ -17,7 +17,7 @@ source:
     selector: data
   updates_only: true
 
-  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetSkinCareProducts/{{timestamp}}/{{page}}'
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetSkinCareProducts'
   item_selector: data/products
 
   authentication:
