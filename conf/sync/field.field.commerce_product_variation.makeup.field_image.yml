@@ -30,9 +30,9 @@ settings:
   title_field: false
   title_field_required: false
   default_image:
-    uuid: ''
-    alt: ''
+    uuid: 8d62d876-53e4-4910-9123-6e3e7db33bfe
+    alt: wawbeauty
     title: ''
-    width: null
-    height: null
+    width: 560
+    height: 850
 field_type: image
