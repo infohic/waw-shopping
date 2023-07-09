@@ -246,10 +246,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $variation->field_gallery->setValue($gallery);
     } else {
-      $file = File::create([
-        'uri' => $this->default_image_url,
-      ]);
-      $file->save();
+      $file_ids = \Drupal::entityQuery('file')
+        ->condition('uri', $this->default_image_url)
+        ->execute();
+      $file_id = reset($file_ids);
+      $file = File::load($file_id);
 
       $image_style_product_page = ImageStyle::load('product_page');
       $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
