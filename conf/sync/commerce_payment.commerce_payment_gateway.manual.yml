@@ -1,13 +1,13 @@
 uuid: a4e28122-45f0-4ee5-b8cf-f1fbcb921959
 langcode: en
-status: false
+status: true
 dependencies: {  }
 id: manual
-label: Manual
+label: 'Cash on Delivery'
 weight: -9
 plugin: manual
 configuration:
-  display_label: Manual
+  display_label: 'Cash on Delivery'
   mode: n/a
   payment_method_types:
     - credit_card
