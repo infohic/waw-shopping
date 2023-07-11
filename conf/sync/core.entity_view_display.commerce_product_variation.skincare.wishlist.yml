@@ -1,4 +1,4 @@
-uuid: fa84aa6a-281d-4e9b-a4bf-f7ba52b4cffe
+uuid: 836662ff-6802-48ff-a9cf-5d1ea50c52c5
 langcode: en
 status: true
 dependencies:
@@ -51,31 +51,11 @@ dependencies:
     - field.field.commerce_product_variation.skincare.width
   module:
     - commerce_price
-    - image
 id: commerce_product_variation.skincare.wishlist
 targetEntityType: commerce_product_variation
 bundle: skincare
 mode: wishlist
 content:
-  field_category:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 1
-    region: content
-  field_image:
-    type: image
-    label: hidden
-    settings:
-      image_link: ''
-      image_style: ''
-      image_loading:
-        attribute: lazy
-    third_party_settings: {  }
-    weight: 2
-    region: content
   list_price:
     type: commerce_price_default
     label: above
@@ -83,32 +63,16 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 0
+    weight: -1
     region: content
   price:
     type: commerce_price_default
-    label: hidden
+    label: above
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 25
-    region: content
-  sku:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 34
-    region: content
-  title:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 38
+    weight: 0
     region: content
 hidden:
   add_to_cart_link: true
@@ -127,7 +91,9 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
+  field_category: true
   field_gallery: true
+  field_image: true
   height: true
   isbn: true
   manufacturer: true
@@ -148,9 +114,11 @@ hidden:
   shippingfrom: true
   shodes: true
   size: true
+  sku: true
   supplierid: true
   suppliername: true
   texture: true
+  title: true
   typofpro: true
   upc: true
   use: true

@@ -1,19 +1,21 @@
-uuid: cc9a83a2-fe3e-4480-8ec0-2c019f63208f
+uuid: 18bcdd32-9fb7-4cd2-962d-b99310eaa92d
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.skincare
     - field.storage.commerce_product_variation.weight
+  module:
+    - physical
 id: commerce_product_variation.skincare.weight
 field_name: weight
 entity_type: commerce_product_variation
 bundle: skincare
 label: Weight
 description: ''
-required: false
+required: true
 translatable: true
 default_value: {  }
-default_value_callback: ''
+default_value_callback: null
 settings: {  }
-field_type: string
+field_type: physical_measurement

@@ -1,19 +1,21 @@
-uuid: ccec24bd-a08b-43ac-a2b0-5fd68d1e3e4b
+uuid: 5fa76ea1-58c2-41dd-9afe-9bd36e70d919
 langcode: en
 status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
     - field.storage.commerce_product_variation.weight
+  module:
+    - physical
 id: commerce_product_variation.haircare.weight
 field_name: weight
 entity_type: commerce_product_variation
 bundle: haircare
 label: Weight
 description: ''
-required: false
+required: true
 translatable: true
 default_value: {  }
-default_value_callback: ''
+default_value_callback: null
 settings: {  }
-field_type: string
+field_type: physical_measurement

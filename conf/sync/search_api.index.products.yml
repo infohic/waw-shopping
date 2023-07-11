@@ -7,6 +7,7 @@ dependencies:
     - field.storage.commerce_product_variation.field_category
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
+    - field.storage.commerce_product_variation.typofpro
     - search_api.server.shop
   module:
     - commerce_product
@@ -86,6 +87,16 @@ field_settings:
     property_path: 'variations:entity:title'
     type: text
     dependencies:
+      module:
+        - commerce_product
+  typofpro:
+    label: 'Variations » Product variation » Type of product'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:typofpro'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.typofpro
       module:
         - commerce_product
 datasource_settings:

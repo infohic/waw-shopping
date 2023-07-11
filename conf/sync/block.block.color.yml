@@ -1,4 +1,4 @@
-uuid: d5b15132-4211-4814-b458-2234921aa4dd
+uuid: ec390986-769b-4cca-8ff7-28d009602dc8
 langcode: en
 status: true
 dependencies:
@@ -16,7 +16,7 @@ third_party_settings:
 id: color
 theme: maison
 region: sitebar_first
-weight: -34
+weight: -31
 provider: null
 plugin: 'facet_block:color'
 settings:

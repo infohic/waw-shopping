@@ -1,21 +1,20 @@
-uuid: e9774e21-b1af-43d1-bbc0-114549ffbe6d
+uuid: 3d7d2bdb-7634-4f44-8187-f2c559e044ea
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
+    - physical
 id: commerce_product_variation.weight
 field_name: weight
 entity_type: commerce_product_variation
-type: string
+type: physical_measurement
 settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
-locked: false
+  measurement_type: weight
+module: physical
+locked: true
 cardinality: 1
-translatable: true
+translatable: false
 indexes: {  }
 persist_with_no_fields: false
 custom_storage: false

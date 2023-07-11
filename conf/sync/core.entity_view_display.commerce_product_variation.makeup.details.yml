@@ -1,4 +1,4 @@
-uuid: b27ed2ab-d85e-448a-abb6-6bdce42d16da
+uuid: a1a68f76-e49b-4d12-8539-ba10117d78b8
 langcode: en
 status: true
 dependencies:
@@ -49,9 +49,9 @@ dependencies:
     - field.field.commerce_product_variation.makeup.width
     - image.style.product_page
   module:
+    - commerce_price
     - field_formatter_class
     - image
-    - price_difference_formatter
 id: commerce_product_variation.makeup.details
 targetEntityType: commerce_product_variation
 bundle: makeup
@@ -60,20 +60,20 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 5
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 6
     region: content
   field_category:
     type: entity_reference_label
-    label: inline
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
-    weight: 4
+    weight: 2
     region: content
   field_image:
     type: image
@@ -86,35 +86,24 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 13
+    weight: 3
     region: content
   price:
-    type: price_difference_formatter
+    type: commerce_price_default
     label: hidden
     settings:
+      strip_trailing_zeroes: false
       currency_display: symbol
-      adjustment_types:
-        promotion: promotion
-        shipping_promotion: shipping_promotion
-        fee: 0
-        tax: 0
-        shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
-      strip_trailing_zeroes: 0
-    third_party_settings:
-      field_formatter_class:
-        class: ''
+    third_party_settings: {  }
     weight: 1
     region: content
   sku:
     type: string
-    label: inline
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   title:
     type: string

@@ -1,4 +1,4 @@
-uuid: 78778fd3-0860-41e4-8e13-432b6964c822
+uuid: e731fa21-3e3e-4b0f-9dcd-73648ff62d92
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,6 @@ dependencies:
   module:
     - commerce
     - path
-    - term_reference_fancytree
 id: commerce_product.haircare.default
 targetEntityType: commerce_product
 bundle: haircare
@@ -22,14 +21,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_categories:
-    type: term_reference_fancytree
+    type: entity_reference_autocomplete
     weight: 91
     region: content
     settings:
-      select_all: false
-      select_children: false
-      select_parents: false
-      selection_mode: '2'
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_parent_code:
     type: string_textfield

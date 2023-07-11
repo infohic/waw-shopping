@@ -1,4 +1,4 @@
-uuid: 33a9ce0e-b0f8-410d-af66-504501fca066
+uuid: f30b5164-f5cb-4ebc-9e29-07553b938263
 langcode: en
 status: true
 dependencies:
@@ -11,13 +11,13 @@ dependencies:
 third_party_settings:
   facets_pretty_paths:
     coder: default_coder
-id: concern
-name: Concern
+id: type_of_product
+name: 'Type of product'
 weight: 0
 min_count: 1
-url_alias: concern
+url_alias: type_of_product
 facet_source_id: 'search_api:views_page__shop__page_1'
-field_identifier: concern
+field_identifier: typofpro
 query_operator: or
 hard_limit: 0
 exclude: false

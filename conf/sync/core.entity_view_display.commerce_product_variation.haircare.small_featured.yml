@@ -1,4 +1,4 @@
-uuid: bded4c9f-7b2b-4ccf-8640-a1ef5f817a78
+uuid: 4957ac35-5b68-4ca2-aa90-b847443d5e29
 langcode: en
 status: true
 dependencies:
@@ -44,8 +44,12 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
+    - image.style.product_page
   module:
-    - commerce_price
+    - colorbox
+    - ds
+    - field_formatter_class
+    - price_difference_formatter
 id: commerce_product_variation.haircare.small_featured
 targetEntityType: commerce_product_variation
 bundle: haircare
@@ -53,37 +57,69 @@ mode: small_featured
 content:
   field_category:
     type: entity_reference_label
-    label: above
+    label: inline
     settings:
-      link: true
-    third_party_settings: {  }
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 1
     region: content
-  list_price:
-    type: commerce_price_default
-    label: above
+  field_gallery:
+    type: colorbox
+    label: hidden
     settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
-    weight: -1
+      colorbox_node_style: product_small
+      colorbox_node_style_first: ''
+      colorbox_image_style: ''
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 3
+    region: content
+  field_image:
+    type: colorbox
+    label: hidden
+    settings:
+      colorbox_node_style: product_page
+      colorbox_node_style_first: ''
+      colorbox_image_style: ''
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 2
     region: content
   price:
-    type: commerce_price_default
+    type: price_difference_formatter
     label: hidden
     settings:
-      strip_trailing_zeroes: false
       currency_display: symbol
-    third_party_settings: {  }
-    weight: 21
-    region: content
-  sku:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 30
+      adjustment_types:
+        promotion: promotion
+        shipping_promotion: shipping_promotion
+        fee: 0
+        tax: 0
+        shipping: 0
+      display_elements:
+        discount_percentage: discount_percentage
+        discount_currency: 0
+      strip_trailing_zeroes: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
     region: content
 hidden:
   add_to_cart_link: true
@@ -98,10 +134,9 @@ hidden:
   description: true
   discountpercent: true
   ean13: true
-  field_gallery: true
-  field_image: true
   height: true
   isbn: true
+  list_price: true
   manufacturer: true
   metadescription: true
   metakeywords: true
@@ -120,6 +155,7 @@ hidden:
   shippingfrom: true
   shodes: true
   size: true
+  sku: true
   supplierid: true
   suppliername: true
   texture: true

@@ -1,4 +1,4 @@
-uuid: cf06cf5c-bc78-44c8-a0e6-fd55842c2bf0
+uuid: d7f4acf8-a24f-4c27-b508-e317247a40f0
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,6 @@ dependencies:
   module:
     - commerce
     - path
-    - term_reference_fancytree
 id: commerce_product.makeup.default
 targetEntityType: commerce_product
 bundle: makeup
@@ -22,14 +21,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_categories:
-    type: term_reference_fancytree
+    type: entity_reference_autocomplete
     weight: 91
     region: content
     settings:
-      select_all: false
-      select_children: false
-      select_parents: false
-      selection_mode: '2'
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_parent_code:
     type: string_textfield

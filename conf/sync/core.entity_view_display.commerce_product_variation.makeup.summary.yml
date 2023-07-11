@@ -1,4 +1,4 @@
-uuid: 600ecd22-1a2d-4209-8c13-afd165ee12a1
+uuid: 20df106a-6b8b-42dc-9960-c6511b39cf5f
 langcode: en
 status: true
 dependencies:
@@ -49,6 +49,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.width
   module:
     - commerce_price
+    - image
 id: commerce_product_variation.makeup.summary
 targetEntityType: commerce_product_variation
 bundle: makeup
@@ -60,7 +61,29 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 41
+    weight: 1
+    region: content
+  field_gallery:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 3
     region: content
   list_price:
     type: commerce_price_default
@@ -73,20 +96,12 @@ content:
     region: content
   price:
     type: commerce_price_default
-    label: hidden
+    label: above
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 23
-    region: content
-  sku:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 32
+    weight: 0
     region: content
 hidden:
   add_to_cart_link: true
@@ -104,8 +119,6 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
-  field_gallery: true
-  field_image: true
   finish: true
   height: true
   isbn: true
@@ -127,6 +140,7 @@ hidden:
   shippingfrom: true
   shodes: true
   size: true
+  sku: true
   supplierid: true
   suppliername: true
   texture: true

@@ -3,9 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - commerce_product.commerce_product_type.haircare
-    - commerce_product.commerce_product_type.makeup
-    - commerce_product.commerce_product_type.skincare
     - field.storage.node.field_featured_products
     - node.type.page
 id: node.page.field_featured_products
@@ -21,13 +18,10 @@ default_value_callback: ''
 settings:
   handler: 'default:commerce_product'
   handler_settings:
-    target_bundles:
-      haircare: haircare
-      makeup: makeup
-      skincare: skincare
+    target_bundles: {  }
     sort:
       field: _none
       direction: ASC
     auto_create: false
-    auto_create_bundle: haircare
+    auto_create_bundle: null
 field_type: entity_reference

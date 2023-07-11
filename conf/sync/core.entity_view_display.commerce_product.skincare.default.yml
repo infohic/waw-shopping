@@ -1,4 +1,4 @@
-uuid: 657a09ef-a3a4-4457-9432-ee74b3ef09db
+uuid: aff20ab9-58e8-4573-9751-67ebc124fad0
 langcode: en
 status: true
 dependencies:
@@ -8,44 +8,59 @@ dependencies:
     - field.field.commerce_product.skincare.field_parent_code
   module:
     - commerce_product
-    - commerce_product_review
+    - commerce_wishlist
+    - ds
     - field_formatter_class
 id: commerce_product.skincare.default
 targetEntityType: commerce_product
 bundle: skincare
 mode: default
 content:
-  add_to_wishlist_link:
-    settings: {  }
+  field_categories:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
     third_party_settings: {  }
-    weight: 1
+    weight: 11
     region: content
-  overall_rating:
-    type: commerce_product_review_overall_rating_stars
+  field_parent_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  title:
+    type: string
     label: hidden
     settings:
-      show_overview_link: true
-      show_review_form_link: false
-      empty_text: ''
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 2
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -5
     region: content
   variations:
     type: commerce_add_to_cart
     label: hidden
     settings:
       combine: true
-    third_party_settings: {  }
-    weight: 0
+    third_party_settings:
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 10
     region: content
 hidden:
   add_to_cart_link: true
+  add_to_wishlist_link: true
   created: true
-  field_categories: true
-  field_parent_code: true
+  overall_rating: true
   search_api_excerpt: true
   stores: true
-  title: true
   uid: true

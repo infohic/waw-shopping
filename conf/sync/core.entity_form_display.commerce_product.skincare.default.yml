@@ -1,4 +1,4 @@
-uuid: 68456878-c261-4695-af55-5b3fa85cc29c
+uuid: 967df8c5-b8f3-4a8e-a142-a1129431d50c
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,6 @@ dependencies:
   module:
     - commerce
     - path
-    - term_reference_fancytree
 id: commerce_product.skincare.default
 targetEntityType: commerce_product
 bundle: skincare
@@ -22,14 +21,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_categories:
-    type: term_reference_fancytree
+    type: entity_reference_autocomplete
     weight: 91
     region: content
     settings:
-      select_all: false
-      select_children: false
-      select_parents: false
-      selection_mode: '2'
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_parent_code:
     type: string_textfield

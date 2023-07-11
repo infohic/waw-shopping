@@ -1,4 +1,4 @@
-uuid: 0cf8f7a8-1969-4d2b-900b-32a6899cf9d0
+uuid: b7fcdac1-b217-4dbb-a2ee-8ea5de01829d
 langcode: en
 status: true
 dependencies:
@@ -54,7 +54,6 @@ dependencies:
     - commerce_price
     - field_formatter_class
     - image
-    - price_difference_formatter
 id: commerce_product_variation.skincare.details
 targetEntityType: commerce_product_variation
 bundle: skincare
@@ -63,20 +62,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 46
+    weight: 4
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 47
-    region: content
-  field_category:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 1
+    weight: 5
     region: content
   field_image:
     type: image
@@ -91,34 +82,14 @@ content:
         class: ''
     weight: 2
     region: content
-  list_price:
+  price:
     type: commerce_price_default
-    label: above
+    label: hidden
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 0
-    region: content
-  price:
-    type: price_difference_formatter
-    label: hidden
-    settings:
-      currency_display: symbol
-      adjustment_types:
-        promotion: promotion
-        shipping_promotion: shipping_promotion
-        fee: 0
-        tax: 0
-        shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
-      strip_trailing_zeroes: 0
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 25
+    weight: 1
     region: content
   sku:
     type: string
@@ -126,7 +97,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 34
+    weight: 3
     region: content
   title:
     type: string
@@ -134,7 +105,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 38
+    weight: 0
     region: content
 hidden:
   attribute_color: true
@@ -151,9 +122,11 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
+  field_category: true
   field_gallery: true
   height: true
   isbn: true
+  list_price: true
   manufacturer: true
   metadescription: true
   metakeywords: true

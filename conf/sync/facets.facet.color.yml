@@ -1,4 +1,4 @@
-uuid: 0e47054b-7a8f-45a4-9568-e055c2efe6f7
+uuid: e7d22a1b-ee6a-46da-98a8-eeca692db599
 langcode: en
 status: true
 dependencies:
@@ -6,11 +6,7 @@ dependencies:
     - search_api.index.products
     - views.view.shop
   module:
-    - facets_pretty_paths
     - search_api
-third_party_settings:
-  facets_pretty_paths:
-    coder: attribute_coder
 id: color
 name: Color
 weight: 0

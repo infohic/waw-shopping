@@ -1,9 +1,9 @@
-uuid: 26b4b2d7-d85a-4309-9227-cb6f9cf36285
+uuid: bb28675d-4f07-44dc-9b10-3b48a1d747ad
 langcode: en
 status: true
 dependencies:
   config:
-    - facets.facet.concern
+    - facets.facet.type_of_product
   module:
     - block_classes
     - facets
@@ -12,19 +12,19 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'facet concern-facet'
-id: concern
+    block_class: 'facet type-facet'
+id: typeofproduct
 theme: maison
 region: sitebar_first
 weight: -36
 provider: null
-plugin: 'facet_block:concern'
+plugin: 'facet_block:type_of_product'
 settings:
-  id: 'facet_block:concern'
-  label: '# Concern'
+  id: 'facet_block:type_of_product'
+  label: '# Type of product'
   label_display: visible
   provider: facets
-  block_id: concern
+  block_id: typeofproduct
 visibility:
   request_path:
     id: request_path

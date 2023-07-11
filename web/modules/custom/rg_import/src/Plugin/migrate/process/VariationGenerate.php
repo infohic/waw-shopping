@@ -14,6 +14,8 @@ use Drupal\image\Entity\ImageStyle;
 use Drupal\migrate\MigrateExecutableInterface;
 use Drupal\migrate\ProcessPluginBase;
 use Drupal\migrate\Row;
+use Drupal\physical\Weight;
+use Drupal\physical\WeightUnit;
 use Drupal\taxonomy\Entity\Term;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Language\LanguageInterface;
@@ -197,7 +199,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected function setVariationFields(array $value, ProductVariation $variation)
   {
-    $variation->set('status', $value["enabled"]);
+    if ($value['attr']['ReaToPub'] === NULL) {
+      $variation->set('status', FALSE);
+    } else {
+      $variation->set('status', $value['attr']['ReaToPub']);
+    }
 
     if (!empty($value['images'])) {
       // Main image
@@ -209,11 +215,19 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $image_style_product_page = ImageStyle::load('product_page');
       $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
-      $image_style_product_page->createDerivative($uri, $product_page_destination_uri);
+      if (file_exists($product_page_destination_uri)) {
+        null;
+      } else {
+        $image_style_product_page->createDerivative($uri, $product_page_destination_uri);
+      }
 
       $image_style_product_small = ImageStyle::load('product_small');
       $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
-      $image_style_product_small->createDerivative($uri, $product_small_destination_uri);
+      if (file_exists($product_small_destination_uri)) {
+        null;
+      } else {
+        $image_style_product_page->createDerivative($uri, $product_small_destination_uri);
+      }
 
       $variation->field_image->setValue([
         'target_id' => $file->id(),
@@ -234,7 +248,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             $gallery_file->save();
 
             $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);
-            $image_style_product_small->createDerivative($gallery_uri, $product_small_gallery_uri);
+            if (file_exists($product_small_gallery_uri)) {
+              null;
+            } else {
+              $image_style_product_page->createDerivative($uri, $product_small_gallery_uri);
+            }
 
             $gallery[$k] = [
               'target_id' => $gallery_file->id(),
@@ -254,11 +272,19 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $image_style_product_page = ImageStyle::load('product_page');
       $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
-      $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
+      if (file_exists($product_page_destination_uri)) {
+        null;
+      } else {
+        $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
+      }
 
       $image_style_product_small = ImageStyle::load('product_small');
       $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
-      $image_style_product_small->createDerivative($file->getFileUri(), $product_small_destination_uri);
+      if (file_exists($product_small_destination_uri)) {
+        null;
+      } else {
+        $image_style_product_page->createDerivative($file->getFileUri(), $product_small_destination_uri);
+      }
 
       $variation->field_image->setValue([
         'target_id' => $file->id(),
@@ -324,10 +350,16 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $variation->set('list_price', $attribute);
           continue;
         }
+        if ($fieldName == 'weight') {
+          $attribute = explode(' ', $attribute);
+          $attribute = new Weight($attribute[0], WeightUnit::KILOGRAM);
+          $variation->set('weight', $attribute);
+        }
 
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
-        if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName) {
+        if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
+          $a = $attribute;
           $id = $this->getAttributeId($machine_name, $attribute);
           $variation->set("attribute_$machine_name", $id);
           continue;
