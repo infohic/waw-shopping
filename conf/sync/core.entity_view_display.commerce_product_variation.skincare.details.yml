@@ -51,9 +51,9 @@ dependencies:
     - field.field.commerce_product_variation.skincare.width
     - image.style.product_page
   module:
-    - commerce_price
     - field_formatter_class
     - image
+    - price_difference_formatter
 id: commerce_product_variation.skincare.details
 targetEntityType: commerce_product_variation
 bundle: skincare
@@ -83,12 +83,23 @@ content:
     weight: 2
     region: content
   price:
-    type: commerce_price_default
+    type: price_difference_formatter
     label: hidden
     settings:
-      strip_trailing_zeroes: false
       currency_display: symbol
-    third_party_settings: {  }
+      adjustment_types:
+        promotion: promotion
+        shipping_promotion: shipping_promotion
+        fee: 0
+        tax: 0
+        shipping: 0
+      display_elements:
+        discount_percentage: discount_percentage
+        discount_currency: 0
+      strip_trailing_zeroes: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 1
     region: content
   sku:
