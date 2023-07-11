@@ -81,6 +81,14 @@ field_settings:
     dependencies:
       module:
         - commerce_product
+  status_variation:
+    label: 'Variations » Product variation » Published'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:status'
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
   title:
     label: 'Variations » Product variation » Title'
     datasource_id: 'entity:commerce_product'

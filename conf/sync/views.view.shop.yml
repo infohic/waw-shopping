@@ -83,7 +83,7 @@ display:
         type: full
         options:
           offset: 0
-          items_per_page: 16
+          items_per_page: 60
           total_pages: null
           id: 0
           tags:
@@ -278,11 +278,49 @@ display:
           min_length: 2
           fields:
             - title
+        status_variation:
+          id: status_variation
+          table: search_api_index_products
+          field: status_variation
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api_boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
       style:
         type: default
         options:
           grouping: {  }
-          row_class: 'col-12 col-sm-6 col-md-3 shop-product'
+          row_class: 'col-12 col-sm-6 col-md-4 col-lg-2 shop-product'
           default_row_class: true
       row:
         type: fields
