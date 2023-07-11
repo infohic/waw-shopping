@@ -20,7 +20,7 @@ provider: null
 plugin: 'block_content:1276cc32-aaa2-479e-aba4-b1a8d59af780'
 settings:
   id: 'block_content:1276cc32-aaa2-479e-aba4-b1a8d59af780'
-  label: '# Categories'
+  label: Categories
   label_display: visible
   provider: block_content
   status: true

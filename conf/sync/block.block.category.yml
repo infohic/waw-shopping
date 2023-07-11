@@ -21,7 +21,7 @@ provider: null
 plugin: 'facet_block:category'
 settings:
   id: 'facet_block:category'
-  label: '# Categories'
+  label: Categories
   label_display: visible
   provider: facets
   block_id: category

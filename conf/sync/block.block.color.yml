@@ -21,7 +21,7 @@ provider: null
 plugin: 'facet_block:color'
 settings:
   id: 'facet_block:color'
-  label: '# Color'
+  label: Color
   label_display: visible
   provider: facets
   block_id: color

@@ -34,7 +34,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 2
+    weight: 3
     region: content
   field_image:
     type: image
@@ -49,6 +49,14 @@ content:
         class: ''
     weight: 0
     region: content
+  field_main_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_prev_title:
     type: string
     label: hidden
@@ -60,6 +68,5 @@ content:
 hidden:
   body: true
   field_images: true
-  field_main_title: true
   links: true
   search_api_excerpt: true

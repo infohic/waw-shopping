@@ -21,7 +21,7 @@ provider: null
 plugin: 'facet_block:price'
 settings:
   id: 'facet_block:price'
-  label: '# Price'
+  label: Price
   label_display: visible
   provider: facets
   block_id: price

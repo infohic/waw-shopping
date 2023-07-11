@@ -21,7 +21,7 @@ provider: null
 plugin: 'facet_block:type_of_product'
 settings:
   id: 'facet_block:type_of_product'
-  label: '# Type of product'
+  label: 'Type of product'
   label_display: visible
   provider: facets
   block_id: typeofproduct

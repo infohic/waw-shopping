@@ -21,7 +21,7 @@ provider: null
 plugin: 'facet_block:manufacturer'
 settings:
   id: 'facet_block:manufacturer'
-  label: '# Brand'
+  label: Brand
   label_display: visible
   provider: facets
   block_id: manufacturer
