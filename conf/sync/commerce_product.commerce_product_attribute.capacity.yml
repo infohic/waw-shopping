@@ -1,0 +1,7 @@
+uuid: 5dd73d02-5588-497d-bfec-ce1e85a31737
+langcode: en
+status: true
+dependencies: {  }
+id: capacity
+label: Capacity
+elementType: radios

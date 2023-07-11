@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.skincare
     - core.entity_view_mode.commerce_product_variation.details
+    - field.field.commerce_product_variation.skincare.attribute_capacity
     - field.field.commerce_product_variation.skincare.attribute_color
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
@@ -119,6 +120,7 @@ content:
     weight: 0
     region: content
 hidden:
+  attribute_capacity: true
   attribute_color: true
   benefits: true
   capacity: true

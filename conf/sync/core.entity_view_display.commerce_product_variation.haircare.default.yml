@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
+    - field.field.commerce_product_variation.haircare.attribute_capacity
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.concern
     - field.field.commerce_product_variation.haircare.costprice
@@ -58,7 +59,7 @@ content:
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   concern:
     type: text_default
@@ -160,7 +161,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   sku:
     type: string
@@ -170,20 +171,12 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  suppliername:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 11
-    region: content
   texture:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   title:
     type: string
@@ -202,6 +195,7 @@ content:
     region: content
 hidden:
   add_to_cart_link: true
+  attribute_capacity: true
   capacity: true
   commerce_variation_cart_form: true
   costprice: true
@@ -229,6 +223,7 @@ hidden:
   shippingfrom: true
   size: true
   supplierid: true
+  suppliername: true
   typofpro: true
   upc: true
   volume: true

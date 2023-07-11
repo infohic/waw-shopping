@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.skincare
+    - field.field.commerce_product_variation.skincare.attribute_capacity
     - field.field.commerce_product_variation.skincare.attribute_color
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
@@ -60,6 +61,12 @@ targetEntityType: commerce_product_variation
 bundle: skincare
 mode: default
 content:
+  attribute_capacity:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   attribute_color:
     type: options_select
     weight: 7

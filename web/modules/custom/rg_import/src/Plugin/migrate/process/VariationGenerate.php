@@ -91,17 +91,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected $existed_attributes = [
     'color' => 'color',
-    'design_style' => 'tapdessty',
-    'drainer_position' => 'sindrapos',
-    'fuel' => 'fuel',
-    'main_material' => 'sbmaimat',
-    'no_of_bowls' => 'sinnoofbow',
-    'size' => 'size',
-    'trim' => 'pfinish',
-    'hob_type' => 'usahobtyp',
-    'model_type' => 'modeltype',
-    'model_name' => 'usamodnam',
-    'sku_attr' => 'sku_attr',
+    'capacity' => 'capacity'
   ];
 
   /**
@@ -359,16 +349,31 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
-          $a = $attribute;
-          $id = $this->getAttributeId($machine_name, $attribute);
-          $variation->set("attribute_$machine_name", $id);
+          $atr_values = \Drupal\commerce_product\Entity\ProductAttribute::load($machine_name);
+
+          foreach ($atr_values->getValues() as $atr_value) {
+            if ($atr_value->getName() === $attribute) {
+              $exists = $value;
+              break;
+            }
+          }
+          if (!$exists) {
+            $attr = \Drupal\commerce_product\Entity\ProductAttributeValue::create([
+              'attribute' => $machine_name,
+              'name' => trim($attribute),
+            ]);
+            $attr->save();
+            $variation->set("attribute_$machine_name", $attr->id());
+          } else {
+            $id = $this->getAttributeId($machine_name, trim($attribute));
+            $variation->set("attribute_$machine_name", $id);
+          }
           continue;
         }
 
         $variation->set($fieldName, $attribute);
       }
     }
-
 
     //set title
     $temp_title = $value['attr']['Name'];

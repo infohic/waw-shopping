@@ -173,20 +173,12 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  suppliername:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 12
-    region: content
   texture:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   title:
     type: string
@@ -229,6 +221,7 @@ hidden:
   shippingfrom: true
   size: true
   supplierid: true
+  suppliername: true
   typofpro: true
   upc: true
   volume: true

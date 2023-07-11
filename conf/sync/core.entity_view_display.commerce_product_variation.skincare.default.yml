@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.skincare
+    - field.field.commerce_product_variation.skincare.attribute_capacity
     - field.field.commerce_product_variation.skincare.attribute_color
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
@@ -177,7 +178,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   sku:
     type: string
@@ -187,20 +188,12 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  suppliername:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 12
-    region: content
   texture:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   title:
     type: string
@@ -215,18 +208,19 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
   wbskityp:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 16
+    weight: 15
     region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
+  attribute_capacity: true
   capacity: true
   color: true
   commerce_variation_cart_form: true
@@ -256,6 +250,7 @@ hidden:
   shippingfrom: true
   size: true
   supplierid: true
+  suppliername: true
   typofpro: true
   upc: true
   volume: true

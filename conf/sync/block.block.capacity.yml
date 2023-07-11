@@ -1,0 +1,32 @@
+uuid: a5754823-0f28-4bf1-b1ff-9f2622ba75a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.capacity
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'facet capacity-facet'
+id: capacity
+theme: maison
+region: sitebar_first
+weight: 0
+provider: null
+plugin: 'facet_block:capacity'
+settings:
+  id: 'facet_block:capacity'
+  label: Capacity
+  label_display: visible
+  provider: facets
+  block_id: capacity
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

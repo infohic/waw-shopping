@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
     - core.entity_view_mode.commerce_product_variation.checkout
+    - field.field.commerce_product_variation.haircare.attribute_capacity
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.concern
     - field.field.commerce_product_variation.haircare.costprice
@@ -79,6 +80,7 @@ content:
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
+  attribute_capacity: true
   capacity: true
   commerce_variation_cart_form: true
   concern: true

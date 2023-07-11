@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_product_variation.manufacturer
+    - field.storage.commerce_product_variation.attribute_capacity
     - field.storage.commerce_product_variation.field_category
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
@@ -17,6 +18,16 @@ name: Products
 description: ''
 read_only: false
 field_settings:
+  attribute_capacity:
+    label: 'Variations » Product variation » Capacity'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:attribute_capacity'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_capacity
+      module:
+        - commerce_product
   attribute_color:
     label: 'Variations » Product variation » Color'
     datasource_id: 'entity:commerce_product'
