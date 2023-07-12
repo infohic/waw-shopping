@@ -1,6 +1,6 @@
 uuid: b31e026c-f051-4889-a944-dc3d10c5ba46
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - facets.facet.price

@@ -1,8 +1,8 @@
 .facet, .facet-active {
   margin-top: 40px;
   label {
-    display: flex;
-    gap: 4px;
+    //display: flex;
+    //gap: 4px;
     &:hover {
       cursor: pointer;
     }
@@ -48,6 +48,11 @@
 .price-facet {
   .facets-widget-range_slider {
     width: 253px;
+  }
+}
+.type-facet {
+  select {
+    padding: 11px 0 12px 10px;
   }
 }
 .facet-slider {
