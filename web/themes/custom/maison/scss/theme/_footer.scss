@@ -48,6 +48,10 @@
 .footer-social-bookmarks {
   margin-left: 0.9rem;
   .field--name-body {
+    .social {
+      display: flex;
+      justify-content: space-around;
+    }
     ul {
       display: flex;
       justify-content: space-around;
