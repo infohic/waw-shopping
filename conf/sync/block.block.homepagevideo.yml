@@ -18,7 +18,7 @@ plugin: 'block_content:8359a1cd-4343-4675-b2e0-a603430644e0'
 settings:
   id: 'block_content:8359a1cd-4343-4675-b2e0-a603430644e0'
   label: '# Autumn-Winter 2023/24 Runway'
-  label_display: visible
+  label_display: '0'
   provider: block_content
   status: true
   info: ''
