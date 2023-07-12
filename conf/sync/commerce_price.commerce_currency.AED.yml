@@ -1,9 +1,0 @@
-uuid: a937319f-a02c-4674-8d78-ae7fb6e506e1
-langcode: en
-status: true
-dependencies: {  }
-currencyCode: AED
-name: 'United Arab Emirates Dirham'
-numericCode: '784'
-symbol: AED
-fractionDigits: 2

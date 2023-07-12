@@ -1,9 +1,9 @@
 rates:
-  AED:
+  LBP:
     USD:
-      value: 0.27
+      value: !!float 0
       sync: 1
   USD:
-    AED:
-      value: 3.67
+    LBP:
+      value: !!float 92000
       sync: 1
