@@ -352,6 +352,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $atr_values = \Drupal\commerce_product\Entity\ProductAttribute::load($machine_name);
 
           foreach ($atr_values->getValues() as $atr_value) {
+            if ($machine_name === 'capacity') {
+              $attribute = (int) $attribute;
+              $attribute = (string) $attribute . ' ml';
+            }
+
             if ($atr_value->getName() === trim($attribute)) {
               $exists = $value;
               break;
@@ -365,7 +370,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             $attr->save();
             $variation->set("attribute_$machine_name", $attr->id());
           } else {
-            $id = $this->getAttributeId($machine_name, trim($attribute));
+            $id = $this->getAttributeId($machine_name, $attribute);
             $variation->set("attribute_$machine_name", $id);
           }
           continue;
