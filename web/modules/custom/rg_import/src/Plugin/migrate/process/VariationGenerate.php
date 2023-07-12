@@ -352,7 +352,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $atr_values = \Drupal\commerce_product\Entity\ProductAttribute::load($machine_name);
 
           foreach ($atr_values->getValues() as $atr_value) {
-            if ($atr_value->getName() === $attribute) {
+            if ($atr_value->getName() === trim($attribute)) {
               $exists = $value;
               break;
             }
@@ -382,10 +382,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     } else {
       $title = 'Title';
     }
-//    $variation->field_pseudo_title->setValue([
-//      'value' => $title,
-//      'format' => 'raw_html',
-//    ]);
+
     $variation->set('title', trim(strip_tags($title)));
 
     $variation->save();

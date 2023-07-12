@@ -139,7 +139,11 @@
               border: none;
               padding: 3px 42px 3px 3px;
               border-radius: unset;
-              border-bottom: black 2px solid;
+              //border-bottom: black 2px solid;
+            }
+            input[checked="checked"] + label {
+              font-weight: bold;
+              color: #000000;
             }
 
             input[checked="checked"]:after {
@@ -162,10 +166,6 @@
 
             .form-item {
               text-align: center;
-
-              .field--name-name {
-                display: none;
-              }
             }
 
             .form-item.form-item-purchased-entity-0-attributes-attribute-size {

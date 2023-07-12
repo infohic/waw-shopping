@@ -18,8 +18,8 @@ content:
     label: hidden
     settings:
       shape: square
-      width: '45'
-      height: '10'
+      width: '35'
+      height: '35'
       opacity: true
       data_attribute: false
     third_party_settings:

@@ -1,6 +1,6 @@
 uuid: a5754823-0f28-4bf1-b1ff-9f2622ba75a9
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - facets.facet.capacity

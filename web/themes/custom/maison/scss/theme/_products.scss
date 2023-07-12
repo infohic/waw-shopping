@@ -297,10 +297,6 @@
             .color_field__swatch {
               border: 1px solid;
             }
-
-            .field--name-name {
-              display: none;
-            }
           }
 
           .product--rendered-attribute__selected.form-radio {
@@ -313,7 +309,7 @@
           }
 
           .product--rendered-attribute__selected.form-radio:checked {
-            border-bottom: #000000 2px solid;
+            //border-bottom: #000000 2px solid;
           }
 
           .product--rendered-attribute__selected.form-radio:checked:after {
@@ -459,9 +455,6 @@
         color: #ffffff;
       }
     }
-  }
-  .field--name-name {
-    display: none;
   }
 }
 .articles-title {

@@ -69,7 +69,12 @@ class ProductDetailsBlock extends BlockBase implements ContainerFactoryPluginInt
       $request = $requestStack->getCurrentRequest();
 
       $variationId = $request->query->get('v');
-      $variation = ProductVariation::load($variationId);
+      if ($variationId) {
+        $variation = ProductVariation::load($variationId);
+      } else {
+        $variations = $product->getVariations();
+        $variation = ProductVariation::load($variations[0]->id());
+      }
 
       // Set the cache tags to be associated with the variation entity.
       if ($variation instanceof ProductVariation) {
