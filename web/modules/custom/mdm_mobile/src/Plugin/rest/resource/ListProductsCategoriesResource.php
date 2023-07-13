@@ -45,11 +45,6 @@ class ListProductsCategoriesResource extends ResourceBase
       $products = Product::loadMultiple($product_ids);
       $products = array_values($products);
       foreach ($products as $k => $product) {
-        $product_body = $product->body->getValue();
-        $product_advice = $product->field_advice->getValue();
-        $product_size_fit = $product->field_size_fit->getValue();
-        $product_delivery = $product->field_delivery->getValue();
-        $wear_with = $product->field_wear_it_with_product;
         $category_id = $product->field_categories->getString();
         $related_products_query = \Drupal::entityQuery('commerce_product')
           ->condition('field_categories', $category_id)
@@ -61,17 +56,10 @@ class ListProductsCategoriesResource extends ResourceBase
         $data[$k]['status'] = $product->status->getString();
         $data[$k]['id'] = $product->product_id->getString();
         $data[$k]['title'] = $product->title->getString();
-        $data[$k]['body'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_body[0]['value'])));
-        $data[$k]['advice'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_advice[0]['value'])));
-        $data[$k]['size_fit'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_size_fit[0]['value'])));
-        $data[$k]['delivery'] = trim(preg_replace('/\s+/', ' ', strip_tags($product_delivery[0]['value'])));
+        $data[$k]['parent_code'] = $product->field_parent_code->getString();
 
         $data[$k]['rating']['score'] = $product->overall_rating->score;
         $data[$k]['rating']['count'] = $product->overall_rating->count;
-
-        foreach ($wear_with as $item) {
-          $data[$k]['wearWithProducts'][] = $item->target_id;
-        }
 
         $data[$k]['relatedProducts'] = $related_products_query->execute();
         // Excluding current product id from related products
@@ -86,24 +74,73 @@ class ListProductsCategoriesResource extends ResourceBase
           $data[$k]['variations'][$key]['title'] = $variation->getTitle();
           $data[$k]['variations'][$key]['sku'] = $variation->getSku();
 
-          $variation_description = $variation->field_description->getValue();
-          $data[$k]['variations'][$key]['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
-
           $categories = $variation->field_category->getValue();
           foreach ($categories as $count => $category_info) {
             $category_data[$count]['id'] = $category_info['target_id'];
-            $category_data[$count]['name'] = Term::load($category_info['target_id'])->get('name')->value;
+            $category_data[$count]['name'] = \Drupal\taxonomy\Entity\Term::load($category_info['target_id'])->get('name')->value;
           }
           $data[$k]['variations'][$key]['categories'] = $category_data;
           unset($category_data);
 
-          $collections = $variation->field_collection->getValue();
-          foreach ($collections as $count => $collection_info) {
-            $collection_data[$count]['id'] = $collection_info['target_id'];
-            $collection_data[$count]['name'] = Term::load($collection_info['target_id'])->get('name')->value;
+          $data[$k]['variations'][$key]['brand_name'] = $variation->manufacturer->getString();
+
+          $data[$k]['variations'][$key]['depth'] = $variation->depth->getString();
+
+          $data[$k]['variations'][$key]['ean13'] = $variation->ean13->getString();
+
+          $data[$k]['variations'][$key]['height'] = $variation->height->getString();
+
+          $data[$k]['variations'][$key]['isbn'] = $variation->isbn->getString();
+
+          $data[$k]['variations'][$key]['product_type'] = $variation->producttype->getString();
+
+          $data[$k]['variations'][$key]['quantity'] = $variation->quantity->getString();
+
+          $data[$k]['variations'][$key]['size'] = $variation->size->getString();
+
+          $data[$k]['variations'][$key]['supplier_name'] = $variation->suppliername->getString();
+
+          $data[$k]['variations'][$key]['type_of_product'] = $variation->typofpro->getString();
+
+          $data[$k]['variations'][$key]['volume'] = $variation->volume->getString();
+
+          $data[$k]['variations'][$key]['width'] = $variation->width->getString();
+
+          $variation_short_description = $variation->shodes->getValue();
+          $data[$k]['variations'][$key]['short_description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_short_description[0]['value'])));
+
+          $variation_description = $variation->description->getValue();
+          $data[$k]['variations'][$key]['description'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+
+          $variation_ingredients = $variation->productingredients->getValue();
+          $data[$k]['variations'][$key]['product_ingredients'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_ingredients[0]['value'])));
+
+          if ($variation->hasField('use')) {
+            $variation_use = $variation->use->getValue();
+            $data[$k]['variations'][$key]['product_use'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_use[0]['value'])));
           }
-          $data[$k]['variations'][$key]['collections'] = $collection_data;
-          unset($collection_data);
+          if ($variation->hasField('concern')) {
+            $variation_concern = $variation->concern->getValue();
+            $data[$k]['variations'][$key]['concern'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_concern[0]['value'])));
+          }
+          if ($variation->hasField('texture')) {
+            $variation_texture = $variation->texture->getValue();
+            $data[$k]['variations'][$key]['texture'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_texture[0]['value'])));
+          }
+
+          $variation_country_of_dis = $variation->couofdis->getValue();
+          $data[$k]['variations'][$key]['country_of_distribution'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_dis[0]['value'])));
+
+          $variation_country_of_or = $variation->couofori->getValue();
+          $data[$k]['variations'][$key]['country_of_origin'] = trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_or[0]['value'])));
+
+//        $collections = $variation->field_collection->getValue();
+//        foreach ($collections as $count => $collection_info) {
+//          $collection_data[$count]['id'] = $collection_info['target_id'];
+//          $collection_data[$count]['name'] = Term::load($collection_info['target_id'])->get('name')->value;
+//        }
+//        $data[$k]['variations'][$key]['collections'] = $collection_data;
+//        unset($collection_data);
 
           $image_field = $variation->field_image;
           $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
@@ -119,35 +156,35 @@ class ListProductsCategoriesResource extends ResourceBase
             }
           }
 
-          $color = $variation->getAttributeValue('attribute_color');
-          $data[$k]['variations'][$key]['color']['name'] = $color->name->value;
-          $data[$k]['variations'][$key]['color']['code'] = $color->field_color->color;
+          if ($variation->hasField('attribute_color')) {
+            $color = $variation->getAttributeValue('attribute_color');
+            $data[$k]['variations'][$key]['color']['name'] = $color->name->value;
+            $data[$k]['variations'][$key]['color']['code'] = $color->field_color->color;
+          }
 
-          $size = $variation->getAttributeValue('attribute_size');
-          $data[$k]['variations'][$key]['size'] = $size->name->value;
+          if ($variation->hasField('attribute_capacity')) {
+            $capacity = $variation->getAttributeValue('attribute_capacity');
+            $data[$k]['variations'][$key]['capacity'] = $capacity->name->value;
+          }
 
-          $material = $variation->getAttributeValue('attribute_material');
-          $data[$k]['variations'][$key]['material'] = $material->name->value;
-
-          $occasion = $variation->getAttributeValue('attribute_occasion');
-          $data[$k]['variations'][$key]['occasion'] = $occasion->name->value;
-
-          $style = $variation->getAttributeValue('attribute_style');
-          $data[$k]['variations'][$key]['style'] = $style->name->value;
+//        $size = $variation->getAttributeValue('attribute_size');
+//        $data[$k]['variations'][$key]['size'] = $size->name->value;
+//
+//        $material = $variation->getAttributeValue('attribute_material');
+//        $data[$k]['variations'][$key]['material'] = $material->name->value;
+//
+//        $occasion = $variation->getAttributeValue('attribute_occasion');
+//        $data[$k]['variations'][$key]['occasion'] = $occasion->name->value;
+//
+//        $style = $variation->getAttributeValue('attribute_style');
+//        $data[$k]['variations'][$key]['style'] = $style->name->value;
 
           $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
-          $data[$k]['variations'][$key]['price'][0]['amount'] = (float)$variation->getPrice()->getNumber();
-          $data[$k]['variations'][$key]['price'][0]['currency'] = $variation->getPrice()->getCurrencyCode();
-          $data[$k]['variations'][$key]['price'][1]['amount'] = (float)$variation->getPrice()->getNumber() * $rates['rates']['USD']['AED']['value'];
+          $data[$k]['variations'][$key]['price'][0]['amount'] = (float)$variation->price->number;
+          $data[$k]['variations'][$key]['price'][0]['currency'] = $variation->price->currency_code;
+          $data[$k]['variations'][$key]['price'][1]['amount'] = (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'];
           $data[$k]['variations'][$key]['price'][1]['currency'] = key($rates['rates']['USD']);
-
-          $data[$k]['variations'][$key]['stock'] = $variation->field_stock_status->value;
-
-          $tags = $variation->field_tags;
-          foreach ($tags as $tag) {
-            $data[$k]['variations'][$key]['tags'][] = Term::load($tag->target_id)->get('name')->value;
-          }
 
           $data[$k]['variations'][$key]['weight'] = $variation->weight->getValue();
         }
