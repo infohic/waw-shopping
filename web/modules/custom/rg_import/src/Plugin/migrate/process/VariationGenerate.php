@@ -216,7 +216,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       if (file_exists($product_small_destination_uri)) {
         null;
       } else {
-        $image_style_product_page->createDerivative($uri, $product_small_destination_uri);
+        $image_style_product_small->createDerivative($uri, $product_small_destination_uri);
       }
 
       $variation->field_image->setValue([
@@ -241,7 +241,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             if (file_exists($product_small_gallery_uri)) {
               null;
             } else {
-              $image_style_product_page->createDerivative($uri, $product_small_gallery_uri);
+              $image_style_product_small->createDerivative($uri, $product_small_gallery_uri);
             }
 
             $gallery[$k] = [
@@ -273,7 +273,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       if (file_exists($product_small_destination_uri)) {
         null;
       } else {
-        $image_style_product_page->createDerivative($file->getFileUri(), $product_small_destination_uri);
+        $image_style_product_small->createDerivative($file->getFileUri(), $product_small_destination_uri);
       }
 
       $variation->field_image->setValue([
