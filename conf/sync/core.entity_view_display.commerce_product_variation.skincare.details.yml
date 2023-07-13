@@ -94,10 +94,10 @@ content:
         fee: 0
         tax: 0
         shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
       strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
     third_party_settings:
       field_formatter_class:
         class: ''

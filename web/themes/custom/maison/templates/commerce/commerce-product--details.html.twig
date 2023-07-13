@@ -38,15 +38,8 @@
         {{ product.variation_attributes.variation_attribute_size }}
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
+      {{ product.variation_price }}
       {{- product.variations -}}
-      <div class="price">
-      <span class="original-price">
-        {{ product.variation_price.0['#original_price'] }}
-      </span>
-        <span class="final-price">
-        {{ product.variation_price.0['#final_price'] }}
-      </span>
-      </div>
     </section>
   </div>
 </article>

@@ -1,0 +1,67 @@
+uuid: 8f12cec2-1fca-458a-b2c3-4ee130b5a81d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.haircare
+    - core.entity_view_mode.commerce_product.details
+    - field.field.commerce_product.haircare.field_categories
+    - field.field.commerce_product.haircare.field_parent_code
+  module:
+    - commerce_product
+    - commerce_wishlist
+    - ds
+    - field_formatter_class
+id: commerce_product.haircare.details
+targetEntityType: commerce_product
+bundle: haircare
+mode: details
+content:
+  field_categories:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_parent_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+    third_party_settings:
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  created: true
+  overall_rating: true
+  search_api_excerpt: true
+  stores: true
+  uid: true

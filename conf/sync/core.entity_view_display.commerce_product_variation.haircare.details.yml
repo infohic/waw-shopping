@@ -47,7 +47,6 @@ dependencies:
     - field.field.commerce_product_variation.haircare.width
     - image.style.product_page
   module:
-    - ds
     - field_formatter_class
     - image
     - price_difference_formatter
@@ -59,24 +58,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 3
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 6
-    region: content
-  field_category:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-      ds:
-        ds_limit: ''
-    weight: 3
+    weight: 4
     region: content
   field_image:
     type: image
@@ -89,7 +76,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 4
+    weight: 0
     region: content
   price:
     type: price_difference_formatter
@@ -102,21 +89,13 @@ content:
         fee: 0
         tax: 0
         shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
       strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 1
-    region: content
-  sku:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
     weight: 2
     region: content
   title:
@@ -125,7 +104,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
   attribute_capacity: true
@@ -139,6 +118,7 @@ hidden:
   description: true
   discountpercent: true
   ean13: true
+  field_category: true
   field_gallery: true
   height: true
   isbn: true
@@ -161,6 +141,7 @@ hidden:
   shippingfrom: true
   shodes: true
   size: true
+  sku: true
   supplierid: true
   suppliername: true
   texture: true
