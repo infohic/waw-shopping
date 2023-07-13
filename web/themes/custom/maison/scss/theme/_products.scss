@@ -290,12 +290,19 @@
             font-weight: bold;
             color: #000000;
           }
+          input:checked + label div .field--name-field-color .color_field__swatch {
+            outline: 3px grey dashed;
+          }
 
           label.option {
             cursor: pointer;
 
             .color_field__swatch {
               border: 1px solid;
+            }
+
+            .field--name-name {
+              display: none;
             }
           }
 
