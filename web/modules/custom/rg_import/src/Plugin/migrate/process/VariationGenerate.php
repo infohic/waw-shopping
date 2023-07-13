@@ -224,6 +224,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         'alt' => $value['attr']['Name']
       ]);
 
+      // Cover image
+
+
       // Gallery images
       // Deleting first image as it is main one
       array_shift($value['images']);
@@ -241,7 +244,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             if (file_exists($product_small_gallery_uri)) {
               null;
             } else {
-              $image_style_product_small->createDerivative($uri, $product_small_gallery_uri);
+              $image_style_product_small->createDerivative($gallery_uri, $product_small_gallery_uri);
             }
 
             $gallery[$k] = [
