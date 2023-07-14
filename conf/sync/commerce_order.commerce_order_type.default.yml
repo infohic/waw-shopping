@@ -14,6 +14,7 @@ third_party_settings:
     cart_expiration:
       number: 30
       unit: day
+    enable_cart_message: true
   commerce_checkout:
     checkout_flow: default
   commerce_shipping:
@@ -29,4 +30,5 @@ numberPattern: order_default
 refresh_mode: customer
 refresh_frequency: 300
 sendReceipt: true
-receiptBcc: 'info@maisondumec.com, rosy.ghssoub@hicmedia.com'
+receiptBcc: 'sales@hicmedia.com, rosy.ghssoub@hicmedia.com'
+receiptSubject: ''

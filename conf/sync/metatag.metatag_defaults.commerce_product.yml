@@ -5,13 +5,13 @@ dependencies: {  }
 id: commerce_product
 label: Product
 tags:
-  rating: ']'
-  description: '[current-page:title]'
-  title: '[current-page:title]'
   canonical_url: '[current-page:url]'
+  description: '[commerce_product:variations:0:entity:metadescription]'
   og_site_name: '[site:name]'
-  og_url: '[current-page:url]'
   og_title: '[current-page:title]'
+  og_url: '[current-page:url]'
+  rating: ']'
+  schema_product_name: '[current-page:title]'
   schema_product_type: Product
   schema_product_url: '[current-page:url]'
-  schema_product_name: '[current-page:title]'
+  title: '[current-page:title] | [site:name]'

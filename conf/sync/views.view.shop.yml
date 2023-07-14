@@ -390,7 +390,9 @@ display:
       exposed_block: true
       display_extenders:
         metatag_display_extender:
-          metatags: {  }
+          metatags:
+            title: '[current-page:title] | [site:name]'
+            description: 'We prioritize ingredients, sustainability, and efficacy, ensuring that every product on our platform meets our stringent standards.'
           tokenize: false
       path: shop
     cache_metadata:
