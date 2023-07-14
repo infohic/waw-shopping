@@ -36,6 +36,16 @@
       if ($('#edit-mail-0-value').length) {
         $('#edit-manage').hide();
       }
+
+      // Product image hover
+      $('.product-wrapper').hover(
+        function () {
+          $(this).find('h3.product-title').addClass('hover');
+        },
+        function () {
+          $(this).find('h3.product-title').removeClass('hover');
+        }
+      );
     }
   };
 })(jQuery, Drupal);

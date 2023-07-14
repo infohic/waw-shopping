@@ -185,7 +185,18 @@
     text-transform: uppercase;
     margin: 20px 0 8px 0;
     text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
+  .product-title.hover {
+    overflow: unset;
+    text-overflow: unset;
+    display: block;
+  }
+
   h4 {
     gap: 5px;
     display: inline-flex;
