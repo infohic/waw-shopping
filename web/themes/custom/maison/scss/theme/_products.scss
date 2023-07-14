@@ -292,7 +292,8 @@
       .commerce-order-item-add-to-cart-form {
         .form-radios {
           display: inline-flex;
-          gap: 10px;
+          gap: 8px;
+          flex-wrap: wrap;
 
           input {
             display: none;
