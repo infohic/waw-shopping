@@ -183,7 +183,7 @@
     font-weight: 500;
     color: #6c757d;
     text-transform: uppercase;
-    margin: 20px 0 8px 0;
+    margin: 13px 0 0 0;
     text-align: center;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -347,7 +347,7 @@
         }
       .field--name-variations {
         fieldset {
-          margin: 5px 0;
+          margin-top: 10px;
         }
         fieldset:has(.form-type-radio:only-child) {
           display: none;
