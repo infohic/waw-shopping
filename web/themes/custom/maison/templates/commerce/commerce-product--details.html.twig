@@ -28,7 +28,18 @@
           {{ product.variation_add_to_wishlist_link }}
           {{ product.variation_add_to_cart_link }}
         </div>
-        {{ product.variation_field_image }}
+        <div class="overlay-images">
+          {% if product.variation_field_gallery.0 %}
+            <div class="main-image">
+              {{ product.variation_field_image }}
+            </div>
+            <div class="gallery-image">
+              {{ product.variation_field_gallery.0 }}
+            </div>
+            {% else %}
+              {{ product.variation_field_image }}
+          {% endif %}
+        </div>
       </div>
     </section>
     <section class="product-info-section col-md-12">

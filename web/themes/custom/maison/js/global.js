@@ -41,11 +41,31 @@
       $('.product-wrapper').hover(
         function () {
           $(this).find('h3.product-title').addClass('hover');
+          $(this).find('.field--name-field-image').addClass('hide');
         },
         function () {
           $(this).find('h3.product-title').removeClass('hover');
+          $(this).find('.field--name-field-image').removeClass('hide');
         }
       );
+
+      // Product variations colors hide
+      var products = $('.views-row .product-info-section .product--rendered-attribute .form-radios').once('global');
+      products.each(function (key, product) {
+        if ($(product).children().length > 5) {
+          $(product).css('justify-content', 'left');
+
+          var colors = $(product).children().length - 5;
+          var more = '<a class="link-more">+' + colors + ' more</a>';
+          $(product).after(more);
+        }
+        $('.link-more').click(
+          function () {
+            $(this).addClass('hidden');
+            $(product).css('flex-wrap', 'wrap');
+          }
+        );
+      });
     }
   };
 })(jQuery, Drupal);

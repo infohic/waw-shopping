@@ -99,7 +99,27 @@
       }
     }
 
+    .overlay-images {
+      .gallery-image {
+        display: none;
+      }
+      .main-image {
+        display: block;
+        animation: show 0.3s both;
+      }
+    }
+
     &:hover {
+      .overlay-images {
+        .gallery-image {
+          display: block;
+          animation: show 0.3s both;
+        }
+        .main-image {
+          display: none;
+          position: absolute;
+        }
+      }
       .overlay-links {
         display: flex;
         position: absolute;
@@ -283,7 +303,6 @@
     display: none;
   }
 
-  .shop-product {
     .product-info-section {
       .field--name-quantity {
         display: none;
@@ -292,8 +311,14 @@
       .commerce-order-item-add-to-cart-form {
         .form-radios {
           display: inline-flex;
-          gap: 8px;
-          flex-wrap: wrap;
+          width: 100%;
+          overflow: hidden;
+          justify-content: center;
+
+          .form-item {
+            margin: 4px 0 2px 0;
+            flex: 0 0 20%;
+          }
 
           input {
             display: none;
@@ -303,6 +328,7 @@
             font-weight: bold;
             color: #000000;
           }
+
           input:checked + label div .field--name-field-color .color_field__swatch {
             outline: 4px #383739 double;
           }
@@ -341,6 +367,9 @@
             content: '';
           }
         }
+        .link-more {
+          cursor: pointer;
+        }
       }
         .form-actions {
           display: none;
@@ -354,7 +383,6 @@
         }
       }
       }
-    }
   }
 .region-content .block-views-exposed-filter-blockshop-page-1 {
   display: inline-block;
@@ -625,5 +653,17 @@
         }
       }
     }
+  }
+}
+
+@keyframes show {
+  0% {
+    display: none;
+    transform: scale(0);
+  }
+
+  100% {
+    display: block;
+    transform: scale(1);
   }
 }
