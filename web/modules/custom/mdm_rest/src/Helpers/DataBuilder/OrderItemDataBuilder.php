@@ -20,6 +20,7 @@ class OrderItemDataBuilder extends DataBuilder {
     $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
       ->condition('field_categories', $category_id)
       ->condition('status', 1)
+      ->condition('product_id', $product->id() ,'!=')
       ->range(0, 10)
       ->sort('created', 'DESC')
       ->accessCheck(false);
@@ -33,7 +34,7 @@ class OrderItemDataBuilder extends DataBuilder {
         'score' => $product->overall_rating->score,
         'count' => $product->overall_rating->count
       ],
-      'relatedProducts' => $relatedProductsQuery->execute(),
+      'relatedProducts' => array_values($relatedProductsQuery->execute()),
     ];
 
     if($withVariation){
