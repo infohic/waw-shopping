@@ -33,7 +33,7 @@ class GetAttributeValue extends ProcessPluginBase
       foreach ($source['attr'] as $key => $value) {
 
         if ($key == $this->configuration["attribute"]) {
-          $result = $value;
+          $result = trim($value);
           break;
         }
       }

@@ -155,7 +155,6 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     $source = $this->row->getSource();
     if ($source["sku"]) {
-      $source['collection'] = $this->row->getDestinationProperty('collection');
       if ($vids = $this->ifVariationExist($source["sku"])) {
         $result = $this->updateEntity($source, $vids);
       } else {
