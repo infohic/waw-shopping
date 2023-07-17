@@ -15,5 +15,7 @@ configuration:
   instructions:
     value: ''
     format: plain_text
+  payment_gateway_image:
+    - '13246'
 conditions: {  }
 conditionOperator: AND
