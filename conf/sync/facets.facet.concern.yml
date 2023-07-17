@@ -6,7 +6,11 @@ dependencies:
     - search_api.index.products
     - views.view.shop
   module:
+    - facets_pretty_paths
     - search_api
+third_party_settings:
+  facets_pretty_paths:
+    coder: default_coder
 id: concern
 name: Concern
 weight: 0
@@ -25,7 +29,7 @@ widget:
   type: dropdown
   config:
     show_numbers: true
-    default_option_label: Choose
+    default_option_label: '- Choose -'
 empty_behavior:
   behavior: none
 only_visible_when_facet_source_is_visible: true
