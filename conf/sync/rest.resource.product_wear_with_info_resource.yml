@@ -1,9 +1,9 @@
-uuid: b49d4eba-ad59-44fb-8d80-5d03c41da1f3
+uuid: 46930eb1-44dd-4fb4-b93e-8bb3079428cf
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: product_wear_with_info_resource

@@ -1,9 +1,9 @@
-uuid: 05bbb035-e332-4c3e-9bde-dbc334e062f2
+uuid: ad141098-fbbc-4d17-94ca-eb0ecd3364e3
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: user_cart_resource

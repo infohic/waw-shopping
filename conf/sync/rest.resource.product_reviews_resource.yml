@@ -1,9 +1,9 @@
-uuid: 28b2bf7e-8134-4feb-a71f-ce24e9b2f571
+uuid: d76c729c-1bb4-4d83-a79a-42b113524efa
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: product_reviews_resource

@@ -1,0 +1,18 @@
+uuid: e63c58ec-d3e5-4d2b-86f2-afa88a37398c
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: 'order info enter'
+plugin_id: 'order info enter'
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

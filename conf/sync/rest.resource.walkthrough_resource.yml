@@ -1,0 +1,18 @@
+uuid: 6bfbfe46-8046-4626-96b2-af82908a0a85
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: walkthrough_resource
+plugin_id: walkthrough_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

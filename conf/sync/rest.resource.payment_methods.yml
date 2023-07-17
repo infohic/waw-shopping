@@ -1,0 +1,18 @@
+uuid: 1d9f09cf-9d92-456a-9b76-b65eda0f079f
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: payment_methods
+plugin_id: payment_methods
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

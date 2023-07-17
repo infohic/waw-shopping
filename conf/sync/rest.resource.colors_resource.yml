@@ -1,9 +1,9 @@
-uuid: 4b46aa5d-516e-428d-8c5f-4f453081248e
+uuid: 79d13e85-1d44-4ea0-bd87-1355a32cf880
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: colors_resource

@@ -1,9 +1,9 @@
-uuid: e9f0e85b-8ef2-423c-b1f8-97bcab781e50
+uuid: 8e257115-76fb-4beb-9250-028e7a898bbf
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: front_video_resource
