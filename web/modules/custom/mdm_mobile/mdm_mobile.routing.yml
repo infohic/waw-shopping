@@ -1,7 +1,0 @@
-rg_mobile.mobile-home:
-  path: '/mobile-home'
-  defaults:
-    _controller: '\Drupal\mdm_mobile\Controller\MobileHomeController::page'
-    _title: ''
-  requirements:
-    _permission: 'access content'
