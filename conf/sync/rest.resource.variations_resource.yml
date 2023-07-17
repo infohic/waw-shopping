@@ -1,0 +1,18 @@
+uuid: 9360f579-fa65-4953-a78c-70ce24ab3fb4
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: variations_resource
+plugin_id: variations_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

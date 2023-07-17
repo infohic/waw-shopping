@@ -1,0 +1,18 @@
+uuid: 0c9b5f07-5921-41f2-a657-0b7034fd53db
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: no_of_bowls_resource
+plugin_id: no_of_bowls_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

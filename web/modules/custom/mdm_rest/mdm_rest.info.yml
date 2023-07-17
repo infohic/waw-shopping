@@ -1,0 +1,7 @@
+name: REST api
+type: module
+description: 'REST api'
+package: Custom
+
+version: '8.x-1.0'
+core_version_requirement: ^8 || ^9

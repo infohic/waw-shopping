@@ -1,9 +1,9 @@
-uuid: 8f723ac5-1d3f-485e-9607-6e284ad8fd49
+uuid: d5ede06c-7c81-434e-b88a-f5fd5b9f3037
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: frontpage_slider_resource

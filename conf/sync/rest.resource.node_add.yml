@@ -1,0 +1,18 @@
+uuid: df5789d0-4268-43d4-a6ff-c8736f12d7f2
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: node_add
+plugin_id: node_add
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

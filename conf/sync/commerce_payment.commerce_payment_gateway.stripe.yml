@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
-    - commerce_stripe
+    - mdm_rest
 id: stripe
 label: Stripe
 weight: null
@@ -17,5 +17,7 @@ configuration:
   publishable_key: pk_test_51LdTieBGS2BXPsr3DRY4YmFoZLaImlGh3V93psCzTsAdSIic4dIuF4wgwuRsiP4fKK91lEPcbl9dRCn1xTduN8vX007NA7xj3F
   secret_key: sk_test_51LdTieBGS2BXPsr3lkrsqV8txsgcRrGALjTOd5izWM96coxTthGPoWUmE6tAQam1wIF5aiS3yxbBgYtIhGvO4Utn00FzEsx4k8
   enable_credit_card_icons: true
+  payment_gateway_image:
+    - '13412'
 conditions: {  }
 conditionOperator: AND

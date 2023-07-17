@@ -1,0 +1,18 @@
+uuid: 5387f11d-b4d7-4d22-9a9e-9bb7410ec439
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: fuels_resource
+plugin_id: fuels_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

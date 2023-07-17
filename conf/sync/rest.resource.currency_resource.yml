@@ -1,9 +1,9 @@
-uuid: 0193017e-0bb5-4003-8402-b472b97fd48d
+uuid: 43793609-c5c5-4693-abe3-f6cbdb027e4f
 langcode: en
 status: true
 dependencies:
   module:
-    - mdm_mobile
+    - mdm_rest
     - serialization
     - user
 id: currency_resource

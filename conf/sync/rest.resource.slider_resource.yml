@@ -1,0 +1,18 @@
+uuid: b6c8c845-0f4c-4fdd-b08c-997e6f99b4cb
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: slider_resource
+plugin_id: slider_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

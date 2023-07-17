@@ -1,0 +1,48 @@
+rg_mobile.mobile-home:
+  path: '/mobile-home'
+  defaults:
+    _controller: '\Drupal\mdm_rest\Controller\MobileHomeController::page'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
+mdm_rest.stripe_payment_intent_create:
+  path: '/api/v1/stripe-payment-intent-create'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\StripeController::createPaymentIntent'
+    _title: ''
+  options:
+    _auth: [ 'cookie' ]
+    _access_checks: ["access_check.default","access_check.permission","access_check.header.csrf"]
+  requirements:
+    _permission: 'access content'
+    _csrf_request_header_token: 'TRUE'
+
+mdm_rest.stripe_payment_intent_complete:
+  path: '/api/v1/stripe-payment-intent-complete'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\StripeController::completePaymentIntent'
+    _title: ''
+  options:
+    _auth: [ 'cookie' ]
+    _access_checks: ["access_check.default","access_check.permission","access_check.header.csrf"]
+  requirements:
+    _permission: 'access content'
+    _csrf_request_header_token: 'TRUE'
+
+mdm_rest.paypal_create_order:
+  path: '/api/v1/paypal-create-order'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\PaypalController::createOrder'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
+mdm_rest.paypal_capture_order:
+  path: '/api/v1/paypal-capture-order'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\PaypalController::captureOrder'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
