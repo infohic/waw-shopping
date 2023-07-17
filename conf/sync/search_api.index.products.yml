@@ -48,6 +48,14 @@ field_settings:
         - field.storage.commerce_product_variation.concern
       module:
         - commerce_product
+  created:
+    label: Created
+    datasource_id: 'entity:commerce_product'
+    property_path: created
+    type: date
+    dependencies:
+      module:
+        - commerce_product
   field_category:
     label: 'Variations » Product variation » Category'
     datasource_id: 'entity:commerce_product'
@@ -73,6 +81,14 @@ field_settings:
     datasource_id: 'entity:commerce_product'
     property_path: 'variations:entity:price:number'
     type: integer
+    dependencies:
+      module:
+        - commerce_product
+  product_title:
+    label: Title
+    datasource_id: 'entity:commerce_product'
+    property_path: title
+    type: string
     dependencies:
       module:
         - commerce_product

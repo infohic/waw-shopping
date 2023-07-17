@@ -1,10 +1,10 @@
 form {
   label {
-    color: #777777;
+    color: #383739;
     font-weight: bold;
     margin: 0;
     &:after {
-      color: #777777;
+      color: #383739;
       filter: sepia(1);
     }
   }
@@ -48,7 +48,7 @@ input.form-text, input.form-email,
   width: 100%;
   &::placeholder,
   &:-moz-placeholder {
-    color: #999999;
+    color: #383739;
     font-size: 14px;
     font-weight: bold;
   }
@@ -72,7 +72,7 @@ input[type='checkbox'] {
   text-align: center;
   line-height: 1em;
   background: #ffffff;
-  border: 2px solid #777777;
+  border: 2px solid #383739;
   border-radius: 50%;
   flex-shrink: 0;
   flex-grow: 0;
@@ -91,7 +91,7 @@ input[type="radio"] {
 input[type='checkbox']:checked:after,
 input[type='radio']:checked:after {
   content: '✔';
-  color: #777777;
+  color: #383739;
   font-size: 20px;
   position: absolute;
   margin: 4px 0 0 -7px;
@@ -128,8 +128,7 @@ select {
   background: none;
   font-size: 14px;
   line-height: 24px;
-  color: #777777;
-  font-weight: bold;
+  color: #383739;
   -webkit-appearance:none;
   -moz-appearance:none;
   background-image: url("/themes/custom/maison/images/arr.png");
@@ -142,8 +141,7 @@ select {
   option {
     font-size: 14px;
     line-height: 30px;
-    color: #777777;
-    font-weight: bold;
+    color: #383739;
   }
   &:hover {
     cursor: pointer;
