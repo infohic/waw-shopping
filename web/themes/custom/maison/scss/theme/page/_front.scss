@@ -33,6 +33,7 @@
 
           input:checked + label div .field--name-field-color .color_field__swatch {
             outline: 4px #383739 double;
+            border: none;
           }
 
           label.option {
