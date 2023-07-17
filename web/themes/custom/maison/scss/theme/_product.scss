@@ -3,6 +3,11 @@
     margin: 0 3rem;
   }
     .gallery-section {
+      .overlay-images {
+        .gallery-image {
+          display: none;
+        }
+      }
       .field--name-field-ad-text {
         position: absolute;
         top: 8%;

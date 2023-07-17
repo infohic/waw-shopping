@@ -7,8 +7,9 @@ _core:
 id: global
 label: Global
 tags:
-  title: '[current-page:title] | [site:name]'
   canonical_url: '[current-page:url]'
+  description: '[node:summary]'
   og_site_name: '[site:name]'
-  og_url: '[current-page:url]'
   og_title: '[current-page:title]'
+  og_url: '[current-page:url]'
+  title: '[current-page:title] | [site:name]'

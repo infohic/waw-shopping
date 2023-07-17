@@ -11,12 +11,10 @@
         }
 
         .form-radios {
-          display: inline-flex;
-          flex-wrap: wrap;
-          gap: 10px;
 
           .form-item {
-            text-align: center;
+            margin: 4px 0 2px 0;
+            flex: 0 0 20%;
 
             .field--name-name {
               display: none;
@@ -29,8 +27,29 @@
             }
           }
 
-          input[checked="checked"] {
-            background: none;
+          .form-item:has(.product--rendered-attribute__selected) {
+            order: -1;
+          }
+
+          input:checked + label div .field--name-field-color .color_field__swatch {
+            outline: 4px #383739 double;
+            border: none;
+          }
+
+          label.option {
+            cursor: pointer;
+
+            .color_field__swatch {
+              border: 1px solid;
+            }
+
+            .field--name-name {
+              display: none;
+            }
+          }
+          .ajax-progress {
+            position: absolute;
+            top: 25%;
           }
         }
       }
@@ -38,12 +57,7 @@
       fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-color"] {
         .form-radios {
           input[checked="checked"] {
-            display: inline-block;
-            position: absolute;
-            border: none;
-            padding: 3px 42px 3px 3px;
-            border-radius: unset;
-            border-bottom: black 2px solid;
+
           }
 
           input[checked="checked"]:after {

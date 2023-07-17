@@ -99,11 +99,31 @@
       }
     }
 
+    .overlay-images {
+      .gallery-image {
+        display: none;
+      }
+      .main-image {
+        display: block;
+        animation: show 0.3s both;
+      }
+    }
+
     &:hover {
+      .overlay-images {
+        .gallery-image {
+          display: block;
+          animation: show 0.3s both;
+        }
+        .main-image {
+          display: none;
+          position: absolute;
+        }
+      }
       .overlay-links {
         display: flex;
         position: absolute;
-        left: 85%;
+        left: 80%;
         top: 6%;
         transform: translate(-50%, -50%);
         z-index: 1;
@@ -183,9 +203,20 @@
     font-weight: 500;
     color: #6c757d;
     text-transform: uppercase;
-    margin: 20px 0 8px 0;
+    margin: 13px 0 0 0;
     text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
+  .product-title.hover {
+    overflow: unset;
+    text-overflow: unset;
+    display: block;
+  }
+
   h4 {
     gap: 5px;
     display: inline-flex;
@@ -272,7 +303,6 @@
     display: none;
   }
 
-  .shop-product {
     .product-info-section {
       .field--name-quantity {
         display: none;
@@ -281,7 +311,23 @@
       .commerce-order-item-add-to-cart-form {
         .form-radios {
           display: inline-flex;
-          gap: 10px;
+          width: 100%;
+          overflow: hidden;
+          justify-content: center;
+
+          .form-item {
+            margin: 4px 0 2px 0;
+            flex: 0 0 20%;
+          }
+
+          .form-item.form-item-purchased-entity-0-attributes-attribute-capacity {
+            flex: 0 0 22%;
+            margin: 4px 2px 2px 2px;
+          }
+
+          .form-item:has(.product--rendered-attribute__selected) {
+            order: -1;
+          }
 
           input {
             display: none;
@@ -291,8 +337,10 @@
             font-weight: bold;
             color: #000000;
           }
+
           input:checked + label div .field--name-field-color .color_field__swatch {
             outline: 4px #383739 double;
+            border: none;
           }
 
           label.option {
@@ -329,20 +377,22 @@
             content: '';
           }
         }
+        .link-more {
+          cursor: pointer;
+        }
       }
         .form-actions {
           display: none;
         }
       .field--name-variations {
         fieldset {
-          margin: 5px 0;
+          margin-top: 10px;
         }
         fieldset:has(.form-type-radio:only-child) {
           display: none;
         }
       }
       }
-    }
   }
 .region-content .block-views-exposed-filter-blockshop-page-1 {
   display: inline-block;
@@ -613,5 +663,17 @@
         }
       }
     }
+  }
+}
+
+@keyframes show {
+  0% {
+    display: none;
+    transform: scale(0);
+  }
+
+  100% {
+    display: block;
+    transform: scale(1);
   }
 }

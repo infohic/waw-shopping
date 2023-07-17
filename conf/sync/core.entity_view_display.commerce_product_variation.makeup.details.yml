@@ -60,12 +60,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   field_category:
     type: entity_reference_label
@@ -74,6 +74,21 @@ content:
       link: true
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_gallery:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: product_page
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 4
     region: content
   field_image:
     type: image
@@ -114,7 +129,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   title:
     type: string
@@ -138,7 +153,6 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
-  field_gallery: true
   finish: true
   height: true
   isbn: true

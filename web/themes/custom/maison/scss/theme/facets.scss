@@ -1,5 +1,6 @@
 .facet, .facet-active {
-  margin-top: 40px;
+  width: 250px;
+  max-width: 250px;
   label {
     //display: flex;
     //gap: 4px;
@@ -9,7 +10,7 @@
   }
   h2 {
     font-size: 18px;
-    margin: 0 0 20px 0;
+    margin: 15px 0 20px 0;
     text-align: left;
   }
   ul,
@@ -50,9 +51,10 @@
     width: 253px;
   }
 }
-.type-facet {
+.type-facet, .concern-facet {
   select {
     padding: 11px 0 12px 10px;
+    max-width: 250px;
   }
 }
 .facet-slider {
