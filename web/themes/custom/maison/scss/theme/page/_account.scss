@@ -1,6 +1,7 @@
 .path-user {
   .page-title {
     margin: 0 0 25px 0;
+    text-align: center;
   }
   .block-your-account {
     h2 {
@@ -29,9 +30,9 @@
       .account-card {
         width: 29%;
         height: 130px;
-        background: #000000;
+        background: #facacb;
         text-align: center;
-        margin: 0 20px 20px 20px;
+        margin: 0 10px 10px 10px;
         a {
           font-size: 16px;
           line-height: 24px;
@@ -71,10 +72,10 @@
          }
       }
       .account-card:nth-child(3n+1) {
-        margin: 0 20px 20px 0;
+        margin: 0 10px 10px 0;
       }
       .account-card:nth-child(3n+3) {
-        margin: 0 0 20px 20px;
+        margin: 0 0 10px 10px;
       }
     }
   }
@@ -116,7 +117,7 @@
         .account-card:nth-child(2n+1),
         .account-card:nth-child(2n) {
           width: 100%;
-          margin: 0 auto  45px auto;
+          margin: 0 auto  25px auto;
         }
       }
     }

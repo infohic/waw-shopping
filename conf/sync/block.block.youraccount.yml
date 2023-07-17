@@ -3,11 +3,15 @@ langcode: en
 status: true
 dependencies:
   module:
+    - block_classes
     - maison_user
     - system
     - user
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: container
 id: youraccount
 theme: maison
 region: sitebar_first
