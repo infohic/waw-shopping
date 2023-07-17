@@ -27,7 +27,7 @@ class OrderItemDataBuilder extends DataBuilder {
 
     $this->data = [
       'title' => $orderItem->getTitle(),
-      'quantity' => $orderItem->getQuantity(),
+      'quantity' => (int)$orderItem->getQuantity(),
       'unitPrice' => $orderItem->getUnitPrice()->getNumber(),
       'parentCode' => $product->field_parent_code->getString(),
       'rating' => [

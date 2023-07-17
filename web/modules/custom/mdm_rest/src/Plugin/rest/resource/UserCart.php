@@ -31,18 +31,18 @@ class UserCart extends ResourceBase
    */
   public function get()
   {
-      $response = [
-        'status' => 200,
-        'type' => 'User cart',
-        'message' => t('Success'),
-        'data' => CartDataBuilder::create()->getData(),
-      ];
+    $response = [
+      'status' => 200,
+      'type' => 'User cart',
+      'message' => t('Success'),
+      'data' => CartDataBuilder::create()->getData(),
+    ];
 
-      $build = [
-        '#cache' => [
-          'max-age' => 0,
-        ],
-      ];
-      return (new ResourceResponse($response, 200))->addCacheableDependency($build);
-    }
+    $build = [
+      '#cache' => [
+        'max-age' => 0,
+      ],
+    ];
+    return (new ResourceResponse($response, 200))->addCacheableDependency($build);
   }
+}

@@ -22,7 +22,7 @@ class VariationDataBuilder extends DataBuilder
     $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
     $prices[] = [
-      'amount' => $variation->getPrice()->getNumber(),
+      'amount' => (float)$variation->getPrice()->getNumber(),
       'currency' => $variation->getPrice()->getCurrencyCode(),
     ];
     $prices[] = [
@@ -40,7 +40,7 @@ class VariationDataBuilder extends DataBuilder
       'height' => $variation->getHeight(),
       'isbn' => $variation->getIsbn(),
       'productType' => $variation->getProductType(),
-      'quantity' => $variation->getQuantity(),
+      'quantity' => (int)$variation->getQuantity(),
       'size' => $variation->getSize(),
       'supplierName' => $variation->getSupplierName(),
       'typeOfProduct' => $variation->getTypeOfProduct(),
