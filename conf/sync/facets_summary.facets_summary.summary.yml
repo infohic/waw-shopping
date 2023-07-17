@@ -22,11 +22,10 @@ processor_configs:
       build: '30'
     settings:
       link_text: 'Remove All'
-      clear_string: 0
 facets:
   category:
     checked: true
-    label: 'Variations » Product variation » Category'
+    label: Category
     separator: ', '
     show_count: false
     weight: 0
@@ -42,15 +41,27 @@ facets:
     separator: ', '
     show_count: false
     weight: 0
-  size:
+  capacity:
     checked: true
-    label: Size
+    label: Capacity
     separator: ', '
     show_count: false
     weight: 0
-  collection:
+  concern:
     checked: true
-    label: Collection
+    label: Concern
+    separator: ', '
+    show_count: false
+    weight: 0
+  manufacturer:
+    checked: true
+    label: Brand
+    separator: ', '
+    show_count: false
+    weight: 0
+  type_of_product:
+    checked: true
+    label: 'Type of product'
     separator: ', '
     show_count: false
     weight: 0
