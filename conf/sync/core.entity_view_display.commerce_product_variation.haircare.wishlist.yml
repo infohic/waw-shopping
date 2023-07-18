@@ -46,82 +46,35 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
-    - image.style.product_page
+    - image.style.product_small
   module:
-    - colorbox
-    - ds
     - field_formatter_class
-    - price_difference_formatter
+    - image
 id: commerce_product_variation.haircare.wishlist
 targetEntityType: commerce_product_variation
 bundle: haircare
 mode: wishlist
 content:
-  field_category:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-      ds:
-        ds_limit: ''
-    weight: 1
-    region: content
-  field_gallery:
-    type: colorbox
-    label: hidden
-    settings:
-      colorbox_node_style: product_small
-      colorbox_node_style_first: ''
-      colorbox_image_style: ''
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-      ds:
-        ds_limit: ''
-    weight: 3
-    region: content
   field_image:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_node_style: product_page
-      colorbox_node_style_first: ''
-      colorbox_image_style: ''
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 2
-    region: content
-  price:
-    type: price_difference_formatter
-    label: hidden
-    settings:
-      currency_display: symbol
-      adjustment_types:
-        promotion: promotion
-        shipping_promotion: shipping_promotion
-        fee: 0
-        tax: 0
-        shipping: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
-      strip_trailing_zeroes: 0
+      image_link: content
+      image_style: product_small
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
     weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true
@@ -138,6 +91,8 @@ hidden:
   discountpercent: true
   ean13: true
   field_brand: true
+  field_category: true
+  field_gallery: true
   height: true
   isbn: true
   list_price: true
@@ -149,6 +104,7 @@ hidden:
   name: true
   onsale: true
   packing: true
+  price: true
   pritaxexc: true
   product_id: true
   productingredients: true
@@ -163,7 +119,6 @@ hidden:
   supplierid: true
   suppliername: true
   texture: true
-  title: true
   typofpro: true
   upc: true
   use: true

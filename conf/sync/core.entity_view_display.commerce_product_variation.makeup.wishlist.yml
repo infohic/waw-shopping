@@ -48,61 +48,35 @@ dependencies:
     - field.field.commerce_product_variation.makeup.volume
     - field.field.commerce_product_variation.makeup.weight
     - field.field.commerce_product_variation.makeup.width
+    - image.style.product_small
   module:
-    - commerce_price
+    - field_formatter_class
     - image
 id: commerce_product_variation.makeup.wishlist
 targetEntityType: commerce_product_variation
 bundle: makeup
 mode: wishlist
 content:
-  field_category:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 1
-    region: content
-  field_gallery:
-    type: image
-    label: above
-    settings:
-      image_link: ''
-      image_style: ''
-      image_loading:
-        attribute: lazy
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_image:
     type: image
-    label: above
+    label: hidden
     settings:
-      image_link: ''
-      image_style: ''
+      image_link: content
+      image_style: product_small
       image_loading:
         attribute: lazy
-    third_party_settings: {  }
-    weight: 3
-    region: content
-  list_price:
-    type: commerce_price_default
-    label: above
-    settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
-    weight: -1
-    region: content
-  price:
-    type: commerce_price_default
-    label: above
-    settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true
@@ -121,9 +95,12 @@ hidden:
   discountpercent: true
   ean13: true
   field_brand: true
+  field_category: true
+  field_gallery: true
   finish: true
   height: true
   isbn: true
+  list_price: true
   manufacturer: true
   metadescription: true
   metakeywords: true
@@ -132,6 +109,7 @@ hidden:
   name: true
   onsale: true
   packing: true
+  price: true
   pritaxexc: true
   product_id: true
   productingredients: true
@@ -146,7 +124,6 @@ hidden:
   supplierid: true
   suppliername: true
   texture: true
-  title: true
   typofpro: true
   upc: true
   volume: true

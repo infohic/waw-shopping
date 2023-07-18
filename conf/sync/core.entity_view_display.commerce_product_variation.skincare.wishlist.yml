@@ -51,30 +51,35 @@ dependencies:
     - field.field.commerce_product_variation.skincare.wbskityp
     - field.field.commerce_product_variation.skincare.weight
     - field.field.commerce_product_variation.skincare.width
+    - image.style.product_small
   module:
-    - commerce_price
+    - field_formatter_class
+    - image
 id: commerce_product_variation.skincare.wishlist
 targetEntityType: commerce_product_variation
 bundle: skincare
 mode: wishlist
 content:
-  list_price:
-    type: commerce_price_default
-    label: above
+  field_image:
+    type: image
+    label: hidden
     settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
-    weight: -1
-    region: content
-  price:
-    type: commerce_price_default
-    label: above
-    settings:
-      strip_trailing_zeroes: false
-      currency_display: symbol
-    third_party_settings: {  }
+      image_link: content
+      image_style: product_small
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true
@@ -97,9 +102,9 @@ hidden:
   field_brand: true
   field_category: true
   field_gallery: true
-  field_image: true
   height: true
   isbn: true
+  list_price: true
   manufacturer: true
   metadescription: true
   metakeywords: true
@@ -108,6 +113,7 @@ hidden:
   name: true
   onsale: true
   packing: true
+  price: true
   pritaxexc: true
   product_id: true
   productingredients: true
@@ -122,7 +128,6 @@ hidden:
   supplierid: true
   suppliername: true
   texture: true
-  title: true
   typofpro: true
   upc: true
   use: true
