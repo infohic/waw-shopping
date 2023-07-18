@@ -15,20 +15,29 @@ class ProductVariationCustom extends ProductVariation
 
   public function getProductUse()
   {
-    $variation_use = $this->get('use')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_use[0]['value'])));
+    if($this->hasField('use')) {
+      $variation_use = $this->get('use')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_use[0]['value'])));
+    }
+    return null;
   }
 
   public function getTexture()
   {
-    $variation_texture = $this->get('texture')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_texture[0]['value'])));
+    if($this->hasField('texture')) {
+      $variation_texture = $this->get('texture')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_texture[0]['value'])));
+    }
+    return null;
   }
 
   public function getConcern()
   {
-    $concern = $this->get('concern')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($concern[0]['value'])));
+    if($this->hasField('concern')) {
+      $concern = $this->get('concern')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($concern[0]['value'])));
+    }
+    return null;
   }
 
   public function getDepth()
@@ -88,32 +97,47 @@ class ProductVariationCustom extends ProductVariation
 
   public function getShortDescription()
   {
-    $variation_short_description = $this->get('shodes')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_short_description[0]['value'])));
+    if($this->hasField('shodes')) {
+      $variation_short_description = $this->get('shodes')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_short_description[0]['value'])));
+    }
+    return null;
   }
 
   public function getDescription()
   {
-    $variation_description = $this->get('description')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+    if($this->hasField('description')) {
+      $variation_description = $this->get('description')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+    }
+    return null;
   }
 
   public function getProductIngredients()
   {
-    $variation_ingredients = $this->get('productingredients')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_ingredients[0]['value'])));
+    if($this->hasField('productingredients')) {
+      $variation_ingredients = $this->get('productingredients')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_ingredients[0]['value'])));
+    }
+    return null;
   }
 
   public function getCountryOfDistribution()
   {
-    $variation_country_of_dis = $this->get('couofdis')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_dis[0]['value'])));
+    if($this->hasField('couofdis')) {
+      $variation_country_of_dis = $this->get('couofdis')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_dis[0]['value'])));
+    }
+    return null;
   }
 
   public function getCountryOfOrigin()
   {
-    $variation_country_of_or = $this->get('couofori')->getValue();
-    return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_or[0]['value'])));
+    if($this->hasField('couofori')) {
+      $variation_country_of_or = $this->get('couofori')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_or[0]['value'])));
+    }
+    return null;
   }
 
   public function getImageUrl()

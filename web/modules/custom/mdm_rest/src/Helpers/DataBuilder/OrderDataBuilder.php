@@ -13,7 +13,7 @@ use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 class OrderDataBuilder extends DataBuilder
 {
 
-  public function __construct(Order $order, $asCartOrder = false)
+  public function __construct(Order $order, $asCartOrder = true)
   {
     parent::__construct();
     $dateFormatter = Drupal::service('date.formatter');
@@ -39,18 +39,30 @@ class OrderDataBuilder extends DataBuilder
 
     $this->data = [
       'id' => $order->id(),
-      'totalAmount' => $order->getTotalPrice()->getNumber(),
-      'paidAmount' => $order->getTotalPrice()->getNumber(),
+      'totalAmount' => (float)$order->getTotalPrice()->getNumber(),
+      'paidAmount' => (float)$order->getTotalPrice()->getNumber(),
       'currency' => $order->getTotalPrice()->getCurrencyCode(),
       'customerEmail' => $order->getCustomer()->getEmail(),
       'email' => $order->getEmail(),
       'placed' => $order->completed->value ? $dateFormatter->format($order->placed->value, 'short') : null,
       'completed' => $order->completed->value ? $dateFormatter->format($order->completed->value, 'short') : null,
-      'shippingAmount' => $firstShipmentEntity->amount->number,
+      'shippingAmount' => (float)$firstShipmentEntity->amount->number,
       'state' => $order->getState(),
       'coupons' => $coupons,
       'items' => $orderItems,
     ];
+
+    if(!$asCartOrder){
+      if($firstShipmentEntity->shipping_profile->first()) {
+        $shippingAddress = $firstShipmentEntity->shipping_profile->first()->entity->address[0];
+      }
+      $billingAddress = Order::load($order->id())->getBillingProfile()->address[0];
+      $shippingMethod = $firstShipmentEntity->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
+      $this->data['billingInfo'] = $billingAddress;
+      $this->data['shippingInfo'] = $shippingAddress ?? null;
+      $this->data['shippingMethod'] = $shippingMethod;
+    }
+
   }
 
 }
