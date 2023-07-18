@@ -23,7 +23,7 @@
       }
     }
     a {
-      color: #ffffff;
+      color: #000000;
       margin: 0;
     }
   }
@@ -36,7 +36,7 @@
   cursor: pointer;
   padding: 25px 40px;
   line-height: 1;
-  color: #ffffff;
+  color: #000000;
   border-width: 0;
   outline: none;
   display: none !important;
@@ -127,11 +127,6 @@
     right: 19rem;
   }
   .slideout-menu {
-    .logo-img {
-      img {
-        filter: invert(100%);
-      }
-    }
     .sf-depth-1 {
       .mobile-category-image {
         display: block !important;
@@ -150,7 +145,7 @@
     select {
       border: none;
       width: 100%;
-      color: #ffffff;
+      color: #000000;
       padding-left: 10px;
       font-weight: bold;
       }
