@@ -1,0 +1,32 @@
+uuid: 31bcf340-02ce-4583-b813-45eabe89a24b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.manufacturer
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet brand-facet'
+id: manufacturer_2
+theme: maison
+region: breadcrumbs
+weight: 0
+provider: null
+plugin: 'facet_block:manufacturer'
+settings:
+  id: 'facet_block:manufacturer'
+  label: Brand
+  label_display: visible
+  provider: facets
+  block_id: manufacturer_2
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

@@ -207,13 +207,13 @@
 
 @media (max-width: 992px) {
   #block-filterby {
-    border-bottom: 2px solid #ffffff;
+
   }
   .mobile-filters {
     display: block;
     text-align: center;
-    background: #000000;
-    border-bottom: 1px solid #777777;
+    background: #facacb;
+    border-bottom: 1px solid #ffffff;
     h2, p, a {
       color: #ffffff;
       margin: 0;
@@ -241,14 +241,16 @@
     }
     .facets-widget-links,
     .facets-widget-range_slider,
-    .facets-widget-checkbox {
+    .facets-widget-checkbox,
+    .facets-widget-dropdown {
       display: none;
     }
   }
   .facet {
-    display: none;
     text-align: left;
     margin: 0;
+    width: 100%;
+    max-width: 100%;
     h2 {
       padding: 30px 50px;
       &:after {
@@ -334,9 +336,12 @@
       margin: 0;
     }
   }
+  .type-facet select, .concern-facet select {
+    max-width: 100%;
+    width: 100%;
+  }
   .search-facet {
-    padding: 30px 50px;
-    display: none;
+    display: none !important;
     .form-text {
       &::placeholder,
       &:-moz-placeholder {

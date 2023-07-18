@@ -293,9 +293,11 @@ ul.sf-menu .sf-with-ul {
   padding: 10px 20px;
   .search-toggle {
     cursor: pointer;
+    display: none;
   }
   .search-toggle:before {
-
+    content: url(/themes/custom/maison/images/search.png);
+    max-width: none;
   }
   form {
     position: absolute;
@@ -309,9 +311,9 @@ ul.sf-menu .sf-with-ul {
       padding: 9px;
       margin: 20px 0;
       background-image: none;
-      color: #383739;
+      color: #facacb;
       border: none;
-      border-bottom: 1px solid #383739;
+      border-bottom: 1px solid #facacb;
     }
   }
   .form-actions {
@@ -370,11 +372,14 @@ ul.sf-menu .sf-with-ul {
     }
   }
   .menu--account {
-    padding: 0 10px;
+    padding: 0 20px;
   }
 
   .search {
     padding-top: 0.3rem;
+    .search-toggle {
+      display: block;
+    }
     .search-toggle:before {
       filter: invert(100%);
     }
@@ -390,9 +395,12 @@ ul.sf-menu .sf-with-ul {
       .form-text {
         background-image: none;
         color: #ffffff;
-        background-color: #383739;
+        background-color: #facacb;
         width: 180px;
         margin: 0;
+      }
+      .form-text::placeholder {
+        color: #ffffff;
       }
       .form-type-select {
         display: none;
@@ -421,9 +429,9 @@ ul.sf-menu .sf-with-ul {
       .menu-item--expanded {
         height: 19px;
         a {
-          font-size: 14px;
           display: flex;
           justify-content: space-between;
+          text-decoration: none;
         }
         a:before {
           content: none;
@@ -497,6 +505,7 @@ ul.sf-menu .sf-with-ul {
         //border-bottom: 1px solid #ffffff;
         //border-top: 1px solid #ffffff;
         padding: 0;
+        background-color: #facacb;
         a.sf-depth-1 {
           margin-left: 10px;
           font-size: 14px;
@@ -505,7 +514,7 @@ ul.sf-menu .sf-with-ul {
           padding: 0 0 0 15px;
           position: relative;
           width: 100% !important;
-          border-top: 1px solid #ffffff;
+          border-top: 1px solid #ebebeb;
           li.sf-no-children {
             height: auto;
           }

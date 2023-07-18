@@ -1,13 +1,14 @@
 .path-product {
   .product-full {
     margin: 0 3rem;
-  }
+
     .gallery-section {
       .overlay-images {
         .gallery-image {
           display: none;
         }
       }
+
       .field--name-field-ad-text {
         position: absolute;
         top: 8%;
@@ -146,6 +147,7 @@
               border-radius: unset;
               //border-bottom: black 2px solid;
             }
+
             input[checked="checked"] + label {
               font-weight: bold;
               color: #000000;
@@ -177,6 +179,7 @@
               input {
                 display: none;
               }
+
               input:checked + label {
                 font-weight: bold;
                 color: #000000;
@@ -332,50 +335,6 @@
       }
     }
 
-    .block-product-details {
-      margin-top: 70px;
-
-      .nav-tabs {
-        border-bottom: 2px solid #ebebeb;
-
-        .product-tab {
-          flex: 1;
-          text-align: center;
-
-          a {
-            font-size: 14px;
-            line-height: 20px;
-            color: #111111;
-            font-weight: bold;
-            border: none;
-            padding: 15px 10px;
-          }
-
-          a.active {
-            border-bottom: 2px solid #111111;
-          }
-        }
-      }
-
-      .tab-content {
-        padding-top: 50px;
-      }
-
-      .commerce-product-review-default-short-form {
-        fieldset {
-          legend {
-            display: none;
-          }
-        }
-
-        .field--type-text-long {
-          label {
-            display: none;
-          }
-        }
-      }
-    }
-
     .block-views-blockproduct-blocks-block-2 {
       .row {
         justify-content: center;
@@ -403,6 +362,50 @@
       }
     }
   }
+  .block-product-details {
+    margin-top: 70px;
+
+    .nav-tabs {
+      border-bottom: 2px solid #ebebeb;
+
+      .product-tab {
+        flex: 1;
+        text-align: center;
+
+        a {
+          font-size: 14px;
+          line-height: 20px;
+          color: #111111;
+          font-weight: bold;
+          border: none;
+          padding: 15px 10px;
+        }
+
+        a.active {
+          border-bottom: 2px solid #111111;
+        }
+      }
+    }
+
+    .tab-content {
+      padding-top: 50px;
+    }
+
+    .commerce-product-review-default-short-form {
+      fieldset {
+        legend {
+          display: none;
+        }
+      }
+
+      .field--type-text-long {
+        label {
+          display: none;
+        }
+      }
+    }
+  }
+}
 
 .products-slider, .wear-with {
   margin: 0;

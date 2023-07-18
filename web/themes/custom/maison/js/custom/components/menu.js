@@ -17,8 +17,6 @@
         const currency = $("#block-currencyblock");
         const social = $("#block-footersocialbookmarks");
 
-        logo.once().prependTo('.region-slideout');
-        user.once().appendTo('.region-slideout');
         currency.once().appendTo('.region-slideout');
         $('.region-slideout').append(social);
 

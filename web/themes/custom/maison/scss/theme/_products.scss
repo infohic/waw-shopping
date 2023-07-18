@@ -101,21 +101,25 @@
 
     .overlay-images {
       .gallery-image {
+        opacity: 0;
         display: none;
       }
       .main-image {
+        opacity: 1;
         display: block;
-        animation: show 0.3s both;
+        animation: show 0.75s both;
       }
     }
 
     &:hover {
       .overlay-images {
         .gallery-image {
+          opacity: 1;
           display: block;
-          animation: show 0.3s both;
+          animation: show 0.75s both;
         }
         .main-image {
+          opacity: 0;
           display: none;
           position: absolute;
         }
@@ -668,12 +672,14 @@
 
 @keyframes show {
   0% {
+    opacity: 0;
     display: none;
-    transform: scale(0);
+    transform: translate(0);
   }
 
   100% {
+    opacity: 1;
     display: block;
-    transform: scale(1);
+    transform: translate(1);
   }
 }

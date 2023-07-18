@@ -1,5 +1,5 @@
 .slideout {
-  padding: 60px 0;
+  padding: 34px 0;
   display: none;
 }
 .slideout-menu {
@@ -9,7 +9,6 @@
   }
 
   ul.menu {
-    padding: 15px 0;
     display: flex;
     flex-direction: column;
     ul {
@@ -56,9 +55,9 @@
     span {
       display: block;
       position: absolute;
-      height: 7px;
+      height: 4px;
       width: 100%;
-      background: #000000;
+      background: #facacb;
       border-radius: 19px;
       opacity: 1;
       left: 0;
@@ -153,6 +152,7 @@
       width: 100%;
       color: #ffffff;
       padding-left: 10px;
+      font-weight: bold;
       }
     select:has(option[value="AED"][selected="selected"]) {
       background-image: url("/themes/custom/maison/images/dihram.png");
@@ -160,6 +160,10 @@
     }
     select:has(option[value="USD"][selected="selected"]) {
       background-image: url("/themes/custom/maison/images/usd.png");
+      background-position-x: calc(100% - 12px);
+    }
+    select:has(option[value="LBP"][selected="selected"]) {
+      background-image: url("/themes/custom/maison/images/lbp.png");
       background-position-x: calc(100% - 12px);
     }
   }

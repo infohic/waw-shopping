@@ -12,10 +12,10 @@ third_party_settings:
   facets_pretty_paths:
     coder: default_coder
 id: manufacturer
-name: Manufacturer
+name: Brand
 weight: 0
 min_count: 1
-url_alias: manufacturer
+url_alias: brand
 facet_source_id: 'search_api:views_page__shop__page_1'
 field_identifier: manufacturer
 query_operator: or
