@@ -71,6 +71,7 @@
  */
 #}
 {% set classes = [
+  'container-fluid',
   'node',
   'node--type-' ~ node.bundle|clean_class,
   node.isPromoted() ? 'node--promoted',

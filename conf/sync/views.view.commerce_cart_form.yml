@@ -451,6 +451,7 @@ display:
           entity_field: order_items
           plugin_id: standard
           required: true
+      css_class: container-fluid
       header: {  }
       footer:
         commerce_order_total:
@@ -472,7 +473,10 @@ display:
           plugin_id: commerce_coupon_redemption
           empty: false
           allow_multiple: false
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:
