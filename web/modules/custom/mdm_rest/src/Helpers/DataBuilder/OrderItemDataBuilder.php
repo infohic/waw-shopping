@@ -26,9 +26,10 @@ class OrderItemDataBuilder extends DataBuilder {
       ->accessCheck(false);
 
     $this->data = [
+      'id' => $orderItem->id(),
       'title' => $orderItem->getTitle(),
       'quantity' => (int)$orderItem->getQuantity(),
-      'unitPrice' => $orderItem->getUnitPrice()->getNumber(),
+      'unitPrice' => (float)$orderItem->getUnitPrice()->getNumber(),
       'parentCode' => $product->field_parent_code->getString(),
       'rating' => [
         'score' => $product->overall_rating->score,

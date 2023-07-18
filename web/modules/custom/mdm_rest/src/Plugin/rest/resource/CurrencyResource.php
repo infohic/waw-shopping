@@ -15,7 +15,8 @@ use Drupal\rest\ResourceResponse;
  *   id = "currency_resource",
  *   label = @Translation("Currency resource"),
  *   uri_paths = {
- *     "canonical" = "/api/v1/currency"
+ *     "canonical" = "/api/v1/currency",
+ *     "create"    = "/api/v1/currency",
  *   }
  * )
  */
