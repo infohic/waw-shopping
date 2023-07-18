@@ -16,6 +16,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.discountamount
     - field.field.commerce_product_variation.makeup.discountpercent
     - field.field.commerce_product_variation.makeup.ean13
+    - field.field.commerce_product_variation.makeup.field_brand
     - field.field.commerce_product_variation.makeup.field_category
     - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
@@ -81,6 +82,16 @@ content:
     third_party_settings: {  }
     weight: 8
     region: content
+  field_brand:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 12
+    region: content
   field_category:
     type: entity_reference_label
     label: inline
@@ -123,14 +134,6 @@ content:
         class: ''
     weight: 2
     region: content
-  manufacturer:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 10
-    region: content
   price:
     type: price_difference_formatter
     label: hidden
@@ -163,7 +166,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   sku:
     type: string
@@ -178,7 +181,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   title:
     type: string
@@ -205,6 +208,7 @@ hidden:
   height: true
   isbn: true
   list_price: true
+  manufacturer: true
   metadescription: true
   metakeywords: true
   metatitle: true

@@ -18,6 +18,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.discountamount
     - field.field.commerce_product_variation.skincare.discountpercent
     - field.field.commerce_product_variation.skincare.ean13
+    - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
@@ -92,6 +93,14 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
+  field_brand:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 15
+    region: content
   field_category:
     type: entity_reference_label
     label: inline
@@ -138,14 +147,6 @@ content:
         class: ''
     weight: 2
     region: content
-  manufacturer:
-    type: string
-    label: inline
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 10
-    region: content
   price:
     type: price_difference_formatter
     label: hidden
@@ -171,14 +172,14 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   shodes:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   sku:
     type: string
@@ -193,7 +194,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   title:
     type: string
@@ -208,14 +209,14 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   wbskityp:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
 hidden:
   add_to_cart_link: true
@@ -234,6 +235,7 @@ hidden:
   height: true
   isbn: true
   list_price: true
+  manufacturer: true
   metadescription: true
   metakeywords: true
   metatitle: true
