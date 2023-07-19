@@ -1,0 +1,15 @@
+uuid: 365e14be-0cd6-488b-a2ca-3483d7f30ae5
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_shipping
+id: shipping_tax
+label: 'Shipping tax'
+plugin: shipping
+configuration:
+  strategy: default
+  store_filter: none
+  stores: {  }
+conditions: {  }
+conditionOperator: AND

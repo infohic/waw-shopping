@@ -312,6 +312,9 @@
             },
             "drupal/address": {
                 "Fix for postal code validation": "https://www.drupal.org/files/issues/2023-06-12/3091072-18.patch"
+            },
+            "drupal/commerce": {
+                "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch"
             }
         },
         "drupal-core-project-message": {
