@@ -22,7 +22,7 @@ query_operator: or
 hard_limit: 0
 exclude: false
 use_hierarchy: true
-keep_hierarchy_parents_active: false
+keep_hierarchy_parents_active: true
 expand_hierarchy: false
 enable_parent_when_child_gets_disabled: false
 widget:

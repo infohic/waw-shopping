@@ -484,10 +484,13 @@ ul.sf-menu .sf-with-ul {
     ul.sf-menu.menu {
       > .menuparent {
         > a::after {
-          content: url("/themes/custom/maison/images/arr.png");
-          filter: brightness(2);
-          margin: 0 0 0 5px;
-          position: absolute;
+          content: "";
+        }
+      }
+      .sf-sub-indicator {
+
+        &::after {
+
         }
       }
       li.sf-no-children {

@@ -5,6 +5,7 @@ dependencies:
   module:
     - commerce_cart
     - commerce_checkout
+    - commerce_invoice
     - commerce_shipping
     - mdm_order
 third_party_settings:
@@ -19,6 +20,9 @@ third_party_settings:
     checkout_flow: default
   commerce_shipping:
     shipment_type: default
+  commerce_invoice:
+    invoice_type: default
+    order_placed_generation: true
 _core:
   default_config_hash: bROz7kd1J83kDf06qdZztYFSezi6UrfwftyJo53rNt4
 id: default

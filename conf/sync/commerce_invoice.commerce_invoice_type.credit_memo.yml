@@ -1,0 +1,17 @@
+uuid: 9f00a857-92d6-4df9-afe9-3e87d30af0ab
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: iswHHsQHYcOMRngM9CAcOy-Gjs62tJtrpVm6AxgklkQ
+label: 'Credit memo'
+id: credit_memo
+numberPattern: invoice_credit_memo
+logo: null
+dueDays: null
+paymentTerms: ''
+footerText: ''
+traits: {  }
+workflow: invoice_default
+sendConfirmation: false
+confirmationBcc: ''

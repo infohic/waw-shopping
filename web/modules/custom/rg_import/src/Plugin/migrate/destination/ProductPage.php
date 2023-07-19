@@ -174,7 +174,6 @@ class ProductPage extends EntityContentBase
     if (isset($this->configuration['overwrite_properties'])) {
       $clone = $row->cloneWithoutDestination();
       foreach ($this->configuration['overwrite_properties'] as $property) {
-        $g = $row->getDestinationProperty($property);
         $clone->setDestinationProperty($property, $row->getDestinationProperty($property));
       }
       $row = $clone;

@@ -1418,10 +1418,10 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: 'col-md-3 col-sm-6 pb-4  isotope-item views-row {{ field_tags }}'
+          row_class: 'col-md-3 col-sm-6 isotope-item pb-3 views-row {{ field_tags }}'
           default_row_class: false
           type: ul
-          wrapper_class: 'isotope-container row'
+          wrapper_class: 'isotope-container row m-0'
           class: ''
       row:
         type: fields
@@ -1443,7 +1443,7 @@ display:
         filters: false
         filter_groups: false
       relationships: {  }
-      css_class: 'articles-content blog view-promoted-items'
+      css_class: 'articles-content blog view-promoted-items container-fluid'
       use_ajax: true
       display_description: ''
       display_extenders:

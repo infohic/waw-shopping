@@ -5,9 +5,11 @@ dependencies:
   config:
     - field.field.profile.customer.address
     - field.field.profile.customer.field_phone
+    - field.field.profile.customer.tax_number
     - profile.type.customer
   module:
     - address
+    - commerce_tax
   enforced:
     module:
       - commerce_order
@@ -32,6 +34,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 1
+    region: content
+  tax_number:
+    type: commerce_tax_number_default
+    label: above
+    settings:
+      show_verification: false
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   search_api_excerpt: true

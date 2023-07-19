@@ -169,6 +169,7 @@
         "drupal/commerce_combine_carts": "^1.0@RC",
         "drupal/commerce_currency_resolver": "^1.60",
         "drupal/commerce_google_tag_manager": "^2.0@beta",
+        "drupal/commerce_invoice": "^2.0@RC",
         "drupal/commerce_paypal": "^1.0@RC",
         "drupal/commerce_product_review": "^1.0@alpha",
         "drupal/commerce_shipping": "^2.0@RC",
@@ -312,6 +313,9 @@
             },
             "drupal/address": {
                 "Fix for postal code validation": "https://www.drupal.org/files/issues/2023-06-12/3091072-18.patch"
+            },
+            "drupal/commerce": {
+                "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch"
             }
         },
         "drupal-core-project-message": {

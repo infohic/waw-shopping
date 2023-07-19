@@ -298,6 +298,15 @@
       }
     }
   }
+  .blog-gallery-images .field-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    a {
+      flex: 1 0 auto;
+      text-align: center;
+    }
+  }
 }
 
 @media (max-width: 576px) {
