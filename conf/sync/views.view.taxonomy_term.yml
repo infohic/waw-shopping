@@ -232,6 +232,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
+      css_class: container-fluid
       link_display: page_1
       link_url: ''
       header:
@@ -307,7 +308,10 @@ display:
       query:
         type: views_query
         options: {  }
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       path: taxonomy/term/%
     cache_metadata:
       max-age: -1

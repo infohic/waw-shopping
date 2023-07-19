@@ -1,0 +1,22 @@
+uuid: 723bb261-954e-43af-9e36-8238bd28742c
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: brands_taxonomy
+label: 'Brands Taxonomy'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/brands/[term:name]-[term:tid]'
+selection_criteria:
+  62886669-bab8-4e31-a3bd-748f54e6f356:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    uuid: 62886669-bab8-4e31-a3bd-748f54e6f356
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      brands: brands
+selection_logic: and
+weight: -5
+relationships: {  }
