@@ -1,0 +1,18 @@
+uuid: 960b5cc6-c9ae-426c-8c31-b5f6fdb36272
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: shipping_methods
+plugin_id: shipping_methods
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

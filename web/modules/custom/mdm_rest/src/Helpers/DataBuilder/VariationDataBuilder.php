@@ -40,7 +40,7 @@ class VariationDataBuilder extends DataBuilder
       'height' => $variation->getHeight(),
       'isbn' => $variation->getIsbn(),
       'productType' => $variation->getProductType(),
-      'quantity' => (int)$variation->getQuantity(),
+      'quantity' => $variation->getQuantity(),
       'size' => $variation->getSize(),
       'supplierName' => $variation->getSupplierName(),
       'typeOfProduct' => $variation->getTypeOfProduct(),

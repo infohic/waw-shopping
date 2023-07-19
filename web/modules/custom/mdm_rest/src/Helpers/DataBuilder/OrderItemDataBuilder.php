@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder;
 
 use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_product\Entity\Product;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 
 class OrderItemDataBuilder extends DataBuilder {
@@ -27,6 +28,7 @@ class OrderItemDataBuilder extends DataBuilder {
 
     $this->data = [
       'id' => $orderItem->id(),
+      'productId' => $orderItem->getPurchasedEntity()->getProductId(),
       'title' => $orderItem->getTitle(),
       'quantity' => (int)$orderItem->getQuantity(),
       'unitPrice' => (float)$orderItem->getUnitPrice()->getNumber(),

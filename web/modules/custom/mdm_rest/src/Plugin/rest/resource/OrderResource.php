@@ -8,6 +8,7 @@ use Drupal\commerce_cart\CartProvider;
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_order\Entity\OrderType;
+use Drupal\mdm_rest\Helpers\DataBuilder\OrderDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 use Drupal\rest\ModifiedResourceResponse;
@@ -41,24 +42,12 @@ class OrderResource extends ResourceBase
   {
     $order = Order::load($id);
 
-    if($order != null) {
-
-      $orderService = new OrderService();
-
-      $data = $orderService->orderInfo($order);
-
-      $response = [
-        'message' => t('Success'),
-        'data' => $data,
-      ];
-      return new JsonResponse($response, 200);
-    }
-    else{
-      $response = [
-        'message' => t('Can\'t find order with that id'),
-        'data' => [],
-      ];
-      return new JsonResponse($response, 404);
-    }
+    $response = [
+      'status' => 200,
+      'type' => 'Order by id',
+      'message' => t('Success'),
+      'data' => OrderDataBuilder::create($order, false)->getData(),
+    ];
+    return new JsonResponse($response, 200);
   }
 }
