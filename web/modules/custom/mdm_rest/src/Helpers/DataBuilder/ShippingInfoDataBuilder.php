@@ -18,7 +18,9 @@ class ShippingInfoDataBuilder extends DataBuilder {
       $phoneNumber = $shipment->getShippingProfile()->get('field_phone')->value;
     }
 
-    $shippingMethod = $shipment->shipping_method->entity;
+    if($shipment->shipping_method) {
+      $shippingMethod = $shipment->shipping_method->entity;
+    }
 
     $this->data = [
       'address' =>  $shippingAddress ?? null,

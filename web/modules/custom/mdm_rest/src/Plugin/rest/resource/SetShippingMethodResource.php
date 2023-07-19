@@ -1,0 +1,72 @@
+<?php
+
+namespace Drupal\mdm_rest\Plugin\rest\resource;
+
+use Drupal\commerce_order\Entity\Order;
+use Drupal\commerce_payment\Entity\PaymentGateway;
+use Drupal\commerce_shipping\Entity\Shipment;
+use Drupal\commerce_shipping\Entity\ShippingMethod;
+use Drupal\commerce_shipping\ShipmentManager;
+use Drupal\commerce_shipping\ShippingOrderManager;
+use Drupal\Core\Field\EntityReferenceFieldItemList;
+use Drupal\mdm_rest\Helpers\DataBuilder\OrderDataBuilder;
+use Drupal\mdm_rest\Helpers\OrderHelper;
+use Drupal\profile\Entity\Profile;
+use Drupal\rest\Plugin\ResourceBase;
+use Symfony\Component\HttpFoundation\JsonResponse;
+
+/**
+ * Provides a resource to get articles.
+ *
+ * @RestResource(
+ *   id = "update_shipping_method",
+ *   label = @Translation("Update shipping method"),
+ *   uri_paths = {
+ *     "create" = "/api/v1/update-shipping-method"
+ *   }
+ * )
+ */
+class SetShippingMethodResource extends ResourceBase
+{
+
+  /**
+   * Responds to POST requests.
+   *
+   * Returns a list of bundles for specified entity.
+   *
+   * @return JsonResponse Throws exception expected.
+   * Throws exception expected.
+   */
+  public function post($data): JsonResponse
+  {
+    $order = Order::load($data['orderId']);
+    $shippingMethodId = $data['shippingMethodId'];
+
+    /** @var EntityReferenceFieldItemList $firstShipment */
+    $firstShipment = $order->shipments->first();
+    $address = $firstShipment->entity->getShippingProfile()->address->getValue()[0];
+
+
+    $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $address ?? ["country_code" => "MY"]);
+
+    $firstShipment->entity->set('shipping_method', $shippingMethodId)->save();
+    $shippingMethod = ShippingMethod::load($shippingMethodId);
+    $rates = $shippingMethod->getPlugin()->calculateRates($firstShipment->entity);
+    $shippingMethod->getPlugin()->selectRate($shipment, $rates[0]);
+    /** @var ShipmentManager $shipmentManager */
+    $shipmentManager = \Drupal::service('commerce_shipping.shipment_manager');
+    $shipmentManager->applyRate($firstShipment->entity, $rates[0]);
+    $firstShipment->entity->save();
+    $order->set('shipments', [$firstShipment->entity]);
+
+    $order->save();
+
+    $response = [
+      'status' => 200,
+      'type' => 'Update shipping method',
+      'message' => t('Success'),
+      'data' => OrderDataBuilder::create($order, false)->getData(),
+    ];
+    return new JsonResponse($response, 200);
+  }
+}

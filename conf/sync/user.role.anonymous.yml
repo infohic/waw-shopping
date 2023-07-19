@@ -35,6 +35,7 @@ dependencies:
     - rest.resource.sizes_resource
     - rest.resource.slider_resource
     - rest.resource.trims_resource
+    - rest.resource.update_shipping_method
     - rest.resource.user_cart_resource
     - rest.resource.user_profile_resource
     - rest.resource.user_registration
@@ -102,6 +103,7 @@ permissions:
   - 'restful post currency_resource'
   - 'restful post node_add'
   - 'restful post order info enter'
+  - 'restful post update_shipping_method'
   - 'restful post user_registration'
   - 'search content'
   - 'subscribe to newsletters'

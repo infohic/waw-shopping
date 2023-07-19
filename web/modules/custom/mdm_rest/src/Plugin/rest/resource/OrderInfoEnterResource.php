@@ -41,26 +41,10 @@ class OrderInfoEnterResource extends ResourceBase
   {
     $order = Order::load($data['orderId']);
     $shippingAddress = $data['shipping']['address'];
-    $shippingMethodId = $data['shipping']['methodId'];
     $phone = $data['shipping']['phoneNumber'];
 
     $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $shippingAddress);
     $shipment->getShippingProfile()->set('field_phone', $phone)->save();
-    /** @var EntityReferenceFieldItemList $firstShipment */
-    $firstShipment = $order->shipments->first();
-
-    if($shippingMethodId) {
-      $firstShipment->entity->set('shipping_method', $shippingMethodId)->save();
-      $shippingMethod = ShippingMethod::load($shippingMethodId);
-      $rates = $shippingMethod->getPlugin()->calculateRates($firstShipment->entity);
-      $shippingMethod->getPlugin()->selectRate($shipment, $rates[0]);
-      /** @var ShipmentManager $shipmentManager */
-      $shipmentManager = \Drupal::service('commerce_shipping.shipment_manager');
-      $shipmentManager->applyRate($firstShipment->entity, $rates[0]);
-      $firstShipment->entity->save();
-      $order->set('shipments', [$firstShipment->entity]);
-    }
-
     $order->save();
 
     $response = [
