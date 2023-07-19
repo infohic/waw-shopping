@@ -17,8 +17,7 @@ class OrderDataBuilder extends DataBuilder
   {
     parent::__construct();
     $dateFormatter = Drupal::service('date.formatter');
-    /** @var OrderShipmentSummary $shippingSummary */
-    $shippingSummary = Drupal::service('commerce_shipping.order_shipment_summary');
+
     $orderItems = [];
     foreach ($order->getItems() as $item) {
       $orderItems[] = OrderItemDataBuilder::create($item, TRUE)->getData();
@@ -30,37 +29,30 @@ class OrderDataBuilder extends DataBuilder
       $coupons[] = CouponDataBuilder::create($coupon)->getData();
     }
 
-    $billing = $order->getBillingProfile();
     /** @var EntityReferenceItem $firstShipment */
     $firstShipment = $order->shipments->first();
-
     $firstShipmentEntity = $firstShipment->entity;
-//    $shippingProfile = $firstShipmentEntity->getShippingProfile();
 
     $this->data = [
       'id' => $order->id(),
+      'orderNumber' => $order->getOrderNumber(),
       'totalAmount' => (float)$order->getTotalPrice()->getNumber(),
       'paidAmount' => (float)$order->getTotalPrice()->getNumber(),
+      'subtotalAmount' => (float)$order->getSubtotalPrice()->getNumber(),
       'currency' => $order->getTotalPrice()->getCurrencyCode(),
       'customerEmail' => $order->getCustomer()->getEmail(),
       'email' => $order->getEmail(),
-      'placed' => $order->completed->value ? $dateFormatter->format($order->placed->value, 'short') : null,
+      'placed' => $order->placed->value ? $dateFormatter->format($order->placed->value, 'short') : null,
       'completed' => $order->completed->value ? $dateFormatter->format($order->completed->value, 'short') : null,
       'shippingAmount' => (float)$firstShipmentEntity->amount->number,
-      'state' => $order->getState(),
+      'state' => $order->state->value,
       'coupons' => $coupons,
       'items' => $orderItems,
     ];
 
     if(!$asCartOrder){
-      if($firstShipmentEntity->shipping_profile->first()) {
-        $shippingAddress = $firstShipmentEntity->shipping_profile->first()->entity->address[0];
-      }
-      $billingAddress = Order::load($order->id())->getBillingProfile()->address[0];
-      $shippingMethod = $firstShipmentEntity->shipping_method->first()->entity->plugin->target_plugin_configuration["rate_label"];
-      $this->data['billingInfo'] = $billingAddress;
-      $this->data['shippingInfo'] = $shippingAddress ?? null;
-      $this->data['shippingMethod'] = $shippingMethod;
+      $this->data['billingInfo'] = BillingInfoDataBuilder::create($order)->getData();
+      $this->data['shippingInfo'] = ShippingInfoDataBuilder::create($firstShipmentEntity)->getData();
     }
 
   }

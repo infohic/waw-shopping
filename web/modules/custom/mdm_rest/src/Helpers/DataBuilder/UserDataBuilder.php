@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder;
 
 use Drupal;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
+use Drupal\profile\Entity\Profile;
 use Drupal\simplenews\Entity\Subscriber;
 use Drupal\user\Entity\User;
 
@@ -18,6 +19,12 @@ class UserDataBuilder extends DataBuilder
     $userPicture = null;
     if ($user->get('user_picture')->entity) {
       $userPicture = $fileUriGenerator->generateAbsoluteString($user->get('user_picture')->entity->getFileUri());
+    }
+
+    $profiles = $user->customer_profiles;
+    $addresses = [];
+    foreach ($profiles as $profile) {
+      $addresses[] = AddressBookDataBuilder::create(Profile::load($profile->target_id))->getData();
     }
 
     $subscriber = Subscriber::loadByUid($user->id());
@@ -44,6 +51,7 @@ class UserDataBuilder extends DataBuilder
       'picture' => $userPicture,
       'agreeToTerms' => (bool)$user->field_agree->getValue(),
       'subscriptions' => $subscriptions ?? null,
+      'addressBook' => $addresses,
       'orders' => $ordersData,
 
     ];

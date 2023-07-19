@@ -1,0 +1,24 @@
+uuid: 39862bb6-06ee-4234-940a-93c5322ce283
+langcode: en
+status: true
+dependencies: {  }
+id: custom_vat
+label: 'Custom vat'
+plugin: custom
+configuration:
+  display_inclusive: true
+  display_label: vat
+  round: true
+  rates:
+    -
+      id: 5f4bc991-2f4c-4da4-aa23-89793b207cc3
+      label: 'Lebanon VAT rate'
+      percentage: '0.11'
+  territories:
+    -
+      country_code: LB
+      administrative_area: null
+      locality: null
+      dependent_locality: null
+conditions: {  }
+conditionOperator: AND

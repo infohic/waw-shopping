@@ -31,9 +31,11 @@ dependencies:
     - rest.resource.product_wear_with_info_resource
     - rest.resource.products_resource
     - rest.resource.related_products_resource
+    - rest.resource.shipping_methods
     - rest.resource.sizes_resource
     - rest.resource.slider_resource
     - rest.resource.trims_resource
+    - rest.resource.update_shipping_method
     - rest.resource.user_cart_resource
     - rest.resource.user_profile_resource
     - rest.resource.user_registration
@@ -90,6 +92,7 @@ permissions:
   - 'restful get product_wear_with_info_resource'
   - 'restful get products_resource'
   - 'restful get related_products_resource'
+  - 'restful get shipping_methods'
   - 'restful get sizes_resource'
   - 'restful get slider_resource'
   - 'restful get trims_resource'
@@ -100,6 +103,7 @@ permissions:
   - 'restful post currency_resource'
   - 'restful post node_add'
   - 'restful post order info enter'
+  - 'restful post update_shipping_method'
   - 'restful post user_registration'
   - 'search content'
   - 'subscribe to newsletters'
