@@ -31,6 +31,7 @@ module:
   commerce_currency_resolver: 0
   commerce_currency_resolver_shipping: 0
   commerce_exchanger: 0
+  commerce_invoice: 0
   commerce_log: 0
   commerce_number_pattern: 0
   commerce_order: 0
@@ -63,6 +64,7 @@ module:
   editor: 0
   editor_advanced_link: 0
   entity: 0
+  entity_print: 0
   entity_reference_revisions: 0
   entityqueue: 0
   facets: 0
