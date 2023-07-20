@@ -110,6 +110,7 @@
 }
 .slideout-menu {
   left: auto;
+  display: none !important;
 }
 .slideout-toggle--fixed {
   backface-visibility: hidden;
@@ -161,5 +162,8 @@
       background-image: url("/themes/custom/maison/images/lbp.png");
       background-position-x: calc(100% - 12px);
     }
+  }
+  .slideout-open .slideout-menu {
+    display: block !important;
   }
 }
