@@ -10,7 +10,7 @@ abstract class DataBuilder {
   protected array|null $data;
 
   public function __construct(){
-    $this->data = [];
+    $this->data = null;
   }
 
   public function getData(){

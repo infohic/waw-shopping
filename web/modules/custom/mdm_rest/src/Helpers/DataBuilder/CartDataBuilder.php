@@ -21,9 +21,7 @@ class CartDataBuilder extends DataBuilder
     if ($cart->cart->value && !empty($cart->getItems())) {
       $orderData = OrderDataBuilder::create($cart, TRUE);
 
-      $this->data = [
-        $orderData->getData()
-      ];
+      $this->data = $orderData->getData();
     }
   }
 

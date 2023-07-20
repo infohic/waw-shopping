@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource;
 use Drupal\commerce\Context;
 use Drupal\commerce_cart\CartManager;
 use Drupal\commerce_cart\CartProvider;
+use Drupal\commerce_order\AddressBook;
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_order\Entity\OrderType;
@@ -14,6 +15,8 @@ use Drupal\commerce_shipping\ShippingMethodStorage;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\mdm_rest\Helpers\DataBuilder\ShippingMethodDataBuilder;
 use Drupal\mdm_rest\Helpers\OrderHelper;
+use Drupal\mdm_rest\Helpers\UserHelper;
+use Drupal\profile\Entity\Profile;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 use Drupal\rest\ModifiedResourceResponse;
@@ -49,23 +52,41 @@ class ShippingMethods extends ResourceBase
 
     $order = Order::load($orderId);
 
-    OrderHelper::prepareOrderForPaymentProcess($order);
+//    $user = User::load(5833);
+//
+//    foreach ($user->customer_profiles as $profile){
+//      /** @var Profile $profile */
+//      $profile = $profile->entity;
+//      $profile->delete();
+//    }
+//
+//    dd($user->customer_profiles->getValue(), $user->customer_profiles);
+
+    /** @var EntityReferenceFieldItemList $firstShipment */
+    $firstShipment = $order->shipments->first();
+
+    $profiles = UserHelper::findProfilesByShippingProps($firstShipment->entity);
+    if($profiles) {
+      $profileId = reset($profiles)->id();
+    }
+
+    OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
 
 //    $target_currency = \Drupal::service('commerce_currency_resolver.current_currency')->getCurrency();
 //    $amount = \Drupal::service('commerce_currency_resolver.calculator')->priceConversion($amount, $target_currency);
 
     /** @var ShippingMethodStorage $storage */
     $storage = \Drupal::entityTypeManager()->getStorage('commerce_shipping_method');
-    /** @var EntityReferenceFieldItemList $firstShipment */
-    $firstShipment = $order->shipments->first();
     $shippingMethods = $storage->loadMultipleForShipment($firstShipment->entity);
     $shippingMethodsData = [];
 
     foreach ($shippingMethods as $shippingMethod){
       $rates = $shippingMethod->getPlugin()->calculateRates($firstShipment->entity)[0];
       $shippingMethodData = ShippingMethodDataBuilder::create($shippingMethod)->getData();
-      $shippingMethodData['rate']['amount'] = $rates->getAmount()->getNumber();
-      $shippingMethodData['rate']['currency'] = $rates->getAmount()->getCurrencyCode();
+      if($rates) {
+        $shippingMethodData['rate']['amount'] = $rates->getAmount()->getNumber();
+        $shippingMethodData['rate']['currency'] = $rates->getAmount()->getCurrencyCode();
+      }
       $shippingMethodsData[] = $shippingMethodData;
     }
 
