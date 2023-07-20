@@ -24,7 +24,7 @@ function mdm_shop_menu_links_discovered_alter(&$links) {
 
   foreach ($links as &$link) {
     $menu_name = isset($link['menu_name']) ? $link['menu_name'] : '';
-    if (isset($link['provider']) && $link['provider'] == 'taxonomy_menu' && $menu_name == 'main') {
+    if (isset($link['provider']) && $link['provider'] == 'taxonomy_menu' && $menu_name == 'main' && $link['metadata']['taxonomy_menu_id'] == 'categories') {
       // Generate the path to the view + facets.
       // Assumes that the facet is named the same as the vocabulary.
       $term = $term_storage->load($link['metadata']['taxonomy_term_id']);

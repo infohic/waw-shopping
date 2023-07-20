@@ -483,6 +483,9 @@ ul.sf-menu .sf-with-ul {
     padding: 0;
     ul.sf-menu.menu {
       > .menuparent {
+        .sf-clone-parent {
+          display: none;
+        }
         > a::after {
           content: "";
         }
