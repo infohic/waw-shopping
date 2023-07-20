@@ -27,9 +27,12 @@ class ShippingInfoDataBuilder extends DataBuilder {
       'address' => $shippingAddress,
       'field_phone' => $phoneNumber
     ]);
+    if($profiles) {
+      $id = reset($profiles)->id();
+    }
 
     $this->data = [
-      'addressBookId' => reset($profiles)->id(),
+      'addressBookId' => $id ?? null,
       'method' => ShippingMethodDataBuilder::create($shippingMethod)->getData(),
     ];
   }
