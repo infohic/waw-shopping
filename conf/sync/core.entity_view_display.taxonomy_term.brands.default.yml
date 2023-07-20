@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.brands.field_logo
-    - image.style.subcategory
     - taxonomy.vocabulary.brands
   module:
     - field_formatter_class
@@ -20,20 +19,23 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   field_logo:
     type: image
     label: hidden
     settings:
       image_link: ''
-      image_style: subcategory
+      image_style: ''
       image_loading:
         attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 1
+    weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true
