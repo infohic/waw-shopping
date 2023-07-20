@@ -21,14 +21,16 @@ class VariationDataBuilder extends DataBuilder
 
     $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
-    $prices[] = [
-      'amount' => (float)$variation->getPrice()->getNumber(),
-      'currency' => $variation->getPrice()->getCurrencyCode(),
-    ];
-    $prices[] = [
-      'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
-      'currency' => key($rates['rates']['USD']),
-    ];
+    if($variation->getPrice()) {
+      $prices[] = [
+        'amount' => (float)$variation->getPrice()->getNumber(),
+        'currency' => $variation->getPrice()->getCurrencyCode(),
+      ];
+      $prices[] = [
+        'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
+        'currency' => key($rates['rates']['USD']),
+      ];
+    }
 
     $this->data = [
       'id' => $variation->id(),
@@ -40,7 +42,7 @@ class VariationDataBuilder extends DataBuilder
       'height' => $variation->getHeight(),
       'isbn' => $variation->getIsbn(),
       'productType' => $variation->getProductType(),
-      'quantity' => $variation->getQuantity(),
+      'quantity' => (int)$variation->getQuantity(),
       'size' => $variation->getSize(),
       'supplierName' => $variation->getSupplierName(),
       'typeOfProduct' => $variation->getTypeOfProduct(),
@@ -61,7 +63,7 @@ class VariationDataBuilder extends DataBuilder
         'code' => $variation->getColorCode()
       ],
       'capacity' => $variation->getCapacity(),
-      'price' => $prices,
+      'price' => $prices ?? [],
       'categories' => $categoryData
       //etc....
     ];

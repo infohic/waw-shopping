@@ -54,7 +54,7 @@ class PaymentMethodsResource extends ResourceBase
     $data = [];
 
     foreach ($paymentGateways as $name => $gateway){
-      $data[$name] = PaymentGatewayDataBuilder::create($gateway)->getData();
+      $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
     }
 
 

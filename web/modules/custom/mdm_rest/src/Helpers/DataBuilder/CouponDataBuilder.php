@@ -15,12 +15,19 @@ class CouponDataBuilder extends DataBuilder {
 
     $promotion = Promotion::load($coupon->getPromotionId());
 
+    if($coupon->getEndDate()) {
+      $endDate = $coupon->getEndDate()->format('Y-m-d H:i:s');
+    }
+    if($coupon->getStartDate()){
+      $startDate = $coupon->getStartDate()->format('Y-m-d H:i:s');
+    }
+
     $this->data = [
       'id' => $coupon->id(),
       'status' => $coupon->status->value,
       'code' => $coupon->getCode(),
-      'startDate' => $coupon->getStartDate(),
-      'endDate' => $coupon->getEndDate(),
+      'startDate' => $startDate ?? null,
+      'endDate' => $endDate ?? null,
       'usageLimit' => $coupon->getUsageLimit(),
       'usageLimitCustomer' => $coupon->getCustomerUsageLimit(),
       'promotion' => PromotionDataBuilder::create($promotion)->getData()

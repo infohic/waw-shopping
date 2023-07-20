@@ -25,7 +25,9 @@ class ProductDataBuilder extends DataBuilder {
     $variationsData = [];
 
     foreach ($variations as $key => $variation) {
-      $variationsData[] = VariationDataBuilder::create($variation)->getData();
+      if($variation) {
+        $variationsData[] = VariationDataBuilder::create($variation)->getData();
+      }
     }
 
 
