@@ -33,7 +33,7 @@
     &::placeholder,
     &:-moz-placeholder {
       font-size: 14px;
-      color: #777777;
+      color: #383739;
       font-weight: bold;
     }
   }
@@ -75,7 +75,7 @@
   .field--name-address {
     margin-top: 32px;
     p {
-      color: #777777;
+      color: #383739;
       margin-bottom: 20px;
       span {
         display: inline-block;
@@ -91,7 +91,7 @@
   .field--name-field-phone {
     .field__item {
       margin: 10px 0;
-      color: #777777;
+      color: #383739;
     }
     input {
       width: 100%;
@@ -166,7 +166,7 @@
   .checkout-pane-review {
     .field--name-address {
         p {
-          color: #777777;
+          color: #383739;
           margin-bottom: 20px;
           span {
             display: inline-block;
@@ -179,20 +179,20 @@
     .field--name-field-phone {
       .field__item {
         margin: 10px 0;
-        color: #777777;
+        color: #383739;
       }
     }
     .field--name-shipping-method {
       margin: 20px 0;
       .field__item {
         margin: 10px 0;
-        color: #777777;
+        color: #383739;
       }
     }
     #edit-review-contact-information {
       .fieldset-wrapper {
         margin: 0 0 20px 0;
-        color: #777777;
+        color: #383739;
       }
     }
     #edit-review-payment-information {
