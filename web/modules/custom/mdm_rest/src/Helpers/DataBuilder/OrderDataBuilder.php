@@ -24,9 +24,21 @@ class OrderDataBuilder extends DataBuilder
     }
 
     $coupons = [];
-    foreach ($order->coupons as $coupon){
+    foreach ($order->coupons as $coupon) {
       $coupon = Coupon::load($coupon->target_id);
       $coupons[] = CouponDataBuilder::create($coupon)->getData();
+    }
+
+    $adjustments = $order->collectAdjustments();
+    if ($adjustments) {
+      $adjustment_transformer = \Drupal::service('commerce_order.adjustment_transformer');
+      $adjustments = $adjustment_transformer->combineAdjustments($adjustments);
+      $adjustments = $adjustment_transformer->roundAdjustments($adjustments);
+      foreach ($adjustments as $adjustment) {
+        if ($adjustment->isIncluded()) {
+          $discountAmount = $discountAmount ? $discountAmount->subtract($adjustment->getAmount()) : $adjustment->getAmount();
+        }
+      }
     }
 
     /** @var EntityReferenceItem $firstShipment */
@@ -39,6 +51,7 @@ class OrderDataBuilder extends DataBuilder
       'totalAmount' => (float)$order->getTotalPrice()->getNumber(),
       'paidAmount' => (float)$order->getTotalPrice()->getNumber(),
       'subtotalAmount' => (float)$order->getSubtotalPrice()->getNumber(),
+      'discountAmount' => $discountAmount ? (float)$discountAmount->getNumber() : 0,
       'currency' => $order->getTotalPrice()->getCurrencyCode(),
       'customerEmail' => $order->getCustomer()->getEmail(),
       'email' => $order->getEmail(),
@@ -50,7 +63,7 @@ class OrderDataBuilder extends DataBuilder
       'items' => $orderItems,
     ];
 
-    if(!$asCartOrder){
+    if (!$asCartOrder) {
       $this->data['billingInfo'] = BillingInfoDataBuilder::create($order)->getData();
       $this->data['shippingInfo'] = ShippingInfoDataBuilder::create($firstShipmentEntity)->getData();
     }

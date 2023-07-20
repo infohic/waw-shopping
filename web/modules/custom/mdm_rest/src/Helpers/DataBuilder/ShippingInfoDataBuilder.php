@@ -6,6 +6,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder;
 use Drupal\commerce_shipping\Entity\Shipment;
 use Drupal\commerce_shipping\Entity\ShippingMethod;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
+use Drupal\profile\Entity\Profile;
 
 class ShippingInfoDataBuilder extends DataBuilder {
 
@@ -22,10 +23,17 @@ class ShippingInfoDataBuilder extends DataBuilder {
       $shippingMethod = $shipment->shipping_method->entity;
     }
 
+    $profiles = \Drupal::entityTypeManager()->getStorage('profile')->loadByProperties([
+      'address' => $shippingAddress,
+      'field_phone' => $phoneNumber
+    ]);
+    if($profiles) {
+      $id = reset($profiles)->id();
+    }
+
     $this->data = [
-      'address' =>  $shippingAddress ?? null,
+      'addressBookId' => $id ?? null,
       'method' => ShippingMethodDataBuilder::create($shippingMethod)->getData(),
-      'phoneNumber' => $phoneNumber ?? null,
     ];
   }
 

@@ -17,9 +17,16 @@ class BillingInfoDataBuilder extends DataBuilder {
 //      $phoneNumber = $order->getBillingProfile()->get('field_phone')->value;
     }
 
+    $profiles = \Drupal::entityTypeManager()->getStorage('profile')->loadByProperties([
+      'address' => $billingAddress,
+    ]);
+
+    if($profiles) {
+      $id = reset($profiles)->id();
+    }
 
     $this->data = [
-      'address' =>  $billingAddress ?? null,
+      'addressBookId' => $id ?? null
     ];
   }
 
