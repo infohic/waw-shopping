@@ -11,6 +11,7 @@ use Drupal\commerce_shipping\ShippingOrderManager;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\mdm_rest\Helpers\DataBuilder\OrderDataBuilder;
 use Drupal\mdm_rest\Helpers\OrderHelper;
+use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\profile\Entity\Profile;
 use Drupal\rest\Plugin\ResourceBase;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -44,10 +45,11 @@ class SetShippingMethodResource extends ResourceBase
 
     /** @var EntityReferenceFieldItemList $firstShipment */
     $firstShipment = $order->shipments->first();
-    $address = $firstShipment->entity->getShippingProfile()->address->getValue()[0];
 
+    $profiles = UserHelper::findProfilesByShippingProps($firstShipment->entity);
+    $profileId = reset($profiles)->id();
 
-    $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $address ?? ["country_code" => "MY"]);
+    $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
 
     $firstShipment->entity->set('shipping_method', $shippingMethodId)->save();
     $shippingMethod = ShippingMethod::load($shippingMethodId);

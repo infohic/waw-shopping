@@ -42,12 +42,10 @@ class OrderInfoEnterResource extends ResourceBase
   public function post($data): JsonResponse
   {
     $order = Order::load($data['orderId']);
-    $profileInfo = Profile::load($data['shipping']['addressBookId']);
-    $shippingAddress = $profileInfo->address[0] ?? ["country_code" => "MY"];
-    $phone = $profileInfo->field_phone->value;
+    $profileId = $data['shipping']['addressBookId'];
 
-    $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $shippingAddress);
-    $shipment->getShippingProfile()->set('field_phone', $phone)->save();
+    $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
+    $shipment->save();
     $order->save();
 
     $response = [
