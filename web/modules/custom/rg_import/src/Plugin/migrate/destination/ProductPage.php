@@ -191,6 +191,15 @@ class ProductPage extends EntityContentBase
           $updated_values = array_merge($old_values, [$values]);
           $updated_values = array_unique($updated_values);
           $field->setValue($updated_values);
+        } elseif ($field_name == 'field_brand' && !empty($field->getValue())) {
+          $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
+          $term = \Drupal::entityTypeManager()
+            ->getStorage('taxonomy_term')
+            ->loadByProperties([
+              'name' => $values,
+              'vid' => $vocabulary->id(),
+            ]);
+          $field->setValue($term);
         }
         else {
           $field->setValue($values);

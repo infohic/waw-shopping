@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_product.commerce_product_type.skincare
+    - field.field.commerce_product.skincare.field_brand
     - field.field.commerce_product.skincare.field_categories
     - field.field.commerce_product.skincare.field_parent_code
   module:
@@ -22,7 +23,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 11
+    weight: 2
     region: content
   field_parent_code:
     type: string
@@ -30,7 +31,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 12
+    weight: 3
     region: content
   title:
     type: string
@@ -38,7 +39,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: -5
+    weight: 0
     region: content
   variations:
     type: commerce_add_to_cart
@@ -54,12 +55,16 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 10
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
   overall_rating: true
   search_api_excerpt: true
   stores: true
