@@ -12,12 +12,33 @@
   }
 }
 
+.brand-products {
+    .views-exposed-form {
+      display: inline-block;
+      position: absolute;
+      right: 0;
+      top: 10px;
+      z-index: 1;
+      .form-actions {
+        display: none;
+      }
+    }
+  }
+
+
+
 @media (max-width: 768px) {
   .vocabulary-brands {
     .brand-content {
       .field--name-field-logo, .field--name-description, .field--name-field-brand-image {
         flex: 1 0 100%;
       }
+    }
+  }
+
+  .brand-products {
+    .views-exposed-form {
+      position: relative;
     }
   }
 }
