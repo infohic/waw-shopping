@@ -11,6 +11,6 @@ vocabulary: brands
 menu: main
 expanded: false
 depth: 0
-menu_parent: 'main:menu_link_content:27e6b09a-59dc-4e59-bcb8-d5f344c0a77c'
-description_field_name: null
+menu_parent: 'main:menu_link_content:6a14e629-c28c-430a-9b63-3106d9464b53'
+description_field_name: ''
 use_term_weight_order: true
