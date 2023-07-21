@@ -43,6 +43,9 @@ source:
     - name: images
       label: 'Images'
       selector: images
+    - name: brand
+      label: 'Brand'
+      selector: attr/Manufacturer
     - name: attr
       label: 'attr'
       selector: attr
@@ -61,6 +64,11 @@ process:
   title:
     - plugin: get_attribute_value
       attribute: Name
+
+  field_brand:
+    - plugin: skip_on_empty
+      source: brand
+      method: process
 
   field_categories:
     - plugin: skip_on_empty
@@ -85,3 +93,4 @@ destination:
     - variations
     - title
     - field_categories
+    - field_brand
