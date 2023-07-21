@@ -7,8 +7,10 @@ use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_shipping\Entity\Shipment;
+use Drupal\commerce_shipping\Entity\ShippingMethod;
 use Drupal\commerce_shipping\ProposedShipment;
 use Drupal\commerce_shipping\ShipmentItem;
+use Drupal\commerce_shipping\ShipmentManager;
 use Drupal\commerce_shipping\ShippingOrderManager;
 use Drupal\Console\Bootstrap\Drupal;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
@@ -137,5 +139,23 @@ class OrderHelper
     $order->set('shipments', [$firstShipment->entity])->save();
 
     return $shipment;
+  }
+
+  public static function recalculateShipping(Shipment $shipment, $shippingMethodId = null){
+    if(!$shippingMethodId){
+      $shippingMethodId = $shipment->getShippingMethodId();
+    }
+    if($shippingMethodId) {
+      $order = $shipment->getOrder();
+      $shippingMethod = ShippingMethod::load($shippingMethodId);
+      $rates = $shippingMethod->getPlugin()->calculateRates($shipment);
+      $shippingMethod->getPlugin()->selectRate($shipment, $rates[0]);
+      /** @var ShipmentManager $shipmentManager */
+      $shipmentManager = \Drupal::service('commerce_shipping.shipment_manager');
+      $shipmentManager->applyRate($shipment, $rates[0]);
+      $shipment->save();
+      $order->set('shipments', [$shipment]);
+      $order->save();
+    }
   }
 }
