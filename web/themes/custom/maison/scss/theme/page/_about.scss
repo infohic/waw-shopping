@@ -50,7 +50,7 @@
 @media (max-width: 992px) {
   .page-node-type-page {
     .node__content {
-      margin-top: 100px;
+      margin: 100px 15px 15px;
       .field--name-field-image {
         display: block;
         width: 100%;
@@ -59,7 +59,6 @@
       }
       .field--name-body {
         display: block;
-        text-align: center;
         h2 {
           margin: auto;
         }
