@@ -2,21 +2,13 @@
 
 namespace Drupal\mdm_rest\Helpers;
 
+
 use Drupal\commerce_currency_resolver\CurrencyHelper;
-use Drupal\commerce_order\Entity\Order;
-use Drupal\commerce_order\Entity\OrderItem;
-use Drupal\commerce_price\Price;
 use Drupal\commerce_shipping\Entity\Shipment;
 use Drupal\commerce_shipping\Entity\ShippingMethod;
-use Drupal\commerce_shipping\ProposedShipment;
-use Drupal\commerce_shipping\ShipmentItem;
 use Drupal\commerce_shipping\ShipmentManager;
 use Drupal\commerce_shipping\ShippingOrderManager;
-use Drupal\Console\Bootstrap\Drupal;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
-use Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem;
-use Drupal\physical\Weight;
-use Drupal\physical\WeightUnit;
 use Drupal\profile\Entity\Profile;
 use Drupal\user\Entity\User;
 
