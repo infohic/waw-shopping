@@ -252,7 +252,7 @@ ul.sf-menu .sf-with-ul {
 }
 .block-commerce-wishlist,
 .block-commerce-cart {
-  padding: 10px 20px;
+  margin: 10px 20px;
   position: relative;
 
   .cart-block--summary__icon {
@@ -301,8 +301,10 @@ ul.sf-menu .sf-with-ul {
   }
   form {
     position: absolute;
-    right: 3rem;
-    z-index: 99;
+    right: 4rem;
+    top: 100%;
+    z-index: 2;
+
     .form-type-select {
       display: none;
     }
