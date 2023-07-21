@@ -301,7 +301,7 @@ ul.sf-menu .sf-with-ul {
   }
   form {
     position: absolute;
-    right: 4rem;
+    right: 3rem;
     top: 100%;
     z-index: 2;
 
@@ -343,6 +343,18 @@ ul.sf-menu .sf-with-ul {
     }
   }
 }
+
+.search-api-autocomplete-search {
+  width: auto !important;
+  .search-api-autocomplete-suggestion span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+
 
 //@media (max-width: 1200px) {
 //  .menu--main {
