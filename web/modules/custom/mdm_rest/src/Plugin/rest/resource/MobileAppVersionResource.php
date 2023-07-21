@@ -16,7 +16,7 @@ use Drupal\rest\ResourceResponse;
  *   id = "mobile_app_version",
  *   label = @Translation("Mobile app version"),
  *   uri_paths = {
- *     "canonical" = "/api/v1/mobile-app-verison"
+ *     "canonical" = "/api/v1/mobile-app-version"
  *   }
  * )
  */
