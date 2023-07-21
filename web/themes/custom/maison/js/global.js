@@ -66,6 +66,10 @@
           }
         );
       });
+
+      // Main menu additional classes
+
+      $("a.menuparent:contains('Brand')").addClass("shop-by-brand-link").once('global');
     }
   };
 })(jQuery, Drupal);
