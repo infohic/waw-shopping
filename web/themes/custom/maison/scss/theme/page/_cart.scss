@@ -226,7 +226,7 @@ td.views-field-edit-quantity {
     display: block;
     right: 0;
     width: 500px;
-    top: 97%;
+    top: 100%;
     border: #facacb 1px solid;
     border-top: #facacb 1px solid;
     .cart-block--contents__inner {
@@ -309,6 +309,11 @@ td.views-field-edit-quantity {
   }
 }
 @media (max-width: 768px) {
+  .block-commerce-cart:hover {
+    .cart-block--contents {
+      display: none !important;
+    }
+  }
   td.views-field-unit-price__number {
     display: none;
   }
