@@ -96,6 +96,18 @@
     li {
       padding: 30px 20px;
       position: initial;
+
+      .shop-by-brand-link + ul {
+        li {
+          ol {
+            flex-wrap: wrap;
+
+            .sf-depth-2 {
+              flex: 1 0 33%;
+            }
+          }
+        }
+      }
       > ul {
         margin: 0 -50px 0 0;
         padding: 10px;

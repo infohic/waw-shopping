@@ -5,9 +5,13 @@ dependencies:
   config:
     - views.view.slider_alternative
   module:
+    - block_classes
     - views
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: front-banner
 id: views_block__slider_alternative_block_1
 theme: maison
 region: banner
