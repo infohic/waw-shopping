@@ -45,6 +45,7 @@ class OrderInfoEnterResource extends ResourceBase
     $profileId = $data['shipping']['addressBookId'];
 
     $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
+    OrderHelper::recalculateShipping($shipment);
     $shipment->save();
     $order->save();
 

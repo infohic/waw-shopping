@@ -46,3 +46,10 @@ mdm_rest.paypal_capture_order:
   requirements:
     _permission: 'access content'
 
+mdm_rest.manual_complete_order:
+  path: '/api/v1/manual-complete-order'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\ManualController::startPendingOrder'
+    _title: ''
+  requirements:
+    _permission: 'access content'

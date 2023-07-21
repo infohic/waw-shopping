@@ -130,6 +130,14 @@ class OrderRepository
     $this->attachPaymentToOrder('stripe', $latestCharge);
   }
 
+  public function startPendingOrderManual()
+  {
+    $this->order->set('cart', 0)
+      ->set('state', 'pending')
+      ->save();
+    $this->attachPaymentToOrder('manual');
+  }
+
   public function completeOrderPaypal($paypalOrderId = null)
   {
     if (!$this->order) {
@@ -149,11 +157,11 @@ class OrderRepository
       ->getStorage('commerce_payment_gateway')->load($paymentGatewayId);
     $current_user = $this->order->getCustomerId();
     $payment = Payment::create([
-      'state' => 'Completed',
+      'state' => 'Pending',
       'amount' => $this->order->getTotalPrice(),
       'payment_gateway' => $payment_gateway->id(),
       'order_id' => $this->order->id(),
-      'completed' => time(),
+      'completed' => null,
       'remote_id' => $remoteId,
       'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
       'expires' => 0,

@@ -47,22 +47,16 @@ class SetShippingMethodResource extends ResourceBase
     $firstShipment = $order->shipments->first();
 
     $profiles = UserHelper::findProfilesByShippingProps($firstShipment->entity);
-    $profileId = reset($profiles)->id();
+    if($profiles) {
+      $profileId = reset($profiles)->id();
+    }
 
     $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
 
-    $firstShipment->entity->set('shipping_method', $shippingMethodId)->save();
-    $shippingMethod = ShippingMethod::load($shippingMethodId);
-    $rates = $shippingMethod->getPlugin()->calculateRates($firstShipment->entity);
-    $shippingMethod->getPlugin()->selectRate($shipment, $rates[0]);
-    /** @var ShipmentManager $shipmentManager */
-    $shipmentManager = \Drupal::service('commerce_shipping.shipment_manager');
-    $shipmentManager->applyRate($firstShipment->entity, $rates[0]);
-    $firstShipment->entity->save();
-    $order->set('shipments', [$firstShipment->entity]);
-
+    OrderHelper::recalculateShipping($shipment, $shippingMethodId);
     $order->save();
-
+    $firstShipment->entity->save();
+    
     $response = [
       'status' => 200,
       'type' => 'Update shipping method',
