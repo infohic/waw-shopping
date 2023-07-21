@@ -1,0 +1,18 @@
+uuid: 1ad41068-8530-42ae-8156-c36e4d4e2410
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: front_page_galleries
+plugin_id: front_page_galleries
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
