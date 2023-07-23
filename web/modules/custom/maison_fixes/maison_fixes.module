@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\views\ViewExecutable;
 
 /**
@@ -94,4 +96,30 @@ function maison_fixes_preprocess_superfish_menu_items(array &$variables) {
 function maison_fixes_preprocess_commerce_product(&$variables) {
   $site_config = \Drupal::config('system.site');
   $variables['site_name'] = $site_config->get('name');
+}
+
+/**
+ * Implements hook_entity_presave().
+ *
+ * Unpublishing product entity whenever all of its variations are unpublished.
+ *
+ */
+function maison_fixes_entity_presave(EntityInterface $entity) {
+  if ($entity instanceof ProductInterface) {
+    $variations = $entity->getVariations();
+    $all_unpublished = true;
+
+    foreach ($variations as $variation) {
+      if ($variation->isPublished()) {
+        $all_unpublished = false;
+        break;
+      }
+    }
+
+    if ($all_unpublished) {
+      $entity->setUnpublished();
+    } else {
+      $entity->setPublished();
+    }
+  }
 }
