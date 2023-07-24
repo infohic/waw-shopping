@@ -49,6 +49,8 @@
   .region-header {
     flex-direction: column;
     flex-wrap: nowrap;
+    margin-right: 0;
+    margin-left: 0;
   }
 }
 
@@ -88,7 +90,7 @@
 .content {
 
   .shop-page {
-    padding: 0 3%;
+    padding: 0 2%;
 
     .region-sitebar-first {
       .facet-summary {

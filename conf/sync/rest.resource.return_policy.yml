@@ -1,0 +1,18 @@
+uuid: 7af086af-79f2-4508-a6de-2d47e029ea3c
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: return_policy
+plugin_id: return_policy
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

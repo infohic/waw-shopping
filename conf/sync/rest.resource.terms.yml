@@ -1,0 +1,18 @@
+uuid: 1a834319-1d3e-4679-b853-b83f40771353
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: terms
+plugin_id: terms
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

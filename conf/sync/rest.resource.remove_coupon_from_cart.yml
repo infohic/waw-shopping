@@ -1,0 +1,18 @@
+uuid: bac3b3eb-554a-476f-8450-1aff9fb17bcb
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: remove_coupon_from_cart
+plugin_id: remove_coupon_from_cart
+granularity: resource
+configuration:
+  methods:
+    - DELETE
+  formats:
+    - json
+  authentication:
+    - cookie

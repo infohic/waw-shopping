@@ -1,0 +1,18 @@
+uuid: a23bf993-08c0-48e5-8b08-aea9bf24b212
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: add_product_review
+plugin_id: add_product_review
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

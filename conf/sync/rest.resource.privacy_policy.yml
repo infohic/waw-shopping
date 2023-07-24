@@ -1,0 +1,18 @@
+uuid: 9ccd74eb-70f3-4b0b-a4cc-4ffc0a901acd
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: privacy_policy
+plugin_id: privacy_policy
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

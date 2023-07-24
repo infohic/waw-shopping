@@ -1,11 +1,12 @@
 _core:
   default_config_hash: ey8bRwK17YbAVEX7GEm09YR5UneOQ_Nqzh6a3V-rIP0
 applies_admin_routes: true
-include_invalid_paths: false
+include_invalid_paths: true
 excluded_paths: shop/category
 replaced_titles: ''
 custom_paths: ''
 include_home_segment: true
+alternative_title_field: ''
 home_segment_title: Home
 home_segment_keep: false
 include_title_segment: true
@@ -13,6 +14,7 @@ title_from_page_when_available: true
 title_segment_as_link: false
 use_menu_title_as_fallback: false
 use_page_title_as_menu_title_fallback: false
+menu_title_preferred_menu: ''
 remove_repeated_segments: true
 language_path_prefix_as_segment: false
 absolute_paths: false
@@ -26,3 +28,10 @@ capitalizator_forced_words: {  }
 capitalizator_forced_words_case_sensitivity: true
 capitalizator_forced_words_first_letter: false
 follow_redirects: true
+limit_segment_display: false
+segment_display_limit: null
+truncator_mode: false
+truncator_length: null
+truncator_dots: false
+remove_repeated_segments_text_only: 0
+home_segment_validation_skip: 0

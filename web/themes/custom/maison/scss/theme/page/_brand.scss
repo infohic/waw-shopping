@@ -1,0 +1,49 @@
+.vocabulary-brands {
+  .brand-content {
+    display: flex;
+    text-align: center;
+  }
+}
+
+.brand-products {
+  .views-exposed-form {
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    top: 10px;
+    z-index: 1;
+
+    .form-actions {
+      display: none;
+    }
+  }
+
+  .view-content {
+    .product-wrapper {
+      margin-bottom: 20px;
+    }
+  }
+
+  .pager {
+    margin-top: 15px;
+  }
+}
+
+
+
+@media (max-width: 991px) {
+  .vocabulary-brands {
+    .brand-content {
+      flex-wrap: wrap;
+      .field--name-field-logo, .field--name-description, .field--name-field-brand-image {
+
+      }
+    }
+  }
+
+  .brand-products {
+    .views-exposed-form {
+      position: relative;
+    }
+  }
+}

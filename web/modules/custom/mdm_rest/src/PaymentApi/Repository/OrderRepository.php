@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\PaymentApi\Repository;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\Payment;
+use Drupal\Component\Datetime\Time;
 use Drupal\profile\Entity\Profile;
 
 class OrderRepository
@@ -123,11 +124,25 @@ class OrderRepository
       $this->order = $this->findOrderByPaymentIntentId($paymentIntentId);
     }
 
+    if(!$this->order){
+      return;
+    }
+
+    $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
       ->save();
     $this->attachPaymentToOrder('stripe', $latestCharge);
+  }
+
+  public function startPendingOrderManual()
+  {
+    $this->order->getState()->applyTransitionById('place');
+    $this->order->set('cart', 0)
+      ->set('state', 'pending')
+      ->save();
+    $this->attachPaymentToOrder('manual');
   }
 
   public function completeOrderPaypal($paypalOrderId = null)
@@ -136,6 +151,7 @@ class OrderRepository
       $this->order = $this->findOrderByPaypalOrderId($paypalOrderId);
     }
 
+    $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
@@ -149,11 +165,11 @@ class OrderRepository
       ->getStorage('commerce_payment_gateway')->load($paymentGatewayId);
     $current_user = $this->order->getCustomerId();
     $payment = Payment::create([
-      'state' => 'Completed',
+      'state' => 'Pending',
       'amount' => $this->order->getTotalPrice(),
       'payment_gateway' => $payment_gateway->id(),
       'order_id' => $this->order->id(),
-      'completed' => time(),
+      'completed' => null,
       'remote_id' => $remoteId,
       'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
       'expires' => 0,

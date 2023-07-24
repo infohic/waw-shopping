@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_type.haircare
     - core.entity_view_mode.commerce_product.stars
+    - field.field.commerce_product.haircare.field_brand
     - field.field.commerce_product.haircare.field_categories
     - field.field.commerce_product.haircare.field_parent_code
   module:
@@ -61,6 +62,10 @@ hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
   overall_rating: true
   search_api_excerpt: true
   stores: true

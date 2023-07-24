@@ -36,15 +36,18 @@
     {% endif %}
     {% if item.children is not empty %}
       {{ item.link_menuparent }}
+      {% if item.link['#image'] %}
       <div class="mobile-category-image">
         <a href="{{ item.link['#url'] }}">
           <img alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
         </a>
       </div>
+        {% endif %}
     {% else %}
       {{ item.link }}
     {% endif %}
     {% if item.multicolumn_wrapper %}<ul class="sf-multicolumn" style="background-color: {{ item.link['#color'] }}">
+        {% if item.link['#image'] %}
         <div class="category-image">
           <a href="{{ item.link['#url'] }}">
             <img alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
@@ -54,6 +57,7 @@
             <span>SHOP NOW</span>
           </div>
         </div>
+        {% endif %}
     <li class="sf-multicolumn-wrapper {{ item.item_class }}">
     {% endif %}
     {% if item.children is not empty %}

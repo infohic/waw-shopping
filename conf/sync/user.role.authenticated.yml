@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - rest.resource.add_product_review
     - rest.resource.categories_resource
     - rest.resource.clear_cart_resource
     - rest.resource.collections_resource
@@ -13,15 +14,18 @@ dependencies:
     - rest.resource.currency_resource
     - rest.resource.explore_resource
     - rest.resource.featured_products_resource
+    - rest.resource.front_page_galleries
     - rest.resource.front_video_resource
     - rest.resource.frontpage_slider_resource
     - rest.resource.fuels_resource
+    - rest.resource.mobile_app_version
     - rest.resource.new_products_resource
     - rest.resource.no_of_bowls_resource
     - rest.resource.node_add
     - 'rest.resource.order info enter'
     - rest.resource.order_by_id
     - rest.resource.payment_methods
+    - rest.resource.privacy_policy
     - rest.resource.product_by_ids_resource
     - rest.resource.product_category_info_resource
     - rest.resource.product_ids_resource
@@ -31,9 +35,14 @@ dependencies:
     - rest.resource.product_wear_with_info_resource
     - rest.resource.products_resource
     - rest.resource.related_products_resource
+    - rest.resource.remove_coupon_from_cart
+    - rest.resource.return_policy
+    - rest.resource.shipping_methods
     - rest.resource.sizes_resource
     - rest.resource.slider_resource
+    - rest.resource.terms
     - rest.resource.trims_resource
+    - rest.resource.update_shipping_method
     - rest.resource.user_cart_resource
     - rest.resource.user_profile_resource
     - rest.resource.variations_resource
@@ -74,6 +83,7 @@ permissions:
   - 'manage own commerce_payment_method'
   - 'post comments'
   - 'restful delete clear_cart_resource'
+  - 'restful delete remove_coupon_from_cart'
   - 'restful get categories_resource'
   - 'restful get collections_resource'
   - 'restful get colors_resource'
@@ -82,13 +92,16 @@ permissions:
   - 'restful get currency_resource'
   - 'restful get explore_resource'
   - 'restful get featured_products_resource'
+  - 'restful get front_page_galleries'
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
   - 'restful get fuels_resource'
+  - 'restful get mobile_app_version'
   - 'restful get new_products_resource'
   - 'restful get no_of_bowls_resource'
   - 'restful get order_by_id'
   - 'restful get payment_methods'
+  - 'restful get privacy_policy'
   - 'restful get product_by_ids_resource'
   - 'restful get product_category_info_resource'
   - 'restful get product_ids_resource'
@@ -98,16 +111,21 @@ permissions:
   - 'restful get product_wear_with_info_resource'
   - 'restful get products_resource'
   - 'restful get related_products_resource'
+  - 'restful get return_policy'
+  - 'restful get shipping_methods'
   - 'restful get sizes_resource'
   - 'restful get slider_resource'
+  - 'restful get terms'
   - 'restful get trims_resource'
   - 'restful get user_cart_resource'
   - 'restful get user_profile_resource'
   - 'restful get variations_resource'
   - 'restful get walkthrough_resource'
+  - 'restful post add_product_review'
   - 'restful post currency_resource'
   - 'restful post node_add'
   - 'restful post order info enter'
+  - 'restful post update_shipping_method'
   - 'search content'
   - 'skip comment approval'
   - 'subscribe to newsletters'
