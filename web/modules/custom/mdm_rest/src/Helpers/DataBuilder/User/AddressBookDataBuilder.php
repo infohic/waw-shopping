@@ -15,7 +15,7 @@ class AddressBookDataBuilder extends DataBuilder {
     $this->data = [
       'id' => $profile->id(),
       'isDefault' => $profile->is_default->value,
-      'address' => $profile->address[0],
+      'address' => $profile->address->getValue()[0],
       'phoneNumber' => $profile->field_phone->value,
     ];
   }

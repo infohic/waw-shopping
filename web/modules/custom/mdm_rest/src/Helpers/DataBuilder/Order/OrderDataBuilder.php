@@ -65,7 +65,7 @@ class OrderDataBuilder extends DataBuilder
     if (!$asCartOrder) {
       $this->data['billingInfo'] = BillingInfoDataBuilder::create($order)->getData();
       if ($firstShipmentEntity) {
-        $this->data['shippingInfo'] = ShippingInfoDataBuilder::create($firstShipmentEntity)->getData();
+        $this->data['shippingInfo'] = ShippingInfoDataBuilder::create($firstShipmentEntity, true)->getData();
       }
     }
 

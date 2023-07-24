@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\PaymentApi\Repository;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\Payment;
+use Drupal\Component\Datetime\Time;
 use Drupal\profile\Entity\Profile;
 
 class OrderRepository
@@ -123,6 +124,11 @@ class OrderRepository
       $this->order = $this->findOrderByPaymentIntentId($paymentIntentId);
     }
 
+    if(!$this->order){
+      return;
+    }
+
+    $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
@@ -132,6 +138,7 @@ class OrderRepository
 
   public function startPendingOrderManual()
   {
+    $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'pending')
       ->save();
@@ -144,6 +151,7 @@ class OrderRepository
       $this->order = $this->findOrderByPaypalOrderId($paypalOrderId);
     }
 
+    $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
