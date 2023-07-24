@@ -1,7 +1,7 @@
-uuid: 9703130d-6132-4014-94b6-a1015b14e2db
+uuid: e43c9cfa-648c-405c-a3c7-e2b796a598a8
 langcode: en
 status: true
 dependencies: {  }
 id: NXhscRe0440PFpI5dSznEVgmauL25KojD7u4e9aZwOM
-label: 'http://maison.loc/sitemap.xml'
+label: Default
 context: {  }
