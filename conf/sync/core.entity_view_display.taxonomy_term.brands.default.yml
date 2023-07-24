@@ -5,7 +5,6 @@ dependencies:
   config:
     - field.field.taxonomy_term.brands.field_brand_image
     - field.field.taxonomy_term.brands.field_logo
-    - image.style.subcategory
     - taxonomy.vocabulary.brands
   module:
     - field_formatter_class
@@ -41,7 +40,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: subcategory
+      image_style: ''
       image_loading:
         attribute: lazy
     third_party_settings:

@@ -1,14 +1,7 @@
 .vocabulary-brands {
   .brand-content {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     text-align: center;
-    gap: 5px;
-
-    .field--name-field-logo, .field--name-description, .field--name-field-brand-image {
-      flex: 1 0 33%;
-    }
   }
 }
 
@@ -38,11 +31,12 @@
 
 
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
   .vocabulary-brands {
     .brand-content {
+      flex-wrap: wrap;
       .field--name-field-logo, .field--name-description, .field--name-field-brand-image {
-        flex: 1 0 100%;
+
       }
     }
   }
