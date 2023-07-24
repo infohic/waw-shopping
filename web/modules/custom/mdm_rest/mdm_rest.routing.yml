@@ -6,6 +6,34 @@ rg_mobile.mobile-home:
   requirements:
     _permission: 'access content'
 
+mdm_rest.stripe_list_all_webhooks:
+  path: '/api/v1/stripe-all-webhooks'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\StripeController::listAllWebhooks'
+    _title: ''
+  options:
+    _auth: [ 'cookie' ]
+    _access_checks: ["access_check.default","access_check.permission","access_check.header.csrf"]
+  requirements:
+    _permission: 'access content'
+    _csrf_request_header_token: 'TRUE'
+
+mdm_rest.stripe_create_webhook:
+  path: '/api/v1/stripe-create-webhook'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\StripeController::createWebhook'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
+mdm_rest.stripe_endpoint:
+  path: '/api/v1/stripe-endpoint'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\StripeController::catchWebhook'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
 mdm_rest.stripe_payment_intent_create:
   path: '/api/v1/stripe-payment-intent-create'
   defaults:

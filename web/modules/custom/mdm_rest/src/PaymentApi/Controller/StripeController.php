@@ -57,4 +57,42 @@ class StripeController
     ], 200);
   }
 
+  public function listAllWebhooks(): JsonResponse
+  {
+    $result = $this->stripeService->listAllWebhooks();
+    return new JsonResponse([
+      'data' => [
+        'webhooks' => $result['data']
+      ],
+      'message' => t('Success')
+    ], 200);
+  }
+
+  public function createWebhook(Request $request): JsonResponse
+  {
+    $payload = json_decode($request->getContent(), TRUE);
+    $result = $this->stripeService->createWebhook($payload);
+    return new JsonResponse([
+      'data' => [
+        'enabledEvents' => $result['enabled_events'],
+        'status' => $result['status']
+      ],
+      'message' => t('Success')
+    ], 200);
+  }
+
+  public function catchWebhook(Request $request): JsonResponse
+  {
+    $webhookContent = json_decode($request->getContent(), TRUE);
+    \Drupal::logger('stripe_webhook')->notice(json_encode($webhookContent));
+
+    return new JsonResponse([
+      'data' => [
+        'status' => 'Good'
+      ],
+      'message' => t('Success')
+    ], 200);
+  }
+
+
 }

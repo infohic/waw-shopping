@@ -14,8 +14,8 @@ class ShippingMethodDataBuilder extends DataBuilder {
 
 
     $this->data = [
-      'address' => $shippingMethod->id(),
-      'method' => $shippingMethod->getName(),
+      'id' => $shippingMethod->id(),
+      'name' => $shippingMethod->getName(),
     ];
   }
 

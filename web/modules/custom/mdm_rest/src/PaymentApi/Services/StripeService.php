@@ -52,12 +52,29 @@ class StripeService
     $response = $this->client->request('GET', "/v1/payment_intents/$paymentIntentId");
     $body = json_decode($response->getBody()->getContents(), TRUE);
 
+
+    if($body['status'] == 'requires_capture'){
+      $response = $this->client->request('POST', "/v1/payment_intents/$paymentIntentId/capture");
+      $body = json_decode($response->getBody()->getContents(), TRUE);
+    }
     if ($body['status'] == 'succeeded') {
       $orderRepo = new OrderRepository();
       $orderRepo->completeOrderStripe($paymentIntentId, $body['latest_charge']);
     }
 
     return $body;
+  }
+
+  public function listAllWebhooks(){
+    $response = $this->client->request('GET', "/v1/webhook_endpoints");
+    return json_decode($response->getBody()->getContents(), TRUE);
+  }
+
+  public function createWebhook($payload){
+    $response = $this->client->request('POST', "/v1/webhook_endpoints", [
+      'form_params' => $payload
+    ]);
+    return json_decode($response->getBody()->getContents(), TRUE);
   }
 
   public function createToken($payload)
