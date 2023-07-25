@@ -119,3 +119,8 @@ function mdm_product_page_views_pre_render(ViewExecutable $view)
     $view->result = $new_view_result;
   }
 }
+
+
+function mdm_product_page_preprocess_commerce_product(&$variables) {
+  $variables['price_description'] = t('Tax included');
+}

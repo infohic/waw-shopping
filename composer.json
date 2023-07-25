@@ -316,6 +316,9 @@
             },
             "drupal/commerce": {
                 "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch"
+            },
+            "drupal/easy_breadcrumb": {
+                "Fix warning when the canonical page for an entity is using another entity type": "https://www.drupal.org/files/issues/2023-05-12/3359891-2.patch"
             }
         },
         "drupal-core-project-message": {

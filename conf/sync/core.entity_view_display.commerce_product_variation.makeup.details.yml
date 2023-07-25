@@ -111,9 +111,9 @@ content:
       currency_display: symbol
       adjustment_types:
         promotion: promotion
+        tax: tax
         shipping_promotion: shipping_promotion
         fee: 0
-        tax: 0
         shipping: 0
       strip_trailing_zeroes: 0
       display_elements:
@@ -154,6 +154,9 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_brand: true
   finish: true
   height: true
