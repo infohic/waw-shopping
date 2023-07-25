@@ -33,4 +33,12 @@ class PaypalController
     ]]);
   }
 
+  public function getToken(): JsonResponse
+  {
+    $token = $this->paypalService->getToken();
+    return new JsonResponse(['data' => [
+      'token' => $token
+    ]]);
+  }
+
 }

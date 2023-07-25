@@ -77,9 +77,9 @@ class PaypalService
     return $json['status'];
   }
 
-  protected function getToken(): string
+  public function getToken(): string
   {
-    $response = $this->post('/v1/oauth2/token', [
+    $response = $this->guzzle->request('POST','/v1/oauth2/token', [
       'headers' => ['Content-Type' => 'application/x-www-form-urlencoded'],
       'body' => 'grant_type=client_credentials',
       'auth' => [
@@ -95,7 +95,7 @@ class PaypalService
 
   protected function post(string $url, $data): ResponseInterface
   {
-    return $this->guzzle->request('POST',$url, ['json' => $data,
+    return $this->guzzle->request('POST', $url, ['json' => $data,
       'headers' => ['Authorization' => 'Bearer ' . $this->getToken()]
     ]);
   }
