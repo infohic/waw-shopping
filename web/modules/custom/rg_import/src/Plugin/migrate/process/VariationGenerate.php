@@ -289,25 +289,26 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $variation->set('field_category', $categories);
     }
 
-    $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
-    $term_exists = \Drupal::entityTypeManager()
-      ->getStorage('taxonomy_term')
-      ->loadByProperties([
-        'name' => $value['attr']['Manufacturer'],
-        'vid' => $vocabulary->id(),
-      ]);
+    if ($value['attr']['Manufacturer']) {
+      $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
+      $term_exists = \Drupal::entityTypeManager()
+        ->getStorage('taxonomy_term')
+        ->loadByProperties([
+          'name' => $value['attr']['Manufacturer'],
+          'vid' => $vocabulary->id(),
+        ]);
 
-    if (empty($term_exists)) {
-      $term = \Drupal\taxonomy\Entity\Term::create([
-        'vid' => $vocabulary->id(),
-        'name' => $value['attr']['Manufacturer'],
-      ]);
-      $term->save();
-      $variation->set('field_brand', $term);
-    }
-    else {
-      $term = reset($term_exists);
-      $variation->set('field_brand', $term);
+      if (empty($term_exists)) {
+        $term = \Drupal\taxonomy\Entity\Term::create([
+          'vid' => $vocabulary->id(),
+          'name' => $value['attr']['Manufacturer'],
+        ]);
+        $term->save();
+        $variation->set('field_brand', $term);
+      } else {
+        $term = reset($term_exists);
+        $variation->set('field_brand', $term);
+      }
     }
 
 //    $value["attr"][] = [
