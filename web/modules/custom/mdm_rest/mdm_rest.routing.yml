@@ -58,6 +58,14 @@ mdm_rest.stripe_payment_intent_complete:
     _permission: 'access content'
     _csrf_request_header_token: 'TRUE'
 
+mdm_rest.paypal_token:
+  path: '/api/v1/paypal-token'
+  defaults:
+    _controller: '\Drupal\mdm_rest\PaymentApi\Controller\PaypalController::getToken'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
 mdm_rest.paypal_create_order:
   path: '/api/v1/paypal-create-order'
   defaults:

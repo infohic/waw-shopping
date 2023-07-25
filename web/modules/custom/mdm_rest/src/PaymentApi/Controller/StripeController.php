@@ -26,9 +26,9 @@ class StripeController
         'paymentIntentId' => $result['id'],
         'paymentIntentClientSecretId' => $result['client_secret'],
         'status' => $result['status'],
-        ],
-        'message' => t('Success')
-      ], 200);
+      ],
+      'message' => t('Success')
+    ], 200);
   }
 
   public function createToken(Request $request): JsonResponse
@@ -52,7 +52,7 @@ class StripeController
       'data' => [
         'paymentIntentId' => $result['id'],
         'status' => $result['status'],
-        ],
+      ],
       'message' => t('Success')
     ], 200);
   }
@@ -85,14 +85,10 @@ class StripeController
   {
     $webhookContent = json_decode($request->getContent(), TRUE);
     \Drupal::logger('stripe_webhook')->notice(json_encode($webhookContent));
-
+    $this->stripeService->catchWebhook($webhookContent);
     return new JsonResponse([
-      'data' => [
-        'status' => 'Good'
-      ],
       'message' => t('Success')
     ], 200);
   }
-
 
 }

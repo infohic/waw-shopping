@@ -53,7 +53,7 @@ class StripeService
     $body = json_decode($response->getBody()->getContents(), TRUE);
 
 
-    if($body['status'] == 'requires_capture'){
+    if ($body['status'] == 'requires_capture') {
       $response = $this->client->request('POST', "/v1/payment_intents/$paymentIntentId/capture");
       $body = json_decode($response->getBody()->getContents(), TRUE);
     }
@@ -65,16 +65,28 @@ class StripeService
     return $body;
   }
 
-  public function listAllWebhooks(){
+  public function listAllWebhooks()
+  {
     $response = $this->client->request('GET', "/v1/webhook_endpoints");
     return json_decode($response->getBody()->getContents(), TRUE);
   }
 
-  public function createWebhook($payload){
+  public function createWebhook($payload)
+  {
     $response = $this->client->request('POST', "/v1/webhook_endpoints", [
       'form_params' => $payload
     ]);
     return json_decode($response->getBody()->getContents(), TRUE);
+  }
+
+  public function catchWebhook($webhookContent)
+  {
+    if ($webhookContent['type'] == 'payment_intent.requires_action') {
+      if ($webhookContent['data']['object']['object'] == 'payment_intent') {
+        $payload['paymentIntentId'] = $webhookContent['data']['object']['id'];
+        $this->completePaymentIntent($payload);
+      }
+    }
   }
 
   public function createToken($payload)
