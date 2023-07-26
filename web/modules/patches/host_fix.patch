@@ -1,0 +1,32 @@
+diff --git src/Normalizer/CommerceProductCollectionNormalizer.php src/Normalizer/CommerceProductCollectionNormalizer.php
+index 4fe6c57..f8544d9 100644
+--- src/Normalizer/CommerceProductCollectionNormalizer.php
++++ src/Normalizer/CommerceProductCollectionNormalizer.php
+@@ -7,6 +7,7 @@ use Drupal\commerce_product_feeds\Normalizer\Value\Normalization;
+ use Drupal\commerce_product_feeds\ProductCollection;
+ use Drupal\Component\Datetime\TimeInterface;
+ use Drupal\Core\Datetime\DateFormatterInterface;
++use Drupal\Core\Site\Settings;
+ 
+ /**
+  * Normalizer for a collection of commerce products.
+@@ -44,6 +45,8 @@ class CommerceProductCollectionNormalizer extends CommerceProductFeedsNormalizer
+    * {@inheritDoc}
+    */
+   public function normalize($object, $format = NULL, array $context = []) {
++    $host = Settings::get('host');
++
+     $this->assertNormalizerObject($object);
+     /** @var \Drupal\commerce_product_feeds\ProductCollection $object */
+     // The iterator is a generator function.
+@@ -56,8 +59,8 @@ class CommerceProductCollectionNormalizer extends CommerceProductFeedsNormalizer
+     return array_merge(
+       [
+         'title' => $object->getTitle(),
+-        'id' => $object->getLink(),
+-        'link' => ['@rel' => 'self', '@href' => $object->getLink()],
++        'id' => $host,
++        'link' => ['@rel' => 'self', '@href' => $host],
+         'updated' => $this->dateFormatter
+           ->format($this->time->getRequestTime(), 'custom', DateTime::ATOM),
+         'generator' => 'Drupal Commerce',

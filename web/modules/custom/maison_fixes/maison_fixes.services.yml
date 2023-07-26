@@ -1,0 +1,5 @@
+services:
+  maison_fixes.event_subscriber:
+    class: Drupal\maison_fixes\EventSubscriber\ProductFeedsEventSubscriber
+    tags:
+      - { name: event_subscriber }
