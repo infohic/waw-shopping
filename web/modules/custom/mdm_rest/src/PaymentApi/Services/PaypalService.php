@@ -48,7 +48,6 @@ class PaypalService
     $orderRepo = new OrderRepository($payload['orderId']);
     $payload = (new CreateOrderPayload($payload, $orderRepo))->getPayload();
 
-    dd($this->getToken());
     $response = $this->post('/v2/checkout/orders', $payload)->getBody()->getContents();
     /** @var array{id: string} $json */
     $json = json_decode($response, true);
@@ -95,6 +94,7 @@ class PaypalService
 
   protected function post(string $url, $data): ResponseInterface
   {
+//    dd($data);
     return $this->guzzle->request('POST', $url, ['json' => $data,
       'headers' => ['Authorization' => 'Bearer ' . $this->getToken()]
     ]);

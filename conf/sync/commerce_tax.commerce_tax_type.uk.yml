@@ -1,0 +1,24 @@
+uuid: 7a3e3e6c-edce-4e09-8bc8-9dd6287a94e4
+langcode: en
+status: true
+dependencies: {  }
+id: uk
+label: UK
+plugin: custom
+configuration:
+  display_inclusive: true
+  display_label: vat
+  round: true
+  rates:
+    -
+      id: cb2a4f4a-d6cd-4b38-8a54-447d47ec80e2
+      label: 'custom UK rate'
+      percentage: '0.5'
+  territories:
+    -
+      country_code: GB
+      administrative_area: null
+      locality: null
+      dependent_locality: null
+conditions: {  }
+conditionOperator: AND
