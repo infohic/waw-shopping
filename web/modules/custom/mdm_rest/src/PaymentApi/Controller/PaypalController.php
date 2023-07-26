@@ -21,7 +21,7 @@ class PaypalController
   {
     $payload = json_decode($request->getContent(), TRUE);
     return new JsonResponse(['data' => [
-      'orderId' => $this->paypalService->createOrder($payload)
+      'paypalOrderId' => $this->paypalService->createOrder($payload)
     ]], 201);
   }
 
@@ -29,7 +29,7 @@ class PaypalController
   {
     $payload = json_decode($request->getContent(), TRUE);
     return new JsonResponse(['data' => [
-      'status' => $this->paypalService->captureOrder($payload['orderId'])
+      'status' => $this->paypalService->captureOrder($payload['paypalOrderId'])
     ]]);
   }
 
