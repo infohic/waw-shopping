@@ -62,7 +62,7 @@ content:
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 14
     region: content
   concern:
     type: text_default
@@ -136,10 +136,10 @@ content:
     region: content
   field_stock:
     type: commerce_stock_level_simple
-    label: above
+    label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   price:
     type: price_difference_formatter
