@@ -39,6 +39,7 @@ module:
   commerce_paypal: 0
   commerce_price: 0
   commerce_product: 0
+  commerce_product_feeds: 0
   commerce_product_review: 0
   commerce_promotion: 0
   commerce_shipping: 0

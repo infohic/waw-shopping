@@ -171,6 +171,7 @@
         "drupal/commerce_google_tag_manager": "^2.0@beta",
         "drupal/commerce_invoice": "^2.0@RC",
         "drupal/commerce_paypal": "^1.0@RC",
+        "drupal/commerce_product_feeds": "^2.1",
         "drupal/commerce_product_review": "^1.0@alpha",
         "drupal/commerce_shipping": "^2.0@RC",
         "drupal/commerce_stock": "^1.1",
@@ -317,6 +318,9 @@
             },
             "drupal/commerce": {
                 "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch"
+            },
+            "drupal/commerce_product_feeds": {
+                "Fix for object host address": "web/modules/patches/host_fix.patch"
             },
             "drupal/easy_breadcrumb": {
                 "Fix warning when the canonical page for an entity is using another entity type": "https://www.drupal.org/files/issues/2023-05-12/3359891-2.patch"
