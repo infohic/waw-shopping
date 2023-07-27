@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+  <title>Paypal payment page</title>
+  <script src="https://www.paypal.com/sdk/js?client-id=AXEFPq0KmV_a9hxWk8VY6zwGkgvneH3USHFXtOmjKTU6t-F62NoeFWVRWdGO838GueEC9vqZs6yYW9Dy&amp;intent=capture&amp;commit=true&amp;currency=USD&amp;enable-funding=venmo&amp;disable-card=elo%2Chiper"
+          type="text/javascript"
+          data-partner-attribution-id="CommerceGuys_Cart_SPB" data-uid-auto="uid_qasiupdddrhlbbhjrndnfqepjqapfi"></script>
+
+  <style>
+    .successButton {
+      box-shadow: 0 10px 14px -7px #3e7327;
+      background: #77b55a linear-gradient(to bottom, #77b55a 5%, #72b352 100%);
+      border-radius:4px;
+      border:1px solid #4b8f29;
+      display:inline-block;
+      cursor:pointer;
+      color:#ffffff;
+      font-family: Arial, sans-serif;
+      font-size:25px;
+      font-weight:bold;
+      padding:6px 12px;
+      text-decoration:none;
+      text-shadow:0px 1px 0px #5b8a3c;
+    }
+    .successButton:hover {
+      background: #72b352 linear-gradient(to bottom, #72b352 5%, #77b55a 100%);
+    }
+    .successButton:active {
+      position:relative;
+      top:1px;
+    }
+
+    .cancelButton {
+      box-shadow: 0 10px 14px -7px #732732;
+      background: #b55a68 linear-gradient(to bottom, #b55a6b 5%, #b35264 100%);
+      border-radius:4px;
+      border:1px solid #8f2938;
+      display:inline-block;
+      cursor:pointer;
+      color:#ffffff;
+      font-family: Arial, sans-serif;
+      font-size:25px;
+      font-weight:bold;
+      padding:6px 12px;
+      text-decoration:none;
+      text-shadow:0px 1px 0px #8a3c43;
+    }
+    .cancelButton:hover {
+      background: #b55a68 linear-gradient(to bottom, #b55a6b 5%, #b35264 100%);
+    }
+    .cancelButton:active {
+      position:relative;
+      top:1px;
+    }
+
+    .container{
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+      position: relative;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+  </style>
+
+</head>
+<body>
+{% if orderId == null %}
+
+<div class="container">
+  <a href="#" onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+     class="cancelButton">
+    Cancel
+  </a>
+</div>
+
+{% else %}
+
+<div class="container">
+  <div id="paypal-button-container" style="width: 100%;"></div>
+  <a href="#" onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+     class="cancelButton">
+    Cancel
+  </a>
+  <script>
+    paypal.Buttons({
+      createOrder() {
+        return fetch("/api/v1/paypal-create-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            orderId: {{ orderId }}
+          })
+        }).then((response) => response.json())
+          .then((data) => {
+            return data.data.id;
+          })
+      },
+      onApprove(data) {
+        console.log(data, 'approve')
+        return fetch("/api/v1/paypal-capture-order", {
+          method: "POST",
+          body: JSON.stringify({
+            paypalOrderId: data.orderID
+          })
+        })
+          .then((response) => response.json())
+          .then((details) => {
+            document.getElementById('paypal-button-container').remove();
+            document.getElementsByClassName('cancelButton')[0].remove();
+            document.querySelector('.container').insertAdjacentHTML('beforeend', `
+            <h2 style="width: 100%;margin: 0;">Payment successful</h2>
+            <a href="#"
+            onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+            class="successButton">Ok</a>`);
+          });
+      }
+    }).render('#paypal-button-container')
+  </script>
+
+{% endif %}
+
+</body>
+</html>

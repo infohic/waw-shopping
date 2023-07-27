@@ -6,9 +6,10 @@ use Drupal\mdm_rest\Entity\ProductVariationCustom;
 
 function mdm_rest_theme() {
   return [
-    'payment_page' => [
-      'template' => 'paypal_pay_page',
-      'variables' => [],
+    'paypal_payment_page' => [
+      'variables' => [
+        'orderId' => null
+      ],
     ],
   ];
 }

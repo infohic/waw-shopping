@@ -20,9 +20,7 @@ class PaypalController
   public function createOrder(Request $request): JsonResponse
   {
     $payload = json_decode($request->getContent(), TRUE);
-    return new JsonResponse(['data' => [
-      'paypalOrderId' => $this->paypalService->createOrder($payload)
-    ]], 201);
+    return new JsonResponse(['data' => $this->paypalService->createOrder($payload)], 201);
   }
 
   public function captureOrder(Request $request): JsonResponse

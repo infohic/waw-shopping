@@ -43,7 +43,7 @@ class PaypalService
     ];
   }
 
-  public function createOrder($payload): string
+  public function createOrder($payload)
   {
     $orderRepo = new OrderRepository($payload['orderId']);
     $payload = (new CreateOrderPayload($payload, $orderRepo))->getPayload();
@@ -52,14 +52,16 @@ class PaypalService
     /** @var array{id: string} $json */
     $json = json_decode($response, true);
 
+    \Drupal::logger('paypal_test')->notice($response);
+
     $orderRepo->setPaypalOrderId($json['id']);
 
-    return $json['id'];
+    return ['id' => $json['id'], 'urls' => $json['links'], 'accessToken' => $this->getToken()];
   }
 
-  public function captureOrder(string $orderId): string
+  public function captureOrder(string $paypalOrderId): string
   {
-    $response = $this->post("/v2/checkout/orders/{$orderId}/capture", [
+    $response = $this->post("/v2/checkout/orders/{$paypalOrderId}/capture", [
       'headers' => [
         'Authorization' => 'Bearer ' . $this->getToken(),
         'Content-Type' => 'application/json',
@@ -67,10 +69,12 @@ class PaypalService
     ])->getBody()->getContents();
     /** @var array{status: string} $json */
     $json = json_decode($response, true);
+    $orderRepo = new OrderRepository();
+
+    \Drupal::logger('paypal_test')->notice($response);
 
     if ($json['status'] === 'COMPLETED') {
-      /** @var OrderRepository $orderRepo */
-      $orderRepo->completeOrderPaypal($orderId);
+      $orderRepo->completeOrderPaypal($paypalOrderId);
     }
 
     return $json['status'];
