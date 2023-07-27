@@ -89,3 +89,11 @@ mdm_rest.manual_complete_order:
     _title: ''
   requirements:
     _permission: 'access content'
+
+mdm_rest.paypal_payment_page:
+  path: '/paypal-payment/{order_id}'
+  defaults:
+    _controller: '\Drupal\mdm_rest\Controller\PaypalPaymentController::paypalPaymentPage'
+    _title: ''
+  requirements:
+    _permission: 'access content'
