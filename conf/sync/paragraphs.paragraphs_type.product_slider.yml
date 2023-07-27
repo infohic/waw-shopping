@@ -1,0 +1,10 @@
+uuid: e6b9178b-e790-40ee-9bc7-52d850799e3c
+langcode: en
+status: true
+dependencies: {  }
+id: product_slider
+label: 'Product Slider'
+icon_uuid: null
+icon_default: null
+description: 'Product details slider'
+behavior_plugins: {  }

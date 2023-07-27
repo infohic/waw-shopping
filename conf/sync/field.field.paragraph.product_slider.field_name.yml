@@ -1,0 +1,19 @@
+uuid: 0f64bcde-57a0-45a7-94ac-04657e16f581
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_name
+    - paragraphs.paragraphs_type.product_slider
+id: paragraph.product_slider.field_name
+field_name: field_name
+entity_type: paragraph
+bundle: product_slider
+label: Name
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

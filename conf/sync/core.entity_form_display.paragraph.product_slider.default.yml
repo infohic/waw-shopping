@@ -1,0 +1,45 @@
+uuid: 306e70f5-2679-4100-8cc0-685811109f4c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.product_slider.field_name
+    - field.field.paragraph.product_slider.field_products
+    - field.field.paragraph.product_slider.field_text
+    - paragraphs.paragraphs_type.product_slider
+  module:
+    - text
+id: paragraph.product_slider.default
+targetEntityType: paragraph
+bundle: product_slider
+mode: default
+content:
+  field_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_products:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

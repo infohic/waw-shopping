@@ -67,6 +67,12 @@
 .path-frontpage.page-node-type-page {
   .node__content {
     margin-top: 0;
+    .field--name-field-blocks {
+      padding: 0 15px;
+      .paragraph-slider {
+        margin: 30px 0;
+      }
+    }
   }
 }
 .highlighted {

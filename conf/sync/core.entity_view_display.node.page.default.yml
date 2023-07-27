@@ -4,14 +4,14 @@ status: true
 dependencies:
   config:
     - field.field.node.page.body
-    - field.field.node.page.field_featured_products
+    - field.field.node.page.field_blocks
     - field.field.node.page.field_fresh_collections
     - field.field.node.page.field_image
-    - field.field.node.page.field_new_products
     - field.field.node.page.field_slider
     - node.type.page
   module:
     - ds
+    - entity_reference_revisions
     - field_formatter_class
     - image
     - text
@@ -29,6 +29,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_blocks:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
     region: content
   field_image:
     type: image
@@ -51,8 +60,9 @@ content:
     weight: 2
     region: content
 hidden:
-  field_featured_products: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_fresh_collections: true
-  field_new_products: true
   field_slider: true
   search_api_excerpt: true

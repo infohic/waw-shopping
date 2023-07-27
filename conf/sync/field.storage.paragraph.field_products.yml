@@ -1,19 +1,19 @@
-uuid: 2472f029-7a27-42a9-bb1e-4c9f49204b31
+uuid: d9de8d1a-ec0b-4452-a51b-a84a8886dcdf
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
-    - node
-id: node.field_new_products
-field_name: field_new_products
-entity_type: node
+    - paragraphs
+id: paragraph.field_products
+field_name: field_products
+entity_type: paragraph
 type: entity_reference
 settings:
   target_type: commerce_product
 module: core
 locked: false
-cardinality: 10
+cardinality: -1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false

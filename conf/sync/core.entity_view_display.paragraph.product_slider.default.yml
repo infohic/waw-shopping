@@ -1,0 +1,51 @@
+uuid: 3c3e34f6-9c62-44ee-879a-7ae78dcdd2ab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.product_slider.field_name
+    - field.field.paragraph.product_slider.field_products
+    - field.field.paragraph.product_slider.field_text
+    - paragraphs.paragraphs_type.product_slider
+  module:
+    - ds
+    - field_formatter_class
+    - text
+id: paragraph.product_slider.default
+targetEntityType: paragraph
+bundle: product_slider
+mode: default
+content:
+  field_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_products:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: details
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: 'products paragraph-slider products-slider'
+      ds:
+        ds_limit: ''
+    weight: 1
+    region: content
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true
