@@ -71,7 +71,7 @@
 {% if orderId == null %}
 
 <div class="container">
-  <a href="#" onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+  <a href="#" onclick="onCancel('CANCEL')"
      class="cancelButton">
     Cancel
   </a>
@@ -81,11 +81,12 @@
 
 <div class="container">
   <div id="paypal-button-container" style="width: 100%;"></div>
-  <a href="#" onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+  <a href="#" onclick="onCancel('CANCEL')"
      class="cancelButton">
     Cancel
   </a>
   <script>
+
     paypal.Buttons({
       createOrder() {
         return fetch("/api/v1/paypal-create-order", {
@@ -113,17 +114,42 @@
           .then((details) => {
             document.getElementById('paypal-button-container').remove();
             document.getElementsByClassName('cancelButton')[0].remove();
-            document.querySelector('.container').insertAdjacentHTML('beforeend', `
+
+            if (details.data.status === 'COMPLETED') {
+              document.querySelector('.container').insertAdjacentHTML('beforeend', `
             <h2 style="width: 100%;margin: 0;">Payment successful</h2>
             <a href="#"
-            onclick="window.dispatchEvent(new CustomEvent('paymentCompleted', details.data.status))"
+            onclick="onPaymentComplete('COMPLETED')"
             class="successButton">Ok</a>`);
+            }
           });
       }
     }).render('#paypal-button-container')
   </script>
 
-{% endif %}
+  {% endif %}
+
+  <script>
+
+    function onPaymentComplete(status) {
+      let event = { type: 'paymentCompleted', status: status };
+      if (window.Android) {
+        window.Android.postMessage(JSON.stringify(event));
+      } else if (window.webkit) {
+        window.webkit.messageHandlers.iosListener.postMessage(JSON.stringify(event));
+      }
+    }
+
+    function onCancel(status) {
+      let event = { type: 'paymentCancel', status: status };
+      if (window.Android) {
+        window.Android.postMessage(JSON.stringify(event));
+      } else if (window.webkit) {
+        window.webkit.messageHandlers.iosListener.postMessage(JSON.stringify(event));
+      }
+    }
+
+  </script>
 
 </body>
 </html>
