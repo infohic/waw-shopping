@@ -1,19 +1,19 @@
-uuid: c5fde7b1-9ca4-4aaa-83c0-83d32a6474f4
+uuid: 6948be0b-b32d-4a23-b2c6-30ee8740a427
 langcode: en
 status: true
 dependencies:
   module:
-    - node
+    - commerce_product
     - taxonomy
-id: node.field_fresh_collections
-field_name: field_fresh_collections
-entity_type: node
+id: commerce_product_variation.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
 type: entity_reference
 settings:
   target_type: taxonomy_term
 module: core
 locked: false
-cardinality: 3
+cardinality: -1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false

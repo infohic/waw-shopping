@@ -5,7 +5,6 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_blocks
-    - field.field.node.page.field_fresh_collections
     - field.field.node.page.field_image
     - field.field.node.page.field_slider
     - image.style.thumbnail
@@ -55,16 +54,6 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
-    third_party_settings: {  }
-  field_fresh_collections:
-    type: entity_reference_autocomplete
-    weight: 12
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_image:
     type: image_image

@@ -313,16 +313,6 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
     }
 
-    // Updating stock
-    $a = $variation->get('field_stock')->getValue();
-
-    $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
-
-    $stock_level = intval($stock_service_manager->getStockLevel($variation));
-    $stock_difference = (int) $value['attr']['Quantity'] - $stock_level;
-
-    $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
-
     //to set values for fields
     foreach ($value["attr"] as $key => $attribute) {
       //skip field process if no value
@@ -407,6 +397,21 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $variation->set('title', trim(strip_tags($title)));
 
     $variation->save();
+
+    // Updating stock
+    $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
+    $product = $variation->getProduct();
+
+    if ($product) {
+      $stock_level = intval($stock_service_manager->getStockLevel($variation));
+      $stock_difference = (int) $value['attr']['Quantity'] - $stock_level;
+
+      $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
+    } else {
+      $stock_service_manager->createTransaction($variation, 1, '', (int) $value['attr']['Quantity'], 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
+    }
+
+
     return $variation->id();
   }
 

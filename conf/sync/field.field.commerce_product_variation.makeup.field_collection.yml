@@ -1,19 +1,19 @@
-uuid: 078ced7b-c851-422d-8762-27381d95b077
+uuid: cc7bd1a5-31df-4524-9553-12c5175c9973
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.node.field_fresh_collections
-    - node.type.page
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.field_collection
     - taxonomy.vocabulary.product_collections
-id: node.page.field_fresh_collections
-field_name: field_fresh_collections
-entity_type: node
-bundle: page
-label: 'Fresh Collections'
+id: commerce_product_variation.makeup.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
+bundle: makeup
+label: Collection
 description: ''
 required: false
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:

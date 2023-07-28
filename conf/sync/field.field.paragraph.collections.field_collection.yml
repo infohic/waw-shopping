@@ -1,0 +1,29 @@
+uuid: 66266da6-68ae-437b-9574-42597120f385
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_collection
+    - paragraphs.paragraphs_type.collections
+    - taxonomy.vocabulary.product_collections
+id: paragraph.collections.field_collection
+field_name: field_collection
+entity_type: paragraph
+bundle: collections
+label: Collection
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_collections: product_collections
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

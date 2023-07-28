@@ -17,6 +17,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_brand
     - field.field.commerce_product_variation.haircare.field_category
+    - field.field.commerce_product_variation.haircare.field_collection
     - field.field.commerce_product_variation.haircare.field_gallery
     - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.field_stock
@@ -140,6 +141,7 @@ hidden:
   entity_print_view_word_docx: true
   field_brand: true
   field_category: true
+  field_collection: true
   field_stock: true
   height: true
   isbn: true

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_blocks
     - node.type.page
+    - paragraphs.paragraphs_type.collections
     - paragraphs.paragraphs_type.product_slider
   module:
     - entity_reference_revisions
@@ -22,12 +23,16 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
+      collections: collections
       product_slider: product_slider
     negate: 0
     target_bundles_drag_drop:
       card:
         weight: 5
         enabled: false
+      collections:
+        weight: 7
+        enabled: true
       link:
         weight: 6
         enabled: false
