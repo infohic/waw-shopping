@@ -20,6 +20,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.ean13
     - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
+    - field.field.commerce_product_variation.skincare.field_collection
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
     - field.field.commerce_product_variation.skincare.field_stock
@@ -182,6 +183,16 @@ content:
   field_category:
     type: term_reference_fancytree
     weight: 44
+    region: content
+    settings:
+      select_all: false
+      select_children: false
+      select_parents: false
+      selection_mode: '2'
+    third_party_settings: {  }
+  field_collection:
+    type: term_reference_fancytree
+    weight: 49
     region: content
     settings:
       select_all: false
