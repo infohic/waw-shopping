@@ -1,0 +1,21 @@
+uuid: c9f68a8a-998c-46fc-b266-157017ceb739
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.product_slider
+  module:
+    - text
+id: paragraph.product_slider.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: product_slider
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

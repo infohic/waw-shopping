@@ -1,0 +1,40 @@
+uuid: b378196d-bf08-4a4d-8983-f3765e6c95c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_blocks
+    - node.type.page
+    - paragraphs.paragraphs_type.product_slider
+  module:
+    - entity_reference_revisions
+id: node.page.field_blocks
+field_name: field_blocks
+entity_type: node
+bundle: page
+label: Blocks
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      product_slider: product_slider
+    negate: 0
+    target_bundles_drag_drop:
+      card:
+        weight: 5
+        enabled: false
+      link:
+        weight: 6
+        enabled: false
+      product_slider:
+        weight: 7
+        enabled: true
+      slide:
+        weight: 8
+        enabled: false
+field_type: entity_reference_revisions

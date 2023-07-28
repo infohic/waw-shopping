@@ -5,6 +5,7 @@ namespace Drupal\rg_import\Plugin\migrate\process;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\commerce_stock\StockTransactionsInterface;
 use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -289,6 +290,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $variation->set('field_category', $categories);
     }
 
+    // Setting Brand taxonomy
     if ($value['attr']['Manufacturer']) {
       $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
       $term_exists = \Drupal::entityTypeManager()
@@ -311,33 +313,23 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
     }
 
-//    $value["attr"][] = [
-//      'key' => 'sku_attr',
-//      'main_key' => 'sku_attr',
-//      'value' => $variation->getSku(),
-//      'group_id' => 'General',
-//    ];
+    // Updating stock
+    $a = $variation->get('field_stock')->getValue();
+
+    $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
+
+    $stock_level = intval($stock_service_manager->getStockLevel($variation));
+    $stock_difference = (int) $value['attr']['Quantity'] - $stock_level;
+
+    $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
 
     //to set values for fields
     foreach ($value["attr"] as $key => $attribute) {
       //skip field process if no value
 
-
       $fieldName = $this->transformToMachineNumber($key);
 
-
-//      if ($attribute['key'] === 'sku_attr')  //key===24
-//      {
-//        $machine_name = array_search($fieldName, $this->existed_attributes);
-//        if ($machine_name && $variation->hasField("attribute_$machine_name") && $attribute['value']) {
-//          $id = $this->getAttributeId($machine_name, $attribute['value']);
-//          $variation->set("attribute_$machine_name", $id);
-//        }
-//      }
-
-
       if ($variation->hasField($fieldName)) {
-
 
         //datetime
         $field_type = $variation->get($fieldName)->getFieldDefinition()->getType();

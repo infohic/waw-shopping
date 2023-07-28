@@ -151,7 +151,7 @@ content:
     region: content
   field_stock:
     type: commerce_stock_level_simple
-    label: above
+    label: inline
     settings: {  }
     third_party_settings: {  }
     weight: 16

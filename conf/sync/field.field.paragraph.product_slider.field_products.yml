@@ -1,4 +1,4 @@
-uuid: f9a6bab1-203f-4b46-9725-edb872352df9
+uuid: 564e0045-d141-4394-9431-271c620a0d94
 langcode: en
 status: true
 dependencies:
@@ -6,13 +6,13 @@ dependencies:
     - commerce_product.commerce_product_type.haircare
     - commerce_product.commerce_product_type.makeup
     - commerce_product.commerce_product_type.skincare
-    - field.storage.node.field_new_products
-    - node.type.page
-id: node.page.field_new_products
-field_name: field_new_products
-entity_type: node
-bundle: page
-label: 'New Products'
+    - field.storage.paragraph.field_products
+    - paragraphs.paragraphs_type.product_slider
+id: paragraph.product_slider.field_products
+field_name: field_products
+entity_type: paragraph
+bundle: product_slider
+label: Products
 description: ''
 required: false
 translatable: false
