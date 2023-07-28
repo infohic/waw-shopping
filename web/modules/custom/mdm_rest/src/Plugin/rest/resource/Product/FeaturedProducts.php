@@ -27,14 +27,20 @@ class FeaturedProducts extends ResourceBase
   public function get()
   {
    $node = Node::load(1);
-   $featured_products = $node->field_featured_products->getString();
-   $data = explode(', ', $featured_products);
+    $fieldBlocks = $node->field_blocks;
+    foreach ($fieldBlocks as $block) {
+      $blockEntity = $block->entity;
+      if($blockEntity->field_name->value == 'Featured Products') {
+        $featured_products = $blockEntity->field_products->getString();
+        $data = explode(', ', $featured_products);
+      }
+    }
 
    $response = [
       'status' => 200,
       'type' => 'Frontpage featured products',
       'message' => t('Success'),
-      'data' => $data,
+      'data' => $data ?? null,
     ];
    $build = [
       '#cache' => [
