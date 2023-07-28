@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\Node;
 use Drupal\mdm_rest\Helpers\DataBuilder\Node\HomepageGalleryDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
+use Laminas\Diactoros\Response\JsonResponse;
 
 /**
  * Provides a frontpage featured products block.
@@ -37,18 +38,11 @@ class HomepageGalleries extends ResourceBase
       $data[] = HomepageGalleryDataBuilder::create($node)->getData();
     }
 
-
-    $response = [
+    return new JsonResponse([
       'status' => 200,
       'type' => 'Frontpage galleries',
       'message' => t('Success'),
       'data' => $data,
-    ];
-    $build = [
-      '#cache' => [
-        'max-age' => 0,
-      ],
-    ];
-    return (new ResourceResponse($response, 200))->addCacheableDependency($build);
+    ],200);
   }
 }
