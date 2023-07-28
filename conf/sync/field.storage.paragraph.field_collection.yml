@@ -1,13 +1,13 @@
-uuid: c5fde7b1-9ca4-4aaa-83c0-83d32a6474f4
+uuid: 43056914-5185-41e5-8741-343e193dc59f
 langcode: en
 status: true
 dependencies:
   module:
-    - node
+    - paragraphs
     - taxonomy
-id: node.field_fresh_collections
-field_name: field_fresh_collections
-entity_type: node
+id: paragraph.field_collection
+field_name: field_collection
+entity_type: paragraph
 type: entity_reference
 settings:
   target_type: taxonomy_term

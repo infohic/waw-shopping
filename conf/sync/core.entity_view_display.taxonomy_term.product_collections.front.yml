@@ -5,11 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.taxonomy_term.front
     - field.field.taxonomy_term.product_collections.field_image_1
-    - field.field.taxonomy_term.product_collections.field_image_2
-    - field.field.taxonomy_term.product_collections.field_image_3
     - field.field.taxonomy_term.product_collections.field_link_1
-    - field.field.taxonomy_term.product_collections.field_link_2
-    - field.field.taxonomy_term.product_collections.field_link_3
     - image.style.subcategory
     - taxonomy.vocabulary.product_collections
   module:
@@ -57,8 +53,7 @@ content:
     weight: 2
     region: content
 hidden:
-  field_image_2: true
-  field_image_3: true
-  field_link_2: true
-  field_link_3: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true

@@ -4,11 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.product_collections.field_image_1
-    - field.field.taxonomy_term.product_collections.field_image_2
-    - field.field.taxonomy_term.product_collections.field_image_3
     - field.field.taxonomy_term.product_collections.field_link_1
-    - field.field.taxonomy_term.product_collections.field_link_2
-    - field.field.taxonomy_term.product_collections.field_link_3
     - image.style.thumbnail
     - taxonomy.vocabulary.product_collections
   module:
@@ -36,41 +32,9 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
-  field_image_2:
-    type: image_image
-    weight: 3
-    region: content
-    settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
-    third_party_settings: {  }
-  field_image_3:
-    type: image_image
-    weight: 4
-    region: content
-    settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
-    third_party_settings: {  }
   field_link_1:
     type: link_default
     weight: 5
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
-  field_link_2:
-    type: link_default
-    weight: 6
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
-  field_link_3:
-    type: link_default
-    weight: 7
     region: content
     settings:
       placeholder_url: ''

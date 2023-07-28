@@ -1,0 +1,10 @@
+uuid: 54e24e8d-074d-4281-bc29-18a8c71f9b82
+langcode: en
+status: true
+dependencies: {  }
+id: collections
+label: Collections
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

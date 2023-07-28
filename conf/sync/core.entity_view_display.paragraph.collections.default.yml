@@ -1,0 +1,42 @@
+uuid: eb26f7d1-969b-4d8b-97ef-ff0d4d2a9930
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.collections.field_collection
+    - field.field.paragraph.collections.field_name
+    - paragraphs.paragraphs_type.collections
+  module:
+    - ds
+    - field_formatter_class
+id: paragraph.collections.default
+targetEntityType: paragraph
+bundle: collections
+mode: default
+content:
+  field_collection:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: front
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 1
+    region: content
+  field_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true

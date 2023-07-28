@@ -4,13 +4,10 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.product_collections.field_image_1
-    - field.field.taxonomy_term.product_collections.field_image_2
-    - field.field.taxonomy_term.product_collections.field_image_3
     - field.field.taxonomy_term.product_collections.field_link_1
-    - field.field.taxonomy_term.product_collections.field_link_2
-    - field.field.taxonomy_term.product_collections.field_link_3
     - taxonomy.vocabulary.product_collections
   module:
+    - field_formatter_class
     - image
     - link
     - text
@@ -39,28 +36,6 @@ content:
         class: ''
     weight: 1
     region: content
-  field_image_2:
-    type: image
-    label: hidden
-    settings:
-      image_link: ''
-      image_style: ''
-      image_loading:
-        attribute: lazy
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  field_image_3:
-    type: image
-    label: hidden
-    settings:
-      image_link: ''
-      image_style: ''
-      image_loading:
-        attribute: lazy
-    third_party_settings: {  }
-    weight: 3
-    region: content
   field_link_1:
     type: link
     label: hidden
@@ -75,29 +50,8 @@ content:
         class: ''
     weight: 4
     region: content
-  field_link_2:
-    type: link
-    label: hidden
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
-    weight: 5
-    region: content
-  field_link_3:
-    type: link
-    label: hidden
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
-    weight: 6
-    region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true

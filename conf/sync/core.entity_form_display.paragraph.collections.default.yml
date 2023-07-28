@@ -1,0 +1,34 @@
+uuid: 19970547-eacc-416d-9d0e-0276f879c084
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.collections.field_collection
+    - field.field.paragraph.collections.field_name
+    - paragraphs.paragraphs_type.collections
+id: paragraph.collections.default
+targetEntityType: paragraph
+bundle: collections
+mode: default
+content:
+  field_collection:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
