@@ -1,0 +1,18 @@
+uuid: 593e3038-3a84-4b77-ad2a-aea86a9fb022
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: products_by_brands
+plugin_id: products_by_brands
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

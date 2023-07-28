@@ -32,7 +32,9 @@ dependencies:
     - rest.resource.product_info_resource
     - rest.resource.product_reviews_resource
     - rest.resource.product_search_resource
+    - rest.resource.product_taxonomy_collections
     - rest.resource.product_wear_with_info_resource
+    - rest.resource.products_by_brands
     - rest.resource.products_resource
     - rest.resource.related_products_resource
     - rest.resource.remove_coupon_from_cart
@@ -108,7 +110,9 @@ permissions:
   - 'restful get product_info_resource'
   - 'restful get product_reviews_resource'
   - 'restful get product_search_resource'
+  - 'restful get product_taxonomy_collections'
   - 'restful get product_wear_with_info_resource'
+  - 'restful get products_by_brands'
   - 'restful get products_resource'
   - 'restful get related_products_resource'
   - 'restful get return_policy'
