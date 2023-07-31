@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.taxonomy_term.product_collections.field_image_1
     - field.field.taxonomy_term.product_collections.field_link_1
+    - image.style.subcategory
     - taxonomy.vocabulary.product_collections
   module:
     - field_formatter_class
@@ -28,7 +29,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: ''
+      image_style: subcategory
       image_loading:
         attribute: lazy
     third_party_settings:
