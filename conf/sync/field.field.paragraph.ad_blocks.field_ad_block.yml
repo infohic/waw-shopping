@@ -1,0 +1,49 @@
+uuid: 1098c8df-59d7-4709-8bf1-ad12b1efb0c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_ad_block
+    - paragraphs.paragraphs_type.ad_block
+    - paragraphs.paragraphs_type.ad_blocks
+  module:
+    - entity_reference_revisions
+id: paragraph.ad_blocks.field_ad_block
+field_name: field_ad_block
+entity_type: paragraph
+bundle: ad_blocks
+label: 'Ad Block'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      ad_block: ad_block
+    negate: 0
+    target_bundles_drag_drop:
+      ad_block:
+        weight: 8
+        enabled: true
+      ad_blocks:
+        weight: 9
+        enabled: false
+      card:
+        weight: 10
+        enabled: false
+      collections:
+        weight: 11
+        enabled: false
+      link:
+        weight: 12
+        enabled: false
+      product_slider:
+        weight: 13
+        enabled: false
+      slide:
+        weight: 14
+        enabled: false
+field_type: entity_reference_revisions

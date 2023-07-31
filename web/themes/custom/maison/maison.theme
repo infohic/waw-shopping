@@ -97,3 +97,12 @@ function maison_page_attachments_alter(&$page) {
 function maison_preprocess_views_view_list__articles(&$variables) {
   $variables['#attached']['library'][] = 'maison/isotope-filters-grid-init';
 }
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for taxonomies.
+ *
+ * {@inheritdoc}
+ */
+function maison_theme_suggestions_taxonomy_term_alter(&$suggestions, $vars, $hook) {
+  $suggestions[] = 'taxonomy_term__' . $vars['elements']['#view_mode'];
+}

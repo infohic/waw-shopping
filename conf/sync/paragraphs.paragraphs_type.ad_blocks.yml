@@ -1,0 +1,10 @@
+uuid: 7e475400-6eb8-44d9-8eca-e99833a069ff
+langcode: en
+status: true
+dependencies: {  }
+id: ad_blocks
+label: 'Ad Blocks'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

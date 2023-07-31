@@ -102,6 +102,37 @@
           }
         }
       }
+
+      .paragraph--type--ad-blocks {
+        .field--name-field-ad-block {
+          display: flex;
+          justify-content: space-around;
+          text-align: center;
+          gap: 5px;
+
+          .slick-dots {
+            top: 90%;
+          }
+
+          a {
+            text-decoration: none;
+          }
+
+          h2 {
+            text-transform: uppercase;
+            padding-top: 10px;
+            margin: 0;
+          }
+        }
+      }
+
+      .paragraph--type--brands {
+        .field--name-field-brand {
+          .slick-slide {
+            padding: 0 10px;
+          }
+        }
+      }
     }
   }
 }

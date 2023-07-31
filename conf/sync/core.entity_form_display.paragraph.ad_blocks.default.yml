@@ -1,0 +1,35 @@
+uuid: 83716238-df7b-441d-a565-adbb64bc8126
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ad_blocks.field_ad_block
+    - paragraphs.paragraphs_type.ad_blocks
+  module:
+    - paragraphs
+id: paragraph.ad_blocks.default
+targetEntityType: paragraph
+bundle: ad_blocks
+mode: default
+content:
+  field_ad_block:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

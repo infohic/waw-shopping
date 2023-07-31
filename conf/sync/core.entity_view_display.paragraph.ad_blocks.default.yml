@@ -1,0 +1,28 @@
+uuid: d69fb2d9-a6a7-4ac6-b6bb-404309845dea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ad_blocks.field_ad_block
+    - paragraphs.paragraphs_type.ad_blocks
+  module:
+    - entity_reference_revisions
+id: paragraph.ad_blocks.default
+targetEntityType: paragraph
+bundle: ad_blocks
+mode: default
+content:
+  field_ad_block:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true

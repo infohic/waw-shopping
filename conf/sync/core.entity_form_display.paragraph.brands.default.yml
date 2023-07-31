@@ -1,0 +1,27 @@
+uuid: 72248966-f3bf-48a0-b08d-0e3fe0af2fa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.brands.field_brand
+    - paragraphs.paragraphs_type.brands
+  module:
+    - term_reference_fancytree
+id: paragraph.brands.default
+targetEntityType: paragraph
+bundle: brands
+mode: default
+content:
+  field_brand:
+    type: term_reference_fancytree
+    weight: 0
+    region: content
+    settings:
+      select_all: false
+      select_children: false
+      select_parents: false
+      selection_mode: '2'
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,23 @@
+uuid: 90725947-97fd-4af4-a751-6e9e333581e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide_link
+    - paragraphs.paragraphs_type.ad_block
+  module:
+    - link
+id: paragraph.ad_block.field_slide_link
+field_name: field_slide_link
+entity_type: paragraph
+bundle: ad_block
+label: Link
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

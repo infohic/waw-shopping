@@ -1,0 +1,19 @@
+uuid: 88f284d7-de69-4b76-89cd-91a1fd5333cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.ad_block
+id: paragraph.ad_block.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: ad_block
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

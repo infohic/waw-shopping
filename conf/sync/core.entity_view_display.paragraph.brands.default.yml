@@ -1,0 +1,33 @@
+uuid: 7e6f3759-f40a-40c5-8df5-814dd366bc2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.brands.field_brand
+    - paragraphs.paragraphs_type.brands
+  module:
+    - ds
+    - field_formatter_class
+id: paragraph.brands.default
+targetEntityType: paragraph
+bundle: brands
+mode: default
+content:
+  field_brand:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: front
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true

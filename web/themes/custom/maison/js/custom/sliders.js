@@ -178,6 +178,37 @@
           },]
       });
 
+      $(context).find('.paragraph--type--brands .field--name-field-brand').slick({
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        arrows: false,
+        fade: false,
+        adaptiveHeight: false,
+        infinite: true,
+        prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
+        nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
+        dots: false,
+        autoplay: true,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [
+          {
+            breakpoint: 992,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 1,
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+            },
+          },]
+      });
+
       if ($('.gallery-slider .field--name-field-gallery .field__item').length > 5) {
         $(context).find('.gallery-slider .field--name-field-gallery').slick({
           slidesToShow: 5,
@@ -220,6 +251,21 @@
         });
 
         $(context).find('.view-gallery .row').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
+          nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
+          dots: true,
+          speed: 400,
+          infinite: false,
+          useTransform: true,
+          variableWidth: false,
+          fade: true,
+          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        });
+
+        $(context).find('.field--name-field-ad-block').slick({
           slidesToShow: 1,
           slidesToScroll: 1,
           arrows: false,

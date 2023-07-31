@@ -1,0 +1,15 @@
+uuid: 6c5c8a22-59d9-4463-b77b-3f99525fa0f4
+langcode: en
+status: true
+dependencies: {  }
+name: brand_logo
+label: 'Brand logo 375x250'
+effects:
+  683e54dc-cc28-482a-a9d9-5e4c52bc3242:
+    uuid: 683e54dc-cc28-482a-a9d9-5e4c52bc3242
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 375
+      height: 250
+      anchor: center-center

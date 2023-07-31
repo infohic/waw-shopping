@@ -1,0 +1,38 @@
+uuid: b8f837a9-6f84-40fc-924c-ed72766b0368
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.front
+    - field.field.taxonomy_term.brands.field_brand_image
+    - field.field.taxonomy_term.brands.field_logo
+    - image.style.brand_logo
+    - taxonomy.vocabulary.brands
+  module:
+    - field_formatter_class
+    - image
+id: taxonomy_term.brands.front
+targetEntityType: taxonomy_term
+bundle: brands
+mode: front
+content:
+  field_logo:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: brand_logo
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+hidden:
+  description: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand_image: true
+  search_api_excerpt: true

@@ -1,0 +1,10 @@
+uuid: a0309f19-3bb4-41b1-9adc-808feaaebb23
+langcode: en
+status: true
+dependencies: {  }
+id: brands
+label: Brands
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }
