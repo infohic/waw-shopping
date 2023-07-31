@@ -26,14 +26,20 @@ class NewProducts extends ResourceBase
   public function get()
   {
    $node = Node::load(1);
-   $new_products = $node->field_new_products->getString();
-   $data = explode(', ', $new_products);
+   $fieldBlocks = $node->field_blocks;
+   foreach ($fieldBlocks as $block) {
+     $blockEntity = $block->entity;
+     if($blockEntity->field_name->value == 'New Products') {
+       $new_products = $blockEntity->field_products->getString();
+       $data = explode(', ', $new_products);
+     }
+   }
 
    $response = [
       'status' => 200,
-      'type' => 'Frontpage featured products',
+      'type' => 'Frontpage new products products',
       'message' => t('Success'),
-      'data' => $data,
+      'data' => $data ?? null,
     ];
    $build = [
       '#cache' => [

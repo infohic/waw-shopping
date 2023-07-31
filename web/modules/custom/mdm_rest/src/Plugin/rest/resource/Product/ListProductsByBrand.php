@@ -46,7 +46,7 @@ class ListProductsByBrand extends ResourceBase
       $productData = [
         'id' => $term->id(),
         'name' => $term->getName(),
-        'productIds' => $products
+        'product_ids' => $products
       ];
       $productsData[] = $productData;
     }
