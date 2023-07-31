@@ -1,0 +1,10 @@
+uuid: 85fe3ca8-08c7-436a-96f6-29920826bb79
+langcode: en
+status: true
+dependencies: {  }
+id: fullwidth_slider
+label: 'Fullwidth Slider'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

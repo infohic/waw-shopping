@@ -1,14 +1,13 @@
-uuid: d449167c-5561-48e4-8b00-55b9cd21b827
+uuid: c5fe45b8-c6ae-44da-b577-a7100196e9fa
 langcode: en
 status: true
 dependencies:
   module:
     - entity_reference_revisions
-    - node
     - paragraphs
-id: node.field_slider
-field_name: field_slider
-entity_type: node
+id: paragraph.field_slide
+field_name: field_slide
+entity_type: paragraph
 type: entity_reference_revisions
 settings:
   target_type: paragraph

@@ -1,0 +1,28 @@
+uuid: e492b8da-b61a-494c-b012-ac8ad966100c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fullwidth_slider.field_slide
+    - paragraphs.paragraphs_type.fullwidth_slider
+  module:
+    - entity_reference_revisions
+id: paragraph.fullwidth_slider.default
+targetEntityType: paragraph
+bundle: fullwidth_slider
+mode: default
+content:
+  field_slide:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true

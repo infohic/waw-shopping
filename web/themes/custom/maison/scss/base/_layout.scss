@@ -78,6 +78,7 @@
       }
 
       .paragraph--type--collections {
+        margin: 25px 0;
         .field--name-field-collection {
           display: flex;
           justify-content: space-around;
@@ -104,6 +105,7 @@
       }
 
       .paragraph--type--ad-blocks {
+        margin: 25px 0;
         .field--name-field-ad-block {
           display: flex;
           justify-content: space-around;
@@ -127,10 +129,17 @@
       }
 
       .paragraph--type--brands {
+        margin: 25px 0;
         .field--name-field-brand {
           .slick-slide {
             padding: 0 10px;
           }
+        }
+      }
+
+      .paragraph--type--fullwidth-slider {
+        .field--name-field-slide {
+          padding: 0 15px;
         }
       }
     }
@@ -260,6 +269,11 @@
 }
 
 @media (max-width: 992px) {
+  .paragraph--type--fullwidth-slider {
+    .field--name-field-slide {
+      padding: 0 !important;
+    }
+  }
 
   .contextual-region {
     .tabs {

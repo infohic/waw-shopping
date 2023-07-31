@@ -4,7 +4,7 @@
 
   Drupal.behaviors.sliders = {
     attach: function(context, settings) {
-      $(context).find('.slider .view-content').slick({
+      $(context).find('.paragraph--type--fullwidth-slider .field--name-field-slide').slick({
         slidesToShow: 1,
         slidesToScroll: 1,
         arrows: false,
@@ -208,31 +208,6 @@
             },
           },]
       });
-
-      if ($('.gallery-slider .field--name-field-gallery .field__item').length > 5) {
-        $(context).find('.gallery-slider .field--name-field-gallery').slick({
-          slidesToShow: 5,
-          slidesToScroll: 1,
-          arrows: true,
-          prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
-          nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
-          dots: false,
-          speed: 400,
-          infinite: true,
-          useTransform: true,
-          variableWidth: false,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-          responsive: [{
-            breakpoint: 992,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 1,
-            }
-          }]
-        });
-      } else {
-        $('.gallery-slider .field--name-field-gallery .field__item').addClass('slide-product');
-      }
 
       if (screen.width < 768) {
         $(context).find('.articles-content .view-content').slick({

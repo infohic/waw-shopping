@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.ad_blocks
     - paragraphs.paragraphs_type.brands
     - paragraphs.paragraphs_type.collections
+    - paragraphs.paragraphs_type.fullwidth_slider
     - paragraphs.paragraphs_type.product_slider
   module:
     - entity_reference_revisions
@@ -29,6 +30,7 @@ settings:
       product_slider: product_slider
       ad_blocks: ad_blocks
       brands: brands
+      fullwidth_slider: fullwidth_slider
     negate: 0
     target_bundles_drag_drop:
       ad_block:
@@ -45,6 +47,9 @@ settings:
         enabled: false
       collections:
         weight: 7
+        enabled: true
+      fullwidth_slider:
+        weight: 15
         enabled: true
       link:
         weight: 6
