@@ -300,7 +300,10 @@ display:
     position: 1
     display_options:
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
+      block_hide_empty: false
     cache_metadata:
       max-age: -1
       contexts:

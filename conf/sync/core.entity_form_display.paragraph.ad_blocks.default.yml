@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.ad_blocks.field_ad_block
+    - field.field.paragraph.ad_blocks.field_name
     - paragraphs.paragraphs_type.ad_blocks
   module:
     - paragraphs
@@ -14,7 +15,7 @@ mode: default
 content:
   field_ad_block:
     type: paragraphs
-    weight: 0
+    weight: 1
     region: content
     settings:
       title: Paragraph
@@ -29,6 +30,14 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
 hidden:
   created: true
