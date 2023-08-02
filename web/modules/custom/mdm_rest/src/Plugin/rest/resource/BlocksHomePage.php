@@ -69,12 +69,12 @@ class BlocksHomePage extends ResourceBase
 
       if ($blockEntity->field_products) {
         $products = $blockEntity->field_products->getString();
-        $blockData['productIds'] = explode(',', $products);
+        $blockData['productIds'] = explode(', ', $products);
       }
 
       if ($blockEntity->field_collection) {
         $collections = $blockEntity->field_collection->getString();
-        $blockData['collectionIds'] = explode(',', $collections);
+        $blockData['collectionIds'] = explode(', ', $collections);
       }
 
       $data[] = $blockData;
