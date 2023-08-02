@@ -30,15 +30,16 @@
       }
       hr {
         border: none;
-        border-top: 3px double #333;
-        color: #000000;
+        border-top: 3px double #facacb;
+        color: #facacb;
         overflow: visible;
         text-align: center;
         margin: 1rem 4rem;
       }
       hr:after {
         background: #fff;
-        content: '⚫';
+        content: url("/themes/custom/maison/images/m_icon.ico");
+        color: #facacb;
         padding: 0 4px;
         position: relative;
         top: -13px;
