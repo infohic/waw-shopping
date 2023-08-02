@@ -2,8 +2,9 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Node;
 
-use Drupal;
 use Drupal\block\Entity\Block;
+use Drupal\mdm_rest\Helpers\DataHelper;
+use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 
@@ -33,10 +34,10 @@ class FrontVideo extends ResourceBase
    if ($block_content) {
      $slider = $block_content->field_slider->getValue();
      foreach ($slider as $key => $slide) {
-       $paragraph = Drupal\paragraphs\Entity\Paragraph::load($slide['target_id']);
+       $paragraph = Paragraph::load($slide['target_id']);
 
        if (!empty($paragraph->get('field_image')->entity)) {
-         $data[$key]['image'] = Drupal::service('file_url_generator')->generateAbsoluteString($paragraph->get('field_image')->entity->getFileUri());
+         $data[$key]['image'] = DataHelper::getImageAbsoluteSrc($paragraph->field_image);
        } else {
          $data[$key]['image'] = null;
        }

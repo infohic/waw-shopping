@@ -3,7 +3,7 @@
 namespace Drupal\mdm_rest\Plugin\rest\resource\Node;
 
 use Drupal;
-use Drupal\mdm_rest\Helpers\DataBuilder\Node\SliderDataBuilder;
+use Drupal\mdm_rest\Helpers\DataBuilder\Node\SlideDataBuilder;
 use Drupal\node\Entity\Node;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\rest\Plugin\ResourceBase;
@@ -36,7 +36,7 @@ class FrontpageSlider extends ResourceBase
 
     foreach ($slider as $slide) {
       $paragraph = Paragraph::load($slide['target_id']);
-      $data[] = SliderDataBuilder::create($paragraph)->getData();
+      $data[] = SlideDataBuilder::create($paragraph)->getData();
     }
 
     return new JsonResponse([

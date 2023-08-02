@@ -6,6 +6,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\User;
 use Drupal;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Order\OrderDataBuilder;
+use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\profile\Entity\Profile;
 use Drupal\simplenews\Entity\Subscriber;
 use Drupal\user\Entity\User;
@@ -16,11 +17,7 @@ class UserDataBuilder extends DataBuilder
   public function __construct(User $user)
   {
     parent::__construct();
-    $fileUriGenerator = Drupal::service('file_url_generator');
-    $userPicture = null;
-    if ($user->get('user_picture')->entity) {
-      $userPicture = $fileUriGenerator->generateAbsoluteString($user->get('user_picture')->entity->getFileUri());
-    }
+    $userPicture = DataHelper::getImageAbsoluteSrc($user->user_picture);
 
     $profiles = $user->customer_profiles;
     $addresses = [];
