@@ -102,10 +102,10 @@
 
   <div{{ content_attributes.addClass('node__content') }}>
     {{ content.field_image }}
-    <div class="article-meta">
-      {{ node.getCreatedTime|format_date('custom', 'j - F - Y') }} / {{ content.field_tags.0 }}
-      / {% trans %}By {{ author_name }}{% endtrans %}
-    </div>
+{#    <div class="article-meta">#}
+{#      {{ node.getCreatedTime|format_date('custom', 'j - F - Y') }} / {{ content.field_tags.0 }}#}
+{#      / {% trans %}By {{ author_name }}{% endtrans %}#}
+{#    </div>#}
     <h1 class="node-title">{{ label }}</h1>
     {{ content.body }}
     <div class="underlined">
