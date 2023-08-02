@@ -40,7 +40,7 @@ class BlocksHomePage extends ResourceBase
         'type' => $blockEntity->getType(),
       ];
 
-      if($blockEntity->field_brand){
+      if ($blockEntity->field_brand) {
         $brands = [];
         foreach ($blockEntity->field_brand as $brand) {
           $taxonomyBrand = Term::load($brand->entity->id());
@@ -49,7 +49,7 @@ class BlocksHomePage extends ResourceBase
         $blockData['brands'] = $brands;
       }
 
-      if($blockEntity->field_slide){
+      if ($blockEntity->field_slide) {
         $slides = [];
         foreach ($blockEntity->field_slide as $slide) {
           $slideEntity = $slide->entity;
@@ -58,24 +58,23 @@ class BlocksHomePage extends ResourceBase
         $blockData['slides'] = $slides;
       }
 
-      if($blockEntity->field_ad_block) {
+      if ($blockEntity->field_ad_block) {
         $adBlockItems = [];
-        foreach ($blockEntity->field_ad_block as $adBlock)
-        {
+        foreach ($blockEntity->field_ad_block as $adBlock) {
           $adBlockEntity = $adBlock->entity;
           $adBlockItems[] = AdBlockDataBuilder::create($adBlockEntity)->getData();
         }
         $blockData['adBlockItems'] = $adBlockItems;
       }
 
-      if($blockEntity->field_products) {
+      if ($blockEntity->field_products) {
         $products = $blockEntity->field_products->getString();
-        $blockData['productIds'] = $products;
+        $blockData['productIds'] = explode(',', $products);
       }
 
-      if($blockEntity->field_collection){
+      if ($blockEntity->field_collection) {
         $collections = $blockEntity->field_collection->getString();
-        $blockData['collectionIds'] = $collections;
+        $blockData['collectionIds'] = explode(',', $collections);
       }
 
       $data[] = $blockData;
