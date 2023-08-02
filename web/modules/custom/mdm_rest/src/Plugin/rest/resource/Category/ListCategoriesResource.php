@@ -3,6 +3,7 @@
 namespace Drupal\mdm_rest\Plugin\rest\resource\Category;
 
 use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 
@@ -30,7 +31,7 @@ class ListCategoriesResource extends ResourceBase
     $termDataAll = [];
     foreach ($terms as $key => $term) {
       $term_obj = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($term->tid);
-      $image = \Drupal::service('file_url_generator')->generateAbsoluteString($term_obj->get('field_image')->entity->getFileUri());
+      $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image);
 
       $termDataAll[$key]["id"] = $term->tid;
       $termDataAll[$key]["name"] = $term->name;

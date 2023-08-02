@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\Node;
 
 
 use Drupal\Core\Url;
+use Drupal\jsonapi\JsonApiResource\Data;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\node\Entity\Node;
@@ -16,10 +17,8 @@ class HomepageGalleryDataBuilder extends DataBuilder
   public function __construct(Node $node)
   {
     parent::__construct();
-    $fileGenerator = \Drupal::service('file_url_generator');
-    if ($node->field_image->entity) {
-      $imageSrc = $fileGenerator->generateAbsoluteString($node->field_image->entity->uri->value);
-    }
+    $imageSrc = DataHelper::getImageAbsoluteSrc($node->field_image);
+
     if ($node->field_gallery_link->uri) {
       $galleryLink = $node->field_gallery_link->uri;
     }
@@ -36,7 +35,7 @@ class HomepageGalleryDataBuilder extends DataBuilder
     $this->data['link'] = $galleryLink ?? null;
     $this->data['brandName'] = $brandName ?? null;
     $this->data['product_ids'] = $productIds ?? null;
-    $this->data['image'] = $imageSrc ?? null;
+    $this->data['image'] = $imageSrc;
     $this->data['linkId'] = $linkId;
     $this->data['linkType'] = $linkType ?? null;
   }

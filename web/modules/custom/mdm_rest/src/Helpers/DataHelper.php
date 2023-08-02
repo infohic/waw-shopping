@@ -73,4 +73,25 @@ class DataHelper
     return null;
   }
 
+  public static function getImageAbsoluteSrc($fieldImage){
+    $fileGenerator = \Drupal::service('file_url_generator');
+    $imageEntity = $fieldImage->entity;
+    if ($fieldImage->entity) {
+      $imageSrc = $fileGenerator->generateAbsoluteString($imageEntity->uri->value);
+    }
+
+    return $imageSrc ?? null;
+  }
+
+  public static function getAbsoluteUriByFile($file){
+    $fileGenerator = \Drupal::service('file_url_generator');
+
+    if($file) {
+      $file_uri = $file->getFileUri();
+      $absoluteUri = $fileGenerator->generateAbsoluteString($file_uri);
+    }
+
+    return $absoluteUri ?? null;
+  }
+
 }

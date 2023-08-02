@@ -12,16 +12,13 @@ use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\views\Views;
 
-class SliderDataBuilder extends DataBuilder
+class SlideDataBuilder extends DataBuilder
 {
 
   public function __construct(Paragraph $slide)
   {
     parent::__construct();
-    $fileGenerator = \Drupal::service('file_url_generator');
-    if (!empty($slide->get('field_image')->entity)) {
-      $imageSrc = $fileGenerator->generateAbsoluteString($slide->get('field_image')->entity->getFileUri());
-    }
+    $imageSrc = DataHelper::getImageAbsoluteSrc($slide->field_image);
 
     $videoLink = $slide->field_video->getString();
     $videoProvider = DataHelper::getVideoProviderFromVideoLink($videoLink);
@@ -42,7 +39,7 @@ class SliderDataBuilder extends DataBuilder
     $this->data['brandName'] = $brandName ?? null;
     $this->data['product_ids'] = $productIds ?? null;
     $this->data['linkType'] = $linkType ?? null;
-    $this->data['image'] = $imageSrc ?? null;
+    $this->data['image'] = $imageSrc;
     $this->data['provider'] = $videoProvider ?? null;
     $this->data['video'] = $videoLink ?? null;
   }

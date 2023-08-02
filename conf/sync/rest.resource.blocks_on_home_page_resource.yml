@@ -1,0 +1,18 @@
+uuid: 43f271e2-52e4-4d8c-9bd1-1e79d6515041
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: blocks_on_home_page_resource
+plugin_id: blocks_on_home_page_resource
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

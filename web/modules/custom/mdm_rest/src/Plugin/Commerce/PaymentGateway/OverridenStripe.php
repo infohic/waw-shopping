@@ -6,6 +6,7 @@ use Drupal\commerce_stripe\Plugin\Commerce\PaymentGateway\Stripe;
 use Drupal\commerce_stripe\Plugin\Commerce\PaymentGateway\StripeInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\file\Entity\File;
+use Drupal\mdm_rest\Helpers\DataHelper;
 
 /**
  * Provides the Stripe payment gateway.
@@ -34,14 +35,12 @@ class OverridenStripe extends Stripe implements StripeInterface
   public function buildConfigurationForm(array $form, FormStateInterface $form_state)
   {
     $form = parent::buildConfigurationForm($form, $form_state);
-    $file_generator = \Drupal::service('file_url_generator');
     $default_image_id = $this->configuration['payment_gateway_image'] ?? NULL;
 
     if($default_image_id) {
       $file = File::load(reset($default_image_id));
-      if ($file) {
-        $file_uri = $file->getFileUri();
-        $image_src = $file_generator->generateAbsoluteString($file_uri);
+      $image_src = DataHelper::getAbsoluteUriByFile($file);
+      if ($image_src) {
         $form['payment_gateway_image_preview'] = [
           '#type' => 'item',
           '#markup' => "<img src='$image_src' alt='preview' width='150' height='150' />"

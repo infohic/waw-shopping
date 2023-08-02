@@ -5,6 +5,7 @@ dependencies:
   config:
     - filter.format.basic_html
     - rest.resource.add_product_review
+    - rest.resource.blocks_on_home_page_resource
     - rest.resource.categories_resource
     - rest.resource.clear_cart_resource
     - rest.resource.collections_resource
@@ -86,6 +87,7 @@ permissions:
   - 'post comments'
   - 'restful delete clear_cart_resource'
   - 'restful delete remove_coupon_from_cart'
+  - 'restful get blocks_on_home_page_resource'
   - 'restful get categories_resource'
   - 'restful get collections_resource'
   - 'restful get colors_resource'
