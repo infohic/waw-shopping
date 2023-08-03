@@ -336,9 +336,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
         //price field
 //        if ($fieldName == 'price' && !is_float($attribute) && is_numeric($attribute)) {
-        if ($fieldName == 'price') {
+        if ($fieldName == 'pritaxexc') {
           $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
           $attribute = new Price((float)$attribute, $currency);
+          $variation->set('price', $attribute);
+          continue;
         }
         if ($fieldName == 'promotionprice' && !is_float($attribute) && is_numeric($attribute)) {
           $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
