@@ -30,7 +30,7 @@
   ]
 %}
 <div{{ attributes.setAttribute('id', 'taxonomy-term-' ~ term.id).addClass(classes) }}>
-  <a href="{{ content.field_link_1.0['#plain_text'] }}">
+  <a href="{{ content.field_link_1.0['#title'] }}">
     {{ content.field_image_1 }}
   {{ title_prefix }}
   {% if name and not page %}
