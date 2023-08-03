@@ -16,15 +16,15 @@ class AdBlockDataBuilder extends DataBuilder
 
     $imageSrc = DataHelper::getImageAbsoluteSrc($adblock->field_image);
 
-    if($adblock->field_slide_link->entity) {
+    if($adblock->field_slide_link) {
       [
         'linkType' => $linkType,
         'linkId' => $linkId,
         'product_ids' => $productIds,
         'brandName' => $brandName,
-      ] = LinkDataBuilder::create($adblock->field_slide_link)->getData();
+      ] = LinkDataBuilder::create($adblock->field_slide_link->uri)->getData();
     }
-
+    
     $this->data = [
       'product_ids' => $productIds ?? null,
       'image' => $imageSrc,
