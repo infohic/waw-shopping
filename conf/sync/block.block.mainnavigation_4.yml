@@ -15,7 +15,7 @@ third_party_settings:
 id: mainnavigation_4
 theme: maison
 region: header
-weight: -34
+weight: -37
 provider: null
 plugin: 'superfish:main'
 settings:
