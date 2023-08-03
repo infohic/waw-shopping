@@ -86,7 +86,7 @@
     }
     .sf-sub-indicator {
       height: 16px;
-      top: 30%;
+      top: 40%;
       right: -20px;
       &::after {
         content: url("/themes/custom/maison/images/arr.png");
@@ -108,6 +108,9 @@
             }
           }
         }
+        .sf-clone-parent {
+          display: none;
+        }
       }
       > ul {
         margin: 0 -50px 0 0;
@@ -123,7 +126,7 @@
           font-size: 14px;
           padding: 5px;
           .sf-sub-indicator {
-            top: 65%;
+            top: 60%;
           }
           .sf-depth-3 {
             width: 100%;
@@ -514,7 +517,9 @@ ul.sf-menu .sf-with-ul {
     ul.sf-menu.menu {
       > .menuparent {
         .sf-clone-parent {
-          display: none;
+          a:after {
+            display: none;
+          }
         }
         > a::after {
           content: "";
@@ -559,7 +564,7 @@ ul.sf-menu .sf-with-ul {
         }
         a.sf-depth-1 {
           margin-left: 10px;
-          font-size: 14px;
+          font-size: 16px;
         }
         > ul {
           padding: 0 0 0 15px;
@@ -571,7 +576,7 @@ ul.sf-menu .sf-with-ul {
           }
           li:first-child {
             border: none;
-            padding: 10px 0;
+            padding: 5px 0;
           }
           li {
             border: none;
@@ -582,6 +587,15 @@ ul.sf-menu .sf-with-ul {
           }
           .sf-depth-2, .sf-clone-parent {
             width: auto;
+
+            .sf-has-clone-parent {
+              .sf-clone-parent {
+                padding: 0;
+                a {
+                  padding: 15px 0 10px 0;
+                }
+              }
+            }
           }
         }
       }
