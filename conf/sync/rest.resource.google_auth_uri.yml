@@ -1,0 +1,18 @@
+uuid: 4faed818-3565-400e-a6e9-03c2ca7b73cf
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: google_auth_uri
+plugin_id: google_auth_uri
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
