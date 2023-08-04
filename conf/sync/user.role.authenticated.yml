@@ -19,7 +19,6 @@ dependencies:
     - rest.resource.front_video_resource
     - rest.resource.frontpage_slider_resource
     - rest.resource.fuels_resource
-    - rest.resource.google_auth_uri
     - rest.resource.mobile_app_version
     - rest.resource.new_products_resource
     - rest.resource.no_of_bowls_resource

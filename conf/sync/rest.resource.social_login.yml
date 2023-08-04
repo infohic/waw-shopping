@@ -1,4 +1,4 @@
-uuid: 4faed818-3565-400e-a6e9-03c2ca7b73cf
+uuid: 1bf374a7-eb0f-4f07-9bfc-911cba56749b
 langcode: en
 status: true
 dependencies:
@@ -6,12 +6,12 @@ dependencies:
     - mdm_rest
     - serialization
     - user
-id: google_auth_uri
-plugin_id: google_auth_uri
+id: social_login
+plugin_id: social_login
 granularity: resource
 configuration:
   methods:
-    - GET
+    - POST
   formats:
     - json
   authentication:
