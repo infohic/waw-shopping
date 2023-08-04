@@ -9,7 +9,7 @@ dependencies:
 id: cart
 theme: maison
 region: header
-weight: -31
+weight: -33
 provider: null
 plugin: commerce_cart
 settings:
