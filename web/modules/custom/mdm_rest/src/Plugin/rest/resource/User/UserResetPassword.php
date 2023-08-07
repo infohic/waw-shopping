@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\User;
 use Drupal\Core\Entity\EntityFieldManager;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Password\DefaultPasswordGenerator;
+use Drupal\Core\Render\Markup;
 use Drupal\rest\Plugin\ResourceBase;
 use Laminas\Diactoros\Response\JsonResponse;
 
@@ -47,13 +48,22 @@ class UserResetPassword extends ResourceBase
 
     // Send the random password via email.
     $mailManager = \Drupal::service('plugin.manager.mail');
-    $params = [
-      'account' => $user,
-      'new_password' => $password,
-    ];
-    $mailManager->mail('user', 'password_reset', $email, 'en', $params);
+    $siteName = \Drupal::config('system.site')->get('name');
+    $userAccountName = $user->getAccountName();
+    $params['message'] = Markup::create("
+          <p>Hi $userAccountName,</p>
+          <p>You have requested a password reset for your account.</p>
+          <p>Your new password:</p>
+          <b>$password</b>
+          <p>If you did not request a password reset, please ignore this email.</p>
+          <p>Thanks,</p>
+          $siteName
+    ");
+    $params['title'] = "Password reset!";
+    $langcode = \Drupal::currentUser()->getPreferredLangcode();
 
-    // Reset the user's password using the new random password.
+    $mailManager->mail('mdm_rest', 'simple_password_reset', $email, $langcode, $params, NULL, TRUE);
+
     $user->setPassword($password);
     $user->save();
 

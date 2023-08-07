@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\Component\Utility\Html;
+
 function mdm_rest_theme() {
   return [
     'paypal_payment_page' => [
@@ -20,5 +22,19 @@ function mdm_rest_entity_type_alter(array &$entity_types){
   if (isset($entity_types['commerce_product_variation'])) {
     $entity_types['commerce_product_variation']->setClass("Drupal\mdm_rest\Entity\ProductVariationCustom");
     $entity_types['user']                      ->setClass("Drupal\mdm_rest\Entity\UserCustom");
+  }
+}
+
+/** * Implements hook_mail(). */
+function mdm_rest_mail($key, &$message, $params) {
+$options = array(
+  'langcode' => $message['langcode'],
+);
+  switch ($key) {
+    case 'simple_password_reset':
+      $message['from'] = \Drupal::config('system.site')->get('mail');
+      $message['subject'] = t('@title', array('@title' => $params['title']), $options);
+      $message['body'][] = $params['message'];
+      break;
   }
 }
