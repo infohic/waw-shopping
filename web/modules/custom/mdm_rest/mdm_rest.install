@@ -4,7 +4,7 @@ use Drupal\Core\Field\BaseFieldDefinition;
 
 
 // Add indexing to entity
-function mdm_rest_update_8777(){
+function mdm_rest_update_8778(){
   $update_manager = \Drupal::entityDefinitionUpdateManager();
 
   $storage_definitions = [
@@ -16,6 +16,10 @@ function mdm_rest_update_8777(){
       ->setLabel(t('Instagram social id'))
       ->setTranslatable(TRUE)
       ->setDescription(t('Instagram social id.')),
+    'tiktok_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Tiktok social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Tiktok social id.')),
     'google_social_id' => BaseFieldDefinition::create('text_long')
       ->setLabel(t('Google social id'))
       ->setTranslatable(TRUE)

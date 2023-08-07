@@ -63,7 +63,14 @@ class SocialRegister extends ResourceBase
 
       $user->save();
       foreach ($socialsNames as $socialName){
-        $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
+
+        $query = \Drupal::entityQuery('user');
+        $query->condition("{$socialName}_social_id", $data[$socialName], '=');
+        $result = $query->execute();
+
+        if(!$result) {
+          $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
+        }
       }
       $user->save();
     }

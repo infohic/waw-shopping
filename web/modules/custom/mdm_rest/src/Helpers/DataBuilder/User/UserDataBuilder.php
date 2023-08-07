@@ -40,6 +40,15 @@ class UserDataBuilder extends DataBuilder
       }
     }
 
+    $socials = [
+      'google' => $user->google_social_id->value ?? null,
+      'tiktok' => $user->tiktok_social_id->value ?? null,
+      'facebook' => $user->facebook_social_id->value ?? null,
+      'linkedin' => $user->linkedin_social_id->value ?? null,
+      'instagram' => $user->instagram_social_id->value ?? null,
+      'apple' => $user->apple_social_id->value ?? null,
+    ];
+
     $this->data = [
       'id' => $user->id(),
       'name' => $user->getAccountName(),
@@ -50,6 +59,7 @@ class UserDataBuilder extends DataBuilder
       'agreeToTerms' => (bool)$user->field_agree->getValue(),
       'subscriptions' => $subscriptions ?? null,
       'addressBook' => $addresses,
+      'socials' => $socials,
       'orders' => $ordersData,
 
     ];
