@@ -2,13 +2,11 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Social;
 
-use CommerceGuys\Addressing\Country\Country;
-use CommerceGuys\Addressing\Country\CountryRepository;
-use CommerceGuys\Addressing\Subdivision\SubdivisionRepository;
-use Drupal\address\LabelHelper;
+use Drupal\commerce_order\Entity\Order;
+use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Password\DefaultPasswordGenerator;
+use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\rest\Plugin\ResourceBase;
-use Drupal\rest\ResourceResponse;
 use Drupal\user\Entity\User;
 use Laminas\Diactoros\Response\JsonResponse;
 
@@ -31,8 +29,8 @@ class SocialRegister extends ResourceBase
    */
   public function post($data)
   {
+    $socialsNames = array_keys($data['socials']);
 
-    $socialId = $data['socialId'];
     $name = $data['name'];
     $email = $data['email'];
 
@@ -54,21 +52,23 @@ class SocialRegister extends ResourceBase
         'name' => $name,
         'mail' => $email ?: $name . '@example.com',
         'pass' => $password,
-        'field_social_id' => $socialId,
         'status' => 1,
         'created' => \Drupal::time()->getRequestTime(),
       ]);
+
       $user->save();
     }
 
-    dd($user);
+    foreach ($socialsNames as $socialName){
+      $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
+    }
 
-    $response = [
-      'status' => 200,
-      'type' => 'Social login',
-      'message' => t('Success'),
-      'data' => $data,
-    ];
-    return new JsonResponse($response, 200);
+    $user->save();
+
+    user_login_finalize($user);
+
+    $data = UserHelper::getDataLogin($user);
+
+    return new JsonResponse($data, 200);
   }
 }

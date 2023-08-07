@@ -1,9 +1,5 @@
 <?php
 
-use Drupal\Core\Asset\AttachedAssetsInterface;
-use Drupal\Core\Form\FormStateInterface;
-use Drupal\mdm_rest\Entity\ProductVariationCustom;
-
 function mdm_rest_theme() {
   return [
     'paypal_payment_page' => [
@@ -14,23 +10,15 @@ function mdm_rest_theme() {
   ];
 }
 
-function mdm_rest_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
-{
-
-  if($form['#id'] == 'commerce-payment-gateway-edit-form'){
-//    $form['#submit'] = 'myFormSubmit';
-  }
-
-}
-
 function mdm_rest_commerce_payment_gateway_info_alter(array &$info) {
-  $info['stripe']['class'] = "Drupal\mdm_rest\Plugin\Commerce\PaymentGateway\OverridenStripe";
-  $info['manual']['class'] = "Drupal\mdm_rest\Plugin\Commerce\PaymentGateway\OverridenManual";
+  $info['stripe']['class']          = "Drupal\mdm_rest\Plugin\Commerce\PaymentGateway\OverridenStripe";
+  $info['manual']['class']          = "Drupal\mdm_rest\Plugin\Commerce\PaymentGateway\OverridenManual";
   $info['paypal_checkout']['class'] = "Drupal\mdm_rest\Plugin\Commerce\PaymentGateway\OverridenPaypalCheckout";
 }
 
 function mdm_rest_entity_type_alter(array &$entity_types){
   if (isset($entity_types['commerce_product_variation'])) {
     $entity_types['commerce_product_variation']->setClass("Drupal\mdm_rest\Entity\ProductVariationCustom");
+    $entity_types['user']                      ->setClass("Drupal\mdm_rest\Entity\UserCustom");
   }
 }

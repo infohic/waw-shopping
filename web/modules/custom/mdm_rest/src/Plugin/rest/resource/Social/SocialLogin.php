@@ -7,6 +7,7 @@ use CommerceGuys\Addressing\Country\CountryRepository;
 use CommerceGuys\Addressing\Subdivision\SubdivisionRepository;
 use Drupal\address\LabelHelper;
 use Drupal\Core\Password\DefaultPasswordGenerator;
+use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 use Drupal\user\Entity\User;
@@ -33,36 +34,28 @@ class SocialLogin extends ResourceBase
   {
     $socialId = $data['socialId'];
 
-//    $userAuth = \Drupal::service('basic_auth.authentication.basic_auth');
+    $query = \Drupal::entityQuery('user');
 
-    $findUser = \Drupal::entityQuery('user')
-      ->condition('field_social_id', $socialId)
-      ->execute();
+    $orGroup = $query->orConditionGroup();
+    $orGroup->condition('facebook_social_id', $socialId, '=');
+    $orGroup->condition('instagram_social_id', $socialId, '=');
+    $orGroup->condition('google_social_id', $socialId, '=');
+    $orGroup->condition('linkedin_social_id', $socialId, '=');
+    $orGroup->condition('apple_social_id', $socialId, '=');
 
-    $findUser = User::load(reset($findUser));
+    $query->condition($orGroup);
 
-//    $name = $findUser->getAccountName();
-//    $email = $findUser->getEmail();
+    $result = $query->execute();
 
-    $csrfToken = \Drupal::csrfToken()->get('rest');
+    if($result) {
+      $findUser = User::load(reset($result));
 
-    if ($findUser) {
       user_login_finalize($findUser);
+
+      $data = UserHelper::getDataLogin($findUser);
+
+      return new JsonResponse($data, 200);
     }
-
-    $logoutRoute = \Drupal::service('router.route_provider')->getRouteByName('user.logout.http');
-    $logoutPath = ltrim($logoutRoute->getPath(), '/');
-    $logoutToken = \Drupal::csrfToken()->get($logoutPath);
-
-    $data = [
-      'current_user' => [
-        'uid' => $findUser->id(),
-        'name' => $findUser->getAccountName()
-      ],
-      'csrf_token' => $csrfToken,
-      'logout_loken' => $logoutToken,
-    ];
-
-    return new JsonResponse($data, 200);
+    return new JsonResponse(['message' => "Can't find user"], 200);
   }
 }

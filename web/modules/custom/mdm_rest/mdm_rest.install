@@ -1,0 +1,37 @@
+<?php
+
+use Drupal\Core\Field\BaseFieldDefinition;
+
+
+// Add indexing to entity
+function mdm_rest_update_8777(){
+  $update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $storage_definitions = [
+    'facebook_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Facebook social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Facebook social id.')),
+    'instagram_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Instagram social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Instagram social id.')),
+    'google_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Google social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Google social id.')),
+    'apple_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Apple social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Apple social id.')),
+    'linkedin_social_id' => BaseFieldDefinition::create('text_long')
+      ->setLabel(t('LinkedIn social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('LinkedIn social id.')),
+  ];
+
+  foreach ($storage_definitions as $name => $storage_definition) {
+    $update_manager->installFieldStorageDefinition($name, 'user', 'user', $storage_definition);
+  }
+
+}
