@@ -64,7 +64,7 @@ class SocialRegister extends ResourceBase
       $user->save();
       foreach ($socialsNames as $socialName){
 
-        if($data[$socialName] != null) {
+        if($data['socials'][$socialName] != null) {
 
           if($data['socials'][$socialName]) {
             $query = \Drupal::entityQuery('user');
