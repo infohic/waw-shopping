@@ -39,14 +39,14 @@ class UpdateSocials extends ResourceBase
       foreach ($socialsNames as $socialName) {
 
         if($data[$socialName]) {
-
           $query = \Drupal::entityQuery('user');
           $query->condition("{$socialName}_social_id", $data[$socialName], '=');
           $result = $query->execute();
+        }
 
-          if (!$result) {
-            $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
-          }
+        if (!$result) {
+          $user->set("{$socialName}_social_id", $data[$socialName]);
+          $user->save();
         }
       }
       $data = UserDataBuilder::create($user)->getData();
