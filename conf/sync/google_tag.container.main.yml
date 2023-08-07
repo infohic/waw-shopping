@@ -32,8 +32,10 @@ path_list: |-
   /node/*/delete
   /user/*/edit*
   /user/*/cancel*
-role_toggle: 'exclude listed'
-role_list: {  }
+role_toggle: 'include listed'
+role_list:
+  anonymous: anonymous
+  authenticated: authenticated
 status_toggle: 'exclude listed'
 status_list: |-
   403
