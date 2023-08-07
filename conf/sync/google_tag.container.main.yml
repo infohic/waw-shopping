@@ -44,13 +44,19 @@ conditions:
     negate: false
     context_mapping:
       commerce_product: '@commerce_product.product_route_context:commerce_product'
-    bundles: {  }
+    bundles:
+      haircare: haircare
+      makeup: makeup
+      skincare: skincare
   'entity_bundle:commerce_product_variation':
     id: 'entity_bundle:commerce_product_variation'
     negate: false
     context_mapping:
       commerce_product_variation: '@commerce_product.product_variation_route_context:commerce_product_variation'
-    bundles: {  }
+    bundles:
+      haircare: haircare
+      makeup: makeup
+      skincare: skincare
   'entity_bundle:node':
     id: 'entity_bundle:node'
     negate: false
