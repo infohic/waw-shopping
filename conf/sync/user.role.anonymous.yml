@@ -42,10 +42,13 @@ dependencies:
     - rest.resource.shipping_methods
     - rest.resource.sizes_resource
     - rest.resource.slider_resource
+    - rest.resource.social_login
+    - rest.resource.social_register
     - rest.resource.terms
     - rest.resource.trims_resource
     - rest.resource.update_shipping_method
     - rest.resource.user_cart_resource
+    - rest.resource.user_password_rest
     - rest.resource.user_profile_resource
     - rest.resource.user_registration
     - rest.resource.variations_resource
@@ -91,6 +94,7 @@ permissions:
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
   - 'restful get fuels_resource'
+  - 'restful get google_auth_uri'
   - 'restful get mobile_app_version'
   - 'restful get new_products_resource'
   - 'restful get no_of_bowls_resource'
@@ -115,12 +119,15 @@ permissions:
   - 'restful get terms'
   - 'restful get trims_resource'
   - 'restful get user_cart_resource'
+  - 'restful get user_password_rest'
   - 'restful get user_profile_resource'
   - 'restful get variations_resource'
   - 'restful get walkthrough_resource'
   - 'restful post currency_resource'
   - 'restful post node_add'
   - 'restful post order info enter'
+  - 'restful post social_login'
+  - 'restful post social_register'
   - 'restful post update_shipping_method'
   - 'restful post user_registration'
   - 'search content'

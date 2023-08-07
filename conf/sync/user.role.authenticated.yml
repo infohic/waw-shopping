@@ -100,6 +100,7 @@ permissions:
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
   - 'restful get fuels_resource'
+  - 'restful get google_auth_uri'
   - 'restful get mobile_app_version'
   - 'restful get new_products_resource'
   - 'restful get no_of_bowls_resource'

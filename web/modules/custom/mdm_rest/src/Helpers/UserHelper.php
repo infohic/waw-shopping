@@ -3,6 +3,7 @@
 namespace Drupal\mdm_rest\Helpers;
 
 use Drupal\profile\ProfileStorage;
+use Drupal\user\Entity\User;
 
 class UserHelper
 {
@@ -27,9 +28,25 @@ class UserHelper
       $profiles = $profileStorage->loadByProperties($props);
 
       return $profiles;
-    }
-    else {
+    } else {
       return null;
     }
+  }
+
+  public static function getDataLogin(User $user): array
+  {
+    $csrfToken = \Drupal::csrfToken()->get('rest');
+    $logoutRoute = \Drupal::service('router.route_provider')->getRouteByName('user.logout.http');
+    $logoutPath = ltrim($logoutRoute->getPath(), '/');
+    $logoutToken = \Drupal::csrfToken()->get($logoutPath);
+
+    return [
+      'current_user' => [
+        'uid' => $user->id(),
+        'name' => $user->getAccountName()
+      ],
+      'csrf_token' => $csrfToken,
+      'logout_loken' => $logoutToken,
+    ];
   }
 }

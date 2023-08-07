@@ -1,0 +1,18 @@
+uuid: 5801726c-fafd-43e4-b33e-5078badd4213
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: social_register
+plugin_id: social_register
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

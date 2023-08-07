@@ -1,0 +1,18 @@
+uuid: 1bf374a7-eb0f-4f07-9bfc-911cba56749b
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: social_login
+plugin_id: social_login
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie
