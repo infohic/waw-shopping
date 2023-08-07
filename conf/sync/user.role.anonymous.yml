@@ -48,6 +48,7 @@ dependencies:
     - rest.resource.trims_resource
     - rest.resource.update_shipping_method
     - rest.resource.user_cart_resource
+    - rest.resource.user_login
     - rest.resource.user_password_rest
     - rest.resource.user_profile_resource
     - rest.resource.user_registration
@@ -129,6 +130,7 @@ permissions:
   - 'restful post social_login'
   - 'restful post social_register'
   - 'restful post update_shipping_method'
+  - 'restful post user_login'
   - 'restful post user_registration'
   - 'search content'
   - 'subscribe to newsletters'

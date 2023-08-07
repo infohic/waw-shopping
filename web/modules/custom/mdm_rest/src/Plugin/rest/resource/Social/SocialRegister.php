@@ -40,7 +40,12 @@ class SocialRegister extends ResourceBase
       ->execute();
 
     if (!empty($findUser)) {
-      $user = User::load(reset($findUser));
+      return new JsonResponse([
+        'status' => 200,
+        'type' => 'User register',
+        'message' => t('User already exists'),
+        'data' => null,
+      ], 200);
     }
 
     if (empty($findUser)) {
@@ -57,13 +62,11 @@ class SocialRegister extends ResourceBase
       ]);
 
       $user->save();
+      foreach ($socialsNames as $socialName){
+        $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
+      }
+      $user->save();
     }
-
-    foreach ($socialsNames as $socialName){
-      $user->set("{$socialName}_social_id", $data['socials'][$socialName]);
-    }
-
-    $user->save();
 
     user_login_finalize($user);
 
