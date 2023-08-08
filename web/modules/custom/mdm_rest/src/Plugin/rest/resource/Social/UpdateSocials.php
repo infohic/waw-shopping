@@ -50,7 +50,7 @@ class UpdateSocials extends ResourceBase
           $user->set("{$socialName}_social_id", $data[$socialName]);
           $user->save();
         } else {
-          $noticeMessage = "This social {$socialName} with id {$data[$socialName]} already created.";
+          $noticeMessage = "This social is already being used.";
         }
       }
       $data = UserDataBuilder::create($user)->getData();
