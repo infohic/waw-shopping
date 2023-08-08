@@ -73,17 +73,15 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 1
+    weight: 0
     region: content
-  product_id:
-    type: entity_reference_label
+  name:
+    type: string
     label: hidden
     settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 0
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   add_to_cart_link: true
@@ -119,11 +117,11 @@ hidden:
   metakeywords: true
   metatitle: true
   mpn: true
-  name: true
   onsale: true
   packing: true
   price: true
   pritaxexc: true
+  product_id: true
   productingredients: true
   producttype: true
   quantity: true
