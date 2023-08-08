@@ -34,6 +34,8 @@ class UpdateSocials extends ResourceBase
   {
     $user = User::load(Drupal::currentUser()->id());
 
+    $noticeMessage = null;
+
     if (!$user->isAnonymous()) {
       $socialsNames = array_keys($data);
       foreach ($socialsNames as $socialName) {
@@ -47,6 +49,8 @@ class UpdateSocials extends ResourceBase
         if (!$result) {
           $user->set("{$socialName}_social_id", $data[$socialName]);
           $user->save();
+        } else {
+          $noticeMessage = "This social is already being used.";
         }
       }
       $data = UserDataBuilder::create($user)->getData();
@@ -55,7 +59,7 @@ class UpdateSocials extends ResourceBase
     $response = [
       'status' => 200,
       'type' => 'User Update Social',
-      'message' => t('Success'),
+      'message' => $noticeMessage ?? t('Success'),
       'data' => $data,
     ];
 
