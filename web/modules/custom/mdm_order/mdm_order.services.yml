@@ -1,0 +1,6 @@
+services:
+  mdm_order.order_complete:
+    class: Drupal\mdm_order\EventSubscriber\OrderEventSubscriber
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: event_subscriber }
