@@ -59,26 +59,28 @@ class OrderEventSubscriber implements EventSubscriberInterface
     $order_items = $order->getItems();
 
     $client = new Client();
+    $environment = Settings::get('environment');
     $client_id = Settings::get('api_client_id');
     $client_secret = Settings::get('api_client_key');
     $token_endpoint = Settings::get('api_token_endpoint');
     $api_endpoint = Settings::get('api_stock_endpoint');
 
-    try {
-      // Get an access token using client credentials
-      $auth = $client->request('POST', $token_endpoint, [
-        'form_params' => [
-          'grant_type' => 'client_credentials',
-          'client_id' => $client_id,
-          'client_secret' => $client_secret,
-        ],
-      ]);
+    if ($environment == 'live') {
+      try {
+        // Get an access token using client credentials
+        $auth = $client->request('POST', $token_endpoint, [
+          'form_params' => [
+            'grant_type' => 'client_credentials',
+            'client_id' => $client_id,
+            'client_secret' => $client_secret,
+          ],
+        ]);
 
-      $json = json_decode($auth->getBody(), true);
-      $access_token = $json['access_token'];
-    } catch (RequestException $e) {
+        $json = json_decode($auth->getBody(), true);
+        $access_token = $json['access_token'];
+      } catch (RequestException $e) {
 
-    }
+      }
 
       foreach ($order_items as $key => $order_item) {
         $variation = $order_item->getPurchasedEntity();
@@ -108,6 +110,7 @@ class OrderEventSubscriber implements EventSubscriberInterface
       } else {
         // Handle API error
       }
+    }
   }
 
   /**
@@ -124,54 +127,57 @@ class OrderEventSubscriber implements EventSubscriberInterface
     $order_items = $order->getItems();
 
     $client = new Client();
+    $environment = Settings::get('environment');
     $client_id = Settings::get('api_client_id');
     $client_secret = Settings::get('api_client_key');
     $token_endpoint = Settings::get('api_token_endpoint');
     $api_endpoint = Settings::get('api_stock_endpoint');
 
-    try {
-      // Get an access token using client credentials
-      $auth = $client->request('POST', $token_endpoint, [
+    if ($environment == 'live') {
+      try {
+        // Get an access token using client credentials
+        $auth = $client->request('POST', $token_endpoint, [
+          'form_params' => [
+            'grant_type' => 'client_credentials',
+            'client_id' => $client_id,
+            'client_secret' => $client_secret,
+          ],
+        ]);
+
+        $json = json_decode($auth->getBody(), true);
+        $access_token = $json['access_token'];
+      } catch (RequestException $e) {
+
+      }
+
+      foreach ($order_items as $key => $order_item) {
+        $variation = $order_item->getPurchasedEntity();
+        $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
+        $stock = intval($stock_service_manager->getStockLevel($variation));
+
+        $sku[$key] = $order_item->getPurchasedEntity()->get('sku')->getString();
+        $quantity[$key] = $stock;
+      }
+      $sku = implode(',', $sku);
+      $quantity = implode(',', $quantity);
+
+      $headers = [
+        'Authorization' => 'Bearer ' . $access_token,
+      ];
+
+      $response = $client->request('POST', $api_endpoint, [
+        'headers' => $headers,
         'form_params' => [
-          'grant_type' => 'client_credentials',
-          'client_id' => $client_id,
-          'client_secret' => $client_secret,
+          'sku' => $sku,
+          'quantity' => $quantity,
         ],
       ]);
 
-      $json = json_decode($auth->getBody(), true);
-      $access_token = $json['access_token'];
-    } catch (RequestException $e) {
-
-    }
-
-    foreach ($order_items as $key => $order_item) {
-      $variation = $order_item->getPurchasedEntity();
-      $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
-      $stock = intval($stock_service_manager->getStockLevel($variation));
-
-      $sku[$key] = $order_item->getPurchasedEntity()->get('sku')->getString();
-      $quantity[$key] = $stock;
-    }
-    $sku = implode(',', $sku);
-    $quantity = implode(',', $quantity);
-
-    $headers = [
-      'Authorization' => 'Bearer ' . $access_token,
-    ];
-
-    $response = $client->request('POST', $api_endpoint, [
-      'headers' => $headers,
-      'form_params' => [
-        'sku' => $sku,
-        'quantity' => $quantity,
-      ],
-    ]);
-
-    if ($response->getStatusCode() === 200) {
-      // Handle success
-    } else {
-      // Handle API error
+      if ($response->getStatusCode() === 200) {
+        // Handle success
+      } else {
+        // Handle API error
+      }
     }
   }
 }
