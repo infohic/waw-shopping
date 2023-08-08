@@ -31,6 +31,11 @@ class UserCustom extends User
       ->setTranslatable(TRUE)
       ->setDescription(t('Google social id.'));
 
+    $fields['tiktok_social_id'] = BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Tiktok social id'))
+      ->setTranslatable(TRUE)
+      ->setDescription(t('Tiktok social id.'));
+
     $fields['linkedin_social_id'] = BaseFieldDefinition::create('text_long')
       ->setLabel(t('Linkedin social id'))
       ->setTranslatable(TRUE)
