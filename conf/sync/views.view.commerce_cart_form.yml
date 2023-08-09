@@ -452,7 +452,20 @@ display:
           plugin_id: standard
           required: true
       css_class: container-fluid
-      header: {  }
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<h1 class="text-center pb-5">MY CART</h1>'
+            format: full_html
+          tokenize: false
       footer:
         commerce_order_total:
           id: commerce_order_total

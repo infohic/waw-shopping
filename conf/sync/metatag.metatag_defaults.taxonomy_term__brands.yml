@@ -1,0 +1,11 @@
+uuid: b01617d5-f857-401f-83fe-9e754264d2ac
+langcode: en
+status: true
+dependencies: {  }
+id: taxonomy_term__brands
+label: 'Taxonomy term: Brands'
+tags:
+  canonical_url: '[term:url]'
+  description: '[term:description]'
+  robots: 'index, follow'
+  title: '[term:name] | [site:name]'
