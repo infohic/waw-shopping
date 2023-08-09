@@ -304,7 +304,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<hr>\r\n<h2>[current-page:title] PRODUCTS</h2>"
+            value: "<hr>\r\n<h1>[current-page:title] PRODUCTS</h1>"
             format: full_html
           tokenize: false
       footer: {  }

@@ -194,7 +194,20 @@ display:
           query_tags: {  }
       relationships: {  }
       css_class: articles-content
-      header: {  }
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<h1 class="text-center pb-5">BLOG</h1>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -622,8 +635,10 @@ display:
         style: false
         row: false
         fields: false
+        header: false
       css_class: articles-content
       display_description: ''
+      header: {  }
       display_extenders:
         metatag_display_extender:
           metatags: {  }
@@ -948,8 +963,10 @@ display:
         relationships: false
         fields: false
         arguments: false
+        header: false
       relationships: {  }
       display_description: ''
+      header: {  }
       display_extenders:
         metatag_display_extender: {  }
       block_description: '# Related Posts'
@@ -995,8 +1012,10 @@ display:
         pager: false
         style: false
         row: false
+        header: false
       css_class: ''
       display_description: ''
+      header: {  }
       display_extenders:
         metatag_display_extender: {  }
       block_description: '#RECENT POSTS'
@@ -1214,42 +1233,7 @@ display:
         type: none
         options:
           offset: 0
-      arguments:
-        field_tags_target_id:
-          id: field_tags_target_id
-          table: node__field_tags
-          field: field_tags_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: numeric
-          default_action: ignore
-          exception:
-            value: all
-            title_enable: false
-            title: All
-          title_enable: false
-          title: ''
-          default_argument_type: fixed
-          default_argument_options:
-            argument: ''
-          default_argument_skip_url: false
-          summary_options:
-            base_path: ''
-            count: true
-            override: false
-            items_per_page: 25
-          summary:
-            sort_order: asc
-            number_of_records: 0
-            format: default_summary
-          specify_validation: false
-          validate:
-            type: none
-            fail: 'not found'
-          validate_options: {  }
-          break_phrase: false
-          not: false
+      arguments: {  }
       filters:
         status:
           id: status
@@ -1323,7 +1307,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - url
         - 'user.node_grants:view'
         - user.permissions
       tags:
