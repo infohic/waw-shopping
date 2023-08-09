@@ -402,6 +402,19 @@ display:
           view_mode: default
           tokenize: true
           bypass_access: false
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<h1>SHOP</h1>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -432,7 +445,8 @@ display:
         metatag_display_extender:
           metatags:
             title: '[current-page:title] | [site:name]'
-            description: 'We prioritize ingredients, sustainability, and efficacy, ensuring that every product on our platform meets our stringent standards.'
+            description: 'WAW BEAUTY is a beauty ecommerce platform offering a selection of  authentic beauty products from global renowned brands as well as local brands. Beauty Lovers: We are deeply passionate about the world of beauty. From skincare and makeup to haircare and fragrance, we live and breathe all things beauty.'
+            canonical_url: '[view:url]'
           tokenize: false
       path: shop
     cache_metadata:

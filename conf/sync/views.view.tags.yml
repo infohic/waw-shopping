@@ -103,7 +103,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: '<a href="/blog/{{ tid }}" class="tag">{{ name }}</a>'
+            text: '<a href="#" class="tag">{{ name }}</a>'
             make_link: false
             path: ''
             absolute: false

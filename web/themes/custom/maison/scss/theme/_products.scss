@@ -21,6 +21,12 @@
   }
 
   .view-header {
+    h1 {
+      position: absolute;
+      left: auto;
+      right: 50%;
+      top: -1%;
+    }
     .view-header-products {
       font-size: 14px;
       line-height: 24px;
@@ -535,6 +541,11 @@
 
 @media (max-width: 992px) {
   .products {
+    .view-header {
+      h1 {
+        position: inherit;
+      }
+    }
     .pager {
       float: none;
       .pager__items {
