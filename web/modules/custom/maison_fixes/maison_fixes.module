@@ -1,7 +1,10 @@
 <?php
 
 use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
+use Drupal\Component\Plugin\Exception\PluginNotFoundException;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\maison_fixes\ProductHelper;
 use Drupal\user\Entity\User;
 use Drupal\views\ViewExecutable;
 
@@ -139,4 +142,96 @@ function maison_fixes_link_alter(&$variables) {
       $variables['text'] = $user;
     }
   }
+}
+
+/**
+ * for creating custom tokens
+ *
+ * Implements hook_token_info().
+ */
+function maison_fixes_token_info()
+{
+  $info = [];
+  $info['types']['product_variation_group'] = [
+    'name' => t('Product Variation Group'),
+    'description' => t('Product variation Group')
+  ];
+  $info['types']['product_group'] = [
+    'name' => t('Product Group'),
+    'description' => t('Product Group')
+  ];
+
+  $info['tokens']['product_variation_group']['variation_field:?_']['name'] = 'Variation with parameters';
+  $info['tokens']['product_variation_group']['variation_field:?_']['description'] = 'To add parameter for token: you have to add name of the field (you want to add) after underscore "?_" (e.g.: [product_variation_group:variation_field:?_title] -- to add variation title)';
+
+  $info['tokens']['product_group']['product_title']['name'] = 'Product title';
+  $info['tokens']['product_group']['product_title']['description'] = 'A token to extract title from Products';
+  $info['tokens']['product_group']['product_description']['name'] = 'Product description';
+  $info['tokens']['product_group']['product_description']['description'] = 'A token to extract description from Products';
+  $info['tokens']['product_group']['product_last_url']['name'] = 'Product last URL item';
+  $info['tokens']['product_group']['product_last_url']['description'] = 'A token to extract last item from Products catalog URL (e.g.: on the page "/products/built-in" returns "built-in")';
+
+
+  return $info;
+}
+
+/**
+ * for creating custom tokens
+ *
+ * Implements hook_tokens().
+ * @param $type
+ * @param $tokens
+ * @param array $data
+ * @return array
+ * @throws InvalidPluginDefinitionException
+ * @throws PluginNotFoundException
+ */
+function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupal\Core\Render\BubbleableMetadata $bubbleable_metadata)
+{
+  $replacements = [];
+
+  switch ($type) {
+    case 'product_variation_group':
+
+      $product_variation = ProductHelper::getDefaultVariation();
+      if (isset($product_variation) && isset($data['commerce_product'])) {
+        foreach ($tokens as $name => $original) {
+          // Find the desired token by name.
+          if (strpos($name, '?_') !== false) {
+            $title = explode('?_', $name);
+            $title = end($title);
+            $replacements[$original] = $product_variation->get($title)->value;
+            break;
+          }
+        }
+      }
+      break;
+    case 'product_group':
+
+      if (isset($data["view"]) || $data['commerce_product_variation']) {
+        $product = null;
+        if (isset($data['commerce_product_variation'])) {
+          $product = $data['commerce_product_variation']->getProduct();
+        }
+        $current_uri = Drupal::request()->getRequestUri();
+        $current_uri = strtok($current_uri, '?');
+        $uri_arr = explode('/', $current_uri);
+        $last_url = end($uri_arr);
+        $title = implode(' ', explode('-', $last_url));
+        $title = ucfirst($title);
+
+        foreach ($tokens as $name => $original) {
+          switch ($name) {
+            case 'product_title':
+              $replacements[$original] = $product ? $product->getTitle() : $title;
+              break;
+            case 'product_last_url':
+              $replacements[$original] = $last_url;
+          }
+        }
+      }
+      break;
+
+  }
+  return $replacements;
 }
