@@ -56,8 +56,8 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
  */
 function maison_fixes_form_simplenews_subscriber_validate_alter(&$form, FormStateInterface $form_state, $form_id) {
   $form['explain'] = [
-    '#prefix' => '<h1>',
-    '#markup' => t('Request an email with a link to manage your subscriptions.'),
+    '#prefix' => '<h1 class="container text-center">',
+    '#markup' => t('Request an email'),
     '#suffix' => '</h1>',
   ];
 }
