@@ -1,0 +1,18 @@
+uuid: 56d52031-e84a-4009-bcf2-74b773201663
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: user_deactivate
+plugin_id: user_deactivate
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

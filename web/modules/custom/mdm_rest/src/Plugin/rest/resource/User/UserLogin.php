@@ -49,18 +49,29 @@ class UserLogin extends ResourceBase
     if($result) {
       $findUser = User::load(reset($result));
 
-      /** @var PhpassHashedPassword $passwordChecker */
-      $passwordChecker = \Drupal::service('password');
+      if($findUser->get('status')->value) {
 
-      if($passwordChecker->check($password, $findUser->getPassword())) {
-        user_login_finalize($findUser);
-        $data = UserHelper::getDataLogin($findUser);
-        return new JsonResponse($data, 200);
-      } else {
+        /** @var PhpassHashedPassword $passwordChecker */
+        $passwordChecker = \Drupal::service('password');
+
+        if ($passwordChecker->check($password, $findUser->getPassword())) {
+          user_login_finalize($findUser);
+          $data = UserHelper::getDataLogin($findUser);
+          return new JsonResponse($data, 200);
+        } else {
+          return new JsonResponse([
+            'status' => 200,
+            'type' => 'User Login',
+            'message' => t('Wrong credentials!'),
+            'data' => null,
+          ], 200);
+        }
+      }
+      else{
         return new JsonResponse([
           'status' => 200,
           'type' => 'User Login',
-          'message' => t('Wrong credentials!'),
+          'message' => t("User doesn't exist"),
           'data' => null,
         ], 200);
       }

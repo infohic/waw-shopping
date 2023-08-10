@@ -52,6 +52,7 @@ class UserDataBuilder extends DataBuilder
     $this->data = [
       'id' => $user->id(),
       'name' => $user->getAccountName(),
+      'status' => (bool)$user->status->value,
       'email' => $user->getEmail(),
       'phoneNumber' => $user->field_telephone->getString(),
       'dateOfBirth' => $user->field_date_of_birth->getString(),
