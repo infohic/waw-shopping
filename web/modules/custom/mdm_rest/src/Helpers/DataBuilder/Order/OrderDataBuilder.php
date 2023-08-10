@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\Order;
 
 
 use Drupal;
+use Drupal\commerce_order\AdjustmentTransformer;
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_promotion\Entity\Coupon;
 use Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem;
@@ -30,11 +31,15 @@ class OrderDataBuilder extends DataBuilder
 
     $adjustments = $order->collectAdjustments();
     if ($adjustments) {
+      /** @var AdjustmentTransformer $adjustment_transformer */
       $adjustment_transformer = \Drupal::service('commerce_order.adjustment_transformer');
       $adjustments = $adjustment_transformer->combineAdjustments($adjustments);
       $adjustments = $adjustment_transformer->roundAdjustments($adjustments);
       foreach ($adjustments as $adjustment) {
-        if ($adjustment->isIncluded()) {
+        if ($adjustment->getType() == 'tax') {
+          $taxAmount = $taxAmount ? $taxAmount->subtract($adjustment->getAmount()) : $adjustment->getAmount();
+        }
+        if ($adjustment->getType() == 'promotion') {
           $discountAmount = $discountAmount ? $discountAmount->subtract($adjustment->getAmount()) : $adjustment->getAmount();
         }
       }
@@ -51,6 +56,7 @@ class OrderDataBuilder extends DataBuilder
       'paidAmount' => (float)$order->getTotalPrice()->getNumber(),
       'subtotalAmount' => (float)$order->getSubtotalPrice()->getNumber(),
       'discountAmount' => $discountAmount ? (float)$discountAmount->getNumber() : 0,
+      'taxAmount' => $taxAmount ? (float)$taxAmount->getNumber() : 0,
       'currency' => $order->getTotalPrice()->getCurrencyCode(),
       'customerEmail' => $order->getCustomer()->getEmail(),
       'email' => $order->getEmail(),

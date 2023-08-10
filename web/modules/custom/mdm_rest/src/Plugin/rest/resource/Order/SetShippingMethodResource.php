@@ -40,7 +40,7 @@ class SetShippingMethodResource extends ResourceBase
     /** @var EntityReferenceFieldItemList $firstShipment */
     $firstShipment = $order->shipments->first();
 
-    $profiles = UserHelper::findProfilesByShippingProps($firstShipment->entity);
+    $profiles = UserHelper::findProfilesByShipping($firstShipment->entity);
     if($profiles) {
       $profileId = reset($profiles)->id();
     }

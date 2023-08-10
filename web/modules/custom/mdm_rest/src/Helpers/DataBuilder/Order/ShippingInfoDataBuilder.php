@@ -20,7 +20,7 @@ class ShippingInfoDataBuilder extends DataBuilder
     }
 
     if (!$showFullInfo) {
-      $profiles = UserHelper::findProfilesByShippingProps($shipment);
+      $profiles = UserHelper::findProfilesByShipping($shipment);
       if ($profiles) {
         $profileId = reset($profiles)->id();
       }
