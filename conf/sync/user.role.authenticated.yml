@@ -48,6 +48,7 @@ dependencies:
     - rest.resource.update_shipping_method
     - rest.resource.update_socails
     - rest.resource.user_cart_resource
+    - rest.resource.user_deactivate
     - rest.resource.user_profile_resource
     - rest.resource.variations_resource
     - rest.resource.walkthrough_resource
@@ -126,6 +127,7 @@ permissions:
   - 'restful get terms'
   - 'restful get trims_resource'
   - 'restful get user_cart_resource'
+  - 'restful get user_deactivate'
   - 'restful get user_profile_resource'
   - 'restful get variations_resource'
   - 'restful get walkthrough_resource'
