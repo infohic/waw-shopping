@@ -4,6 +4,7 @@ use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
 use Drupal\Component\Plugin\Exception\PluginNotFoundException;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\maison_fixes\ProductHelper;
 use Drupal\user\Entity\User;
 use Drupal\views\ViewExecutable;
@@ -11,7 +12,7 @@ use Drupal\views\ViewExecutable;
 /**
  * Implements hook_form_alter().
  */
-function maison_fixes_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function maison_fixes_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   if ($form_id == 'simplenews_subscriptions_block_frontpage_subscription') {
     $form['group'] = [
@@ -48,13 +49,23 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
       $new_result[] = $tid;
     }
   }
-
 }
 
 /**
  * Implements hook_form_FORM_ID_alter().
  */
-function maison_fixes_form_contact_message_feedback_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function maison_fixes_form_simplenews_subscriber_validate_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['explain'] = [
+    '#prefix' => '<h1>',
+    '#markup' => t('Request an email with a link to manage your subscriptions.'),
+    '#suffix' => '</h1>',
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function maison_fixes_form_contact_message_feedback_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   $form['field_enquiry_reason']['widget']['#options']['_none'] = t('Enquiry Reason');
   unset($form['langcode']);
@@ -65,7 +76,7 @@ function maison_fixes_form_contact_message_feedback_form_alter(&$form, \Drupal\C
 /**
  * Implements hook_form_FORM_ID_alter().
  */
-function maison_fixes_form_commerce_currency_resolver_select_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function maison_fixes_form_commerce_currency_resolver_select_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   $options = $form['currency']['#options'];
   foreach ($options as $code => $currency_name) {
