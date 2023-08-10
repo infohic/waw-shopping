@@ -23,7 +23,7 @@ class UserDeactivate extends ResourceBase
 {
 
   /**
-   * Responds to POST requests.
+   * Responds to GET requests.
    */
   public function get()
   {
