@@ -36,6 +36,7 @@ role_toggle: 'include listed'
 role_list:
   anonymous: anonymous
   authenticated: authenticated
+  administrator: administrator
 status_toggle: 'exclude listed'
 status_list: |-
   403
