@@ -462,10 +462,10 @@
 }
 .products-slider.new-products {
   .prev-arrow {
-    left: -3%;
+    left: -1%;
   }
   .next-arrow {
-    right: -3%;
+    right: -1%;
   }
 }
 .field--name-overall-rating,
@@ -588,6 +588,14 @@
   .products-slider {
     .slick-slider {
       padding: 0 20px;
+    }
+  }
+  .products-slider.new-products {
+    .prev-arrow {
+      left: -3%;
+    }
+    .next-arrow {
+      right: -3%;
     }
   }
 }
