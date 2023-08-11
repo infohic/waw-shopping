@@ -3,6 +3,7 @@
 namespace Drupal\mdm_rest\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Render\Markup;
 use Drupal\mdm_rest\DataObject\Payload\PushNotificationMessage\ProductVariationPayload;
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Services\DeviceService;
@@ -24,11 +25,11 @@ class RestController extends ControllerBase {
 
     $productVariation = ProductVariationCustom::load($productVariationId);
 
-    $message = new ProductVariationPayload($productVariation);
+    $message = (new ProductVariationPayload($productVariation))->getPayload();
 
     $response = $this->deviceService->pushNotification($message);
 
-    return $response;
+    return ['#markup' => $response];
   }
 
 }

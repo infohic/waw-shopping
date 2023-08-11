@@ -56,6 +56,11 @@ class Device extends EditorialContentEntityBase implements ContentEntityInterfac
       ->setDescription(t('The ID of the Device entity.'))
       ->setReadOnly(TRUE);
 
+    $fields['userId'] = BaseFieldDefinition::create('integer')
+      ->setLabel(t('ID'))
+      ->setDescription(t('The ID of User entity.'))
+      ->setReadOnly(TRUE);
+
     // Standard field, used as unique if primary index.
     $fields['fingerprint'] = BaseFieldDefinition::create('string')
       ->setLabel(t('Fingerprint'))

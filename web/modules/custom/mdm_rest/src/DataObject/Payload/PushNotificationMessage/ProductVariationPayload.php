@@ -11,10 +11,10 @@ class ProductVariationPayload
 
   public function __construct(ProductVariationCustom $productVariation)
   {
-    $payload['title'] = $productVariation->getTitle();
+    $payload['title'] = $productVariation->getTitle() ?? "";
 //    $payload['subtitle'] = "";
 
-    $payload['body'] = $productVariation->getDescription();
+    $payload['body'] = $productVariation->getShortDescription() ?? "";
 //    $payload['click_action'] = "";
 //    $payload['action'] = "";
 //    $payload['dir'] = "";
@@ -25,7 +25,7 @@ class ProductVariationPayload
 //    $payload['requireInteraction'] = "";
 //    $payload['renotify'] = "";
 //    $payload['lang'] = "";
-    $payload['image'] = $productVariation->getImageUrl();
+    $payload['image'] = $productVariation->getImageUrl() ?? "";
 //    $payload['icon'] = "";
 
     $this->payload = $payload;

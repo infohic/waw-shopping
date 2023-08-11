@@ -36,7 +36,7 @@ class DeviceService
         'notification' => $message,
         'data' => $message,
       ]
-    ]);
+    ])->getBody()->getContents();
   }
 
 }
