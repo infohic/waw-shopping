@@ -1,13 +1,16 @@
 <?php
 
 use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
 use Drupal\Component\Plugin\Exception\PluginNotFoundException;
+use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\maison_fixes\ProductHelper;
 use Drupal\user\Entity\User;
 use Drupal\views\ViewExecutable;
+use Symfony\Component\DependencyInjection\Reference;
 
 /**
  * Implements hook_form_alter().
@@ -245,4 +248,44 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
 
   }
   return $replacements;
+}
+
+/**
+ * Implements hook_simple_sitemap_links_alter().
+ * @param array $links
+ * @throws InvalidPluginDefinitionException
+ * @throws PluginNotFoundException
+ * @throws Drupal\Core\Entity\EntityMalformedException
+ * @throws Exception
+ */
+function maison_fixes_simple_sitemap_links_alter(array &$links)
+{
+  foreach ($links as $key => $link) {
+    if (stripos($link['url'], '%2A') !== false) {
+      unset($links[$key]);
+    }
+  }
+
+  $variations = Drupal::entityTypeManager()
+    ->getStorage('commerce_product_variation')
+    ->loadMultiple();
+
+  /** @var ProductVariation $variation */
+  foreach ($variations as $variation) {
+    if ($variation->bundle() === 'cart_questions' || $variation->get('status')->value === '0') {
+      continue;
+    }
+    $changed = $variation->get('changed')->value;
+    $datetime = new DateTime("@$changed");
+    $changed = $datetime->format('c');
+    $url = $variation->toUrl('canonical', ['absolute' => TRUE]);
+    $url = $url->toString();
+    $sitemap_variation = [
+      'lastmod' => $changed,
+      'priority' => '0.5',
+      'changefreq' => 'always',
+      'url' => $url,
+    ];
+    array_push($links, $sitemap_variation);
+  }
 }

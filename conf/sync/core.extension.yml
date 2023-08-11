@@ -154,6 +154,8 @@ module:
   seo_checklist: 0
   serialization: 0
   simple_instagram_feed: 0
+  simple_sitemap: 0
+  simple_sitemap_views: 0
   simplenews: 0
   site_settings: 0
   social_api: 0
@@ -180,10 +182,8 @@ module:
   video_embed_html5: 0
   views_field_view: 0
   views_ui: 0
-  xmlsitemap_engines: 0
   ds: 1
   pathauto: 1
-  xmlsitemap: 1
   ds_extras: 2
   views: 10
   paragraphs: 11
