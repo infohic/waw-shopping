@@ -50,11 +50,19 @@ class SocialLogin extends ResourceBase
     if($result) {
       $findUser = User::load(reset($result));
 
-      user_login_finalize($findUser);
+      if($findUser->get('status')->value) {
 
-      $data = UserHelper::getDataLogin($findUser);
-
-      return new JsonResponse($data, 200);
+        user_login_finalize($findUser);
+        $data = UserHelper::getDataLogin($findUser);
+        return new JsonResponse($data, 200);
+      } else {
+        return new JsonResponse([
+          'status' => 200,
+          'type' => 'User Login',
+          'message' => t("User doesn't exist"),
+          'data' => null,
+        ], 200);
+      }
     }
     return new JsonResponse(['message' => "Can't find user"], 200);
   }
