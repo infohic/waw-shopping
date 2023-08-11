@@ -1303,6 +1303,14 @@ display:
             description: 'Dive into a world of beauty and inspiration with our captivating beauty blog at WAW BEAUTY. Uncover the latest trends, expert tips, and in-depth guides on cosmetics, skincare, and self-care routines. Let our beauty enthusiasts guide you towards unlocking your true radiance. Explore the blog and embark on a journey to enhance your natural glow.'
             canonical_url: '[current-page:url]'
           tokenize: false
+        simple_sitemap_display_extender:
+          variants:
+            default:
+              index: true
+              priority: '0.5'
+              changefreq: hourly
+              arguments: {  }
+              max_links: 100
       path: blog
     cache_metadata:
       max-age: -1

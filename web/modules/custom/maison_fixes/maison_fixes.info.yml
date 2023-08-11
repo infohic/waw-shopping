@@ -4,3 +4,5 @@ description: 'Custom fixes.'
 core_version_requirement: ^8.8 || ^9
 package: Custom
 version: '9.x-1.0'
+dependencies:
+  - simple_sitemap:simple_sitemap
