@@ -1,0 +1,18 @@
+uuid: 494490a1-087a-4ef3-a545-9f9484539be8
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: create_device
+plugin_id: create_device
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

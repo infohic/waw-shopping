@@ -1,0 +1,18 @@
+uuid: f0f50b76-2f72-48fc-9c99-a5a1df0a5764
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: update_device
+plugin_id: update_device
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

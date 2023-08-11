@@ -1,0 +1,18 @@
+uuid: db2d2407-0dc9-4c52-8039-a98551dcaf42
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: get_device
+plugin_id: get_device
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

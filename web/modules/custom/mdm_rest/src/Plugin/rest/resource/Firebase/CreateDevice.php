@@ -1,0 +1,67 @@
+<?php
+
+namespace Drupal\mdm_rest\Plugin\rest\resource\Firebase;
+
+use Drupal\mdm_rest\Entity\Device;
+use Drupal\mdm_rest\Helpers\DataBuilder\DeviceDataBuilder;
+use Drupal\rest\Plugin\ResourceBase;
+use Laminas\Diactoros\Response\JsonResponse;
+
+/**
+ * Provides a country resource.
+ *
+ * @RestResource(
+ *   id = "create_device",
+ *   label = @Translation("Create Device"),
+ *   uri_paths = {
+ *     "create" = "/api/v1/create-device"
+ *   }
+ * )
+ */
+class CreateDevice extends ResourceBase
+{
+
+  /**
+   * Responds to POST requests.
+   */
+  public function post($data)
+  {
+    $operatingSystem = $data['operatingSystem'];
+    $fingerprint = $data['fingerprint'];
+    $firebaseToken = $data['firebaseToken'];
+    $pushStatus = $data['pushStatus'];
+
+    $devices = \Drupal::entityTypeManager()->getStorage('device')->loadByProperties([
+      'fingerprint' => $fingerprint
+    ]);
+
+
+    if($devices) {
+      return new JsonResponse([
+        'status' => 200,
+        'type' => 'Device Create',
+        'message' => t("Device already has been created"),
+        'data' => null,
+      ], 200);
+    }
+
+    $device = Device::create([
+      'fingerprint' => $fingerprint,
+      'operatingSystem' => $operatingSystem,
+      'firebaseToken' => $firebaseToken,
+      'pushStatus' => (bool)$pushStatus,
+    ]);
+
+    $data = DeviceDataBuilder::create($device)->getData();
+
+    $device->save();
+
+
+    return new JsonResponse([
+      'status' => 200,
+      'type' => 'Device Create',
+      'message' => t("Success"),
+      'data' => $data,
+    ], 200);
+  }
+}
