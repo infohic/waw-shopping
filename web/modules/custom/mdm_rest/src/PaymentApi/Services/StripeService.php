@@ -3,8 +3,8 @@
 namespace Drupal\mdm_rest\PaymentApi\Services;
 
 use Drupal\commerce_payment\Entity\PaymentGateway;
-use Drupal\mdm_rest\PaymentApi\DataObject\Payload\Stripe\CreatePaymentIntentPayload;
-use Drupal\mdm_rest\PaymentApi\Repository\OrderRepository;
+use Drupal\mdm_rest\DataObject\Payload\Stripe\CreatePaymentIntentPayload;
+use Drupal\mdm_rest\Repository\OrderRepository;
 use GuzzleHttp\Client;
 
 class StripeService

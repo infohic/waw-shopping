@@ -1,10 +1,10 @@
 <?php
 
-namespace Drupal\mdm_rest\PaymentApi\DataObject\Payload\Paypal;
+namespace Drupal\mdm_rest\DataObject\Payload\Paypal;
 
 
 use Drupal\commerce_order\Entity\Order;
-use Drupal\mdm_rest\PaymentApi\Repository\OrderRepository;
+use Drupal\mdm_rest\Repository\OrderRepository;
 
 class CreateOrderPayload {
 
