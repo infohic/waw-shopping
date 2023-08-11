@@ -79,6 +79,28 @@
         }]
       });
 
+      $(context).find('.highlights-block').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        arrows: false,
+        fade: false,
+        adaptiveHeight: false,
+        infinite: true,
+        prevArrow: '<div class="prev-arrow"><span> < </span></div>',
+        nextArrow: '<div class="next-arrow"><span> > </span></div>',
+        dots: false,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [{
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1,
+            arrows: true,
+          }
+        }]
+      });
+
       $(context).find('.field--name-field-cards').slick({
         slidesToShow: 3,
         slidesToScroll: 1,
@@ -125,8 +147,8 @@
         fade: false,
         adaptiveHeight: false,
         infinite: true,
-        prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
-        nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
+        prevArrow: '<div class="prev-arrow"><span>&#9664;</span></div>',
+        nextArrow: '<div class="next-arrow"><span>&#9654;</span></div>',
         dots: false,
         useTransform: true,
         speed: 400,
@@ -155,8 +177,8 @@
         fade: false,
         adaptiveHeight: false,
         infinite: true,
-        prevArrow: '<div class="prev-arrow"><span>PREV</span></div>',
-        nextArrow: '<div class="next-arrow"><span>NEXT</span></div>',
+        prevArrow: '<div class="prev-arrow"><span>&#9664;</span></div>',
+        nextArrow: '<div class="next-arrow"><span>&#9654;</span></div>',
         dots: false,
         useTransform: true,
         speed: 400,
