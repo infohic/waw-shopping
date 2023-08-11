@@ -6,12 +6,12 @@ id: commerce_product
 label: Product
 tags:
   canonical_url: '[current-page:url]'
-  description: '[product_variation_group:variation_field:?_metadescription]'
+  description: '[product_variation_group:variation_field:?_metadescription|product_variation_group:variation_field:?_shodes]'
   og_site_name: '[site:name]'
   og_title: '[product_variation_group:variation_field:?_name]'
   schema_product_aggregate_rating: 'a:3:{s:5:"@type";s:15:"AggregateRating";s:11:"ratingValue";s:43:"[commerce_product:overall_rating:score|"5"]";s:11:"ratingCount";s:43:"[commerce_product:overall_rating:count|"1"]";}'
   schema_product_brand: 'a:2:{s:5:"@type";s:5:"Brand";s:4:"name";s:56:"[product_variation_group:variation_field:?_manufacturer]";}'
-  schema_product_description: '[product_variation_group:variation_field:?_metadescription]'
+  schema_product_description: '[product_variation_group:variation_field:?_metadescription|product_variation_group:variation_field:?_shodes]'
   schema_product_image: 'a:3:{s:5:"@type";s:11:"ImageObject";s:20:"representativeOfPage";s:5:"False";s:3:"url";s:55:"[product_variation_group:variation_field:?_field_image]";}'
   schema_product_name: '[product_variation_group:variation_field:?_name]'
   schema_product_type: Product
