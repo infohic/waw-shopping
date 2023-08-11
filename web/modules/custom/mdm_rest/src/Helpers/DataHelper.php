@@ -94,4 +94,11 @@ class DataHelper
     return $absoluteUri ?? null;
   }
 
+
+  public static function extractKeyValues($array, $key) {
+    return array_map(function ($item) use ($key) {
+      return isset($item->{$key}) ? $item->{$key} : null;
+    }, $array);
+  }
+
 }

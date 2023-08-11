@@ -69,15 +69,18 @@
     margin-top: 0;
 
     .field--name-field-blocks {
-      padding: 0 15px;
-
       .paragraph--type--product-slider {
         .paragraph-slider {
+          padding: 0 15px;
           margin: 30px 0;
+        }
+        .field--name-field-text {
+          padding: 0 15px;
         }
       }
 
       .paragraph--type--collections {
+        padding: 0 15px;
         margin: 25px 0;
         .field--name-field-collection {
           display: flex;
@@ -105,6 +108,7 @@
       }
 
       .paragraph--type--ad-blocks {
+        padding: 0 15px;
         margin: 25px 0;
         .field--name-field-ad-block {
           display: flex;
@@ -129,6 +133,7 @@
       }
 
       .paragraph--type--brands {
+        padding: 0 15px;
         margin: 25px 15px;
         .field--name-field-brand {
           .slick-slide {

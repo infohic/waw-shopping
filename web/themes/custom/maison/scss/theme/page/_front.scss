@@ -113,11 +113,20 @@
   margin-bottom: 20px;
 
   ul {
-    display: flex;
-    padding: 0;
-    margin: auto;
     list-style: none;
     text-align: center;
+
+    .slick-arrow {
+      width: auto;
+      height: auto;
+      border: none;
+    }
+
+    .slick-track {
+      width: auto;
+      display: flex;
+      justify-content: space-between;
+    }
 
     li {
       a {

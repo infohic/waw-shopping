@@ -12,6 +12,7 @@ dependencies:
     - rest.resource.colors_resource
     - rest.resource.countries_all_resource
     - rest.resource.countries_resource
+    - rest.resource.create_device
     - rest.resource.currency_resource
     - rest.resource.explore_resource
     - rest.resource.featured_products_resource
@@ -19,6 +20,7 @@ dependencies:
     - rest.resource.front_video_resource
     - rest.resource.frontpage_slider_resource
     - rest.resource.fuels_resource
+    - rest.resource.get_device
     - rest.resource.mobile_app_version
     - rest.resource.new_products_resource
     - rest.resource.no_of_bowls_resource
@@ -45,6 +47,7 @@ dependencies:
     - rest.resource.slider_resource
     - rest.resource.terms
     - rest.resource.trims_resource
+    - rest.resource.update_device
     - rest.resource.update_shipping_method
     - rest.resource.update_socails
     - rest.resource.user_cart_resource
@@ -102,6 +105,7 @@ permissions:
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
   - 'restful get fuels_resource'
+  - 'restful get get_device'
   - 'restful get google_auth_uri'
   - 'restful get mobile_app_version'
   - 'restful get new_products_resource'
@@ -132,9 +136,11 @@ permissions:
   - 'restful get variations_resource'
   - 'restful get walkthrough_resource'
   - 'restful post add_product_review'
+  - 'restful post create_device'
   - 'restful post currency_resource'
   - 'restful post node_add'
   - 'restful post order info enter'
+  - 'restful post update_device'
   - 'restful post update_shipping_method'
   - 'restful post update_socails'
   - 'search content'

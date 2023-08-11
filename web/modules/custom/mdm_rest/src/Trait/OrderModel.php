@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\mdm_rest\PaymentApi\Trait;
+namespace Drupal\mdm_rest\Trait;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\profile\Entity\Profile;
