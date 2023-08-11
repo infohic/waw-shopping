@@ -1,9 +1,9 @@
 <?php
 
-namespace Drupal\mdm_rest\PaymentApi\DataObject\Payload\Stripe;
+namespace Drupal\mdm_rest\DataObject\Payload\Stripe;
 
 
-use Drupal\mdm_rest\PaymentApi\Repository\OrderRepository;
+use Drupal\mdm_rest\Repository\OrderRepository;
 
 class CreatePaymentIntentPayload {
 

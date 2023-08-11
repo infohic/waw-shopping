@@ -1,0 +1,42 @@
+<?php
+
+namespace Drupal\mdm_rest\Services;
+
+use Drupal\mdm_rest\Repository\DeviceRepository;
+use GuzzleHttp\Client;
+
+class DeviceService
+{
+
+  protected Client $googleApiClient;
+  protected DeviceRepository $deviceRepository;
+
+  public function __construct()
+  {
+    $this->googleApiClient = new Client([
+      'base_uri' => 'https://fcm.googleapis.com/',
+      'headers' => [
+        'Authorization' => 'key=' .
+          'AAAAnbkKFYY:APA91bH8YFRPKxLBuCdoqwFWh3mr6aZP430cEMDjEGQXLyQAuwdSf7CC_x0IjxsUmDdzokqQUdwIfUdX03O-bOoSXkUrBgJJFJW49HBv1PR24A0__0hJaGxO-mzB1NQtk-0uwZcScSxJ',
+        'Content-Type' => 'application/json',
+      ],
+    ]);
+
+    $this->deviceRepository = new DeviceRepository();
+
+  }
+
+  public function pushNotification($message){
+
+    $ids = $this->deviceRepository->getTokensOfAllSubscribedDevices();
+
+    return $this->googleApiClient->post('fcm/send', [
+      'json' => [
+        'registration_ids' => $ids,
+        'notification' => $message,
+        'data' => $message,
+      ]
+    ]);
+  }
+
+}

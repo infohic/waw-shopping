@@ -1,11 +1,10 @@
 <?php
 
-namespace Drupal\mdm_rest\PaymentApi\Repository;
+namespace Drupal\mdm_rest\Repository;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\Payment;
-use Drupal\Component\Datetime\Time;
-use Drupal\mdm_rest\PaymentApi\Trait\OrderModel;
+use Drupal\mdm_rest\Trait\OrderModel;
 use Drupal\profile\Entity\Profile;
 
 class OrderRepository
