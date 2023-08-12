@@ -171,11 +171,8 @@
           }
         }
         ol {
-          background: repeat;
-          top: 0;
-          left: 0;
-          position: static;
-          display: flex;
+          display: grid;
+          grid-template-columns: 200px 200px 200px;
           a {
             font-size: 12px;
           }
