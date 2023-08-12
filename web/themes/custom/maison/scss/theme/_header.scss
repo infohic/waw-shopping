@@ -101,8 +101,7 @@
         li {
           margin: auto;
           ol {
-            flex-wrap: wrap;
-
+            grid-template-columns: auto auto auto;
             .sf-depth-2 {
               flex: 1 0 34%;
             }
@@ -172,7 +171,7 @@
         }
         ol {
           display: grid;
-          grid-template-columns: 200px 200px 200px;
+          grid-template-columns: auto auto auto auto auto auto;
           a {
             font-size: 12px;
           }
