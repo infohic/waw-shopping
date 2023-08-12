@@ -130,7 +130,6 @@
         .main-image {
           opacity: 0;
           display: none;
-          position: absolute;
         }
       }
       .overlay-links {
@@ -690,13 +689,19 @@
 @keyframes show {
   0% {
     opacity: 0;
-    display: none;
-    transform: translate(0);
   }
 
   100% {
     opacity: 1;
-    display: block;
-    transform: translate(1);
+  }
+}
+
+@keyframes hide {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
