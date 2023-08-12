@@ -205,6 +205,13 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
   $replacements = [];
 
   switch ($type) {
+    case 'current-page':
+
+      $product_variation = ProductHelper::getDefaultVariation();
+      if (isset($product_variation) && isset($data['commerce_product'])) {
+        $replacements['[current-page:url]'] = $product_variation->toUrl('canonical', ['absolute' => TRUE])->toString();
+      }
+      break;
     case 'product_variation_group':
 
       $product_variation = ProductHelper::getDefaultVariation();
