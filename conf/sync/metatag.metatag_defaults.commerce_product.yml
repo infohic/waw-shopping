@@ -9,6 +9,7 @@ tags:
   description: '[product_variation_group:variation_field:?_metadescription|product_variation_group:variation_field:?_shodes]'
   og_site_name: '[site:name]'
   og_title: '[product_variation_group:variation_field:?_name]'
+  og_url: '[current-page:url]'
   schema_product_aggregate_rating: 'a:3:{s:5:"@type";s:15:"AggregateRating";s:11:"ratingValue";s:43:"[commerce_product:overall_rating:score|"5"]";s:11:"ratingCount";s:43:"[commerce_product:overall_rating:count|"1"]";}'
   schema_product_brand: 'a:2:{s:5:"@type";s:5:"Brand";s:4:"name";s:56:"[product_variation_group:variation_field:?_manufacturer]";}'
   schema_product_description: '[product_variation_group:variation_field:?_metadescription|product_variation_group:variation_field:?_shodes]'
