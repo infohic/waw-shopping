@@ -50,7 +50,7 @@
       );
 
       // Product variations colors hide
-      var products = $('.views-row .product-info-section .product--rendered-attribute .form-radios').once('global');
+      var products = $('.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios').once('global');
       products.each(function (key, product) {
         if ($(product).children().length > 5) {
           $(product).css('justify-content', 'left');
