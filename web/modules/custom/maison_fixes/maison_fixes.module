@@ -208,14 +208,14 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
     case 'current-page':
 
       $product_variation = ProductHelper::getDefaultVariation();
-      if (isset($product_variation) && isset($data['commerce_product'])) {
+      if (isset($product_variation) && isset($data['commerce_product']) && $product_variation->status->value !== 0) {
         $replacements['[current-page:url]'] = $product_variation->toUrl('canonical', ['absolute' => TRUE])->toString();
       }
       break;
     case 'product_variation_group':
 
       $product_variation = ProductHelper::getDefaultVariation();
-      if (isset($product_variation) && isset($data['commerce_product'])) {
+      if (isset($product_variation) && isset($data['commerce_product']) && $product_variation->status->value !== 0) {
         foreach ($tokens as $name => $original) {
           // Find the desired token by name.
           if (strpos($name, '?_') !== false) {
@@ -295,4 +295,15 @@ function maison_fixes_simple_sitemap_links_alter(array &$links)
     ];
     array_push($links, $sitemap_variation);
   }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * Add views template suggestions.
+ *
+ * @inheritdoc
+ */
+function maison_fixes_theme_suggestions_views_view_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'views_view__' . $variables['view']->id();
 }
