@@ -9,6 +9,7 @@ dependencies:
     - field.field.commerce_product.skincare.field_parent_code
   module:
     - commerce_product
+    - commerce_product_review
     - commerce_wishlist
     - ds
     - field_formatter_class
@@ -23,7 +24,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_parent_code:
     type: string
@@ -31,7 +32,19 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
+    region: content
+  overall_rating:
+    type: commerce_product_review_overall_rating_stars
+    label: hidden
+    settings:
+      show_overview_link: true
+      show_review_form_link: false
+      empty_text: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 1
     region: content
   title:
     type: string
@@ -55,7 +68,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 1
+    weight: 2
     region: content
 hidden:
   add_to_cart_link: true
@@ -65,7 +78,6 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_brand: true
-  overall_rating: true
   search_api_excerpt: true
   stores: true
   uid: true
