@@ -112,6 +112,20 @@ display:
         options: {  }
       empty: {  }
       sorts:
+        depth_level:
+          id: depth_level
+          table: taxonomy_term_field_data
+          field: depth_level
+          relationship: field_categories
+          group_type: group
+          admin_label: ''
+          entity_type: taxonomy_term
+          plugin_id: standard
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
         created:
           id: created
           table: commerce_product_field_data

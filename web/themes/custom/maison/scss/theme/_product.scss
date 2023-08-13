@@ -441,7 +441,7 @@
   .prev-arrow {
     left: 0.5%;
     span {
-      font-size: 20px;
+      font-size: 26px;
       color: #facacb;
     }
     &:hover {
@@ -449,10 +449,9 @@
     }
   }
   .next-arrow {
-    right: 0.5%;
-    text-align: right;
+    right: 0;
     span {
-      font-size: 20px;
+      font-size: 26px;
       color: #facacb;
     }
     &:hover {
@@ -592,10 +591,10 @@
   }
   .products-slider.new-products {
     .prev-arrow {
-      left: -3%;
+      left: -5%;
     }
     .next-arrow {
-      right: -3%;
+      right: -5%;
     }
   }
 }
