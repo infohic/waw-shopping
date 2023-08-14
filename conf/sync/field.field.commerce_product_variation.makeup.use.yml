@@ -1,0 +1,21 @@
+uuid: 37bf927e-4911-48bd-982f-7e4397b689dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.use
+  module:
+    - text
+id: commerce_product_variation.makeup.use
+field_name: use
+entity_type: commerce_product_variation
+bundle: makeup
+label: 'Product Use'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long
