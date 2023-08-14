@@ -4,9 +4,11 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\Product;
 
 
 use Drupal\commerce_product\Entity\Product;
+use Drupal\Core\Url;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 
-class ProductDataBuilder extends DataBuilder {
+class ProductDataBuilder extends DataBuilder
+{
 
   public function __construct(Product $product)
   {
@@ -16,7 +18,7 @@ class ProductDataBuilder extends DataBuilder {
     $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
       ->condition('field_categories', $categoryIds)
       ->condition('status', 1)
-      ->condition('product_id', $product->id() ,'!=')
+      ->condition('product_id', $product->id(), '!=')
       ->range(0, 10)
       ->sort('created', 'DESC')
       ->accessCheck(false);
@@ -25,15 +27,19 @@ class ProductDataBuilder extends DataBuilder {
     $variationsData = [];
 
     foreach ($variations as $key => $variation) {
-      if($variation) {
+      if ($variation) {
         $variationsData[] = VariationDataBuilder::create($variation)->getData();
       }
     }
 
 
-      $this->data = [
+    $this->data = [
       'id' => $product->id(),
       'status' => $product->status->getString(),
+      'url' =>
+        Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $product->id()])
+        ->setAbsolute(true)
+        ->toString(),
       'title' => $product->getTitle(),
       'parentCode' => $product->field_parent_code->getString(),
       'rating' => [

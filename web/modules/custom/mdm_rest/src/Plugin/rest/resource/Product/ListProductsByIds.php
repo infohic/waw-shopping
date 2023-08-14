@@ -6,6 +6,7 @@ use Drupal\commerce_product\Entity\Product;
 use Drupal\mdm_rest\Helpers\DataBuilder\Product\ProductDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a resource to get products by ids
@@ -49,12 +50,6 @@ class ListProductsByIds extends ResourceBase
       'message' => t('Success'),
       'data' => $productData,
     ];
-
-    $build = [
-      '#cache' => [
-        'max-age' => 0,
-      ],
-    ];
-    return (new ResourceResponse($response, 200))->addCacheableDependency($build);
+    return new JsonResponse($response, 200);
   }
 }
