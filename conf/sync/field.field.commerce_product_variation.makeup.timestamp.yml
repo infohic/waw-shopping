@@ -1,0 +1,23 @@
+uuid: 6f343c30-8c4a-41f5-947f-6d80cf43aa03
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.makeup.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: makeup
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal
