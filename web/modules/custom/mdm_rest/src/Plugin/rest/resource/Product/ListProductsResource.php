@@ -3,8 +3,10 @@
 namespace Drupal\mdm_rest\Plugin\rest\resource\Product;
 
 use Drupal\commerce_product\Entity\Product;
+use Drupal\Core\Url;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a resource to get all products info
@@ -37,7 +39,11 @@ class ListProductsResource extends ResourceBase
         ->accessCheck(false);
 
       $data[$k]['status'] = $product->status->getString();
-      $data[$k]['id'] = $product->product_id->getString();
+      $data[$k]['url'] =
+        Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $product->id()])
+          ->setAbsolute(true)
+          ->toString();
+      $data[$k]['id'] =$product->product_id->getString();
       $data[$k]['title'] = $product->title->getString();
       $data[$k]['parent_code'] = $product->field_parent_code->getString();
 
@@ -180,11 +186,6 @@ class ListProductsResource extends ResourceBase
       'data' => $data,
     ];
 
-    $build = [
-      '#cache' => [
-        'max-age' => 0,
-      ],
-    ];
-    return (new ResourceResponse($response, 200))->addCacheableDependency($build);
+    return new JsonResponse($response, 200);
   }
 }
