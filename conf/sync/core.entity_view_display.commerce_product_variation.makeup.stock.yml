@@ -8,6 +8,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.attribute_color
     - field.field.commerce_product_variation.makeup.benefits
     - field.field.commerce_product_variation.makeup.capacity
+    - field.field.commerce_product_variation.makeup.collections
     - field.field.commerce_product_variation.makeup.color
     - field.field.commerce_product_variation.makeup.costprice
     - field.field.commerce_product_variation.makeup.couofdis
@@ -25,6 +26,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_stock
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
+    - field.field.commerce_product_variation.makeup.imageready
     - field.field.commerce_product_variation.makeup.isbn
     - field.field.commerce_product_variation.makeup.manufacturer
     - field.field.commerce_product_variation.makeup.metadescription
@@ -45,8 +47,10 @@ dependencies:
     - field.field.commerce_product_variation.makeup.supplierid
     - field.field.commerce_product_variation.makeup.suppliername
     - field.field.commerce_product_variation.makeup.texture
+    - field.field.commerce_product_variation.makeup.timestamp
     - field.field.commerce_product_variation.makeup.typofpro
     - field.field.commerce_product_variation.makeup.upc
+    - field.field.commerce_product_variation.makeup.use
     - field.field.commerce_product_variation.makeup.volume
     - field.field.commerce_product_variation.makeup.weight
     - field.field.commerce_product_variation.makeup.width
@@ -112,6 +116,7 @@ hidden:
   attribute_color: true
   benefits: true
   capacity: true
+  collections: true
   color: true
   commerce_variation_cart_form: true
   costprice: true
@@ -130,6 +135,7 @@ hidden:
   field_stock: true
   finish: true
   height: true
+  imageready: true
   isbn: true
   manufacturer: true
   metadescription: true
@@ -153,9 +159,11 @@ hidden:
   supplierid: true
   suppliername: true
   texture: true
+  timestamp: true
   title: true
   typofpro: true
   upc: true
+  use: true
   volume: true
   weight: true
   width: true
