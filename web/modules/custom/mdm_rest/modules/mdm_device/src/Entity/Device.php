@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\mdm_rest\Entity;
+namespace Drupal\mdm_device\Entity;
 
 use Drupal\Core\Entity\EditorialContentEntityBase;
 use Drupal\Core\Field\BaseFieldDefinition;

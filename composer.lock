@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "546ef2b09fea89f9ebf310c5c9e21e5f",
+    "content-hash": "d6de1d3cd66c83fd6d851337a489721d",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -129,6 +129,15 @@
                 "source": "https://github.com/asm89/stack-cors/tree/1.3.0"
             },
             "time": "2019-12-24T22:41:47+00:00"
+        },
+        {
+            "name": "axios/axios",
+            "version": "master",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/axios/axios/archive/refs/heads/v1.x.zip"
+            },
+            "type": "drupal-library"
         },
         {
             "name": "chi-teck/drupal-code-generator",

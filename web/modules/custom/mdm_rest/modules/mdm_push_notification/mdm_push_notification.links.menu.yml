@@ -1,0 +1,6 @@
+mdm_push_notification.push_notifications_page:
+  title: Push notifications
+  route_name: 'mdm_push_notification.push_notifications_page'
+  parent: system.admin_structure
+  description: 'Push notifications'
+  weight: 2

@@ -24,7 +24,8 @@ class PaypalPaymentController extends ControllerBase
 
     $theme = [
       '#theme' => 'paypal_payment_page',
-      '#orderId' => $order_id
+      '#orderId' => $order_id,
+      '#clientId' => 'clientId',
     ];
     /** @var Renderer $render */
     $render = \Drupal::service('renderer');

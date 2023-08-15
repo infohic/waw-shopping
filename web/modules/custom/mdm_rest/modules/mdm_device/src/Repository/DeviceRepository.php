@@ -1,11 +1,10 @@
 <?php
 
-namespace Drupal\mdm_rest\Repository;
+namespace Drupal\mdm_device\Repository;
 
 use Drupal\Core\Database\Database;
-use Drupal\mdm_rest\Entity\Device;
+use Drupal\mdm_device\Entity\Device;
 use Drupal\mdm_rest\Helpers\DataHelper;
-use Drupal\profile\Entity\Profile;
 
 class DeviceRepository
 {

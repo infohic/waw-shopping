@@ -1,12 +1,11 @@
 <?php
 
-use Drupal\Component\Utility\Html;
-
 function mdm_rest_theme() {
   return [
     'paypal_payment_page' => [
       'variables' => [
-        'orderId' => null
+        'orderId' => null,
+        'clientId' => null,
       ],
     ],
   ];
@@ -21,7 +20,9 @@ function mdm_rest_commerce_payment_gateway_info_alter(array &$info) {
 function mdm_rest_entity_type_alter(array &$entity_types){
   if (isset($entity_types['commerce_product_variation'])) {
     $entity_types['commerce_product_variation']->setClass("Drupal\mdm_rest\Entity\ProductVariationCustom");
-    $entity_types['user']                      ->setClass("Drupal\mdm_rest\Entity\UserCustom");
+  }
+  if (isset($entity_types['user'])) {
+    $entity_types['user']->setClass("Drupal\mdm_rest\Entity\UserCustom");
   }
 }
 

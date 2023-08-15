@@ -1,8 +1,8 @@
 <?php
 
-namespace Drupal\mdm_rest\Services;
+namespace Drupal\mdm_device\Services;
 
-use Drupal\mdm_rest\Repository\DeviceRepository;
+use Drupal\mdm_device\Repository\DeviceRepository;
 use GuzzleHttp\Client;
 
 class DeviceService
@@ -26,7 +26,7 @@ class DeviceService
 
   }
 
-  public function pushNotification($message){
+  public function pushNotification($message, $additionalData = null ){
 
     $ids = $this->deviceRepository->getTokensOfAllSubscribedDevices();
 
@@ -34,7 +34,7 @@ class DeviceService
       'json' => [
         'registration_ids' => $ids,
         'notification' => $message,
-        'data' => $message,
+        'data' => $additionalData,
       ]
     ])->getBody()->getContents();
   }

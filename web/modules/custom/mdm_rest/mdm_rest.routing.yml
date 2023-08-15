@@ -97,12 +97,3 @@ mdm_rest.paypal_payment_page:
     _title: ''
   requirements:
     _permission: 'access content'
-
-mdm_rest.push_product_variation_notification:
-  path: '/push-product-variation-notification/{productVariationId}'
-  defaults:
-    _controller: '\Drupal\mdm_rest\Controller\RestController::pushProductVariationNotification'
-    _title: ''
-  requirements:
-    _permission: 'access content'
-
