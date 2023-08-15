@@ -1,0 +1,15 @@
+mdm_push_notification.push_product_variation_notification:
+  path: '/admin/push-notification/{type}'
+  defaults:
+    _controller: '\Drupal\mdm_push_notification\Controller\NotificationController::pushNotification'
+    _title: ''
+  requirements:
+    _permission: 'access content'
+
+mdm_push_notification.push_notifications_page:
+  path: '/admin/push-notifications'
+  defaults:
+    _controller: '\Drupal\mdm_push_notification\Controller\NotificationController::notificationsPage'
+    _title: ''
+  requirements:
+    _permission: 'access content'

@@ -7,7 +7,8 @@ use Drupal\views\Views;
 class DataHelper
 {
 
-  public static function buildLinkDataForApiFromLink($link, $mapping){
+  public static function buildLinkDataForApiFromLink($link, $mapping)
+  {
 
     $url_components = parse_url($link);
     $path = urldecode($url_components['path']);
@@ -46,7 +47,8 @@ class DataHelper
     return $products;
   }
 
-  public static function getVideoProviderFromVideoLink($videoLink){
+  public static function getVideoProviderFromVideoLink($videoLink)
+  {
     if (!empty($videoLink)) {
       $providerMapping = [
         'youtube' => 'youtube',
@@ -65,7 +67,8 @@ class DataHelper
     return $provider ?? null;
   }
 
-  public static function findWordAfterFirstSpecificWord($specificWord, $arrayOfWords){
+  public static function findWordAfterFirstSpecificWord($specificWord, $arrayOfWords)
+  {
     $specificWordIndex = array_search($specificWord, $arrayOfWords);
     if ($specificWordIndex !== false && isset($arrayOfWords[$specificWordIndex + 1])) {
       return urldecode($arrayOfWords[$specificWordIndex + 1]); //Found word
@@ -73,7 +76,8 @@ class DataHelper
     return null;
   }
 
-  public static function getImageAbsoluteSrc($fieldImage){
+  public static function getImageAbsoluteSrc($fieldImage)
+  {
     $fileGenerator = \Drupal::service('file_url_generator');
     $imageEntity = $fieldImage->entity;
     if ($fieldImage->entity) {
@@ -83,10 +87,11 @@ class DataHelper
     return $imageSrc ?? null;
   }
 
-  public static function getAbsoluteUriByFile($file){
+  public static function getAbsoluteUriByFile($file)
+  {
     $fileGenerator = \Drupal::service('file_url_generator');
 
-    if($file) {
+    if ($file) {
       $file_uri = $file->getFileUri();
       $absoluteUri = $fileGenerator->generateAbsoluteString($file_uri);
     }
@@ -94,8 +99,17 @@ class DataHelper
     return $absoluteUri ?? null;
   }
 
+  public static function getAbsoluteUriByPublicUri($publicUri)
+  {
+    $fileGenerator = \Drupal::service('file_url_generator');
 
-  public static function extractKeyValues($array, $key) {
+    $absoluteUri = $fileGenerator->generateAbsoluteString($publicUri);
+
+    return $absoluteUri ?? null;
+  }
+
+  public static function extractKeyValues($array, $key)
+  {
     return array_map(function ($item) use ($key) {
       return isset($item->{$key}) ? $item->{$key} : null;
     }, $array);

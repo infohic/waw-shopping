@@ -2,7 +2,7 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Firebase;
 
-use Drupal\mdm_rest\Entity\Device;
+use Drupal\mdm_device\Entity\Device;
 use Drupal\mdm_rest\Helpers\DataBuilder\DeviceDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Laminas\Diactoros\Response\JsonResponse;

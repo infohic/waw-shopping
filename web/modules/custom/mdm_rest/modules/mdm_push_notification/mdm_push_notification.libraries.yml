@@ -1,0 +1,7 @@
+push-notification:
+  version: VERSION
+  css:
+    theme:
+      css/notifications.css: {}
+  js:
+    js/notifications.js: {}

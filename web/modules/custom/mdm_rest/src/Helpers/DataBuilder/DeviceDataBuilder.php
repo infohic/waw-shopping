@@ -2,7 +2,7 @@
 
 namespace Drupal\mdm_rest\Helpers\DataBuilder;
 
-use Drupal\mdm_rest\Entity\Device;
+use Drupal\mdm_device\Entity\Device;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 
 class DeviceDataBuilder extends DataBuilder

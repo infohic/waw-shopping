@@ -1,20 +1,21 @@
 <?php
 
-namespace Drupal\mdm_rest\DataObject\Payload\PushNotificationMessage;
+namespace Drupal\mdm_push_notification\DataObject\Payload;
 
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
+use Drupal\mdm_rest\Helpers\DataHelper;
 
-class ProductVariationPayload
+class GeneralPayload
 {
 
   protected $payload;
 
-  public function __construct(ProductVariationCustom $productVariation)
+  public function __construct($generalData)
   {
-    $payload['title'] = $productVariation->getTitle() ?? "";
+    $payload['title'] = $generalData['title'] ?? "";
 //    $payload['subtitle'] = "";
 
-    $payload['body'] = $productVariation->getShortDescription() ?? "";
+    $payload['body'] = $generalData['description'] ?? "";
 //    $payload['click_action'] = "";
 //    $payload['action'] = "";
 //    $payload['dir'] = "";
@@ -25,8 +26,8 @@ class ProductVariationPayload
 //    $payload['requireInteraction'] = "";
 //    $payload['renotify'] = "";
 //    $payload['lang'] = "";
-    $payload['image'] = $productVariation->getImageUrl() ?? "";
-//    $payload['icon'] = "";
+//    $payload['image'] = "";
+    $payload['icon'] =  DataHelper::getAbsoluteUriByPublicUri('themes/custom/maison/images/m_icon.ico');
 
     $this->payload = $payload;
   }

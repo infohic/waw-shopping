@@ -76,6 +76,18 @@
         {
             "type": "package",
             "package": {
+                "name": "axios/axios",
+                "version": "master",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/axios/axios/archive/refs/heads/v1.x.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
                 "name": "jsanahuja/jqueryinstagramfeed",
                 "version": "1.4.1",
                 "type": "drupal-library",
@@ -148,6 +160,7 @@
     ],
     "require": {
         "ext-soap": "*",
+        "axios/axios": "master",
         "ckeditor-plugin/colorbutton": "^4.10",
         "ckeditor-plugin/panelbutton": "^4.15",
         "ckeditor/font": "^4.11",
