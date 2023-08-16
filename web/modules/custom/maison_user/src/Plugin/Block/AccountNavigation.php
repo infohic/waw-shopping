@@ -11,6 +11,9 @@ use Drupal\Core\Url;
  * @Block(
  *  id = "account_nav",
  *  admin_label = @Translation("Account Navigation"),
+ *  context = {
+ *    "user"
+ *  }
  * )
  */
 class AccountNavigation extends BlockBase {
@@ -62,6 +65,9 @@ class AccountNavigation extends BlockBase {
     return [
       '#theme' => 'account_nav',
       '#items' => $items,
+      '#cache' => [
+        'contexts' => ['user'],
+      ],
     ];
   }
 
