@@ -68,7 +68,7 @@ class ParentUserLink extends MenuLinkDefault {
    * {@inheritdoc}
    */
   public function getCacheContexts() {
-    return ['user.roles:authenticated'];
+    return ['user'];
   }
 
   public function getTitle() {
