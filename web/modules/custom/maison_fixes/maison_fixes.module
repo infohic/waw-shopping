@@ -143,22 +143,6 @@ function maison_fixes_entity_presave(EntityInterface $entity) {
 }
 
 /**
- * Implements hook_link_alter().
- *
- * Replacing the My Account link name with current username
- *
- */
-function maison_fixes_link_alter(&$variables) {
-  $uid = Drupal::currentUser()->id();
-  $user = User::load($uid)->getDisplayName();
-  if (!Drupal::currentUser()->isAnonymous()) {
-    if ($variables['text'] == 'My account') {
-      $variables['text'] = $user;
-    }
-  }
-}
-
-/**
  * for creating custom tokens
  *
  * Implements hook_token_info().
