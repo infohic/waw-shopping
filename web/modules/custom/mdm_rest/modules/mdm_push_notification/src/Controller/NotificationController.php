@@ -30,27 +30,41 @@ class NotificationController extends ControllerBase
 
     if ($type === 'general') {
       $message = (new GeneralPayload($data))->getPayload();
-      $response = $this->deviceService->pushNotification($message);
+      $additionalData = $message;
+      $additionalData['type'] = $type;
+      $response = $this->deviceService->pushNotification($message, $additionalData);
     }
 
     if ($type === 'category') {
       $category = Term::load($data['id']);
       $message = (new CategoryPayload($category))->getPayload();
-      $additionalData = [
-        'type' => $type,
-        'categoryId' => $category->id(),
-      ];
+      $additionalData = $message;
+      $additionalData['type'] = $type;
+      $additionalData['categoryId'] = $category->id();
+
+      $query = \Drupal::entityQuery('commerce_product_variation')
+        ->condition('field_category', $category->id())
+        ->condition('status', 1)
+        ->accessCheck(false);
+      $variationIds = $query->execute();
+      $variations = ProductVariation::loadMultiple($variationIds);
+      $productIds = [];
+      foreach ($variations as $variation) {
+        $productIds[] = $variation->get('product_id')->getString();
+        $productIds = array_unique($productIds);
+      }
+      $additionalData['products'] = $productIds;
+
       $response = $this->deviceService->pushNotification($message, $additionalData);
     }
 
     if ($type === 'productVariation') {
       $productVariation = ProductVariationCustom::load($data['id']);
       $message = (new ProductVariationPayload($productVariation))->getPayload();
-      $additionalData = [
-        'type' => $type,
-        'variationId' => $productVariation->id(),
-        'productId' => $productVariation->getProductId(),
-      ];
+      $additionalData = $message;
+      $additionalData['variationId'] = $productVariation->id();
+      $additionalData['type'] = $type;
+      $additionalData['productId'] = $productVariation->getProductId();
       $response = $this->deviceService->pushNotification($message, $additionalData);
     }
 
@@ -100,7 +114,7 @@ class NotificationController extends ControllerBase
     $results = $database->select('taxonomy_term_field_data', 'tfd')
       ->fields('tfd', ['tid'])
       ->condition('status', '1')
-      ->condition('vid', 'product_tags')
+      ->condition('vid', 'categories')
       ->orderBy('changed', 'DESC')
       ->extend('Drupal\Core\Database\Query\PagerSelectExtender')
       ->execute()
