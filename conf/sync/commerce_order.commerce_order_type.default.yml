@@ -34,5 +34,5 @@ numberPattern: order_default
 refresh_mode: customer
 refresh_frequency: 300
 sendReceipt: true
-receiptBcc: 'sales@hicmedia.com, rosy.ghssoub@hicmedia.com'
+receiptBcc: 'sales@hicmedia.com, rosy.ghssoub@hicmedia.com, wawbeauty@hicmedia.com'
 receiptSubject: ''

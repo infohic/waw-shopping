@@ -1,7 +1,9 @@
 <?php
 
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
+use Drupal\user\Entity\User;
 
 /**
  * Implements hook_theme().
@@ -28,14 +30,14 @@ function maison_user_preprocess_page(&$variables)
 /**
  * Implements hook_form_FORM_ID_alter().
  */
-function maison_user_form_user_login_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function maison_user_form_user_login_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   $url = Url::fromRoute('user.pass');
   $link = Link::fromTextAndUrl(t('Lost your password?'), $url);
   $link = $link->toRenderable();
   $form['extra_links'] = [
       '#type' => 'markup',
-      '#markup' => render($link),
+      '#markup' => \Drupal::service('renderer')->render($link),
     '#weight' => 100
   ];
 }
@@ -48,3 +50,42 @@ function maison_user_menu_local_tasks_alter(&$data, $route_name) {
     $data['tabs'][0]['user.pass']['#access'] = FALSE;
   }
 }
+
+/**
+ * Implements hook_user_login().
+ *
+ * Update the stored user object when a user logs in.
+ */
+function maison_user_login($account) {
+  // Store the loaded user object in the session.
+  $session = \Drupal::request()->getSession();
+  $session->set('stored_user', $account);
+}
+
+/**
+ * Implements hook_link_alter().
+ *
+ * Replacing the My Account link name with the current username.
+ */
+function maison_user_link_alter(&$variables) {
+  $currentUser = \Drupal::currentUser();
+
+  if (!$currentUser->isAnonymous()) {
+    if ($variables['text'] == 'My account') {
+      $session = \Drupal::request()->getSession();
+      $storedUser = $session->get('stored_user');
+
+      if ($storedUser && $storedUser->id() === $currentUser->id()) {
+        // Use the stored user object to get the display name.
+        $user = $storedUser;
+      } else {
+        $user = User::load($currentUser->id());
+        $session->set('stored_user', $user);
+      }
+
+      $variables['text'] = $user->getDisplayName();
+    }
+  }
+}
+
+

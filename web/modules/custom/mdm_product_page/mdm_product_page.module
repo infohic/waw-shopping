@@ -76,12 +76,18 @@ function mdm_product_page_entity_type_alter(array &$entity_types)
 function mdm_product_page_preprocess_breadcrumb(&$variables)
 {
   $breadcrumb = &$variables['breadcrumb'];
-  if ($breadcrumb[1]['text'] == 'Shop' && isset($breadcrumb[3]) && $breadcrumb[3]['text'] == 'Shop') {
+  if ($breadcrumb[1]['text'] == 'Shop' && isset($breadcrumb[3])) {
     unset($breadcrumb[2]);
-    preg_match('/(\d+)(?!.*\d)/', $breadcrumb[3]['url'], $matches);
+    $url = explode('/', $breadcrumb[3]['url']);
+
+    preg_match('/(\d+)(?!.*\d)/', $url[3], $matches);
     $category = Term::load(end($matches));
     if($category instanceof Term) {
+      $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
+      $label = $alias_cleaner->cleanString($category->label());
+
       $variables['breadcrumb'][3]['text'] = $category->get('name')->value;
+      $variables['breadcrumb'][3]['url'] = '/shop/category/' . $label . '-' . $category->id();
     }
   }
 }

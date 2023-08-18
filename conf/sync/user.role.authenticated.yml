@@ -152,6 +152,7 @@ permissions:
   - 'view commerce_product'
   - 'view commerce_product_review'
   - 'view commerce_promotion'
+  - 'view default commerce_product_review'
   - 'view own commerce_order'
   - 'view own customer profile'
   - 'view own profile'
