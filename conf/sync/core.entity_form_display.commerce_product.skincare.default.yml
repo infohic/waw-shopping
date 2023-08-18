@@ -10,6 +10,7 @@ dependencies:
   module:
     - commerce
     - path
+    - term_reference_fancytree
 id: commerce_product.skincare.default
 targetEntityType: commerce_product
 bundle: skincare
@@ -32,14 +33,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_categories:
-    type: entity_reference_autocomplete
+    type: term_reference_fancytree
     weight: 91
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+      selection_mode: '2'
+      select_all: 0
+      select_children: 0
+      select_parents: 0
     third_party_settings: {  }
   field_parent_code:
     type: string_textfield

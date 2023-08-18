@@ -78,17 +78,37 @@ function mdm_product_page_preprocess_breadcrumb(&$variables)
   $breadcrumb = &$variables['breadcrumb'];
   if ($breadcrumb[1]['text'] == 'Shop' && isset($breadcrumb[3])) {
     unset($breadcrumb[2]);
+    $breadcrumb[5] = $breadcrumb[4];
+    $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
+
     $url = explode('/', $breadcrumb[3]['url']);
 
     preg_match('/(\d+)(?!.*\d)/', $url[3], $matches);
     $category = Term::load(end($matches));
-    if($category instanceof Term) {
-      $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
-      $label = $alias_cleaner->cleanString($category->label());
+    $label = $alias_cleaner->cleanString($category->label());
 
-      $variables['breadcrumb'][3]['text'] = $category->get('name')->value;
-      $variables['breadcrumb'][3]['url'] = '/shop/category/' . $label . '-' . $category->id();
+    $variables['breadcrumb'][4]['text'] = $category->get('name')->value;
+    $variables['breadcrumb'][4]['url'] = '/shop/category/' . $label . '-' . $category->id();
+
+    $parent = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($category->id());
+    $parent = array_values($parent);
+    if (!empty($parent)) {
+      $parent_label = $alias_cleaner->cleanString($parent[0]->label());
+      $variables['breadcrumb'][3]['text'] = $parent[0]->get('name')->value;
+      $variables['breadcrumb'][3]['url'] = '/shop/category/' . $parent_label . '-' . $parent[0]->id();
+
+      $main = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($parent[0]->id());
+      $main = array_values($main);
+      if (!empty($main)) {
+        $main_label = $alias_cleaner->cleanString($main[0]->label());
+        $variables['breadcrumb'][2]['text'] = $main[0]->get('name')->value;
+        $variables['breadcrumb'][2]['url'] = '/shop/category/' . $main_label . '-' . $main[0]->id();
+      }
+    } else {
+      unset($breadcrumb[3]);
     }
+
+    ksort($variables['breadcrumb']);
   }
 }
 
