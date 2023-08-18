@@ -2,9 +2,11 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Firebase;
 
+use Drupal\Console\Bootstrap\Drupal;
 use Drupal\mdm_device\Entity\Device;
 use Drupal\mdm_rest\Helpers\DataBuilder\DeviceDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
+use Drupal\user\Entity\User;
 use Laminas\Diactoros\Response\JsonResponse;
 
 /**
@@ -30,6 +32,7 @@ class CreateDevice extends ResourceBase
     $fingerprint = $data['fingerprint'];
     $firebaseToken = $data['firebaseToken'];
     $pushStatus = $data['pushStatus'];
+    $currentUser = User::load(\Drupal::currentUser()->id());
 
     $devices = \Drupal::entityTypeManager()->getStorage('device')->loadByProperties([
       'fingerprint' => $fingerprint
@@ -50,6 +53,7 @@ class CreateDevice extends ResourceBase
       'operatingSystem' => $operatingSystem,
       'firebaseToken' => $firebaseToken,
       'pushStatus' => (bool)$pushStatus,
+      'userId' => $currentUser->id(),
     ]);
 
     $data = DeviceDataBuilder::create($device)->getData();

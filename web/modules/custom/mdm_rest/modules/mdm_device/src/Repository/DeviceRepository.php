@@ -29,7 +29,19 @@ class DeviceRepository
     $results = DataHelper::extractKeyValues($query->execute()->fetchAll(),'firebaseToken');
 
     return $results;
+  }
 
+  public function getTokensOfAllSubscribedDevicesByUser($userId)
+  {
+    $connection = Database::getConnection();
+    $query = $connection->select('device', 'd')
+      ->fields('d', ['firebaseToken'])
+      ->condition('d.pushStatus', 1)
+      ->condition('d.userId', $userId);
+
+    $results = DataHelper::extractKeyValues($query->execute()->fetchAll(),'firebaseToken');
+
+    return $results;
   }
 
 }
