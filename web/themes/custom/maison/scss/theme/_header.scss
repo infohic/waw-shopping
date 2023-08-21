@@ -419,15 +419,15 @@ ul.sf-menu .sf-with-ul {
     form {
       color: #ffffff;
       top: 13%;
-      left: auto;
-      right: 17%;
+      left: 0;
+      right: 0;
       display: none;
       z-index: 100;
       .form-text {
         background-image: none;
         color: #ffffff;
         background-color: #facacb;
-        width: 180px;
+        width: 100%;
         margin: 0;
         padding-bottom: 5px;
         padding-top: 12px;
@@ -444,6 +444,9 @@ ul.sf-menu .sf-with-ul {
       }
     }
     form.active {
+      .form-item-search-api-fulltext {
+        float: none;
+      }
       .form-actions {
         top: 66%;
         right: 0;

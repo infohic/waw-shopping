@@ -15,14 +15,26 @@
       $('.block--type-image-link .field--name-field-item').addClass('view-content row');
       $('.block--type-image-link .field--name-field-item .field__item').addClass('col-md-3 views-row');
 
-      $('.search-toggle').once('global').click(function () {
-        $('.search-toggle').toggleClass('active');
-        $('.search form').toggleClass('active');
+      var $searchToggle = $('.search-toggle');
+      var $searchForm = $('.search form');
+
+      $searchToggle.once('global').click(function () {
+        $searchToggle.toggleClass('active');
+        $searchForm.toggleClass('active');
       });
+
       $('#edit-search-api-fulltext').attr('minlength', 3);
       $('#edit-search-api-fulltext--2').attr('minlength', 3);
 
-
+      // Add a click event listener to the document
+      $(document).on('click', function (event) {
+        // Check if the click target is not within the search form or toggle
+        if (!$(event.target).closest('.search-toggle, .search form').length) {
+          $searchToggle.removeClass('active');
+          $searchForm.removeClass('active');
+        }
+      });
+      
       if (screen.width < 992) {
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');
