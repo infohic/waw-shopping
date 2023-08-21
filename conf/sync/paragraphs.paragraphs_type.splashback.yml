@@ -1,0 +1,10 @@
+uuid: f3867400-518b-4be6-93bf-78a8605b5843
+langcode: en
+status: true
+dependencies: {  }
+id: splashback
+label: Splashback
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

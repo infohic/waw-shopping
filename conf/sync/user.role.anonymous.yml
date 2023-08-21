@@ -18,6 +18,7 @@ dependencies:
     - rest.resource.front_page_galleries
     - rest.resource.front_video_resource
     - rest.resource.frontpage_slider_resource
+    - rest.resource.frontpage_splashbacks
     - rest.resource.fuels_resource
     - rest.resource.get_device
     - rest.resource.mobile_app_version
@@ -98,6 +99,7 @@ permissions:
   - 'restful get front_page_galleries'
   - 'restful get front_video_resource'
   - 'restful get frontpage_slider_resource'
+  - 'restful get frontpage_splashbacks'
   - 'restful get fuels_resource'
   - 'restful get get_device'
   - 'restful get google_auth_uri'
@@ -147,4 +149,3 @@ permissions:
   - 'view commerce_product'
   - 'view commerce_product_review'
   - 'view commerce_promotion'
-  - 'view default commerce_product_review'

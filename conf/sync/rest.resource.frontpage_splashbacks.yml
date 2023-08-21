@@ -1,0 +1,18 @@
+uuid: 0cd098f2-b177-418a-87af-09868893dd5a
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: frontpage_splashbacks
+plugin_id: frontpage_splashbacks
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
