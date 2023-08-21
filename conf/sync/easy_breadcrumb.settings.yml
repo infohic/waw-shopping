@@ -2,7 +2,7 @@ _core:
   default_config_hash: ey8bRwK17YbAVEX7GEm09YR5UneOQ_Nqzh6a3V-rIP0
 applies_admin_routes: true
 include_invalid_paths: true
-excluded_paths: shop/category
+excluded_paths: /shop/category
 replaced_titles: ''
 custom_paths: ''
 include_home_segment: true

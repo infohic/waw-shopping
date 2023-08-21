@@ -200,6 +200,9 @@ class ProductPage extends EntityContentBase
               'vid' => $vocabulary->id(),
             ]);
           $field->setValue($term);
+        } elseif ($field_name == 'field_categories' && !empty($field->getValue())) {
+          $values = max($values);
+          $field->setValue($values);
         }
         else {
           $field->setValue($values);
