@@ -13,13 +13,13 @@ settings:
   allowed_values:
     -
       value: option1
-      label: 'Option 1'
+      label: 'Mismatched order delivered'
     -
       value: option2
-      label: 'Option 2'
+      label: 'Damaged goods received'
     -
       value: option3
-      label: 'Option 3'
+      label: 'Payment error'
   allowed_values_function: ''
 module: options
 locked: false
