@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  * Provides a frontpage featured products block.
  *
  * @RestResource(
- *   id = "splashbacks_frontpage",
+ *   id = "frontpage_splashbacks",
  *   label = @Translation("Splashbacks on front page"),
  *   uri_paths = {
  *     "canonical" = "/api/v1/splashbacks-frontpage"
