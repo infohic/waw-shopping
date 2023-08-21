@@ -26,15 +26,13 @@
       $('#edit-search-api-fulltext').attr('minlength', 3);
       $('#edit-search-api-fulltext--2').attr('minlength', 3);
 
-      // Add a click event listener to the document
-      $(document).on('click', function (event) {
-        // Check if the click target is not within the search form or toggle
-        if (!$(event.target).closest('.search-toggle, .search form').length) {
+      $(document).once('global').click(function (event) {
+        if (!$(event.target).closest('.search-toggle, .search .form-text, .search-api-autocomplete-search').length) {
           $searchToggle.removeClass('active');
           $searchForm.removeClass('active');
         }
       });
-      
+
       if (screen.width < 992) {
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');
