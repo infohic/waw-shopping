@@ -1,0 +1,14 @@
+uuid: a7dcfb7e-6816-40d6-97c9-7d4962a33b2c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.driver
+  module:
+    - user
+id: user_add_role_action.driver
+label: 'Add the Driver role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: driver

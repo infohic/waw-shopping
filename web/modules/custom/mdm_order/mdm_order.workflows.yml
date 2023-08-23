@@ -11,6 +11,8 @@ order_custom:
       label: Processed
     completed:
       label: Completed
+    delivered:
+      label: Delivered
     canceled:
       label: Canceled
   transitions:
@@ -26,6 +28,10 @@ order_custom:
       label: 'Complete order'
       from: [processed]
       to: completed
+    deliver:
+      label: 'Delivered order'
+      from: [ completed ]
+      to: delivered
     cancel:
       label: 'Cancel order'
       from: [draft, pending, processed]
