@@ -1,0 +1,20 @@
+uuid: 1c403d85-9aa2-4c4b-a321-493ea67dc832
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.Driver-order
+    - rest.resource.Driver-order-states
+    - rest.resource.Driver-orders
+    - rest.resource.deliver-order
+  module:
+    - rest
+id: driver
+label: Driver
+weight: 4
+is_admin: null
+permissions:
+  - 'restful get Driver-order'
+  - 'restful get Driver-order-states'
+  - 'restful get Driver-orders'
+  - 'restful post deliver-order'

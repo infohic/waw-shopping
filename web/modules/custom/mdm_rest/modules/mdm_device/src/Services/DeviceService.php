@@ -23,20 +23,38 @@ class DeviceService
     ]);
 
     $this->deviceRepository = new DeviceRepository();
-
   }
 
-  public function pushNotification($message, $additionalData = null ){
+  public function pushNotificationByCurrentUser($message, $additionalData = null){
+    $userId = \Drupal::currentUser()->id();
+    $ids = $this->deviceRepository->getTokensOfAllSubscribedDevicesByUser($userId);
+
+    if($ids) {
+      return $this->googleApiClient->post('fcm/send', [
+        'json' => [
+          'registration_ids' => $ids,
+          'notification' => $message,
+          'data' => $additionalData,
+        ]
+      ])->getBody()->getContents();
+    }
+    return [];
+  }
+
+  public function pushNotification($message, $additionalData = null){
 
     $ids = $this->deviceRepository->getTokensOfAllSubscribedDevices();
 
-    return $this->googleApiClient->post('fcm/send', [
-      'json' => [
-        'registration_ids' => $ids,
-        'notification' => $message,
-        'data' => $additionalData,
-      ]
-    ])->getBody()->getContents();
+    if($ids) {
+      return $this->googleApiClient->post('fcm/send', [
+        'json' => [
+          'registration_ids' => $ids,
+          'notification' => $message,
+          'data' => $additionalData,
+        ]
+      ])->getBody()->getContents();
+    }
+    return [];
   }
 
 }

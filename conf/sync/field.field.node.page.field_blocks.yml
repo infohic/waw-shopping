@@ -60,4 +60,10 @@ settings:
       slide:
         weight: 8
         enabled: false
+      splashback:
+        weight: 21
+        enabled: false
+      splashbacks:
+        weight: 22
+        enabled: false
 field_type: entity_reference_revisions

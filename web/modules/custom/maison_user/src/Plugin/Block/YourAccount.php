@@ -11,6 +11,9 @@ use Drupal\Core\Url;
  * @Block(
  *  id = "your_account",
  *  admin_label = @Translation("Your account"),
+ *    *  context = {
+ *    "user"
+ *  }
  * )
  */
 class YourAccount extends BlockBase {
@@ -67,6 +70,9 @@ class YourAccount extends BlockBase {
       '#theme' => 'item_list',
       '#list_type' => 'ul',
       '#items' => $items,
+      '#cache' => [
+        'contexts' => ['user'],
+      ],
     ];
   }
 

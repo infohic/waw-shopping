@@ -1,0 +1,18 @@
+uuid: 4169830e-06b0-4dd0-9fbe-2faae2909720
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: Driver-order
+plugin_id: Driver-order
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

@@ -1,0 +1,61 @@
+uuid: c105d5e7-a1d7-46db-8028-5bda1216753b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_splashbacks
+    - node.type.page
+    - paragraphs.paragraphs_type.splashback
+  module:
+    - entity_reference_revisions
+id: node.page.field_splashbacks
+field_name: field_splashbacks
+entity_type: node
+bundle: page
+label: Splashbacks
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      splashback: splashback
+    negate: 0
+    target_bundles_drag_drop:
+      ad_block:
+        weight: 12
+        enabled: false
+      ad_blocks:
+        weight: 13
+        enabled: false
+      brands:
+        weight: 14
+        enabled: false
+      card:
+        weight: 15
+        enabled: false
+      collections:
+        weight: 16
+        enabled: false
+      fullwidth_slider:
+        weight: 17
+        enabled: false
+      link:
+        weight: 18
+        enabled: false
+      product_slider:
+        weight: 19
+        enabled: false
+      slide:
+        weight: 20
+        enabled: false
+      splashback:
+        weight: 21
+        enabled: true
+      splashbacks:
+        weight: 22
+        enabled: false
+field_type: entity_reference_revisions

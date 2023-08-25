@@ -1,0 +1,14 @@
+uuid: 31a16ba9-6af8-4714-b69a-4fb0f92ac624
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.driver
+  module:
+    - user
+id: user_remove_role_action.driver
+label: 'Remove the Driver role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: driver

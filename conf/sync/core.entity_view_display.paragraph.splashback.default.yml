@@ -1,0 +1,39 @@
+uuid: c1eeeecc-4fc6-45e5-b692-e8ac497f63f2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.splashback.field_description
+    - field.field.paragraph.splashback.field_image
+    - paragraphs.paragraphs_type.splashback
+  module:
+    - image
+    - text
+id: paragraph.splashback.default
+targetEntityType: paragraph
+bundle: splashback
+mode: default
+content:
+  field_description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_excerpt: true

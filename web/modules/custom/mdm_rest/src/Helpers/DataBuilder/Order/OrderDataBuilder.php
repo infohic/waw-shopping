@@ -6,6 +6,8 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\Order;
 use Drupal;
 use Drupal\commerce_order\AdjustmentTransformer;
 use Drupal\commerce_order\Entity\Order;
+use Drupal\commerce_order\Entity\OrderItem;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_promotion\Entity\Coupon;
 use Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
@@ -19,8 +21,13 @@ class OrderDataBuilder extends DataBuilder
     $dateFormatter = Drupal::service('date.formatter');
 
     $orderItems = [];
+    /** @var OrderItem $item */
     foreach ($order->getItems() as $item) {
-      $orderItems[] = OrderItemDataBuilder::create($item, TRUE)->getData();
+      /** @var ProductVariation $productVariation */
+      $productVariation = $item->getPurchasedEntity();
+      if($productVariation && $productVariation->getProductId()) {
+        $orderItems[] = OrderItemDataBuilder::create($item, TRUE)->getData();
+      }
     }
 
     $coupons = [];

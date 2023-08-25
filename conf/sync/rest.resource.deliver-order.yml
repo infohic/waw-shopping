@@ -1,0 +1,18 @@
+uuid: bff640f6-22bf-410c-997c-d63cfe353a4f
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: deliver-order
+plugin_id: deliver-order
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

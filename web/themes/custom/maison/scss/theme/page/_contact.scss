@@ -50,11 +50,11 @@
   flex-direction: row;
   flex-wrap: wrap;
   gap: 20px;
-  .field--name-message {
+  .field--name-message, .captcha {
     flex-basis: 100%
   }
   .form-item-name,
-  .form-item-mail  {
+  .form-item-mail {
     width: 49%;
     z-index: 1;
     position: relative;
