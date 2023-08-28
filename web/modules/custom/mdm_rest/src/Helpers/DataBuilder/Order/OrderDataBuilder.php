@@ -60,7 +60,7 @@ class OrderDataBuilder extends DataBuilder
       'id' => $order->id(),
       'orderNumber' => $order->getOrderNumber(),
       'totalAmount' => (float)$order->getTotalPrice()->getNumber(),
-      'paidAmount' => (float)$order->getTotalPrice()->getNumber(),
+      'paidAmount' => (float)$order->getTotalPaid()->getNumber(),
       'subtotalAmount' => (float)$order->getSubtotalPrice()->getNumber(),
       'discountAmount' => $discountAmount ? (float)$discountAmount->getNumber() : 0,
       'taxAmount' => $taxAmount ? (float)$taxAmount->getNumber() : 0,
