@@ -5,6 +5,8 @@ dependencies:
   config:
     - commerce_order.commerce_order_type.default
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment_intent_id
+    - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
   module:
     - commerce_order
@@ -36,6 +38,11 @@ content:
       timezone: ''
     third_party_settings: {  }
     weight: 2
+    region: content
+  entity_print_view_pdf:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
     region: content
   field_order_notes:
     type: basic_string
@@ -100,6 +107,10 @@ content:
 hidden:
   balance: true
   billing_profile: true
+  entity_print_view_epub: true
+  entity_print_view_word_docx: true
+  field_payment_intent_id: true
+  field_paypal_order_id: true
   order_number: true
   search_api_excerpt: true
   shipments: true

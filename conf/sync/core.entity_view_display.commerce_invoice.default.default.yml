@@ -1,0 +1,74 @@
+uuid: ad7822fb-d5d6-4530-8da9-9981c26441a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_invoice.commerce_invoice_type.default
+  module:
+    - commerce_invoice
+    - state_machine
+    - user
+id: commerce_invoice.default.default
+targetEntityType: commerce_invoice
+bundle: default
+mode: default
+content:
+  invoice_date:
+    type: timestamp
+    label: above
+    settings:
+      date_format: medium
+      custom_date_format: ''
+      timezone: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  invoice_items:
+    type: commerce_invoice_item_table
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  mail:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  state:
+    type: state_transition_form
+    label: hidden
+    settings:
+      require_confirmation: false
+      use_modal: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  total_price:
+    type: commerce_invoice_total_summary
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  uid:
+    type: author
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  billing_profile: true
+  due_date: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  invoice_file: true
+  invoice_number: true
+  orders: true
+  search_api_excerpt: true
+  store_id: true
+  total_paid: true

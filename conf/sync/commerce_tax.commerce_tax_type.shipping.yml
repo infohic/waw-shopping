@@ -1,0 +1,29 @@
+uuid: f7dce0b2-d88d-46d1-b15e-20f64fc4597b
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_shipping
+id: shipping
+label: Shipping
+plugin: shipping
+configuration:
+  strategy: default
+  store_filter: none
+  stores: {  }
+conditions:
+  -
+    plugin: order_billing_address
+    configuration:
+      zone:
+        territories:
+          -
+            country_code: LB
+  -
+    plugin: order_shipping_address
+    configuration:
+      zone:
+        territories:
+          -
+            country_code: LB
+conditionOperator: AND

@@ -1,4 +1,4 @@
-uuid: 2216fe32-4fc4-4315-8cc0-f68631bce6e4
+uuid: 8690d182-9d86-4f3e-abb5-311e97dbfabd
 langcode: en
 status: true
 dependencies:
@@ -16,20 +16,23 @@ mode: user
 content:
   shipping_method:
     type: commerce_shipping_method
+    weight: 0
     label: above
+    region: content
     settings: {  }
     third_party_settings: {  }
-    weight: 0
-    region: content
   tracking_code:
     type: commerce_tracking_link
+    weight: 1
     label: hidden
+    region: content
     settings: {  }
     third_party_settings: {  }
-    weight: 1
-    region: content
 hidden:
   amount: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   items: true
   original_amount: true
   package_type: true

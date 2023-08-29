@@ -3,17 +3,17 @@ langcode: en
 status: true
 dependencies:
   content:
-    - 'file:file:57e055f3-32d4-48f3-b041-513871da81d5'
+    - 'file:file:80649fdf-a0e0-4162-aaa1-811803a48b8f'
 _core:
   default_config_hash: ccmJnYDefjjUJ1_S8QUpDMgN41yZcLULtiTOdR1sJmo
 id: default
 label: Invoice
 traits: {  }
 numberPattern: invoice_default
-logo: 57e055f3-32d4-48f3-b041-513871da81d5
+logo: 80649fdf-a0e0-4162-aaa1-811803a48b8f
 dueDays: 0
-paymentTerms: 'Payment terms'
-footerText: 'Footer text'
+paymentTerms: ''
+footerText: ''
 workflow: invoice_default
 sendConfirmation: false
 confirmationBcc: ''

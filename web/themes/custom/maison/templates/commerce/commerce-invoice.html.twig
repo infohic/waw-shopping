@@ -1,0 +1,150 @@
+{#
+/**
+ * @file
+ * Template for the invoice.
+ *
+ * Available variables:
+ * - invoice_entity: The invoice entity.
+ * - billing_information: The billing information.
+ * - totals: An array of invoice totals values with the following keys:
+ *   - subtotal: The invoice subtotal price.
+ *   - adjustments: An array of adjustment totals:
+ *     - type: The adjustment type.
+ *     - label: The adjustment label.
+ *     - total: The adjustment total price.
+ *     - weight: The adjustment weight, taken from the adjustment type.
+ *   - total: The invoice total price.
+ *
+ * @ingroup themeable
+ */
+#}
+<table class="fullwidth">
+  <tr>
+    <td style="vertical-align: middle">
+      {% if (logo_url) %}
+        <img src="{{ logo_url }}" alt="logo"/>
+      {% endif %}
+    </td>
+    <td style="vertical-align: bottom">
+      <table class="invoice-table">
+        <tbody>
+        <tr>
+          <td>{{ 'Invoice'|t }}</td>
+          <td>{{ invoice_entity.getInvoiceNumber }}</td>
+        </tr>
+        <tr>
+          <td>{{ 'Date'|t }}</td>
+          <td>{{ invoice_entity.getInvoiceDateTime|format_date('html_date') }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
+<div class="invoice-header">
+  <table class="table-container fullwidth">
+    <tr>
+      <td>
+        {% if (invoice.billing_information) %}
+          <div class="billing-information">
+            <h3>{{ 'Shipping Address'|t }}</h3>
+            {{ invoice.billing_information }}
+          </div>
+        {% endif %}
+      </td>
+      <td>
+        {% if (invoice.billing_information) %}
+          <div class="billing-information">
+            <h3>{{ 'Billing Address'|t }}</h3>
+            {{ invoice.billing_information }}
+          </div>
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="invoice-items-container">
+  <table class="invoice-items">
+    <thead>
+    <tr>
+      <th>{{ 'SKU'|t }}</th>
+      <th>{{ 'Product'|t }}</th>
+      <th>{{ 'Unit price (Tax excl.)'|t }}</th>
+      <th>{{ 'Qty'|t }}</th>
+      <th>{{ 'Total (Tax excl.)'|t }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% block invoice_items %}
+      {% for invoice_item in invoice_entity.getItems %}
+        <tr>
+          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.get('sku').value }}</td>
+          <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
+          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
+          <td>{{ invoice_item.getQuantity|number_format }}</td>
+          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
+        </tr>
+      {% endfor %}
+    {% endblock %}
+    </tbody>
+  </table>
+</div>
+<div class="invoice-totals-container">
+  <table class="table-container fullwidth">
+    <tr>
+      <td>
+        <table class="invoice-items">
+          <tbody>
+          <tr>
+            <th>{{ 'Payment Method'|t }}</th>
+            <td>{{ invoice_entity.getPaymentMethod }}</td>
+            <td>{{ invoice_entity.getTotalPrice|commerce_price_format }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </td>
+      <td>
+        <table class="invoice-table">
+          <tbody>
+          <tr>
+            <td>
+              {{ 'Total Products'|t }}
+            </td>
+            <td>
+              {{ invoice_entity.getSubtotalPrice|commerce_price_format }}
+            </td>
+          </tr>
+          {% for adjustment in totals.adjustments %}
+            <tr>
+              <td>
+                {{ adjustment.label }}
+              </td>
+              <td>
+                {{ adjustment.total|commerce_price_format }}
+              </td>
+            </tr>
+          {% endfor %}
+          <tr class="invoice-total">
+            <td>
+              {{ 'Total'|t }}
+            </td>
+            <td>
+              {{ invoice_entity.getTotalPrice|commerce_price_format }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>
+{% if (payment_terms) %}
+  <div class="invoice-payment-terms">
+    {{ payment_terms }}
+  </div>
+{% endif %}
+{% if (footer_text) %}
+  <div class="invoice-footer">
+    {{ footer_text }}
+  </div>
+{% endif %}

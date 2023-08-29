@@ -1,4 +1,4 @@
-uuid: f2924d7f-908a-488a-82de-3cc7992fc44d
+uuid: f14c21c2-a1f2-4252-9820-c50a4df260ec
 langcode: en
 status: true
 dependencies: {  }
@@ -6,7 +6,7 @@ _core:
   default_config_hash: q7uorX1KJg8tf7PBrSSy45-t6FB9Cqw-gsjr7Yn1ueU
 id: default
 label: Default
-traits: {  }
 profileType: customer
+traits: {  }
 sendConfirmation: null
 confirmationBcc: null

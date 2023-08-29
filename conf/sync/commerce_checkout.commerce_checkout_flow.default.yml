@@ -17,6 +17,9 @@ plugin: multistep_default
 configuration:
   display_checkout_progress: true
   display_checkout_progress_breadcrumb_links: false
+  guest_order_assign: false
+  guest_new_account: false
+  guest_new_account_notify: false
   panes:
     login:
       step: login
@@ -24,11 +27,6 @@ configuration:
       allow_guest_checkout: true
       allow_registration: false
       registration_form_mode: register
-    shipping_information:
-      step: order_information
-      weight: 2
-      auto_recalculate: true
-      require_shipping_profile: true
     contact_information:
       step: order_information
       weight: 1
@@ -66,6 +64,11 @@ configuration:
       step: _sidebar
       weight: 10
       view: ''
+    shipping_information:
+      step: order_information
+      weight: 2
+      auto_recalculate: true
+      require_shipping_profile: true
     'order_fields:checkout':
       step: _sidebar
       weight: 11
