@@ -11,8 +11,8 @@ order_custom:
       label: Processed
     completed:
       label: Completed
-    delivered:
-      label: Delivered
+    by_octopus:
+      label: Shipped by octopus
     canceled:
       label: Canceled
   transitions:
@@ -28,10 +28,10 @@ order_custom:
       label: 'Complete order'
       from: [processed]
       to: completed
-    deliver:
-      label: 'Delivered order'
+    shipped_by_octopus:
+      label: 'Shipped by octopus'
       from: [ completed ]
-      to: delivered
+      to: by_octopus
     cancel:
       label: 'Cancel order'
       from: [draft, pending, processed]

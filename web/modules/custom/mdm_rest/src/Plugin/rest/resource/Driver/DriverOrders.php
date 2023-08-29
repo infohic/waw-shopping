@@ -38,7 +38,7 @@ class DriverOrders extends ResourceBase
     $query = $connection->select('commerce_order', 'o');
     $query
       ->fields('o', ['order_id'])
-      ->where("o.state = 'completed'");
+      ->where("o.state = 'processed'");
 
     $results = $query->execute()->fetchAll();
 
