@@ -443,6 +443,12 @@ display:
               changefreq: hourly
               arguments: {  }
               max_links: 100
+            products:
+              index: true
+              priority: '0.5'
+              changefreq: hourly
+              arguments: {  }
+              max_links: 100
       path: shop
     cache_metadata:
       max-age: -1
