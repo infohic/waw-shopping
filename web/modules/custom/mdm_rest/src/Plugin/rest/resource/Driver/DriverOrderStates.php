@@ -59,8 +59,8 @@ class DriverOrderStates extends ResourceBase
           'color' => '#71AC49'
         ],
         [
-          'state' => 'delivered',
-          'text' => 'The order has been delivered.',
+          'state' => 'by_octopus',
+          'text' => 'The order has been delivered by octopus.',
           'color' => '#228B22'
         ],
         [

@@ -33,7 +33,7 @@ class DeliverOrder extends ResourceBase
   {
     $order = Order::load($data['orderId']);
 
-    $order->set('state','delivered');
+    $order->set('state','completed');
 
     $order->save();
 
