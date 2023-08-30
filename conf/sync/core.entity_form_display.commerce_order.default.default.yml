@@ -5,6 +5,8 @@ dependencies:
   config:
     - commerce_order.commerce_order_type.default
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment_intent_id
+    - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
   module:
     - commerce_order
@@ -73,6 +75,8 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_payment_intent_id: true
+  field_paypal_order_id: true
   ip_address: true
   mail: true
   order_number: true

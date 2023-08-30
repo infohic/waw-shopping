@@ -4,3 +4,6 @@ variants:
   default:
     label: Default
     weight: 0
+  products:
+    label: Products
+    weight: 1

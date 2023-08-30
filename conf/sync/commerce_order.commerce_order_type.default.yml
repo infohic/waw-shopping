@@ -18,11 +18,11 @@ third_party_settings:
     enable_cart_message: true
   commerce_checkout:
     checkout_flow: default
-  commerce_shipping:
-    shipment_type: default
   commerce_invoice:
     invoice_type: default
     order_placed_generation: true
+  commerce_shipping:
+    shipment_type: default
 _core:
   default_config_hash: bROz7kd1J83kDf06qdZztYFSezi6UrfwftyJo53rNt4
 id: default

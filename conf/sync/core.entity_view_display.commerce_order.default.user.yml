@@ -6,6 +6,8 @@ dependencies:
     - commerce_order.commerce_order_type.default
     - core.entity_view_mode.commerce_order.user
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment_intent_id
+    - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
   module:
     - commerce_order
@@ -36,6 +38,11 @@ content:
       timezone: ''
     third_party_settings: {  }
     weight: 2
+    region: content
+  entity_print_view_pdf:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
     region: content
   mail:
     type: basic_string
@@ -84,8 +91,13 @@ content:
     weight: 6
     region: content
 hidden:
+  balance: true
   changed: true
+  entity_print_view_epub: true
+  entity_print_view_word_docx: true
   field_order_notes: true
+  field_payment_intent_id: true
+  field_paypal_order_id: true
   ip_address: true
   search_api_excerpt: true
   shipments: true

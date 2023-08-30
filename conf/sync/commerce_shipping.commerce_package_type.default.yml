@@ -1,14 +1,14 @@
-uuid: a578c98d-7f9e-4763-aa25-0e3b1318b5e7
+uuid: a56e8173-cac0-470f-930c-cd61a08f8be2
 langcode: en
 status: true
 dependencies: {  }
-id: no_package
-label: 'No Package'
+id: default
+label: Default
 dimensions:
   length: '1'
   width: '1'
   height: '1'
-  unit: mm
+  unit: cm
 weight:
-  number: '0'
+  number: '0.5'
   unit: g

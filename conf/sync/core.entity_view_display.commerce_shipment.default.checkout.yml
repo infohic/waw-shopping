@@ -1,4 +1,4 @@
-uuid: 35c0e239-d0af-4474-b37b-be35b52e6dee
+uuid: 83b2a8ba-fe8d-4776-a475-33a40cdd1812
 langcode: en
 status: true
 dependencies:
@@ -15,14 +15,17 @@ bundle: default
 mode: checkout
 content:
   shipping_method:
-    type: commerce_shipping_method
     label: above
-    settings: {  }
-    third_party_settings: {  }
+    type: commerce_shipping_method
     weight: 0
     region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   amount: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   items: true
   original_amount: true
   package_type: true
