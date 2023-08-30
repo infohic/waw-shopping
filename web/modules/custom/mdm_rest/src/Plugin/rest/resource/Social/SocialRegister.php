@@ -36,7 +36,6 @@ class SocialRegister extends ResourceBase
 
     $findUser = \Drupal::entityQuery('user')
       ->condition('mail', $email)
-      ->condition('name', $name)
       ->execute();
 
     if (!empty($findUser)) {
