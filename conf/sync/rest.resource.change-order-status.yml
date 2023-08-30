@@ -1,4 +1,4 @@
-uuid: bff640f6-22bf-410c-997c-d63cfe353a4f
+uuid: 8ce01512-93bd-433f-9829-5d0cabcfcf87
 langcode: en
 status: true
 dependencies:
@@ -6,8 +6,8 @@ dependencies:
     - mdm_rest
     - serialization
     - user
-id: deliver-order
-plugin_id: deliver-order
+id: change-order-status
+plugin_id: change-order-status
 granularity: resource
 configuration:
   methods:

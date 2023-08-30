@@ -6,7 +6,7 @@ dependencies:
     - rest.resource.Driver-order
     - rest.resource.Driver-order-states
     - rest.resource.Driver-orders
-    - rest.resource.deliver-order
+    - rest.resource.change-order-status
   module:
     - rest
 id: driver
@@ -17,4 +17,4 @@ permissions:
   - 'restful get Driver-order'
   - 'restful get Driver-order-states'
   - 'restful get Driver-orders'
-  - 'restful post deliver-order'
+  - 'restful post change-order-status'
