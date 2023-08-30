@@ -11,6 +11,7 @@ namespace Drupal\rg_import\Plugin\migrate\destination;
 use Drupal\commerce_product\Entity\Product;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\taxonomy\Entity\Vocabulary;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\migrate\Plugin\migrate\destination\EntityContentBase;
 use Drupal\migrate\Plugin\MigrationInterface;
@@ -192,7 +193,7 @@ class ProductPage extends EntityContentBase
           $updated_values = array_unique($updated_values);
           $field->setValue($updated_values);
         } elseif ($field_name == 'field_brand' && !empty($field->getValue())) {
-          $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
+          $vocabulary = Vocabulary::load('brands');
           $term = \Drupal::entityTypeManager()
             ->getStorage('taxonomy_term')
             ->loadByProperties([
@@ -200,7 +201,7 @@ class ProductPage extends EntityContentBase
               'vid' => $vocabulary->id(),
             ]);
           $field->setValue($term);
-        } elseif ($field_name == 'field_categories' && !empty($field->getValue())) {
+        } elseif ($field_name == 'field_categories' && !empty($field->getValue()) && !empty($values)) {
           $values = max($values);
           $field->setValue($values);
         }
