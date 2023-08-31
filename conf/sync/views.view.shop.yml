@@ -164,10 +164,10 @@ display:
             format: full_html
           tokenize: false
       sorts:
-        created:
-          id: created
+        created_variation:
+          id: created_variation
           table: search_api_index_products
-          field: created
+          field: created_variation
           relationship: none
           group_type: group
           admin_label: ''
