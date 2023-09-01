@@ -1,0 +1,9 @@
+uuid: cf987621-830e-4f42-ba04-7d129d473319
+langcode: en
+status: true
+dependencies: {  }
+id: customer
+label: 'E-Com Customer'
+weight: 5
+is_admin: null
+permissions: {  }

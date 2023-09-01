@@ -1,10 +1,10 @@
 _core:
   default_config_hash: j-ZIPT_JseG1aLxuAdzS-NomYUmBK3OUOjP53Pg8uA8
-timeout: 3600
-max_timeout: 172800
+timeout: 864000
+max_timeout: 864000
 padding: 20
-no_individual_logout_threshold: false
-role_logout: false
+no_individual_logout_threshold: true
+role_logout: true
 role_logout_max: false
 redirect_url: /user/login
 no_dialog: false
