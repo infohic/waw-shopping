@@ -13,8 +13,8 @@ third_party_settings:
     cart_block_view: commerce_cart_block
     cart_form_view: commerce_cart_form
     cart_expiration:
-      number: 30
-      unit: day
+      number: 14340
+      unit: minute
     enable_cart_message: true
   commerce_checkout:
     checkout_flow: default
