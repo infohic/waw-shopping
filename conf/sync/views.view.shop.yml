@@ -164,10 +164,10 @@ display:
             format: full_html
           tokenize: false
       sorts:
-        created_variation:
-          id: created_variation
+        product_id:
+          id: product_id
           table: search_api_index_products
-          field: created_variation
+          field: product_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -175,7 +175,7 @@ display:
           order: DESC
           expose:
             label: Newest
-            field_identifier: created
+            field_identifier: product_id
           exposed: true
         number:
           id: number
