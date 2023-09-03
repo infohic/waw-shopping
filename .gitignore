@@ -71,7 +71,3 @@ web/README.txt
 web/robots.txt
 web/update.php
 web/web.config
-
-# Ignore taxonomy term parent menu
-
-conf/sync/taxonomy_menu.taxonomy_menu.brands.yml

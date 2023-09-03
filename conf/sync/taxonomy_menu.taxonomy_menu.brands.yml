@@ -1,0 +1,16 @@
+uuid: 72c19a5f-4988-4083-904b-f4beed28cef7
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+    - taxonomy.vocabulary.brands
+id: brands
+label: Brands
+vocabulary: brands
+menu: main
+expanded: true
+depth: 1
+menu_parent: 'main:'
+description_field_name: ''
+use_term_weight_order: true
