@@ -105,6 +105,19 @@ function maison_fixes_preprocess_superfish_menu_items(array &$variables) {
         $menu_item['link']['#color'] = $color->color;
       }
     }
+    if ($menu_item['link']['#title']->__toString() == 'Shop By Brand') {
+      $brands = Drupal::entityTypeManager()
+        ->getStorage('taxonomy_term')
+        ->loadByProperties(['name' => 'Shop By Brand', 'vid' => 'brands']);
+      $brands = reset($brands);
+
+      if (!$brands->get('field_brand_image')->isEmpty()) {
+        $brands_image = $brands->get('field_brand_image');
+        $brands_url = Drupal::service('file_url_generator')->generateString($brands_image->entity->getFileUri());
+        $menu_item['link']['#image'] = $brands_url;
+      }
+    }
+
   }
 }
 

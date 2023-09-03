@@ -27,12 +27,10 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: subcategory
+      image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings:
-      field_formatter_class:
-        class: ''
+    third_party_settings: {  }
     weight: 1
     region: content
   field_logo:

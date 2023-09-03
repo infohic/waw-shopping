@@ -18,6 +18,7 @@ use Drupal\migrate\Row;
 use Drupal\physical\Weight;
 use Drupal\physical\WeightUnit;
 use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\Entity\Vocabulary;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Language\LanguageInterface;
 
@@ -292,18 +293,24 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     // Setting Brand taxonomy
     if ($value['attr']['Manufacturer']) {
-      $vocabulary = \Drupal\taxonomy\Entity\Vocabulary::load('brands');
+      $vocabulary = Vocabulary::load('brands');
+
+      $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
+      $parent_term = reset($parent_term);
+
       $term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
           'name' => $value['attr']['Manufacturer'],
           'vid' => $vocabulary->id(),
+          'parent' => $parent_term->id(),
         ]);
 
       if (empty($term_exists)) {
-        $term = \Drupal\taxonomy\Entity\Term::create([
+        $term = Term::create([
           'vid' => $vocabulary->id(),
           'name' => $value['attr']['Manufacturer'],
+          'parent' => $parent_term->id(),
         ]);
         $term->save();
         $variation->set('field_brand', $term);

@@ -1,0 +1,29 @@
+uuid: 24341435-36f0-4711-8133-db19d012104f
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.brands
+  module:
+    - system
+    - views
+  theme:
+    - maison
+id: views_block__brands_block_1
+theme: maison
+region: content
+weight: 0
+provider: null
+plugin: 'views_block:brands-block_1'
+settings:
+  id: 'views_block:brands-block_1'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /brands

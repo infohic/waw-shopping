@@ -21,20 +21,18 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 1
     region: content
   field_brand_image:
     type: image
     label: hidden
     settings:
       image_link: ''
-      image_style: subcategory
+      image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 1
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_logo:
     type: image

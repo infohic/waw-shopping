@@ -26,9 +26,11 @@ class ListProductsByBrand extends ResourceBase
    * Responds to GET requests.
    */
   public function get() {
-    $data = [];
     $vid = 'brands';
-    $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, 0, 1);
+    $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
+    $parent_term = reset($parent_term);
+
+    $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $parent_term->id(), 1);
     $productsData = [];
     /**
      * @var Term $term
