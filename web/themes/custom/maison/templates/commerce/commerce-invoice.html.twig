@@ -108,13 +108,22 @@
           <tbody>
           <tr>
             <td>
-              {{ 'Total Products'|t }}
+              {{ 'Products (Tax excl.)'|t }}
             </td>
             <td>
               {{ invoice_entity.getSubtotalPrice|commerce_price_format }}
             </td>
           </tr>
+          <tr>
+            <td>
+              {{ 'Shipping (Tax excl.)'|t }}
+            </td>
+            <td>
+              {{ invoice_entity.getShippingTaxExcluded|commerce_price_format }}
+            </td>
+          </tr>
           {% for adjustment in totals.adjustments %}
+            {% if adjustment.type != 'shipping' %}
             <tr>
               <td>
                 {{ adjustment.label }}
@@ -123,7 +132,16 @@
                 {{ adjustment.total|commerce_price_format }}
               </td>
             </tr>
+            {% endif %}
           {% endfor %}
+          <tr>
+            <td>
+              {{ 'Total (Tax excl.)'|t }}
+            </td>
+            <td>
+              {{ invoice_entity.getTaxExcludedPrice|commerce_price_format }}
+            </td>
+          </tr>
           <tr class="invoice-total">
             <td>
               {{ 'Total'|t }}

@@ -13,17 +13,8 @@ configuration:
   stores: {  }
 conditions:
   -
-    plugin: order_billing_address
+    plugin: order_shipping_method
     configuration:
-      zone:
-        territories:
-          -
-            country_code: LB
-  -
-    plugin: order_shipping_address
-    configuration:
-      zone:
-        territories:
-          -
-            country_code: LB
+      shipping_methods:
+        - 80e15731-e723-4c4a-9d45-e418dba0f6d3
 conditionOperator: AND

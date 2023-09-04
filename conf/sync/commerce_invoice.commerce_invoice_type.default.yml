@@ -3,17 +3,17 @@ langcode: en
 status: true
 dependencies:
   content:
-    - 'file:file:80649fdf-a0e0-4162-aaa1-811803a48b8f'
+    - 'file:file:034650bc-59da-4b1c-9083-c87ee2fc30fe'
 _core:
   default_config_hash: ccmJnYDefjjUJ1_S8QUpDMgN41yZcLULtiTOdR1sJmo
 id: default
 label: Invoice
 traits: {  }
 numberPattern: invoice_default
-logo: 80649fdf-a0e0-4162-aaa1-811803a48b8f
+logo: 034650bc-59da-4b1c-9083-c87ee2fc30fe
 dueDays: 0
 paymentTerms: ''
-footerText: ''
+footerText: "<p>WAW Beauty by HIC MEDIA - Lebanon - Nabil Moukhaiber Bldg, 7th Floor, Sin El Fil, Main Road Street</p>\r\n<p>For more assistance - contact support:</p>\r\n<p>Tel: 0096710416736</p>\r\n<p>VAT No: 601-2496645</p>"
 workflow: invoice_default
 sendConfirmation: false
 confirmationBcc: ''
