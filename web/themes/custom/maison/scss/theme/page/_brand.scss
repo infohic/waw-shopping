@@ -2,8 +2,10 @@
   .view-content {
     margin-right: 30px;
     margin-left: 30px;
+    gap: 5px;
     .views-row {
       flex: 1 0 21%;
+      text-align: center;
     }
   }
 }
@@ -42,6 +44,15 @@
 
 
 @media (max-width: 991px) {
+  .view-brands {
+    .view-content {
+      margin-top: 30px;
+      margin-bottom: 30px;
+      .views-row {
+        flex: 1 0 49%;
+      }
+    }
+  }
   .vocabulary-brands {
     .brand-content {
       flex-wrap: wrap;
