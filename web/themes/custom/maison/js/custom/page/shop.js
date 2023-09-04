@@ -25,7 +25,7 @@
           $('.concern-facet h2').toggleClass('closed');
         });
         $('.type-facet h2').once('shop').click(function () {
-          $('.type-facet .facets-widget-dropdown').toggle();
+          $('.type-facet .facets-widget-links').toggle();
           $('.type-facet h2').toggleClass('closed');
         });
         $('.color-facet h2').once('shop').click(function () {
