@@ -1,0 +1,471 @@
+diff --git a/css/commerce_invoice.entityprint.css b/css/commerce_invoice.entityprint.css
+index 70626a2..ba9daa1 100644
+--- a/css/commerce_invoice.entityprint.css
++++ b/css/commerce_invoice.entityprint.css
+@@ -67,4 +67,6 @@ div.invoice-footer {
+   border-top: 1px solid #ccc;
+   margin-top: 20px;
+   padding-top: 10px;
++  text-align: center;
++  font-size: 10px;
+ }
+diff --git a/src/Entity/Invoice.php b/src/Entity/Invoice.php
+index 4633e60..3718c96 100644
+--- a/src/Entity/Invoice.php
++++ b/src/Entity/Invoice.php
+@@ -76,14 +76,16 @@ use Drupal\user\UserInterface;
+  *   allow_number_patterns = TRUE,
+  * )
+  */
+-class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
++class Invoice extends CommerceContentEntityBase implements InvoiceInterface
++{
+ 
+   use EntityChangedTrait;
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  protected function urlRouteParameters($rel) {
++  protected function urlRouteParameters($rel)
++  {
+     $uri_route_parameters = parent::urlRouteParameters($rel);
+     if ($rel === 'user-view') {
+       $uri_route_parameters['user'] = $this->getCustomerId();
+@@ -94,7 +96,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function toUrl($rel = 'canonical', array $options = []) {
++  public function toUrl($rel = 'canonical', array $options = [])
++  {
+     // For better UX, the collection URL of invoices that are created for a
+     // single order should be the list of invoices for that specific order.
+     if ($rel === 'collection' && count($this->get('orders')) === 1) {
+@@ -102,8 +105,7 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+       if ($order) {
+         if ($this->bundle() === 'default') {
+           return $order->toUrl('invoices', $options);
+-        }
+-        elseif ($this->bundle() === 'credit_memo') {
++        } elseif ($this->bundle() === 'credit_memo') {
+           return $order->toUrl('credit-memos', $options);
+         }
+       }
+@@ -115,14 +117,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getInvoiceNumber() {
++  public function getInvoiceNumber()
++  {
+     return $this->get('invoice_number')->value;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setInvoiceNumber($invoice_number) {
++  public function setInvoiceNumber($invoice_number)
++  {
+     $this->set('invoice_number', $invoice_number);
+     return $this;
+   }
+@@ -130,14 +134,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getStore() {
++  public function getStore()
++  {
+     return $this->getTranslatedReferencedEntity('store_id');
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setStore(StoreInterface $store) {
++  public function setStore(StoreInterface $store)
++  {
+     $this->set('store_id', $store->id());
+     return $this;
+   }
+@@ -145,14 +151,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getStoreId() {
++  public function getStoreId()
++  {
+     return $this->get('store_id')->target_id;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setStoreId($store_id) {
++  public function setStoreId($store_id)
++  {
+     $this->set('store_id', $store_id);
+     return $this;
+   }
+@@ -160,7 +168,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getCustomer() {
++  public function getCustomer()
++  {
+     $customer = $this->get('uid')->entity;
+     // Handle deleted customers.
+     if (!$customer) {
+@@ -172,7 +181,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function setCustomer(UserInterface $account) {
++  public function setCustomer(UserInterface $account)
++  {
+     $this->set('uid', $account->id());
+     return $this;
+   }
+@@ -180,14 +190,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getCustomerId() {
++  public function getCustomerId()
++  {
+     return $this->get('uid')->target_id;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setCustomerId($uid) {
++  public function setCustomerId($uid)
++  {
+     $this->set('uid', $uid);
+     return $this;
+   }
+@@ -195,14 +207,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getEmail() {
++  public function getEmail()
++  {
+     return $this->get('mail')->value;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setEmail($mail) {
++  public function setEmail($mail)
++  {
+     $this->set('mail', $mail);
+     return $this;
+   }
+@@ -210,14 +224,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getBillingProfile() {
++  public function getBillingProfile()
++  {
+     return $this->get('billing_profile')->entity;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setBillingProfile(ProfileInterface $profile) {
++  public function setBillingProfile(ProfileInterface $profile)
++  {
+     $this->set('billing_profile', $profile);
+     return $this;
+   }
+@@ -225,14 +241,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getOrders() {
++  public function getOrders()
++  {
+     return $this->get('orders')->referencedEntities();
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setOrders(array $orders) {
++  public function setOrders(array $orders)
++  {
+     $this->set('orders', $orders);
+     return $this;
+   }
+@@ -240,14 +258,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getItems() {
++  public function getItems()
++  {
+     return $this->getTranslatedReferencedEntities('invoice_items');
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setItems(array $invoice_items) {
++  public function setItems(array $invoice_items)
++  {
+     $this->set('invoice_items', $invoice_items);
+     $this->recalculateTotalPrice();
+     return $this;
+@@ -256,14 +276,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function hasItems() {
++  public function hasItems()
++  {
+     return !$this->get('invoice_items')->isEmpty();
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function addItem(InvoiceItemInterface $invoice_item) {
++  public function addItem(InvoiceItemInterface $invoice_item)
++  {
+     $this->get('invoice_items')->appendItem($invoice_item);
+     $this->recalculateTotalPrice();
+     return $this;
+@@ -272,7 +294,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function removeItem(InvoiceItemInterface $invoice_item) {
++  public function removeItem(InvoiceItemInterface $invoice_item)
++  {
+     $index = $this->getItemIndex($invoice_item);
+     if ($index !== FALSE) {
+       $this->get('invoice_items')->offsetUnset($index);
+@@ -284,7 +307,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function hasItem(InvoiceItemInterface $invoice_item) {
++  public function hasItem(InvoiceItemInterface $invoice_item)
++  {
+     return $this->getItemIndex($invoice_item) !== FALSE;
+   }
+ 
+@@ -297,7 +321,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+    * @return int|bool
+    *   The index of the given invoice item, or FALSE if not found.
+    */
+-  protected function getItemIndex(InvoiceItemInterface $invoice_item) {
++  protected function getItemIndex(InvoiceItemInterface $invoice_item)
++  {
+     $values = $this->get('invoice_items')->getValue();
+     $invoice_item_ids = array_map(function ($value) {
+       return $value['target_id'];
+@@ -309,7 +334,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getAdjustments(array $adjustment_types = []) {
++  public function getAdjustments(array $adjustment_types = [])
++  {
+     /** @var \Drupal\commerce_order\Adjustment[] $adjustments */
+     $adjustments = $this->get('adjustments')->getAdjustments();
+     // Filter adjustments by type, if needed.
+@@ -328,7 +354,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function setAdjustments(array $adjustments) {
++  public function setAdjustments(array $adjustments)
++  {
+     $this->set('adjustments', $adjustments);
+     $this->recalculateTotalPrice();
+     return $this;
+@@ -337,7 +364,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function addAdjustment(Adjustment $adjustment) {
++  public function addAdjustment(Adjustment $adjustment)
++  {
+     $this->get('adjustments')->appendItem($adjustment);
+     $this->recalculateTotalPrice();
+     return $this;
+@@ -346,7 +374,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function removeAdjustment(Adjustment $adjustment) {
++  public function removeAdjustment(Adjustment $adjustment)
++  {
+     $this->get('adjustments')->removeAdjustment($adjustment);
+     $this->recalculateTotalPrice();
+     return $this;
+@@ -355,7 +384,8 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function collectAdjustments(array $adjustment_types = []) {
++  public function collectAdjustments(array $adjustment_types = [])
++  {
+     $adjustments = [];
+     foreach ($this->getItems() as $invoice_item) {
+       foreach ($invoice_item->getAdjustments($adjustment_types) as $adjustment) {
+@@ -372,14 +402,16 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getPaymentMethod() {
++  public function getPaymentMethod()
++  {
+     return $this->get('payment_method')->value;
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+-  public function setPaymentMethod($payment_method) {
++  public function setPaymentMethod($payment_method)
++  {
+     $this->set('payment_method', $payment_method);
+     return $this;
+   }
+@@ -387,17 +419,104 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+   /**
+    * {@inheritdoc}
+    */
+-  public function getSubtotalPrice() {
++  public function getSubtotalPrice()
++  {
++    /** @var \Drupal\commerce_price\Price $subtotal_price */
++    $subtotal_price = NULL;
++    foreach ($this->getItems() as $invoice_item) {
++      if ($invoice_item_total = $invoice_item->getTotalPrice())
++      {
++        $adjustments = $invoice_item->getAdjustments();
++        foreach ($adjustments as $adjustment) {
++          if ($adjustment->getType() === 'tax') {
++            $percentage = $adjustment->getPercentage();
++            $tax = $percentage + 1;
++          }
++        }
++        $invoice_item_total = $invoice_item_total->divide($tax);
++        $subtotal_price = $subtotal_price ? $subtotal_price->add($invoice_item_total) : $invoice_item_total;
++        $subtotal_price = New Price(round($subtotal_price->getNumber(), 2), 'USD');
++      }
++    }
++    return $subtotal_price;
++  }
++
++  /**
++   * {@inheritdoc}
++   */
++  public function getTaxExcludedPrice()
++  {
+     /** @var \Drupal\commerce_price\Price $subtotal_price */
++    /** @var \Drupal\commerce_price\Price $amount */
++    /** @var \Drupal\commerce_price\Price $tax */
+     $subtotal_price = NULL;
+     foreach ($this->getItems() as $invoice_item) {
+       if ($invoice_item_total = $invoice_item->getTotalPrice()) {
++        $adjustments = $invoice_item->getAdjustments();
++        foreach ($adjustments as $adjustment) {
++          if ($adjustment->getType() === 'tax') {
++            $percentage = $adjustment->getPercentage();
++            $tax = $percentage + 1;
++          }
++          if ($adjustment->getType() == 'promotion') {
++            $promotion = $adjustment->getAmount();
++          }
++        }
++        $invoice_item_total = $invoice_item_total->divide($tax);
++
+         $subtotal_price = $subtotal_price ? $subtotal_price->add($invoice_item_total) : $invoice_item_total;
++        $subtotal_price = New Price(round($subtotal_price->getNumber(), 2), 'USD');
++      }
++    }
++    $order_adjustments = $this->getAdjustments();
++    foreach ($order_adjustments as $order_adjustment) {
++      if ($order_adjustment->getType() == 'shipping') {
++        $order_amount = $order_adjustment->getAmount();
+       }
++      if ($order_adjustment->getType() == 'tax') {
++        $order_tax = $order_adjustment->getAmount();
++      }
++    }
++
++    if ($order_amount && $order_tax) {
++      $shipping_tax_excluded = $order_amount->subtract($order_tax);
++      $subtotal_price = $subtotal_price->add($shipping_tax_excluded);
++    } else {
++      $shipping_tax_excluded = $order_amount;
++      $subtotal_price = $subtotal_price->add($shipping_tax_excluded);
+     }
++
+     return $subtotal_price;
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function getShippingTaxExcluded()
++  {
++    /** @var \Drupal\commerce_price\Price $subtotal_price */
++    /** @var \Drupal\commerce_price\Price $amount */
++    /** @var \Drupal\commerce_price\Price $tax */
++
++    $adjustments = $this->getAdjustments();
++    foreach ($adjustments as $adjustment) {
++      if ($adjustment->getType() == 'shipping') {
++        $amount = $adjustment->getAmount();
++      }
++      if ($adjustment->getType() == 'tax') {
++        $tax = $adjustment->getAmount();
++      }
++    }
++
++    if ($amount && $tax) {
++      $shipping_price = $amount->subtract($tax);
++    } else {
++      $shipping_price = $amount;
++    }
++
++    return $shipping_price;
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+diff --git a/src/Entity/InvoiceInterface.php b/src/Entity/InvoiceInterface.php
+index bb994ff..c585db0 100644
+--- a/src/Entity/InvoiceInterface.php
++++ b/src/Entity/InvoiceInterface.php
+@@ -231,6 +231,16 @@ interface InvoiceInterface extends ContentEntityInterface, EntityAdjustableInter
+    */
+   public function getSubtotalPrice();
+ 
++    /**
++   * Gets the invoice tax excluded price.
++   *
++   * Represents a sum of all invoice item totals.
++   *
++   * @return \Drupal\commerce_price\Price|null
++   *   The invoice tax excluded price, or NULL.
++   */
++  public function getTaxExcludedPrice();
++
+   /**
+    * Recalculates the invoice total price.
+    *
