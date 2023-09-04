@@ -1,14 +1,24 @@
 diff --git a/css/commerce_invoice.entityprint.css b/css/commerce_invoice.entityprint.css
-index 70626a2..ba9daa1 100644
+index 70626a2..8eb97a5 100644
 --- a/css/commerce_invoice.entityprint.css
 +++ b/css/commerce_invoice.entityprint.css
-@@ -67,4 +67,6 @@ div.invoice-footer {
+@@ -21,7 +21,6 @@ table.invoice-table {
+ table.invoice-table td {
+   border: 1px solid #ccc;
+   padding: 5px;
+-  white-space: nowrap;
+ }
+ table.invoice-table tr td:first-child {
+   background: #eee;
+@@ -67,4 +66,6 @@ div.invoice-footer {
    border-top: 1px solid #ccc;
    margin-top: 20px;
    padding-top: 10px;
+-}
 +  text-align: center;
 +  font-size: 10px;
- }
++}
+\ No newline at end of file
 diff --git a/src/Entity/Invoice.php b/src/Entity/Invoice.php
 index 4633e60..3718c96 100644
 --- a/src/Entity/Invoice.php
