@@ -4,6 +4,7 @@ use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
 use Drupal\Component\Plugin\Exception\PluginNotFoundException;
+use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -302,4 +303,29 @@ function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant
  */
 function maison_fixes_theme_suggestions_views_view_alter(array &$suggestions, array $variables) {
   $suggestions[] = 'views_view__' . $variables['view']->id();
+}
+
+/**
+ * Implements hook_mail_alter().
+ */
+function maison_fixes_mail_alter(&$message) {
+  switch ($message['key']) {
+    case 'page_mail':
+    case 'page_copy':
+    case 'cancel_confirm':
+    case 'password_reset':
+    case 'register_admin_created':
+    case 'register_no_approval_required':
+    case 'register_pending_approval':
+    case 'register_pending_approval_admin':
+    case 'status_activated':
+    case 'status_blocked':
+    case 'status_canceled':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed; delsp=yes';
+      foreach ($message['body'] as $key => $body) {
+        $message['body'][$key] = new FormattableMarkup($body, []);
+      }
+      break;
+
+  }
 }
