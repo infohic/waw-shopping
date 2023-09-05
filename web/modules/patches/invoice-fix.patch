@@ -20,7 +20,7 @@ index 70626a2..8eb97a5 100644
 +}
 \ No newline at end of file
 diff --git a/src/Entity/Invoice.php b/src/Entity/Invoice.php
-index 4633e60..3718c96 100644
+index 4633e60..d15aafd 100644
 --- a/src/Entity/Invoice.php
 +++ b/src/Entity/Invoice.php
 @@ -76,14 +76,16 @@ use Drupal\user\UserInterface;
@@ -352,17 +352,18 @@ index 4633e60..3718c96 100644
      $this->set('payment_method', $payment_method);
      return $this;
    }
-@@ -387,17 +419,104 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+@@ -387,17 +419,105 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
    /**
     * {@inheritdoc}
     */
 -  public function getSubtotalPrice() {
 +  public function getSubtotalPrice()
 +  {
-+    /** @var \Drupal\commerce_price\Price $subtotal_price */
-+    $subtotal_price = NULL;
-+    foreach ($this->getItems() as $invoice_item) {
-+      if ($invoice_item_total = $invoice_item->getTotalPrice())
+     /** @var \Drupal\commerce_price\Price $subtotal_price */
+     $subtotal_price = NULL;
+     foreach ($this->getItems() as $invoice_item) {
+-      if ($invoice_item_total = $invoice_item->getTotalPrice()) {
++      if ($invoice_item_price = $invoice_item->getUnitPrice())
 +      {
 +        $adjustments = $invoice_item->getAdjustments();
 +        foreach ($adjustments as $adjustment) {
@@ -371,9 +372,10 @@ index 4633e60..3718c96 100644
 +            $tax = $percentage + 1;
 +          }
 +        }
-+        $invoice_item_total = $invoice_item_total->divide($tax);
++        $invoice_item_price = $invoice_item_price->divide($tax ?? 1.11);
++        $invoice_item_price = New Price(round($invoice_item_price->getNumber(), 2), 'USD');
++        $invoice_item_total = $invoice_item_price->multiply($invoice_item->getQuantity());
 +        $subtotal_price = $subtotal_price ? $subtotal_price->add($invoice_item_total) : $invoice_item_total;
-+        $subtotal_price = New Price(round($subtotal_price->getNumber(), 2), 'USD');
 +      }
 +    }
 +    return $subtotal_price;
@@ -384,12 +386,12 @@ index 4633e60..3718c96 100644
 +   */
 +  public function getTaxExcludedPrice()
 +  {
-     /** @var \Drupal\commerce_price\Price $subtotal_price */
++    /** @var \Drupal\commerce_price\Price $subtotal_price */
 +    /** @var \Drupal\commerce_price\Price $amount */
 +    /** @var \Drupal\commerce_price\Price $tax */
-     $subtotal_price = NULL;
-     foreach ($this->getItems() as $invoice_item) {
-       if ($invoice_item_total = $invoice_item->getTotalPrice()) {
++    $subtotal_price = NULL;
++    foreach ($this->getItems() as $invoice_item) {
++      if ($invoice_item_price = $invoice_item->getUnitPrice()) {
 +        $adjustments = $invoice_item->getAdjustments();
 +        foreach ($adjustments as $adjustment) {
 +          if ($adjustment->getType() === 'tax') {
@@ -400,17 +402,17 @@ index 4633e60..3718c96 100644
 +            $promotion = $adjustment->getAmount();
 +          }
 +        }
-+        $invoice_item_total = $invoice_item_total->divide($tax);
-+
++        $invoice_item_price = $invoice_item_price->divide($tax ?? 1.11);
++        $invoice_item_price = New Price(round($invoice_item_price->getNumber(), 2), 'USD');
++        $invoice_item_total = $invoice_item_price->multiply($invoice_item->getQuantity());
          $subtotal_price = $subtotal_price ? $subtotal_price->add($invoice_item_total) : $invoice_item_total;
-+        $subtotal_price = New Price(round($subtotal_price->getNumber(), 2), 'USD');
-+      }
-+    }
+       }
+     }
 +    $order_adjustments = $this->getAdjustments();
 +    foreach ($order_adjustments as $order_adjustment) {
 +      if ($order_adjustment->getType() == 'shipping') {
 +        $order_amount = $order_adjustment->getAmount();
-       }
++      }
 +      if ($order_adjustment->getType() == 'tax') {
 +        $order_tax = $order_adjustment->getAmount();
 +      }
@@ -422,7 +424,7 @@ index 4633e60..3718c96 100644
 +    } else {
 +      $shipping_tax_excluded = $order_amount;
 +      $subtotal_price = $subtotal_price->add($shipping_tax_excluded);
-     }
++    }
 +
      return $subtotal_price;
    }
@@ -458,6 +460,13 @@ index 4633e60..3718c96 100644
    /**
     * {@inheritdoc}
     */
+@@ -890,4 +1010,4 @@ class Invoice extends CommerceContentEntityBase implements InvoiceInterface {
+     return InvoiceType::load($invoice->bundle())->getWorkflowId();
+   }
+ 
+-}
++}
+\ No newline at end of file
 diff --git a/src/Entity/InvoiceInterface.php b/src/Entity/InvoiceInterface.php
 index bb994ff..c585db0 100644
 --- a/src/Entity/InvoiceInterface.php
