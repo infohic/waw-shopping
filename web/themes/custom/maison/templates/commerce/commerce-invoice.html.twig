@@ -77,12 +77,19 @@
     <tbody>
     {% block invoice_items %}
       {% for invoice_item in invoice_entity.getItems %}
+
+        {% set price = invoice_item.getOrderItem.getPurchasedEntity.getPrice.number %}
+        {% set quantity = invoice_item.getQuantity|number_format %}
+        {% set total = price * quantity %}
+
+        {# Format the total using commerce_price_format #}
+        {{ total }}
         <tr>
           <td>{{ invoice_item.getOrderItem.getPurchasedEntity.get('sku').value }}</td>
           <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
           <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
           <td>{{ invoice_item.getQuantity|number_format }}</td>
-          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
+          <td>${{ total }}</td>
         </tr>
       {% endfor %}
     {% endblock %}
