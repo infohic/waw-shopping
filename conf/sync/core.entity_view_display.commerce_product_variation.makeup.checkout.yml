@@ -54,7 +54,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.volume
     - field.field.commerce_product_variation.makeup.weight
     - field.field.commerce_product_variation.makeup.width
-    - image.style.product_small
+    - image.style.webp_
   module:
     - field_formatter_class
     - image
@@ -68,7 +68,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: product_small
+      image_style: webp_
       image_loading:
         attribute: lazy
     third_party_settings:

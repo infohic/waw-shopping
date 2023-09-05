@@ -1,0 +1,21 @@
+uuid: 2edf4187-5d62-4491-89e4-a110bb16dbac
+langcode: en
+status: true
+dependencies: {  }
+name: webp_
+label: 'WebP Product small 111x111'
+effects:
+  745cb2be-f825-436e-89e2-69a35a3f2551:
+    uuid: 745cb2be-f825-436e-89e2-69a35a3f2551
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  52a97b95-2b6a-4b8b-b1a0-98ecf3f172e3:
+    uuid: 52a97b95-2b6a-4b8b-b1a0-98ecf3f172e3
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 111
+      height: 111
+      anchor: center-center

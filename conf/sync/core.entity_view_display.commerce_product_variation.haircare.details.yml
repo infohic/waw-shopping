@@ -48,7 +48,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
-    - image.style.product_page
+    - image.style.webp_product_page_560x850
   module:
     - field_formatter_class
     - image
@@ -73,7 +73,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: product_page
+      image_style: webp_product_page_560x850
       image_loading:
         attribute: lazy
     third_party_settings:
@@ -88,7 +88,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: product_page
+      image_style: webp_product_page_560x850
       image_loading:
         attribute: lazy
     third_party_settings:

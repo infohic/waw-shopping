@@ -52,7 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.wbskityp
     - field.field.commerce_product_variation.skincare.weight
     - field.field.commerce_product_variation.skincare.width
-    - image.style.product_page
+    - image.style.webp_product_page_560x850
   module:
     - colorbox
     - commerce_stock_field
@@ -120,7 +120,7 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: product_small
+      colorbox_node_style: webp_
       colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post
@@ -138,7 +138,7 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: product_page
+      colorbox_node_style: webp_product_page_560x850
       colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post

@@ -1,0 +1,21 @@
+uuid: 9a26fe5a-fa2a-4966-8ee6-88b1c85dc332
+langcode: en
+status: true
+dependencies: {  }
+name: webp_product_page_560x850
+label: 'WebP Product page 560x850'
+effects:
+  f7fc6ee7-9c79-4a7d-b7aa-2ecbb9181f7c:
+    uuid: f7fc6ee7-9c79-4a7d-b7aa-2ecbb9181f7c
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  bea7b8bb-1895-4358-8640-c021dee626d7:
+    uuid: bea7b8bb-1895-4358-8640-c021dee626d7
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 560
+      height: 850
+      anchor: center-center
