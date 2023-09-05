@@ -329,3 +329,11 @@ function maison_fixes_mail_alter(&$message) {
 
   }
 }
+
+function maison_fixes_entity_type_alter(array &$entity_types) {
+  // Check if the entity type we want to alter exists.
+  if (isset($entity_types['commerce_invoice'])) {
+    // Modify the class of the entity to use your custom class.
+    $entity_types['commerce_invoice']->setClass('Drupal\maison_fixes\Entity\CustomInvoice');
+  }
+}

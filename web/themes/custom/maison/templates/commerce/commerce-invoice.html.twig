@@ -132,7 +132,7 @@
           {% for adjustment in totals.adjustments %}
             {% if adjustment.type != 'shipping' %}
             <tr>
-              <td>
+              <td style="white-space: normal;">
                 {{ adjustment.label }}
               </td>
               <td>
@@ -169,7 +169,7 @@
   </div>
 {% endif %}
 {% if (footer_text) %}
-  <div class="invoice-footer">
+  <div style="text-align: center; font-size: 10px;" class="invoice-footer">
     {{ footer_text }}
   </div>
 {% endif %}
