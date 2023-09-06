@@ -381,8 +381,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           if (!$exists) {
             $attr = ProductAttributeValue::create([
               'attribute' => $machine_name,
-              'name' => trim($attribute),
-              'weight' => 0
+              'name' => trim($attribute)
             ]);
             $attr->setWeight(0);
             $attr->save();
