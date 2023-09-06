@@ -204,7 +204,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       ]);
       $file->save();
 
-      $image_style_product_page = ImageStyle::load('product_page');
+      $image_style_product_page = ImageStyle::load('webp_product_page_560x850');
       $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
       if (file_exists($product_page_destination_uri)) {
         null;
@@ -212,7 +212,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $image_style_product_page->createDerivative($uri, $product_page_destination_uri);
       }
 
-      $image_style_product_small = ImageStyle::load('product_small');
+      $image_style_product_small = ImageStyle::load('webp_');
       $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
       if (file_exists($product_small_destination_uri)) {
         null;
@@ -264,7 +264,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $file_id = reset($file_ids);
       $file = File::load($file_id);
 
-      $image_style_product_page = ImageStyle::load('product_page');
+      $image_style_product_page = ImageStyle::load('webp_product_page_560x850');
       $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
       if (file_exists($product_page_destination_uri)) {
         null;
@@ -272,7 +272,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
       }
 
-      $image_style_product_small = ImageStyle::load('product_small');
+      $image_style_product_small = ImageStyle::load('webp_');
       $product_small_destination_uri = $image_style_product_small->buildUri($file->uri->value);
       if (file_exists($product_small_destination_uri)) {
         null;
