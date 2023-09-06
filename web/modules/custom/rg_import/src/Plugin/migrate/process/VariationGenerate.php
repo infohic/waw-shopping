@@ -3,6 +3,7 @@
 namespace Drupal\rg_import\Plugin\migrate\process;
 
 use Drupal\commerce_price\Price;
+use Drupal\commerce_product\Entity\ProductAttribute;
 use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_stock\StockTransactionsInterface;
@@ -364,7 +365,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
-          $atr_values = \Drupal\commerce_product\Entity\ProductAttribute::load($machine_name);
+          $atr_values = ProductAttribute::load($machine_name);
 
           foreach ($atr_values->getValues() as $atr_value) {
             if ($machine_name === 'capacity') {
@@ -378,14 +379,18 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             }
           }
           if (!$exists) {
-            $attr = \Drupal\commerce_product\Entity\ProductAttributeValue::create([
+            $attr = ProductAttributeValue::create([
               'attribute' => $machine_name,
               'name' => trim($attribute),
+              'weight' => 0
             ]);
+            $attr->setWeight(0);
             $attr->save();
             $variation->set("attribute_$machine_name", $attr->id());
           } else {
             $id = $this->getAttributeId($machine_name, $attribute);
+            $attr = ProductAttributeValue::load($id);
+            $attr->setWeight(0);
             $variation->set("attribute_$machine_name", $id);
           }
           continue;
@@ -413,6 +418,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     if ($product) {
       $stock_level = intval($stock_service_manager->getStockLevel($variation));
+      if (!$value['attr']['Quantity']) {
+        $value['attr']['Quantity'] = 0;
+      }
       $stock_difference = (int) $value['attr']['Quantity'] - $stock_level;
 
       $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
