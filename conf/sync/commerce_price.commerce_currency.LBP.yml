@@ -1,9 +1,0 @@
-uuid: 8cd0d293-a8a0-4f80-9a89-1d67e7c58c18
-langcode: en
-status: true
-dependencies: {  }
-currencyCode: LBP
-name: 'Lebanese Pound'
-numericCode: '422'
-symbol: LBP
-fractionDigits: 0
