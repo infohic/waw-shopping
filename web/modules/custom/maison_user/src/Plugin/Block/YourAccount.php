@@ -62,7 +62,7 @@ class YourAccount extends BlockBase {
       [
         '#type' => 'link',
         '#url' => Url::fromRoute('user.logout'),
-        '#title' => $this->t('Sing out'),
+        '#title' => $this->t('Sign out'),
       ],
     ];
 
