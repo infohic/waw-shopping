@@ -383,13 +383,10 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
               'attribute' => $machine_name,
               'name' => trim($attribute)
             ]);
-            $attr->setWeight(0);
             $attr->save();
             $variation->set("attribute_$machine_name", $attr->id());
           } else {
             $id = $this->getAttributeId($machine_name, $attribute);
-            $attr = ProductAttributeValue::load($id);
-            $attr->setWeight(0);
             $variation->set("attribute_$machine_name", $id);
           }
           continue;

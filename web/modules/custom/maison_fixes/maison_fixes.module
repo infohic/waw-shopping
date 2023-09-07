@@ -278,18 +278,20 @@ function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant
 
     /** @var ProductVariation $variation */
     foreach ($variations as $variation) {
-      $changed = $variation->get('changed')->value;
-      $datetime = new DateTime("@$changed");
-      $changed = $datetime->format('c');
-      $url = $variation->toUrl('canonical', ['absolute' => TRUE]);
-      $url = $url->toString();
-      $sitemap_variation = [
-        'lastmod' => $changed,
-        'priority' => '0.5',
-        'changefreq' => 'always',
-        'url' => $url,
-      ];
-      array_push($links, $sitemap_variation);
+      if ($variation->get('status')->value === '1') {
+        $changed = $variation->get('changed')->value;
+        $datetime = new DateTime("@$changed");
+        $changed = $datetime->format('c');
+        $url = $variation->toUrl('canonical', ['absolute' => TRUE]);
+        $url = $url->toString();
+        $sitemap_variation = [
+          'lastmod' => $changed,
+          'priority' => '0.5',
+          'changefreq' => 'always',
+          'url' => $url,
+        ];
+        array_push($links, $sitemap_variation);
+      }
     }
   }
 }
