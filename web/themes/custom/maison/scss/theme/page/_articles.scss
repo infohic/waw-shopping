@@ -56,164 +56,167 @@
 
 .page-node-type-article {
   .region-content {
-    .node__meta {
-      display: none;
-    }
+    .node--type-article {
+      padding: 0 30px;
+      .node__meta {
+        display: none;
+      }
 
-    .article-meta,
-    .article-meta a,
-    .article-meta span {
-      font-size: 11px;
-      letter-spacing: 3px;
-      line-height: 24px;
-      color: #383739;
-      font-weight: bold;
-      margin-top: 30px;
-    }
+      .article-meta,
+      .article-meta a,
+      .article-meta span {
+        font-size: 11px;
+        letter-spacing: 3px;
+        line-height: 24px;
+        color: #383739;
+        font-weight: bold;
+        margin-top: 30px;
+      }
 
-    h1 span {
-      font-size: 30px;
-      line-height: 24px;
-      color: #111111;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: initial;
-    }
+      h1 span {
+        font-size: 30px;
+        line-height: 24px;
+        color: #111111;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: initial;
+      }
 
-    .field--name-body {
-      font-size: 14px;
-      line-height: 30px;
-      color: #383739;
-      font-weight: bold;
-      margin: 0 0 30px 0;
-    }
+      .field--name-body {
+        font-size: 14px;
+        line-height: 30px;
+        color: #383739;
+        font-weight: bold;
+        margin: 0 0 30px 0;
+      }
 
-    .underlined {
-      border-top: 2px solid #ebebeb;
-      display: flex;
-      justify-content: space-between;
-
-      .field--name-field-tags {
-        margin-top: 20px;
+      .underlined {
+        border-top: 2px solid #ebebeb;
         display: flex;
+        justify-content: space-between;
 
-        .field__label {
-          font-size: 20px;
-          line-height: 24px;
-          color: #111111;
-          font-weight: bold;
-          margin-right: 20px;
-
-          &:after {
-            content: " :";
-          }
-        }
-
-        .field__items {
+        .field--name-field-tags {
+          margin-top: 20px;
           display: flex;
-          position: relative;
-          top: -5px;
 
-          .field__item {
-            border: 2px solid #ebebeb;
-            margin: 0 10px 10px 0;
+          .field__label {
+            font-size: 20px;
+            line-height: 24px;
+            color: #111111;
+            font-weight: bold;
+            margin-right: 20px;
 
-            a {
-              font-size: 14px;
-              line-height: 30px;
-              color: #383739;
-              font-weight: bold;
-              padding: 10px 20px;
+            &:after {
+              content: " :";
             }
+          }
 
-            &:hover {
-              cursor: pointer;
-              background: #383739;
+          .field__items {
+            display: flex;
+            position: relative;
+            top: -5px;
+
+            .field__item {
+              border: 2px solid #ebebeb;
+              margin: 0 10px 10px 0;
 
               a {
-                color: #ffffff;
-                text-decoration: none;
+                font-size: 14px;
+                line-height: 30px;
+                color: #383739;
+                font-weight: bold;
+                padding: 10px 20px;
+              }
+
+              &:hover {
+                cursor: pointer;
+                background: #383739;
+
+                a {
+                  color: #ffffff;
+                  text-decoration: none;
+                }
               }
             }
           }
         }
+
+        .share-links {
+          margin-top: 20px;
+          display: flex;
+
+          .share-label {
+            font-size: 20px;
+            line-height: 24px;
+            color: #111111;
+            font-weight: bold;
+            margin-right: 20px;
+          }
+
+          ul {
+            display: flex;
+            margin-top: 5px;
+            padding: 0;
+
+            li {
+              list-style-type: none;
+
+              i {
+                color: #383739;
+              }
+            }
+
+            li:not(:last-child) {
+              margin-right: 20px;
+            }
+          }
+        }
       }
 
-      .share-links {
-        margin-top: 20px;
-        display: flex;
-
-        .share-label {
-          font-size: 20px;
+      .field--name-field-comment {
+        h2 {
+          margin: 70px 0 0 0;
+          font-size: 18px;
+          letter-spacing: 2px;
           line-height: 24px;
           color: #111111;
           font-weight: bold;
-          margin-right: 20px;
         }
 
-        ul {
-          display: flex;
-          margin-top: 5px;
-          padding: 0;
-
-          li {
-            list-style-type: none;
-
-            i {
-              color: #383739;
-            }
-          }
-
-          li:not(:last-child) {
-            margin-right: 20px;
+        .comment-comment-form {
+          .text-full {
+            width: 100%;
           }
         }
-      }
-    }
 
-    .field--name-field-comment {
-      h2 {
-        margin: 70px 0 0 0;
-        font-size: 18px;
-        letter-spacing: 2px;
-        line-height: 24px;
-        color: #111111;
-        font-weight: bold;
-      }
-
-      .comment-comment-form {
-        .text-full {
-          width: 100%;
-        }
-      }
-
-      .comment {
-        margin-top: 30px;
-        color: #383739;
-        border-bottom: 2px solid #ebebeb;
-        padding-bottom: 20px;
-
-        a {
+        .comment {
+          margin-top: 30px;
           color: #383739;
+          border-bottom: 2px solid #ebebeb;
+          padding-bottom: 20px;
+
+          a {
+            color: #383739;
+            font-weight: bold;
+          }
+
+          li:first-child {
+            padding-left: 0;
+          }
+        }
+      }
+
+      #block-views-block-articles-block-2 {
+        margin-top: 120px;
+
+        h2 {
+          margin: 0;
+          font-size: 18px;
+          letter-spacing: 2px;
+          line-height: 24px;
+          color: #111111;
           font-weight: bold;
         }
-
-        li:first-child {
-          padding-left: 0;
-        }
-      }
-    }
-
-    #block-views-block-articles-block-2 {
-      margin-top: 120px;
-
-      h2 {
-        margin: 0;
-        font-size: 18px;
-        letter-spacing: 2px;
-        line-height: 24px;
-        color: #111111;
-        font-weight: bold;
       }
     }
   }
@@ -221,6 +224,7 @@
   .region-sitebar-second {
     margin-top: 25px;
     padding-left: 30px;
+    padding-right: 30px;
     .view-content {
       margin: 0;
     }
