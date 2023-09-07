@@ -30,7 +30,7 @@ class MobileAppVersionResource extends ResourceBase
   {
     $data = [
       'iosVersion' => '1.0',
-      'androidVersion' => '1.0.7',
+      'androidVersion' => '1.0.8',
     ];
 
     $response = [
