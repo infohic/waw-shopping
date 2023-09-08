@@ -3,4 +3,4 @@ _core:
 ignored_config_entities:
   - commerce_invoice.commerce_invoice_type.default
   - core.menu.static_menu_link_overrides
-  - google_tag.container.main.yml
+  - google_tag.container.main
