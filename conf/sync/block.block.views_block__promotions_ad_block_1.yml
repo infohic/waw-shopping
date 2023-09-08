@@ -1,6 +1,6 @@
 uuid: 4f63c34d-446e-4f30-a129-658353b38a50
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - views.view.promotions_ad

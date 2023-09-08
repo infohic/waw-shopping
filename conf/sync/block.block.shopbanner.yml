@@ -1,6 +1,6 @@
 uuid: 70850aed-4f0b-41a2-8048-d62bab18332b
 langcode: en
-status: true
+status: false
 dependencies:
   content:
     - 'block_content:breadcrumb_banner:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
