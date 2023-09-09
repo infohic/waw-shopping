@@ -14,9 +14,7 @@
 #}
 <div{{ attributes.addClass('wishlist-block') }}>
   <a class="wishlist-block__link" href="{{ url }}">
-    <span class="wishlist-block--summary__icon">
-      <img src="/themes/custom/maison/images/wishlist.png" alt="Wishlist">
-    </span>
+    <i class="fa fa-heart"><span class="sr-only">wishlist</span></i>
     {% if count %}
       <span class="wishlist-block__count">{{ count_text }}</span>
     {% endif %}

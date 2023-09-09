@@ -1,6 +1,6 @@
 uuid: bfdbfcda-7ca7-4596-83ed-80ade1eda39f
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - commerce_currency_resolver

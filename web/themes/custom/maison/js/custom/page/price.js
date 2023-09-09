@@ -12,7 +12,7 @@
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
-          $(this).append('<div class="sale-label">S A L E</div>');
+          $(this).find('.gallery-section').once().append('<div class="sale-label">S A L E</div>');
           original_price.css('text-decoration', 'line-through');
           final_price.css('background', '#ff4747');
         }

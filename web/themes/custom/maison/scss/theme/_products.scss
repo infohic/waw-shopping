@@ -96,114 +96,124 @@
     }
   }
 
-  .overlay-wrapper {
-    position: relative;
-    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+  .product-wrapper {
+    padding: 0 15px;
+    .gallery-section {
+      padding: 0;
 
-    .overlay-links {
-      display: none;
+      .overlay-wrapper {
+        position: relative;
+        box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
 
-      &:hover {
-
-      }
-    }
-
-    .overlay-images {
-      .gallery-image {
-        opacity: 0;
-        display: none;
-      }
-      .main-image {
-        opacity: 1;
-        display: block;
-        animation: show 0.75s both;
-      }
-    }
-
-    &:hover {
-      .overlay-images {
-        .gallery-image {
-          opacity: 1;
-          display: block;
-          animation: show 0.75s both;
-        }
-        .main-image {
-          opacity: 0;
+        .overlay-links {
           display: none;
+
+          &:hover {
+
+          }
         }
-      }
-      .overlay-links {
-        display: flex;
-        position: absolute;
-        left: 82%;
-        top: 6%;
-        transform: translate(-50%, -50%);
-        z-index: 1;
 
-        .title-link {
-          font-size: 0;
+        .overlay-images {
+          .gallery-image {
+            opacity: 0;
+            display: none;
+          }
 
-          &::before {
-            content: url(/themes/custom/maison/images/search.png);
+          .main-image {
+            opacity: 1;
+            display: block;
+            animation: show 0.75s both;
+          }
+        }
+
+        &:hover {
+          .overlay-images {
+            .gallery-image {
+              opacity: 1;
+              display: block;
+              animation: show 0.75s both;
+            }
+
+            .main-image {
+              opacity: 0;
+              display: none;
+            }
+          }
+
+          .overlay-links {
+            display: flex;
             position: absolute;
+            left: 82%;
+            top: 6%;
+            transform: translate(-50%, -50%);
             z-index: 1;
-            padding: 6px;
-            left: 4%;
-          }
 
-          &:hover {
-            filter: invert(1);
-          }
+            .title-link {
+              font-size: 0;
 
-          &:hover:before {
-            left: 11%;
-          }
-        }
+              &::before {
+                content: url(/themes/custom/maison/images/search.png);
+                position: absolute;
+                z-index: 1;
+                padding: 6px;
+                left: 4%;
+              }
 
-        .add-to-wishlist-link {
-          font-size: 0;
+              &:hover {
+                filter: invert(1);
+              }
 
-          &::before {
-            content: url(/themes/custom/maison/images/wishlist.png);
-          }
-        }
-
-        .add-to-cart-link {
-          font-size: 0;
-
-          &::before {
-            content: url(/themes/custom/maison/images/cart.png);
-          }
-        }
-
-        div {
-          width: 30px;
-          height: 30px;
-          position: relative;
-          margin: 0 5px;
-          background: #ffffff;
-          border-radius: 50%;
-
-          div {
-            margin: 0;
-          }
-
-          a {
-            &:before {
-              position: absolute;
-              top: 50%;
-              left: 50%;
-              transform: translate(-50%, -50%);
-              padding: 6px;
+              &:hover:before {
+                left: 11%;
+              }
             }
 
-            &:hover:before {
-              filter: brightness(0) invert(1);
-            }
-          }
+            .add-to-wishlist-link {
+              font-size: 0;
 
-          &:hover {
-            background: #000000;
+              &::before {
+                content: url(/themes/custom/maison/images/wishlist.png);
+              }
+            }
+
+            .add-to-cart-link {
+              font-size: 0;
+
+              &::before {
+                content: url(/themes/custom/maison/images/cart.png);
+              }
+            }
+
+            div {
+              width: 30px;
+              height: 30px;
+              position: relative;
+              margin: 0 5px;
+              background: #ffffff;
+              border-radius: 50%;
+
+              div {
+                margin: 0;
+              }
+
+              a {
+                &:before {
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  padding: 6px;
+                }
+
+                &:hover:before {
+                  filter: brightness(0) invert(1);
+                }
+              }
+
+              &:hover {
+                background: #000000;
+              }
+            }
           }
         }
       }

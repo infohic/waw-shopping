@@ -21,6 +21,10 @@
 
 
       }
+
+      // Replacing account link title
+      $('.menu-item--expanded > a[data-drupal-link-system-path="user"]').once().text('');
+      $('.menu-item--expanded > a[data-drupal-link-system-path="user/login"]').once().text('');
     }
   };
 })(jQuery, Drupal);
