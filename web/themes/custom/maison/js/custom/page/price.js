@@ -4,19 +4,19 @@
 
   Drupal.behaviors.price = {
     attach: function(context, settings) {
-      // Price sale
-      let default_price = $('.products .price .original-price');
-      let sale_price = $('.products .price .final-price');
-      let product_card = $('.products .overlay-wrapper');
-      default_price.hide();
+      let product_cards = $('.products .product-wrapper.row');
 
-      for(let i = 0; i < default_price.length; i++){
-        if (default_price.get([i]).innerHTML !== sale_price.get([i]).innerHTML)  {
-          $(default_price.get([i])).show().css('text-decoration', 'line-through');
-          $(product_card.get([i])).once().append('<div class="sale-label">S A L E</div>');
-          $(sale_price.get([i])).show().css('background', '#ff4747');
+      product_cards.each(function() {
+        let original_price = $(this).find('.original-price');
+        let final_price = $(this).find('.final-price');
+
+        if (original_price.length > 0) {
+          // If original price is present, apply additional styling
+          $(this).append('<div class="sale-label">S A L E</div>');
+          original_price.css('text-decoration', 'line-through');
+          final_price.css('background', '#ff4747');
         }
-      }
+      });
 
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
