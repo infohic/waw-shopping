@@ -77,9 +77,6 @@ class BrandReferenceCondition extends ConditionBase implements ParentEntityAware
     $brand = $purchased_entity->get('field_brand');
     $value = $brand->getValue();
     $value = reset($value);
-    if ($value['target_id'] == $this->configuration['brand']) {
-      $h = 2342342;
-    }
 
     return $value['target_id'] == $this->configuration['brand'];
   }

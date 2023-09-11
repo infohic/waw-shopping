@@ -151,7 +151,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 15
     region: content
   price:
     type: price_difference_formatter
@@ -210,6 +210,14 @@ content:
     third_party_settings: {  }
     weight: 5
     region: content
+  typofpro:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 14
+    region: content
   use:
     type: text_default
     label: hidden
@@ -259,7 +267,6 @@ hidden:
   supplierid: true
   suppliername: true
   timestamp: true
-  typofpro: true
   upc: true
   volume: true
   weight: true
