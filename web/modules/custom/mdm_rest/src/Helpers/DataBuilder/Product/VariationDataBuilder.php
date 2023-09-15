@@ -3,6 +3,9 @@
 namespace Drupal\mdm_rest\Helpers\DataBuilder\Product;
 
 
+use Drupal;
+use Drupal\commerce_order\Entity\OrderItem;
+use Drupal\commerce_store\Entity\Store;
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Category\CategoryDataBuilder;
@@ -21,15 +24,29 @@ class VariationDataBuilder extends DataBuilder
       $categoryData[] = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
     }
 
-    $rates = \Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
+    $rates = Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
+
+    $adjustment_types = array("promotion" => "promotion");
+
+    $currentUser = \Drupal::currentUser();
+    $customerAccount = $currentUser->getAccount();
+    $storeId = 1; // Replace with the actual store ID.
+    $store = Store::load($storeId);
+
+    $context = New Drupal\commerce\Context($customerAccount ,$store);
+
+    $priceCalculator = \Drupal::service('commerce_order.price_calculator');
+    $calculatedPrice = $priceCalculator->calculate($variation, 1, $context, $adjustment_types);
 
     if($variation->getPrice()) {
       $prices[] = [
         'amount' => (float)$variation->getPrice()->getNumber(),
+        'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber(),
         'currency' => $variation->getPrice()->getCurrencyCode(),
       ];
       $prices[] = [
         'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
+        'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber() * $rates['rates']['USD']['LBP']['value'],
         'currency' => key($rates['rates']['USD']),
       ];
     }
