@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (type === 'general') {
         const title = document.querySelector(".generalNotification input[name='title']").value;
-        const description = document.querySelector(".generalNotification input[name='description']").value;
+        const description = document.querySelector(".generalNotification textarea[name='description']").value;
         console.log(title, description, document.querySelector(".generalNotification"));
         pushNotify({
           title: title,

@@ -88,8 +88,6 @@ class NotificationController extends ControllerBase
       ->fields('pv', ['variation_id'])
       ->condition('status', '1')
       ->orderBy('changed', 'DESC')
-      ->extend('Drupal\Core\Database\Query\PagerSelectExtender')
-      ->limit(50)
       ->execute()
       ->fetchAll();
     $variations = [];
@@ -116,7 +114,6 @@ class NotificationController extends ControllerBase
       ->condition('status', '1')
       ->condition('vid', 'categories')
       ->orderBy('changed', 'DESC')
-      ->extend('Drupal\Core\Database\Query\PagerSelectExtender')
       ->execute()
       ->fetchAll();
     $productTerms = [];
