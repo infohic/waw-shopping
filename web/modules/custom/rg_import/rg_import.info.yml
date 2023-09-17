@@ -13,7 +13,7 @@ dependencies:
 config_devel:
   install:
     - migrate_plus.migration.rgp_category
-#    - migrate_plus.migration.rgp_collection
+    - migrate_plus.migration.rgp_collections
 #    - migrate_plus.migration.rgp_fuel_type
 #    - migrate_plus.migration.rgp_trim
 #    - migrate_plus.migration.rgp_color

@@ -16,7 +16,7 @@ class ImportBatchForm extends FormBase {
    */
   const MIGRATIONS = [
     'rgp_category',
-//    'rgp_collection',
+    'rgp_collections',
 
 //
 //    'rgp_haircare_field_storage',

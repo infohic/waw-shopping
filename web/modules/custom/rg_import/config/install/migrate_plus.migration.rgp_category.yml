@@ -15,6 +15,7 @@ source:
   apiname: 'customapi/api'
   version: 'V1'
   inside_page: 'GetCategories'
+  query: ''
   track_changes: true
   urls: 'http://akeneo.hicmedia.com/customapi/api/en/v1/GetCategories'
   item_selector: data
