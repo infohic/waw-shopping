@@ -69,7 +69,7 @@
           var more = '<a class="link-more">+' + colors + ' more</a>';
           $(product).after(more);
         }
-        $('.link-more').click(
+        $('.link-more').once().click(
           function () {
             $(this).addClass('hidden');
             $(product).css('flex-wrap', 'wrap');
