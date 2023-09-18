@@ -45,6 +45,8 @@ class BrandReferenceCondition extends ConditionBase implements ParentEntityAware
       '#options' => $this->getBrands(),
       '#default_value' => $this->configuration['brand'],
       '#required' => TRUE,
+      '#multiple' => TRUE,
+      '#size' => 8,
     ];
 
     return $form;
@@ -75,10 +77,14 @@ class BrandReferenceCondition extends ConditionBase implements ParentEntityAware
       return FALSE;
     }
     $brand = $purchased_entity->get('field_brand');
-    $value = $brand->getValue();
-    $value = reset($value);
+    $value = $brand->getString();
 
-    return $value['target_id'] == $this->configuration['brand'];
+    foreach ($this->configuration['brand'] as $reference) {
+      if ($value == $reference) {
+        return $reference;
+      }
+    }
+    return $value == $reference;
   }
 
   /**
