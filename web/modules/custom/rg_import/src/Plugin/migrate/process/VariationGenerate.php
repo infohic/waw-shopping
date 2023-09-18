@@ -321,6 +321,31 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
     }
 
+    // Setting Collections taxonomy
+    if ($value['attr']['collections']) {
+      $collection_vocabulary = Vocabulary::load('product_collections');
+
+      $collection_term_exists = \Drupal::entityTypeManager()
+        ->getStorage('taxonomy_term')
+        ->loadByProperties([
+          'name' => $value['attr']['collections'],
+          'vid' => $collection_vocabulary->id(),
+        ]);
+
+      if (empty($collection_term_exists)) {
+        $collection_term = Term::create([
+          'vid' => $collection_vocabulary->id(),
+          'name' => $value['attr']['collections'],
+          'parent' => 0,
+        ]);
+        $collection_term->save();
+        $variation->set('field_collection', $collection_term);
+      } else {
+        $collection_term = reset($collection_term_exists);
+        $variation->set('field_collection', $collection_term);
+      }
+    }
+
     //to set values for fields
     foreach ($value["attr"] as $key => $attribute) {
       //skip field process if no value
