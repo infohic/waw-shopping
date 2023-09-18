@@ -16,6 +16,10 @@
           $('.categories-facet .facets-widget-links').toggle();
           $('.categories-facet h2').toggleClass('closed');
         });
+        $('.collections-facet h2').once('shop').click(function () {
+          $('.collections-facet .facets-widget-links').toggle();
+          $('.collections-facet h2').toggleClass('closed');
+        });
         $('.brand-facet h2').once('shop').click(function () {
           $('.brand-facet .facets-widget-links').toggle();
           $('.brand-facet h2').toggleClass('closed');

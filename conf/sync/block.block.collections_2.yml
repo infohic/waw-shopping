@@ -1,0 +1,32 @@
+uuid: 3c678ec6-ee32-48ac-b459-a02516cb291b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.collections
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'facet collections-facet'
+id: collections_2
+theme: maison
+region: sitebar_first
+weight: -38
+provider: null
+plugin: 'facet_block:collections'
+settings:
+  id: 'facet_block:collections'
+  label: Collections
+  label_display: visible
+  provider: facets
+  block_id: collections_2
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

@@ -16,7 +16,7 @@ third_party_settings:
 id: typeofproduct_2
 theme: maison
 region: breadcrumbs
-weight: 0
+weight: -31
 provider: null
 plugin: 'facet_block:type_of_product'
 settings:

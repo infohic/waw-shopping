@@ -16,7 +16,7 @@ third_party_settings:
 id: concern
 theme: maison
 region: sitebar_first
-weight: -36
+weight: -35
 provider: null
 plugin: 'facet_block:concern'
 settings:

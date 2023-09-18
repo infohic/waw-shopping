@@ -16,7 +16,7 @@ third_party_settings:
 id: capacity
 theme: maison
 region: sitebar_first
-weight: -30
+weight: -29
 provider: null
 plugin: 'facet_block:capacity'
 settings:

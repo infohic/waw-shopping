@@ -6,6 +6,7 @@ dependencies:
     - field.storage.commerce_product_variation.manufacturer
     - field.storage.commerce_product_variation.attribute_capacity
     - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.field_collection
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
     - field.storage.commerce_product_variation.typofpro
@@ -74,6 +75,16 @@ field_settings:
         - field.storage.commerce_product_variation.field_category
       module:
         - commerce_product
+  field_collection:
+    label: 'Variations » Product variation » Collection'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_collection'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_collection
+      module:
+        - commerce_product
   manufacturer:
     label: 'Variations » Product variation » Brand Name'
     datasource_id: 'entity:commerce_product'
@@ -112,7 +123,7 @@ field_settings:
     label: 'Variations » Product variation » SKU'
     datasource_id: 'entity:commerce_product'
     property_path: 'variations:entity:sku'
-    type: string
+    type: text
     dependencies:
       module:
         - commerce_product

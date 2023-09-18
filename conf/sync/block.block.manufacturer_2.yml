@@ -16,7 +16,7 @@ third_party_settings:
 id: manufacturer_2
 theme: maison
 region: breadcrumbs
-weight: 0
+weight: -34
 provider: null
 plugin: 'facet_block:manufacturer'
 settings:
