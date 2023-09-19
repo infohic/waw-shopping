@@ -1,0 +1,18 @@
+uuid: db59427b-71e7-4eba-876f-2069cc676021
+langcode: en
+status: true
+dependencies:
+  module:
+    - mdm_rest
+    - serialization
+    - user
+id: user_delete
+plugin_id: user_delete
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie
