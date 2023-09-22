@@ -20,7 +20,7 @@ third_party_settings:
     checkout_flow: default
   commerce_invoice:
     invoice_type: default
-    order_placed_generation: true
+    order_placed_generation: false
   commerce_shipping:
     shipment_type: default
 _core:
