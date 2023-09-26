@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\Repository;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\Payment;
+use Drupal\commerce_payment\Entity\PaymentMethod;
 use Drupal\mdm_rest\Trait\OrderModel;
 use Drupal\profile\Entity\Profile;
 
@@ -70,7 +71,7 @@ class OrderRepository
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
-      ->set('payment_method', 'Stripe')
+      ->set('payment_method', 'stripe')
       ->save();
     $this->attachPaymentToOrder('stripe', $latestCharge);
   }
@@ -80,7 +81,7 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'pending')
-      ->set('payment_method', 'Cash on Delivery')
+      ->set('payment_method', 'manual')
       ->save();
     $this->attachPaymentToOrder('manual');
   }
@@ -95,7 +96,7 @@ class OrderRepository
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
-      ->set('payment_method', 'Paypal')
+      ->set('payment_method', 'paypal')
       ->save();
     $this->attachPaymentToOrder('paypal', $paypalOrderId);
   }
@@ -117,6 +118,15 @@ class OrderRepository
       'uid' => $current_user,
     ]);
     $payment->save();
+
+    $payment_method = PaymentMethod::create([
+      'type' => $paymentGatewayId,
+      'uid' => $current_user,
+      'payment_gateway' => $paymentGatewayId,
+    ]);
+    $payment_method->save();
+    $this->order->set('payment_method', $payment_method->id());
+    $this->order->save();
   }
 
   /**
