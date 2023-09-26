@@ -118,15 +118,9 @@ class OrderRepository
       'uid' => $current_user,
     ]);
     $payment->save();
-
-    $payment_method = PaymentMethod::create([
-      'type' => $paymentGatewayId,
-      'uid' => $current_user,
-      'payment_gateway' => $paymentGatewayId,
-    ]);
+    $payment_method = $payment->getPaymentMethod();
     $payment_method->save();
     $this->order->set('payment_method', $payment_method->id());
-    $this->order->save();
   }
 
   /**
