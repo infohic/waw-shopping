@@ -21,7 +21,7 @@
 
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
-      let full_discount_price = $('.product-full .field--name-pritaxexc');
+      let full_discount_price = $('.product-full .field--name-field-original-price');
       console.log(full_discount_price.length);
       for(let i = 0; i < full_default_price.length; i++){
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {

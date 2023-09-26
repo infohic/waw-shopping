@@ -35,7 +35,7 @@
       {{ product.overall_rating }}
       <div class="price-section">
         {% if product.variation_onsale[0]['#context']['value'] == 'Yes' %}
-        ${{ product.variation_pritaxexc }}
+        ${{ product.variation_field_original_price }}
         {% endif %}
         {{ product.variation_price }}
       </div>
