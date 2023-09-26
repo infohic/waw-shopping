@@ -10,7 +10,6 @@
         let original_price = $(this).find('.original-price');
         let final_price = $(this).find('.final-price');
         let discount_price = $(this).find('.field--name-field-original-price');
-        console.log(discount_price);
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
@@ -26,6 +25,7 @@
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
       let full_discount_price = $('.product-full .field--name-field-original-price');
+      let timer = $('.product-full .timer');
 
       for(let i = 0; i < full_default_price.length; i++){
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {
@@ -34,6 +34,40 @@
       }
       if (full_discount_price.length !== 0) {
         full_sale_price.css('color', '#ff4747');
+        timer.css('display', 'block');
+
+        function updateTimer() {
+          let targetDate = new Date(1695934801 * 1000);
+          let currentDate = new Date();
+
+          let timeDifference = targetDate - currentDate;
+
+          if (timeDifference < 0) {
+            document.getElementById("days").textContent = "00";
+            document.getElementById("hours").textContent = "00";
+            document.getElementById("minutes").textContent = "00";
+            document.getElementById("seconds").textContent = "00";
+            clearInterval(timerInterval);
+            return;
+          }
+
+          let days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+          let hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          let minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+          let seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+          document.getElementById("days").textContent = padNumber(days);
+          document.getElementById("hours").textContent = padNumber(hours);
+          document.getElementById("minutes").textContent = padNumber(minutes);
+          document.getElementById("seconds").textContent = padNumber(seconds);
+        }
+
+        function padNumber(number) {
+          return number.toString().padStart(2, "0");
+        }
+
+        updateTimer();
+        let timerInterval = setInterval(updateTimer, 1000);
       }
     }
   };

@@ -107,6 +107,16 @@
       .field--name-salemessage {
         color: #ff4747;
       }
+      .timer {
+        display: none;
+        font-size: 26px;
+        span {
+          background-color: black;
+          color: #fff;
+          padding: 3px;
+          border-radius: 10px;
+        }
+      }
 
       .price-description {
         margin-top: 2px;
