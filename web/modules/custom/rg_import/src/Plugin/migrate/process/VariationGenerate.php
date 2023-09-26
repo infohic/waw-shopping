@@ -369,6 +369,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
         //price field
         if ($fieldName == 'pritaxexc') {
+          $variation->set('pritaxexc', $value['attr']['PriTaxExc']);
           $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
           $attribute = new Price((float)$attribute, $currency);
           $original_price = $attribute;
@@ -421,12 +422,10 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
-      $variation->set('pritaxexc', $value['attr']['PriTaxExc']);
       $variation->set('field_original_price', $value['attr']['Price']);
       $calculated_price = $original_price->subtract($discount_amount);
       $variation->set('price', $calculated_price);
     } else {
-      $variation->set('pritaxexc', NULL);
       $variation->set('field_original_price', NULL);
     }
 
