@@ -37,7 +37,7 @@
         timer.css('display', 'block');
 
         function updateTimer() {
-          let targetDate = new Date(1695934801 * 1000);
+          let targetDate = new Date(1695970800 * 1000);
           let currentDate = new Date();
 
           let timeDifference = targetDate - currentDate;

@@ -7,6 +7,7 @@ use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\mdm_rest\Helpers\DataBuilder\Order\OrderDataBuilder;
 use Drupal\mdm_rest\Helpers\OrderHelper;
 use Drupal\mdm_rest\Helpers\UserHelper;
+use Drupal\profile\Entity\Profile;
 use Drupal\rest\Plugin\ResourceBase;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -50,6 +51,19 @@ class SetShippingMethodResource extends ResourceBase
     OrderHelper::recalculateShipping($shipment, $shippingMethodId);
     $order->save();
     $firstShipment->entity->save();
+
+    /** @var Profile $billing_profile */
+    if (!$order->getBillingProfile()) {
+      $billing_profile = \Drupal::entityTypeManager()->getStorage('profile')->create([
+        'type' => 'customer',
+        'uid' => 0,
+      ]);
+    }
+    $profs = $order->collectProfiles();
+    $billing_profile->populateFromProfile($profs['shipping']);
+    $billing_profile->save();
+    $order->setBillingProfile($billing_profile);
+    $order->save();
 
     $response = [
       'status' => 200,
