@@ -192,5 +192,16 @@ class ProductVariationCustom extends ProductVariation
     return null;
   }
 
+  public function getSaleMessage() {
+    if($this->hasField('salemessage')) {
+      $sale_message = $this->get('salemessage')->getValue();
+      return trim(preg_replace('/\s+/', ' ', strip_tags($sale_message[0]['value'])));
+    }
+    return null;
+  }
+  public function getDiscountedPrice() {
+    return $this->get('pritaxexc')->getString();
+  }
+
 }
 

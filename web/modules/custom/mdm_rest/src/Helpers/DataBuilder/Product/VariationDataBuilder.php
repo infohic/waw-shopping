@@ -37,16 +37,19 @@ class VariationDataBuilder extends DataBuilder
 
     $priceCalculator = \Drupal::service('commerce_order.price_calculator');
     $calculatedPrice = $priceCalculator->calculate($variation, 1, $context, $adjustment_types);
+    $originalPrice = $variation->getDiscountedPrice();
 
     if($variation->getPrice()) {
       $prices[] = [
         'amount' => (float)$variation->getPrice()->getNumber(),
         'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber(),
+        'originalPrice' => (float)$originalPrice,
         'currency' => $variation->getPrice()->getCurrencyCode(),
       ];
       $prices[] = [
         'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
         'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber() * $rates['rates']['USD']['LBP']['value'],
+        'originalPrice' => (float)$originalPrice * $rates['rates']['USD']['LBP']['value'],
         'currency' => key($rates['rates']['USD']),
       ];
     }
@@ -83,7 +86,8 @@ class VariationDataBuilder extends DataBuilder
       ],
       'capacity' => $variation->getCapacity(),
       'price' => $prices ?? [],
-      'categories' => $categoryData
+      'categories' => $categoryData,
+      'saleMessage' => $variation->getSaleMessage(),
       //etc....
     ];
   }
