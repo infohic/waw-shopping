@@ -50,7 +50,18 @@
         {{ product.variation_attributes.variation_attribute_size }}
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
-      {{ product.variation_price }}
+      <div class="price-section">
+        {% if product.variation_onsale[0]['#context']['value'] == 'Yes' %}
+          <div class="discount">
+           ${{ product.variation_pritaxexc }}
+          </div>
+           <div class="main-price">
+           {{ product.variation_price }}
+          </div>
+        {% else %}
+          {{ product.variation_price }}
+        {% endif %}
+      </div>
     </section>
   </div>
 </article>

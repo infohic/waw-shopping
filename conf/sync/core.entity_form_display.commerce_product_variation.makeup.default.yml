@@ -312,6 +312,13 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  pritaxexc:
+    type: number
+    weight: 50
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   productingredients:
     type: text_textarea
     weight: 29
@@ -467,6 +474,5 @@ hidden:
   costprice: true
   created: true
   imageready: true
-  pritaxexc: true
   timestamp: true
   uid: true

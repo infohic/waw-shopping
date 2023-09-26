@@ -33,7 +33,12 @@
     <section class="product-info-section col-md-7">
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
-      {{ product.variation_price }}
+      <div class="price-section">
+        {% if product.variation_onsale[0]['#context']['value'] == 'Yes' %}
+        ${{ product.variation_pritaxexc }}
+        {% endif %}
+        {{ product.variation_price }}
+      </div>
       <div class="price-description">{{ price_description }}</div>
       {{ product.variation_shodes }}
       {{- product.variations -}}

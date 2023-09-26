@@ -9,6 +9,7 @@
       product_cards.each(function() {
         let original_price = $(this).find('.original-price');
         let final_price = $(this).find('.final-price');
+        let discount_price = $(this).find('.field--name-pritaxexc');
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
@@ -20,10 +21,15 @@
 
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
+      let full_discount_price = $('.product-full .field--name-pritaxexc');
+      console.log(full_discount_price.length);
       for(let i = 0; i < full_default_price.length; i++){
-        if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML)  {
+        if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {
           $(full_sale_price.get([i])).show().css('color', '#ff4747');
         }
+      }
+      if (full_discount_price.length !== 0) {
+        full_sale_price.css('color', '#ff4747');
       }
     }
   };

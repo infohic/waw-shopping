@@ -61,12 +61,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 4
+    weight: 6
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 7
     region: content
   field_gallery:
     type: image
@@ -96,6 +96,14 @@ content:
         class: ''
     weight: 0
     region: content
+  onsale:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
   price:
     type: price_difference_formatter
     label: hidden
@@ -114,7 +122,18 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 3
+    weight: 5
+    region: content
+  pritaxexc:
+    type: number_decimal
+    label: hidden
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 4
     region: content
   title:
     type: string
@@ -152,9 +171,7 @@ hidden:
   metatitle: true
   mpn: true
   name: true
-  onsale: true
   packing: true
-  pritaxexc: true
   product_id: true
   productingredients: true
   producttype: true

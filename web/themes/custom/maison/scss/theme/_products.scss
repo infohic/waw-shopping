@@ -269,28 +269,54 @@
       padding-right: 0;
     }
   }
+  .price {
+    display: inline-flex;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #ffffff;
+    font-weight: bold;
 
+    .original-price {
+      background: #383739;
+      padding: 0 10px;
+      max-height: 25px;
+    }
 
-    .price {
-      display: inline-flex;
-      gap: 10px;
+    .final-price {
+      background: #383739;
+      padding: 0 10px;
+      max-height: 25px;
+    }
+  }
+
+  .price-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    .discount {
+      padding: 0 10px;
+      background: #383739;
+      color: #ffffff;
+      display: flex;
+      font-weight: bold;
       font-size: 14px;
       line-height: 24px;
-      color: #ffffff;
-      font-weight: bold;
-
-      .original-price {
-        background: #383739;
-        padding: 0 10px;
-        max-height: 25px;
-      }
-
-      .final-price {
-        background: #383739;
-        padding: 0 10px;
+      .field--name-pritaxexc {
+        text-decoration: line-through;
         max-height: 25px;
       }
     }
+    .main-price {
+      .price {
+        .final-price {
+          background: #ff4747;
+          padding: 0 10px;
+          max-height: 25px;
+        }
+      }
+    }
+  }
 
   .field--name-field-hot:not(:empty),
   .sale-label {

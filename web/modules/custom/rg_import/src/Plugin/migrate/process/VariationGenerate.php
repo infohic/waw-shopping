@@ -322,7 +322,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Collections taxonomy
-    if ($value['attr']['collections']) {
+    if (isset($value['attr']['collections'])) {
       $collection_vocabulary = Vocabulary::load('product_collections');
 
       $collection_term_exists = \Drupal::entityTypeManager()
@@ -368,17 +368,16 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
 
         //price field
-//        if ($fieldName == 'price' && !is_float($attribute) && is_numeric($attribute)) {
         if ($fieldName == 'pritaxexc') {
           $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
           $attribute = new Price((float)$attribute, $currency);
+          $original_price = $attribute;
           $variation->set('price', $attribute);
           continue;
         }
-        if ($fieldName == 'promotionprice' && !is_float($attribute) && is_numeric($attribute)) {
+        if ($fieldName == 'discountamount') {
           $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
-          $attribute = new Price($attribute, $currency);
-          $variation->set('list_price', $attribute);
+          $discount_amount = new Price((float)$attribute, $currency);
           continue;
         }
         if ($fieldName == 'weight') {
@@ -419,6 +418,14 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
         $variation->set($fieldName, $attribute);
       }
+    }
+
+    if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
+      $variation->set('pritaxexc', $value['attr']['Price']);
+      $calculated_price = $original_price->subtract($discount_amount);
+      $variation->set('price', $calculated_price);
+    } else {
+      $variation->set('pritaxexc', NULL);
     }
 
     //set title
