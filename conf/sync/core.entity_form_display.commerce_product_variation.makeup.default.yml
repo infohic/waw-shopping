@@ -40,6 +40,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.producttype
     - field.field.commerce_product_variation.makeup.quantity
     - field.field.commerce_product_variation.makeup.reatopub
+    - field.field.commerce_product_variation.makeup.salemessage
     - field.field.commerce_product_variation.makeup.shippingfrom
     - field.field.commerce_product_variation.makeup.shodes
     - field.field.commerce_product_variation.makeup.size
@@ -348,6 +349,14 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  salemessage:
+    type: text_textarea
+    weight: 51
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
     third_party_settings: {  }
   shippingfrom:
     type: text_textarea

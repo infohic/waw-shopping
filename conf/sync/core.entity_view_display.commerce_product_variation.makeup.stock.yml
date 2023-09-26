@@ -41,6 +41,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.producttype
     - field.field.commerce_product_variation.makeup.quantity
     - field.field.commerce_product_variation.makeup.reatopub
+    - field.field.commerce_product_variation.makeup.salemessage
     - field.field.commerce_product_variation.makeup.shippingfrom
     - field.field.commerce_product_variation.makeup.shodes
     - field.field.commerce_product_variation.makeup.size
@@ -113,6 +114,7 @@ hidden:
   producttype: true
   quantity: true
   reatopub: true
+  salemessage: true
   search_api_excerpt: true
   shippingfrom: true
   shodes: true

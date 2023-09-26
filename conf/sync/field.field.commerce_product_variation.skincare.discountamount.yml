@@ -9,7 +9,7 @@ id: commerce_product_variation.skincare.discountamount
 field_name: discountamount
 entity_type: commerce_product_variation
 bundle: skincare
-label: Discount_Amount
+label: 'Discount Amount'
 description: ''
 required: false
 translatable: true

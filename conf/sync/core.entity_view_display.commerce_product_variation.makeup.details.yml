@@ -41,6 +41,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.producttype
     - field.field.commerce_product_variation.makeup.quantity
     - field.field.commerce_product_variation.makeup.reatopub
+    - field.field.commerce_product_variation.makeup.salemessage
     - field.field.commerce_product_variation.makeup.shippingfrom
     - field.field.commerce_product_variation.makeup.shodes
     - field.field.commerce_product_variation.makeup.size
@@ -59,6 +60,7 @@ dependencies:
     - field_formatter_class
     - image
     - price_difference_formatter
+    - text
 id: commerce_product_variation.makeup.details
 targetEntityType: commerce_product_variation
 bundle: makeup
@@ -67,12 +69,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 9
+    weight: 10
     region: content
   field_category:
     type: entity_reference_label
@@ -80,7 +82,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_gallery:
     type: image
@@ -95,7 +97,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 6
+    weight: 7
     region: content
   field_image:
     type: image
@@ -108,7 +110,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 5
+    weight: 6
     region: content
   onsale:
     type: string
@@ -136,7 +138,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 3
+    weight: 4
     region: content
   pritaxexc:
     type: number_decimal
@@ -147,6 +149,13 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
+    weight: 3
+    region: content
+  salemessage:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
     weight: 2
     region: content
   sku:
@@ -155,7 +164,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   title:
     type: string

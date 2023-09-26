@@ -1,0 +1,19 @@
+uuid: 823825c6-b19c-4b95-a588-10337a31c493
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.collections
+id: commerce_product_variation.haircare.collections
+field_name: collections
+entity_type: commerce_product_variation
+bundle: haircare
+label: Collections
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

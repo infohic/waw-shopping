@@ -8,6 +8,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.attribute_color
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
+    - field.field.commerce_product_variation.skincare.collections
     - field.field.commerce_product_variation.skincare.color
     - field.field.commerce_product_variation.skincare.concern
     - field.field.commerce_product_variation.skincare.costprice
@@ -25,6 +26,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_image
     - field.field.commerce_product_variation.skincare.field_stock
     - field.field.commerce_product_variation.skincare.height
+    - field.field.commerce_product_variation.skincare.imageready
     - field.field.commerce_product_variation.skincare.isbn
     - field.field.commerce_product_variation.skincare.manufacturer
     - field.field.commerce_product_variation.skincare.metadescription
@@ -39,12 +41,14 @@ dependencies:
     - field.field.commerce_product_variation.skincare.producttype
     - field.field.commerce_product_variation.skincare.quantity
     - field.field.commerce_product_variation.skincare.reatopub
+    - field.field.commerce_product_variation.skincare.salemessage
     - field.field.commerce_product_variation.skincare.shippingfrom
     - field.field.commerce_product_variation.skincare.shodes
     - field.field.commerce_product_variation.skincare.size
     - field.field.commerce_product_variation.skincare.supplierid
     - field.field.commerce_product_variation.skincare.suppliername
     - field.field.commerce_product_variation.skincare.texture
+    - field.field.commerce_product_variation.skincare.timestamp
     - field.field.commerce_product_variation.skincare.typofpro
     - field.field.commerce_product_variation.skincare.upc
     - field.field.commerce_product_variation.skincare.use
@@ -354,6 +358,14 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  salemessage:
+    type: text_textarea
+    weight: 53
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
   shippingfrom:
     type: text_textarea
     weight: 31
@@ -483,6 +495,9 @@ content:
       placeholder: ''
     third_party_settings: {  }
 hidden:
+  collections: true
   costprice: true
   created: true
+  imageready: true
+  timestamp: true
   uid: true

@@ -1,0 +1,21 @@
+uuid: d03854dd-dc46-4839-9886-7a2da4a5fa0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.salemessage
+  module:
+    - text
+id: commerce_product_variation.skincare.salemessage
+field_name: salemessage
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Sale Message'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

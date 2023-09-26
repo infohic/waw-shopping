@@ -50,6 +50,7 @@
         {{ product.variation_attributes.variation_attribute_size }}
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
+      {{ product.variation_salemessage }}
       <div class="price-section">
         {% if product.variation_onsale[0]['#context']['value'] == 'Yes' %}
           <div class="discount">

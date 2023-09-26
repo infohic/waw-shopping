@@ -7,12 +7,14 @@ dependencies:
     - core.entity_view_mode.commerce_product_variation.details
     - field.field.commerce_product_variation.haircare.attribute_capacity
     - field.field.commerce_product_variation.haircare.capacity
+    - field.field.commerce_product_variation.haircare.collections
     - field.field.commerce_product_variation.haircare.concern
     - field.field.commerce_product_variation.haircare.costprice
     - field.field.commerce_product_variation.haircare.couofdis
     - field.field.commerce_product_variation.haircare.couofori
     - field.field.commerce_product_variation.haircare.depth
     - field.field.commerce_product_variation.haircare.description
+    - field.field.commerce_product_variation.haircare.discountamount
     - field.field.commerce_product_variation.haircare.discountpercent
     - field.field.commerce_product_variation.haircare.ean13
     - field.field.commerce_product_variation.haircare.field_brand
@@ -22,6 +24,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.field_stock
     - field.field.commerce_product_variation.haircare.height
+    - field.field.commerce_product_variation.haircare.imageready
     - field.field.commerce_product_variation.haircare.isbn
     - field.field.commerce_product_variation.haircare.manufacturer
     - field.field.commerce_product_variation.haircare.metadescription
@@ -36,12 +39,14 @@ dependencies:
     - field.field.commerce_product_variation.haircare.producttype
     - field.field.commerce_product_variation.haircare.quantity
     - field.field.commerce_product_variation.haircare.reatopub
+    - field.field.commerce_product_variation.haircare.salemessage
     - field.field.commerce_product_variation.haircare.shippingfrom
     - field.field.commerce_product_variation.haircare.shodes
     - field.field.commerce_product_variation.haircare.size
     - field.field.commerce_product_variation.haircare.supplierid
     - field.field.commerce_product_variation.haircare.suppliername
     - field.field.commerce_product_variation.haircare.texture
+    - field.field.commerce_product_variation.haircare.timestamp
     - field.field.commerce_product_variation.haircare.typofpro
     - field.field.commerce_product_variation.haircare.upc
     - field.field.commerce_product_variation.haircare.use
@@ -53,6 +58,7 @@ dependencies:
     - field_formatter_class
     - image
     - price_difference_formatter
+    - text
 id: commerce_product_variation.haircare.details
 targetEntityType: commerce_product_variation
 bundle: haircare
@@ -61,12 +67,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   field_gallery:
     type: image
@@ -122,7 +128,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 5
+    weight: 6
     region: content
   pritaxexc:
     type: number_decimal
@@ -132,6 +138,13 @@ content:
       decimal_separator: .
       scale: 2
       prefix_suffix: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  salemessage:
+    type: text_default
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
     weight: 4
     region: content
@@ -146,6 +159,7 @@ content:
 hidden:
   attribute_capacity: true
   capacity: true
+  collections: true
   commerce_variation_cart_form: true
   concern: true
   costprice: true
@@ -153,6 +167,7 @@ hidden:
   couofori: true
   depth: true
   description: true
+  discountamount: true
   discountpercent: true
   ean13: true
   entity_print_view_epub: true
@@ -163,6 +178,7 @@ hidden:
   field_collection: true
   field_stock: true
   height: true
+  imageready: true
   isbn: true
   list_price: true
   manufacturer: true
@@ -185,6 +201,7 @@ hidden:
   supplierid: true
   suppliername: true
   texture: true
+  timestamp: true
   typofpro: true
   upc: true
   use: true
