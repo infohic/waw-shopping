@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
     - field.field.commerce_product_variation.makeup.field_original_price
+    - field.field.commerce_product_variation.makeup.field_promo_end_date
     - field.field.commerce_product_variation.makeup.field_stock
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
@@ -155,6 +156,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_promo_end_date:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 19
     region: content
   field_stock:
     type: commerce_stock_level_simple

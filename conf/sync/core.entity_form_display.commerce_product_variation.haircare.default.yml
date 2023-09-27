@@ -22,6 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_gallery
     - field.field.commerce_product_variation.haircare.field_image
     - field.field.commerce_product_variation.haircare.field_original_price
+    - field.field.commerce_product_variation.haircare.field_promo_end_date
     - field.field.commerce_product_variation.haircare.field_stock
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.imageready
@@ -191,6 +192,14 @@ content:
   field_original_price:
     type: string_textfield
     weight: 49
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_promo_end_date:
+    type: string_textfield
+    weight: 50
     region: content
     settings:
       size: 60

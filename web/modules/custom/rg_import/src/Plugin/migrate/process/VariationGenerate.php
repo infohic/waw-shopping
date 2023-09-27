@@ -2,6 +2,8 @@
 
 namespace Drupal\rg_import\Plugin\migrate\process;
 
+use DateTime;
+use DateTimeZone;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductAttribute;
 use Drupal\commerce_product\Entity\ProductAttributeValue;
@@ -386,6 +388,19 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $attribute = new Weight($attribute[0], WeightUnit::KILOGRAM);
           $variation->set('weight', $attribute);
         }
+        if ($fieldName == 'proenddat') {
+          $promo_end_date = $attribute;
+          $end_date_time = new DateTime($promo_end_date, new DateTimeZone('UTC'));
+          continue;
+        } else {
+          $end_date_time = new DateTime('now', new DateTimeZone('UTC'));
+        }
+        if ($fieldName == 'proendhou') {
+          $promo_end_hours = (int)$attribute - 3;
+          continue;
+        } else {
+          $promo_end_hours = -3;
+        }
 
         //variation attributes
         $machine_name = array_search($fieldName, $this->existed_attributes);
@@ -424,10 +439,21 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
       $currency_price = '$' . $value['attr']['Price'];
       $variation->set('field_original_price', $currency_price);
+
       $calculated_price = $original_price->subtract($discount_amount);
       $variation->set('price', $calculated_price);
+
+      $imported_end_date = $value['attr']['ProEndDat'] ?: 'now';
+      $end_date_time = new DateTime($imported_end_date, new DateTimeZone('UTC'));
+
+      $imported_hours = $value['attr']['ProEndHou'] ? $value['attr']['ProEndHou'] - 3 : -3;
+
+      $end_date_time->modify($imported_hours . ' hours');
+      $promo_ending = $end_date_time->format('Y-m-d\TH:i:sP');
+      $variation->set('field_promo_end_date', $promo_ending);
     } else {
       $variation->set('field_original_price', NULL);
+      $variation->set('field_promo_end_date', NULL);
     }
 
     //set title

@@ -203,5 +203,8 @@ class ProductVariationCustom extends ProductVariation
     return $this->get('pritaxexc')->getString();
   }
 
+  public function getPromoEndDate() {
+    return $this->get('field_promo_end_date')->getString();
+  }
 }
 

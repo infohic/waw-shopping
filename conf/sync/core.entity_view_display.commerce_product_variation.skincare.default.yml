@@ -25,6 +25,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
     - field.field.commerce_product_variation.skincare.field_original_price
+    - field.field.commerce_product_variation.skincare.field_promo_end_date
     - field.field.commerce_product_variation.skincare.field_stock
     - field.field.commerce_product_variation.skincare.height
     - field.field.commerce_product_variation.skincare.imageready
@@ -162,6 +163,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_promo_end_date:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 21
     region: content
   field_stock:
     type: commerce_stock_level_simple
