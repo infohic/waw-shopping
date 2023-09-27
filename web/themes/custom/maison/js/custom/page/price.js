@@ -19,9 +19,10 @@
         }
         if (discount_price.length > 0) {
           $(this).find('.gallery-section').once().append('<img alt="discount" src="/themes/custom/maison/images/discount.png" class="discount-label"/>');
+          $(this).find('.discount-label').show();
           final_price.css('background', '#ff4747');
         } else {
-          $(this).find('.discount-label').once().remove();
+          $(this).find('.discount-label').hide();
           final_price.css('background', '#383739');
         }
       });
@@ -30,6 +31,8 @@
       let full_sale_price = $('.product-full .price .final-price');
       let full_discount_price = $('.product-full .field--name-field-original-price');
       let timer = $('.product-full .timer');
+      let endDate = $(".field--name-field-promo-end-date");
+      endDate.css('display', 'none');
 
       for(let i = 0; i < full_default_price.length; i++){
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {
@@ -42,10 +45,10 @@
 
         function updateTimer() {
 
-          let targetDate = new Date('2023-09-29T07:00:00Z');
+          let targetEndDate = new Date(endDate.text());
           let currentDate = new Date();
 
-          let timeDifference = targetDate - currentDate;
+          let timeDifference = targetEndDate - currentDate;
 
           if (timeDifference < 0) {
             $("#days").text("00");

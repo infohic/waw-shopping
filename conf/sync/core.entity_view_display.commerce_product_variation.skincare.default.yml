@@ -79,28 +79,28 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 9
+    weight: 10
     region: content
   benefits:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 10
+    weight: 11
     region: content
   concern:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 12
     region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 13
     region: content
   field_brand:
     type: entity_reference_label
@@ -108,7 +108,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 18
+    weight: 19
     region: content
   field_category:
     type: entity_reference_label
@@ -138,7 +138,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 6
+    weight: 7
     region: content
   field_image:
     type: colorbox
@@ -154,7 +154,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 5
+    weight: 6
     region: content
   field_original_price:
     type: string
@@ -162,22 +162,22 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_promo_end_date:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 21
+    weight: 2
     region: content
   field_stock:
     type: commerce_stock_level_simple
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 20
+    weight: 21
     region: content
   onsale:
     type: string
@@ -207,28 +207,28 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 4
+    weight: 5
     region: content
   productingredients:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 14
     region: content
   salemessage:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   shodes:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 15
     region: content
   sku:
     type: string
@@ -236,14 +236,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   texture:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 16
     region: content
   title:
     type: string
@@ -251,7 +251,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   typofpro:
     type: string
@@ -259,21 +259,21 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 19
+    weight: 20
     region: content
   use:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 16
+    weight: 17
     region: content
   wbskityp:
     type: text_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 18
     region: content
 hidden:
   add_to_cart_link: true
