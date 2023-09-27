@@ -422,7 +422,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
-      $variation->set('field_original_price', $value['attr']['Price']);
+      $currency_price = '$' . $value['attr']['Price'];
+      $variation->set('field_original_price', $currency_price);
       $calculated_price = $original_price->subtract($discount_amount);
       $variation->set('price', $calculated_price);
     } else {

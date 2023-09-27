@@ -34,8 +34,8 @@
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
       <div class="price-section">
-        {% if product.variation_onsale[0]['#context']['value'] == 'Yes' %}
-        ${{ product.variation_field_original_price }}
+        {% if product.variation_field_original_price|render|striptags|trim %}
+          {{ product.variation_field_original_price }}
         {% endif %}
         {{ product.variation_price }}
       </div>

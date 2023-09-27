@@ -189,10 +189,11 @@ content:
       preview_image_style: thumbnail
     third_party_settings: {  }
   field_original_price:
-    type: number
+    type: string_textfield
     weight: 49
     region: content
     settings:
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_stock:

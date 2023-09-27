@@ -1,4 +1,4 @@
-uuid: 5c450ed1-7f93-4dbc-80b1-3871565abfea
+uuid: 5b0b6616-70ce-4c8a-95bf-b84344fff7d8
 langcode: en
 status: true
 dependencies:
@@ -15,9 +15,5 @@ required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
-settings:
-  min: null
-  max: null
-  prefix: ''
-  suffix: ''
-field_type: decimal
+settings: {  }
+field_type: string

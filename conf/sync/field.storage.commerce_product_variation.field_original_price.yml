@@ -1,4 +1,4 @@
-uuid: 2f38f45f-e640-40b7-86a3-7a8667b9eb5d
+uuid: 578b89c4-31c7-4fbd-b1c6-17167be197de
 langcode: en
 status: true
 dependencies:
@@ -7,10 +7,11 @@ dependencies:
 id: commerce_product_variation.field_original_price
 field_name: field_original_price
 entity_type: commerce_product_variation
-type: decimal
+type: string
 settings:
-  precision: 10
-  scale: 2
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
 module: core
 locked: false
 cardinality: 1

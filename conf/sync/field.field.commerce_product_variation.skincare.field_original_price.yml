@@ -1,4 +1,4 @@
-uuid: 40cb6742-5145-43cd-9359-bef664cfc4e6
+uuid: aabad390-36bc-49ec-bfee-4ef510262fce
 langcode: en
 status: true
 dependencies:
@@ -12,12 +12,8 @@ bundle: skincare
 label: 'Original Price'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
-settings:
-  min: null
-  max: null
-  prefix: ''
-  suffix: ''
-field_type: decimal
+settings: {  }
+field_type: string

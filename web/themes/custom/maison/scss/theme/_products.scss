@@ -297,19 +297,16 @@
     display: flex;
     justify-content: center;
     gap: 10px;
-    .discount {
-      padding: 0 10px;
-      background: #383739;
-      color: #ffffff;
-      display: flex;
-      font-weight: bold;
-      font-size: 14px;
-      line-height: 24px;
       .field--name-field-original-price {
         text-decoration: line-through;
         max-height: 25px;
+        padding: 0 10px;
+        background: #383739;
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 14px;
+        line-height: 24px;
       }
-    }
     .main-price {
       .price {
         .final-price {

@@ -19,6 +19,10 @@
         }
         if (discount_price.length > 0) {
           $(this).find('.gallery-section').once().append('<img alt="discount" src="/themes/custom/maison/images/discount.png" class="discount-label"/>');
+          final_price.css('background', '#ff4747');
+        } else {
+          $(this).find('.discount-label').once().remove();
+          final_price.css('background', '#383739');
         }
       });
 
@@ -37,16 +41,17 @@
         timer.css('display', 'block');
 
         function updateTimer() {
-          let targetDate = new Date(1695970800 * 1000);
+
+          let targetDate = new Date('2023-09-29T07:00:00Z');
           let currentDate = new Date();
 
           let timeDifference = targetDate - currentDate;
 
           if (timeDifference < 0) {
-            document.getElementById("days").textContent = "00";
-            document.getElementById("hours").textContent = "00";
-            document.getElementById("minutes").textContent = "00";
-            document.getElementById("seconds").textContent = "00";
+            $("#days").text("00");
+            $("#hours").text("00");
+            $("#minutes").text("00");
+            $("#seconds").text("00");
             clearInterval(timerInterval);
             return;
           }
@@ -56,10 +61,10 @@
           let minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
           let seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
 
-          document.getElementById("days").textContent = padNumber(days);
-          document.getElementById("hours").textContent = padNumber(hours);
-          document.getElementById("minutes").textContent = padNumber(minutes);
-          document.getElementById("seconds").textContent = padNumber(seconds);
+          $("#days").text(padNumber(days));
+          $("#hours").text(padNumber(hours));
+          $("#minutes").text(padNumber(minutes));
+          $("#seconds").text(padNumber(seconds));
         }
 
         function padNumber(number) {
@@ -68,6 +73,9 @@
 
         updateTimer();
         let timerInterval = setInterval(updateTimer, 1000);
+      } else {
+        full_sale_price.css('color', '#383739');
+        timer.css('display', 'none');
       }
     }
   };

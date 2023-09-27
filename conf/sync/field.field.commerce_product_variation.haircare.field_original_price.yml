@@ -1,4 +1,4 @@
-uuid: ee2110f6-a26a-49b7-b9d2-1f3be330b8d3
+uuid: d8b009d0-834c-4cad-90be-bc752327f372
 langcode: en
 status: true
 dependencies:
@@ -12,12 +12,8 @@ bundle: haircare
 label: 'Original Price'
 description: ''
 required: false
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
-settings:
-  min: null
-  max: null
-  prefix: ''
-  suffix: ''
-field_type: decimal
+settings: {  }
+field_type: string
