@@ -88,6 +88,7 @@ class VariationDataBuilder extends DataBuilder
       'price' => $prices ?? [],
       'categories' => $categoryData,
       'saleMessage' => $variation->getSaleMessage(),
+      'saleEndDate' => $variation->getSaleMessage() !== '' ? '2023-09-29T10:00:00Z' : '',
       //etc....
     ];
   }
