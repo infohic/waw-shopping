@@ -71,7 +71,6 @@ class OrderRepository
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
-      ->set('payment_method', 'stripe')
       ->save();
     $this->attachPaymentToOrder('stripe', $latestCharge);
   }
@@ -81,7 +80,6 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'pending')
-      ->set('payment_method', 'manual')
       ->save();
     $this->attachPaymentToOrder('manual');
   }
@@ -96,7 +94,6 @@ class OrderRepository
     $this->order->set('cart', 0)
       ->set('state', 'completed')
       ->set('total_paid', $this->order->getTotalPrice())
-      ->set('payment_method', 'paypal')
       ->save();
     $this->attachPaymentToOrder('paypal', $paypalOrderId);
   }
@@ -105,7 +102,20 @@ class OrderRepository
   {
     $payment_gateway = \Drupal::entityTypeManager()
       ->getStorage('commerce_payment_gateway')->load($paymentGatewayId);
+    $payment_gateway_plugin = $payment_gateway->getPlugin();
     $current_user = $this->order->getCustomerId();
+
+    $payment_method = PaymentMethod::create([
+      'type' => $payment_gateway_plugin->getPluginId(),
+      'payment_gateway' => $payment_gateway->id(),
+      'reusable' => true,
+      'remote_id' => $remoteId,
+      'expires' => 0,
+      'uid' => $current_user,
+      // Other payment method-specific fields.
+    ]);
+    $payment_method->save();;
+
     $payment = Payment::create([
       'state' => 'Pending',
       'amount' => $this->order->getTotalPrice(),
@@ -116,11 +126,13 @@ class OrderRepository
       'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
       'expires' => 0,
       'uid' => $current_user,
+      'payment_method' => $payment_method->id(),
     ]);
     $payment->save();
-    $payment_method = $payment->getPaymentMethod();
-    $payment_method->save();
+
+    // Set the payment method on the order.
     $this->order->set('payment_method', $payment_method->id());
+    $this->order->save();
   }
 
   /**
