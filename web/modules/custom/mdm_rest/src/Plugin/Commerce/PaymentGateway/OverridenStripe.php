@@ -18,7 +18,7 @@ use Drupal\mdm_rest\Helpers\DataHelper;
  *   forms = {
  *     "add-payment-method" = "Drupal\commerce_stripe\PluginForm\Stripe\PaymentMethodAddForm",
  *   },
- *   payment_method_types = {"credit_card"},
+ *   payment_method_types = {"stripe"},
  *   credit_card_types = {
  *     "amex", "dinersclub", "discover", "jcb", "maestro", "mastercard", "visa", "unionpay"
  *   },
