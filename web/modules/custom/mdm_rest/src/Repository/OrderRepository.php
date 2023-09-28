@@ -105,16 +105,19 @@ class OrderRepository
     $payment_gateway_plugin = $payment_gateway->getPlugin();
     $current_user = $this->order->getCustomerId();
 
-    $payment_method = PaymentMethod::create([
-      'type' =>$payment_gateway_plugin->getPluginId(),
-      'payment_gateway' => $payment_gateway->id(),
-      'reusable' => true,
-      'remote_id' => $remoteId,
-      'expires' => 0,
-      'uid' => $current_user,
-      // Other payment method-specific fields.
-    ]);
-    $payment_method->save();
+    if ($paymentGatewayId !== 'manual') {
+      $payment_method = PaymentMethod::create([
+        'type' => $payment_gateway_plugin->getPluginId(),
+        'payment_gateway' => $payment_gateway->id(),
+        'reusable' => true,
+        'remote_id' => $remoteId,
+        'expires' => 0,
+        'uid' => $current_user,
+        // Other payment method-specific fields.
+      ]);
+      $payment_method->save();
+      $this->order->set('payment_method', $payment_method->id());
+    }
 
     $payment = Payment::create([
       'state' => 'Pending',
@@ -126,12 +129,9 @@ class OrderRepository
       'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
       'expires' => 0,
       'uid' => $current_user,
-      'payment_method' => $payment_method->id(),
     ]);
     $payment->save();
 
-    // Set the payment method on the order.
-    $this->order->set('payment_method', $payment_method->id());
     $this->order->save();
   }
 

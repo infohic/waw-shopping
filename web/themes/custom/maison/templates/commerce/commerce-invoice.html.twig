@@ -104,7 +104,7 @@
           <tbody>
           <tr>
             <th>{{ 'Payment Method'|t }}</th>
-            <td>{{ invoice_entity.getPaymentMethod }}</td>
+            <td>{{ invoice_entity.getPaymentMethod|default('Cash on Delivery') }}</td>
             <td>{{ invoice_entity.getTotalPrice|commerce_price_format }}</td>
           </tr>
           </tbody>
