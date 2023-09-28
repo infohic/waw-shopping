@@ -106,7 +106,7 @@ class OrderRepository
     $current_user = $this->order->getCustomerId();
 
     $payment_method = PaymentMethod::create([
-      'type' => $payment_gateway_plugin->getPluginId(),
+      'type' =>$payment_gateway_plugin->getPluginId(),
       'payment_gateway' => $payment_gateway->id(),
       'reusable' => true,
       'remote_id' => $remoteId,
@@ -114,7 +114,7 @@ class OrderRepository
       'uid' => $current_user,
       // Other payment method-specific fields.
     ]);
-    $payment_method->save();;
+    $payment_method->save();
 
     $payment = Payment::create([
       'state' => 'Pending',

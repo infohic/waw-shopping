@@ -8,20 +8,20 @@ use Drupal\file\Entity\File;
 use Drupal\mdm_rest\Helpers\DataHelper;
 
 /**
- * Provides the Stripe payment gateway.
+ * Provides the Manual payment gateway.
  *
  * @CommercePaymentGateway(
- *   id = "stripe",
- *   label = "Stripe",
- *   display_label = "Stripe",
+ *   id = "manual",
+ *   label = "Manual",
+ *   display_label = "Manual",
+ *   modes = {
+ *     "n/a" = @Translation("N/A"),
+ *   },
  *   forms = {
- *     "add-payment-method" = "Drupal\commerce_stripe\PluginForm\Stripe\PaymentMethodAddForm",
+ *     "add-payment" = "Drupal\commerce_payment\PluginForm\ManualPaymentAddForm",
+ *     "receive-payment" = "Drupal\commerce_payment\PluginForm\PaymentReceiveForm",
  *   },
- *   payment_method_types = {"credit_card"},
- *   credit_card_types = {
- *     "amex", "dinersclub", "discover", "jcb", "maestro", "mastercard", "visa", "unionpay"
- *   },
- *   js_library = "commerce_stripe/form",
+ *   payment_type = "payment_manual",
  *   requires_billing_information = FALSE,
  * )
  */
