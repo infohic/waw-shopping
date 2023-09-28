@@ -29,7 +29,7 @@ class MobileAppVersionResource extends ResourceBase
   public function get()
   {
     $data = [
-      'iosVersion' => '2.1',
+      'iosVersion' => '2.5',
       'androidVersion' => '1.0.14',
     ];
 
