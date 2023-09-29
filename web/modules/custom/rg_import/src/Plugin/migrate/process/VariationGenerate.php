@@ -449,6 +449,12 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $variation->set('field_promo_end_date', NULL);
     }
 
+    if (isset($value['attr']['SaleMessage'])) {
+      $variation->set('salemessage', $value['attr']['SaleMessage']);
+    } else {
+      $variation->set('salemessage', NULL);
+    }
+
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
       $currency_price = '$' . $value['attr']['Price'];
       $variation->set('field_original_price', $currency_price);
