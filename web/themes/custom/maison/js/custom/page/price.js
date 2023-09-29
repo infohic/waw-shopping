@@ -41,6 +41,8 @@
       }
       if (full_discount_price.length !== 0) {
         full_sale_price.css('color', '#ff4747');
+      }
+      if (endDate.length !== 0) {
         timer.css('display', 'block');
 
         function updateTimer() {

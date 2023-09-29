@@ -436,13 +436,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
     }
 
-    if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
-      $currency_price = '$' . $value['attr']['Price'];
-      $variation->set('field_original_price', $currency_price);
-
-      $calculated_price = $original_price->subtract($discount_amount);
-      $variation->set('price', $calculated_price);
-
+    if (isset($value['attr']['ProEndDat'])) {
       $imported_end_date = $value['attr']['ProEndDat'] ?: 'now';
       $end_date_time = new DateTime($imported_end_date, new DateTimeZone('UTC'));
 
@@ -452,8 +446,17 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $promo_ending = $end_date_time->format('Y-m-d\TH:i:sP');
       $variation->set('field_promo_end_date', $promo_ending);
     } else {
-      $variation->set('field_original_price', NULL);
       $variation->set('field_promo_end_date', NULL);
+    }
+
+    if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
+      $currency_price = '$' . $value['attr']['Price'];
+      $variation->set('field_original_price', $currency_price);
+
+      $calculated_price = $original_price->subtract($discount_amount);
+      $variation->set('price', $calculated_price);
+    } else {
+      $variation->set('field_original_price', NULL);
     }
 
     //set title

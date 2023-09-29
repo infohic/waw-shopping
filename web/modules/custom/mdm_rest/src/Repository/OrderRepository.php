@@ -105,7 +105,7 @@ class OrderRepository
     $payment_gateway_plugin = $payment_gateway->getPlugin();
     $current_user = $this->order->getCustomerId();
 
-    if ($paymentGatewayId !== 'manual') {
+    if ($paymentGatewayId !== 'manual' && $paymentGatewayId !== 'stripe') {
       $payment_method = PaymentMethod::create([
         'type' => $payment_gateway_plugin->getPluginId(),
         'payment_gateway' => $payment_gateway->id(),
@@ -129,6 +129,7 @@ class OrderRepository
       'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
       'expires' => 0,
       'uid' => $current_user,
+      'payment_method' => $payment_method->id() ? $payment_method->id() : NULL,
     ]);
     $payment->save();
 
