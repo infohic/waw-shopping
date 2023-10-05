@@ -2,9 +2,11 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource;
 
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\mdm_rest\Helpers\DataBuilder\Block\AdBlockDataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Category\BrandDataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Node\SlideDataBuilder;
+use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\node\Entity\Node;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\taxonomy\Entity\Term;
@@ -73,8 +75,30 @@ class BlocksHomePage extends ResourceBase
       }
 
       if ($blockEntity->field_collection) {
-        $collections = $blockEntity->field_collection->getString();
-        $blockData['collectionIds'] = explode(', ', $collections);
+        $collections_string = $blockEntity->field_collection->getString();
+        $collection_ids = explode(', ', $collections_string);
+        foreach ($collection_ids as $key => $collection_id) {
+          $term = Term::load($collection_id);
+
+          $term_obj = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($collection_id);
+          $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image_1);
+
+          $blockData['collections'][$key]['id'] = $term->id();
+          $blockData['collections'][$key]['name'] = $term->getName();
+          $blockData['collections'][$key]["body"] = trim(preg_replace('/\s+/', ' ', strip_tags($term_obj->description->value)));
+          $blockData['collections'][$key]["image"] = $image;
+
+          $query = \Drupal::entityQuery('commerce_product_variation')
+            ->condition('field_collection', $collection_id)
+            ->condition('status', 1)
+            ->accessCheck(false);
+          $vids = $query->execute();
+          $variations = ProductVariation::loadMultiple($vids);
+           foreach ($variations as $variation) {
+             $blockData['collections'][$key]["product_ids"][] = $variation->get('product_id')->getString();
+             $blockData['collections'][$key]["product_ids"] = array_unique($blockData['collections'][$key]["product_ids"]);
+           }
+        }
       }
 
       $data[] = $blockData;
