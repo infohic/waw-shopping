@@ -23,7 +23,6 @@
           final_price.css('background', '#ff4747');
         } else {
           $(this).find('.discount-label').hide();
-          final_price.css('background', '#383739');
         }
       });
 
