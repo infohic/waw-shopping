@@ -121,7 +121,7 @@ content:
     settings:
       colorbox_node_style: webp_
       colorbox_node_style_first: ''
-      colorbox_image_style: webp_
+      colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
