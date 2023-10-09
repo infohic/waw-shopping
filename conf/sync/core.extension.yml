@@ -138,6 +138,7 @@ module:
   price_difference_formatter: 0
   profile: 0
   recaptcha: 0
+  recaptcha_v3: 0
   recreate_block_content: 0
   redirect: 0
   registration_link: 0

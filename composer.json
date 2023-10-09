@@ -224,6 +224,7 @@
         "drupal/pathauto": "^1.8",
         "drupal/price_difference_formatter": "^1.2",
         "drupal/recaptcha": "^3.0",
+        "drupal/recaptcha_v3": "^2.0",
         "drupal/recreate_block_content": "^2.1",
         "drupal/redirect": "^1.6",
         "drupal/registration_link": "^2.3",
