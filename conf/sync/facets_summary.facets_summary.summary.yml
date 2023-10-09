@@ -65,3 +65,9 @@ facets:
     separator: ', '
     show_count: false
     weight: 0
+  collections:
+    checked: true
+    label: Collections
+    separator: ', '
+    show_count: false
+    weight: 0
