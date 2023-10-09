@@ -1,0 +1,15 @@
+uuid: 327c43ea-0bec-44e2-b6e3-1e0da831d428
+langcode: en
+status: true
+dependencies: {  }
+name: mobile_slide
+label: 'Mobile slide'
+effects:
+  5de2c2f5-af82-41b5-9493-acfde6aac53b:
+    uuid: 5de2c2f5-af82-41b5-9493-acfde6aac53b
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 600
+      anchor: center-center

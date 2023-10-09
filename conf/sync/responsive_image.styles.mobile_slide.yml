@@ -1,0 +1,33 @@
+uuid: c82d11b5-1fe7-4988-b513-9a91f37b822c
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.mobile_slide
+  theme:
+    - maison
+id: mobile_slide
+label: 'Mobile slide'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: '_original image_'
+    breakpoint_id: maison.wide
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: '_original image_'
+    breakpoint_id: maison.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: '_original image_'
+    breakpoint_id: maison.tablet
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: mobile_slide
+    breakpoint_id: maison.mobile
+    multiplier: 1x
+breakpoint_group: maison
+fallback_image_style: '_original image_'

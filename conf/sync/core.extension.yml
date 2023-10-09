@@ -141,6 +141,7 @@ module:
   recreate_block_content: 0
   redirect: 0
   registration_link: 0
+  responsive_image: 0
   rest: 0
   rest_export_nested: 0
   restui: 0

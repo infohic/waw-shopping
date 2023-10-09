@@ -9,11 +9,12 @@ dependencies:
     - field.field.paragraph.slide.field_slide_text
     - field.field.paragraph.slide.field_video
     - paragraphs.paragraphs_type.slide
+    - responsive_image.styles.mobile_slide
   module:
     - field_formatter_class
     - field_group
-    - image
     - link
+    - responsive_image
     - text
     - video_embed_field
 third_party_settings:
@@ -42,14 +43,14 @@ bundle: slide
 mode: default
 content:
   field_image:
-    type: image
+    type: responsive_image
     label: hidden
     settings:
+      responsive_image_style: mobile_slide
       image_link: ''
-      image_style: ''
-      image_loading:
-        attribute: lazy
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
     region: content
   field_show_on_mobile:
