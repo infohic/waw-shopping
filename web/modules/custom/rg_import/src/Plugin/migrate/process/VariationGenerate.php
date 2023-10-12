@@ -346,6 +346,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $collection_term = reset($collection_term_exists);
         $variation->set('field_collection', $collection_term);
       }
+    } else {
+      $variation->set('field_collection', NULL);
     }
 
     //to set values for fields
