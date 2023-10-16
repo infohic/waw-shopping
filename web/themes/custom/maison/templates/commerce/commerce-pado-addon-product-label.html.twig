@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Default product add-on add product label template.
+ *
+ * Available variables:
+ * - product_entity: The add on product.
+ * - variation_entity: The add on product.
+ * - variation_entity_image: The variation image.
+ * - variation_entity_url: The variation url.
+ * - variation_entity_price: The variation price.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="upsale-title">CUSTOMERS ALSO BUY</div>
+<a class="variation-upsale" href="{{ variation_entity_url }}">
+  <img alt="{{ variation_entity.label }}" src="{{ variation_entity_image }}">
+  <p>{{ variation_entity.label }}</p>
+  <span>{{ variation_entity_price|commerce_price_format }}</span>
+</a>

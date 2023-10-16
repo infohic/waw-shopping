@@ -3,6 +3,10 @@
 use Drupal\commerce\Context;
 use Drupal\commerce_order\PriceCalculatorResult;
 use Drupal\commerce_store\Entity\Store;
+use Drupal\commerce_wishlist\Entity\WishlistType;
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Implements hook_preprocess_HOOK().
@@ -57,4 +61,58 @@ function mdm_wishlist_form_commerce_wishlist_default_user_form_alter(&$form, \Dr
 function _refresh_page(&$form, \Drupal\Core\Form\FormStateInterface $form_state)
 {
   $form_state->setRedirect('<current>');
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for 'commerce_order_item_pado_add_to_cart_form'.
+ */
+function mdm_wishlist_form_commerce_order_item_pado_add_to_cart_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (!\Drupal::currentUser()->hasPermission('access wishlist')) {
+    return;
+  }
+  /** @var \Drupal\commerce_product\Entity\ProductInterface $product */
+  $product = $form_state->get('product');
+  if (!$product) {
+    // @todo support other entities than commerce_product (e.g. commerce_product_bundle).
+    return;
+  }
+
+  // Grab the view mode third party settings.
+  $display = EntityViewDisplay::collectRenderDisplay($product, $form_state->get('view_mode'));
+  $display_content = $display->get('content');
+  $settings = !empty($display_content['variations']['third_party_settings']['commerce_wishlist']) ? $display_content['variations']['third_party_settings']['commerce_wishlist'] : [];
+
+  $config = \Drupal::config('commerce_wishlist.settings');
+  /** @var \Drupal\commerce_wishlist\Entity\WishlistTypeInterface $default_wishlist_type */
+  $default_wishlist_type = WishlistType::load($config->get('default_type'));
+
+  // Add the button.
+
+  $allow_anonymous = $default_wishlist_type->isAllowAnonymous();
+  $user_is_anonymous = \Drupal::currentUser()->isAnonymous();
+
+  // Workaround for core bug #2897377.
+  $form['#id'] = Html::getId($form_state->getBuildInfo()['form_id']);
+
+  $form['actions']['wishlist'] = [
+    '#type' => 'submit',
+    '#value' => t('Add to wishlist'),
+    '#weight' => 99,
+    '#submit' => ['commerce_wishlist_add_to_wishlist_form_submit'],
+    '#limit_validation_errors' => [],
+    '#access' => ($allow_anonymous && $user_is_anonymous) || !$user_is_anonymous,
+    '#ajax' => [
+      'callback' => 'commerce_wishlist_add_to_wishlist_form_ajax',
+    ],
+    '#attributes' => [
+      'class' => ['btn-link'],
+    ],
+  ];
+  if (isset($form['purchased_entity'])) {
+    $form['actions']['wishlist']['#limit_validation_errors'] = [['purchased_entity']];
+  }
+
+  // Add wishlist entity display as cache tag. So that on changing settings
+  // or allow or disallow anonymous wishlist we can react on it.
+  $form['#cache']['tags'][] = $default_wishlist_type->getConfigDependencyName();
 }

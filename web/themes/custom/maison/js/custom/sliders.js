@@ -231,6 +231,35 @@
           },]
       });
 
+      $(context).find('#edit-add-ons .form-checkboxes').slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        arrows: true,
+        prevArrow: '<div class="prev-arrow"><span>&#9664;</span></div>',
+        nextArrow: '<div class="next-arrow"><span>&#9654;</span></div>',
+        fade: false,
+        adaptiveHeight: false,
+        dots: false,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [
+          {
+            breakpoint: 992,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+            },
+          },]
+      });
+
       if (screen.width < 768) {
         $(context).find('.articles-content .view-content').slick({
           slidesToShow: 1,

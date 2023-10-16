@@ -5,7 +5,18 @@
  * Contains mdm_product_page.module.
  */
 
+use Drupal\commerce\Context;
+use Drupal\commerce_cart\CartManagerInterface;
+use Drupal\commerce_price\Resolver\ChainPriceResolverInterface;
+use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\commerce_store\CurrentStoreInterface;
+use Drupal\commerce_store\Entity\Store;
+use Drupal\Component\Utility\Xss;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Link;
+use Drupal\Core\Messenger\Messenger;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\views\ViewExecutable;
 
@@ -38,6 +49,24 @@ function mdm_product_page_theme()
         'review_count' => NULL,
         'product' => NULL,
         'product_variation' => NULL,
+      ]
+    ],
+    'commerce_pado_addon_product_variation_label' => [
+      'variables' => [
+        'product_entity' => NULL,
+        'variation_entity' => NULL,
+        'variation_entity_image' => NULL,
+        'variation_entity_price' => NULL,
+        'variation_entity_url' => NULL,
+      ]
+    ],
+    'commerce_pado_addon_product_label' => [
+      'variables' => [
+        'product_entity' => NULL,
+        'variation_entity' => NULL,
+        'variation_entity_image' => NULL,
+        'variation_entity_price' => NULL,
+        'variation_entity_url' => NULL,
       ]
     ],
   ];
@@ -115,7 +144,7 @@ function mdm_product_page_preprocess_breadcrumb(&$variables)
 /**
  * Implements hook_form_BASE_FORM_ID_alter() for 'commerce_order_item_add_to_cart_form'.
  */
-function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_material']);
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_occasion']);
@@ -149,4 +178,223 @@ function mdm_product_page_views_pre_render(ViewExecutable $view)
 
 function mdm_product_page_preprocess_commerce_product(&$variables) {
   $variables['price_description'] = t('Tax included');
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for commerce_order_item_pado_add_to_cart_form.
+ */
+function mdm_product_page_form_commerce_order_item_pado_add_to_cart_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  $form['#validate'][1] = 'mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_validate';
+  $form['#submit'][] = 'mdm_product_page_pado_add_to_cart_form_custom_submit';
+
+  $form['#submit_args'] = [
+    \Drupal::service('commerce_cart.cart_manager'),
+    \Drupal::service('commerce_order.price_calculator'),
+    \Drupal::service('commerce_store.current_store'),
+    \Drupal::service('commerce_price.chain_price_resolver'),
+    \Drupal::messenger(),
+  ];
+
+  $form['quantity'] = [
+    '#type' => 'number',
+    '#default_value' => 1,
+    '#min' => 1,
+    '#step' => 1,
+    '#weight' => 99,
+  ];
+
+  $field_name = $form_state->get(['settings', 'add_on_field']);
+  $variation_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+  $view_builder = \Drupal::entityTypeManager()->getViewBuilder('commerce_product_variation');
+  $renderer = \Drupal::service('renderer');
+
+  /** @var \Drupal\commerce_product\Entity\ProductInterface $product */
+  $product = $form_state->get('product');
+  $multiple = $form_state->get(['settings', 'multiple']);
+
+  foreach ($product->{$field_name}->referencedEntities() as $add_on_product) {
+    $variations = $variation_storage->loadEnabled($add_on_product);
+    $variations_view_render = $view_builder->viewMultiple($variations, 'add_on');
+
+    $options = [];
+    $add_ons = [];
+
+    foreach ($variations as $key => $add_on_variation) {
+      /** @var \Drupal\commerce_product\Entity\ProductVariationInterface $add_on_variation */
+      if (!$add_on_variation->isPublished()) {
+        continue;
+      }
+
+      $image_url = '';
+      if ($add_on_variation->hasField('field_image')) {
+        $image_field = $add_on_variation->get('field_image');
+        if (!$image_field->isEmpty()) {
+          $image_entity = $image_field->entity;
+          $image_style = \Drupal::entityTypeManager()->getStorage('image_style')->load('webp_');
+          if ($image_entity && $image_style) {
+            $image_uri = $image_entity->getFileUri();
+            $image_url = $image_style->buildUrl($image_uri);
+          }
+        }
+      }
+
+      $variation_url = Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $add_on_product->id(), 'v' => $add_on_variation->id()]);
+      $variation_url = $variation_url->toString();
+
+      $adjustment_types = array("promotion" => "promotion", "tax" => "tax");
+      $currentUser = \Drupal::currentUser();
+      $customerAccount = $currentUser->getAccount();
+      $storeId = 1;
+      $store = Store::load($storeId);
+
+      $context = New Drupal\commerce\Context($customerAccount ,$store);
+
+      $priceCalculator = \Drupal::service('commerce_order.price_calculator');
+      $price = $priceCalculator->calculate($add_on_variation, 1, $context, $adjustment_types);
+
+      $add_on_variation_id = $add_on_variation->id();
+      $add_on_variation_title = [
+        '#theme' => 'commerce_pado_addon_product_variation_label',
+        '#product_entity' => $add_on_product,
+        '#variation_entity' => $add_on_variation,
+        '#variation_entity_image' => $image_url,
+        '#variation_entity_price' => $price->getCalculatedPrice(),
+        '#variation_entity_url' => $variation_url,
+      ];
+
+      $options[$add_on_variation_id] = $renderer->render($add_on_variation_title);
+      $add_ons[$add_on_variation_id]['#description'] = $variations_view_render[$key];
+    }
+
+    $addon_product_title = [
+      '#theme' => 'commerce_pado_addon_product_label',
+      '#product_entity' => $add_on_product,
+      '#variation_entity' => $add_on_variation,
+      '#variation_entity_image' => $image_url,
+      '#variation_entity_price' => $price->getCalculatedPrice(),
+      '#variation_entity_url' => $variation_url,
+    ];
+
+    if (!empty($options)) {
+      if (count($options) > 1) {
+        $form['add_ons']['items']['add_ons_' . $add_on_product->id()] = [
+            '#type' => ($multiple) ? 'checkboxes' : 'select',
+            '#options' => $options,
+            '#title' => $renderer->render($addon_product_title),
+            '#empty_value' => '',
+            '#empty_option' => t('- None -'),
+          ] + $add_ons;
+      } else {
+        $form['add_ons']['items']['add_ons_' . $add_on_product->id()] = [
+            '#type' => 'checkbox',
+            '#title' => $renderer->render($addon_product_title),
+            '#return_value' => key($options),
+          ] + $add_ons;
+      }
+    }
+  }
+}
+
+/**
+ * Custom submit handler for the 'commerce_order_item_pado_add_to_cart_form' form.
+ */
+function mdm_product_page_pado_add_to_cart_form_custom_submit(array &$form, FormStateInterface $form_state, CartManagerInterface $cartManager, \Drupal\commerce_price\Calculator $calculator, CurrentStoreInterface $storeService, ChainPriceResolverInterface $chainPriceResolver, Messenger $messenger) {
+  $add_ons = $form_state->getValue(['add_ons', 'items']) ?: [];
+  $combine = $form_state->get(['settings', 'combine']);
+  $add_ons = array_filter($add_ons);
+  $variation_ids = [];
+  foreach ($add_ons as $add_on_group) {
+    if (is_array($add_on_group)) {
+      foreach ($add_on_group as $variation_id) {
+        $variation_ids[] = $variation_id;
+      }
+    } else {
+      $variation_ids[] = $add_on_group;
+    }
+  }
+  $add_on_variations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadMultiple($variation_ids);
+
+  $cart = \Drupal::entityTypeManager()->getStorage('commerce_order')->load($form_state->get('cart_id'));
+
+  /** @var \Drupal\commerce_product\Entity\ProductVariation $add_on_variation */
+  foreach ($add_on_variations as $add_on_variation) {
+    $order_item = $cartManager->createOrderItem($add_on_variation);
+
+    $quantity = $form_state->getValue('quantity');
+    $quantity = $calculator->add($quantity, $order_item->getQuantity());
+
+    $store = $storeService->getStore();
+
+    $context = new Context(\Drupal::currentUser(), $store);
+    $resolved_price = $chainPriceResolver->resolve($add_on_variation, $quantity, $context);
+    $order_item->setTitle($add_on_variation->getOrderItemTitle());
+    $order_item->setUnitPrice($resolved_price);
+    $cartManager->addOrderItem($cart, $order_item, $combine);
+
+    $messenger->addMessage($messenger->t('@entity added to @cart-link.', [
+      '@entity' => $add_on_variation->label(),
+      '@cart-link' => Link::createFromRoute($messenger->t('your cart', [], ['context' => 'cart link']), 'commerce_cart.page')->toString(),
+    ]));
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_validate(array $form, FormStateInterface $form_state) {
+  // Get add to cart quantity.
+  $values = $form_state->getValues();
+
+  if (isset($values['quantity'])) {
+    if (is_string($values['quantity'])) {
+      // If the quantity is submitted as a string, convert it to the expected array format.
+      $q = $values['quantity'];
+      unset($values['quantity']);
+      $values['quantity'][0]['value'] = $q;
+      $form_state->setValues($values);
+    }
+
+    $quantity = $values['quantity'][0]['value'];
+
+    // Load the product variation.
+    if (isset($values['purchased_entity'][0]['variation'])) {
+      $variation_id = $values['purchased_entity'][0]['variation'];
+      /** @var \Drupal\commerce\PurchasableEntityInterface $purchased_entity */
+      $purchased_entity = ProductVariation::load($variation_id);
+    } else {
+      $purchased_entity = ProductVariation::load($values['purchased_entity'][0]['target_id']);
+    }
+
+    $context = commerce_stock_enforcement_get_context($purchased_entity);
+
+    // Get the available stock level.
+    $stock_level = commerce_stock_enforcement_get_stock_level($purchased_entity, $context);
+    // Get the already ordered quantity.
+    $already_ordered = commerce_stock_enforcement_get_ordered_quantity($purchased_entity, $context);
+    $total_requested = $already_ordered + $quantity;
+
+    if ($total_requested <= $stock_level) {
+      return;
+    }
+
+    if ($already_ordered === 0) {
+      $message_text = Drupal::config('commerce_stock_enforcement.settings')
+        ->get('insufficient_stock_add_to_cart_zero_in_cart');
+      $message_text = Xss::filter($message_text);
+      $message = t($message_text, [
+        '%qty' => $stock_level,
+        '%qty_asked' => $quantity,
+      ]);
+    } else {
+      $message_text = Drupal::config('commerce_stock_enforcement.settings')
+        ->get('insufficient_stock_add_to_cart_quantity_in_cart');
+      $message_text = Xss::filter($message_text);
+      $message = t($message_text, [
+        '%qty' => $stock_level,
+        '%qty_o' => $already_ordered,
+      ]);
+    }
+
+    $form_state->setError($form, $message);
+  }
 }

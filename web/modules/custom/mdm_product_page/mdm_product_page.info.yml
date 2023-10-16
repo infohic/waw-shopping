@@ -3,3 +3,6 @@ type: module
 description: 'Product page custom functionallity'
 core_version_requirement: ^8.8 || ^9
 package: 'Custom'
+dependencies:
+  - drupal:commerce
+  - drupal:commerce_stock_enforcement

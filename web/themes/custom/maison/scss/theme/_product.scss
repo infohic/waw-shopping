@@ -46,21 +46,7 @@
         .prev-arrow {
           left: -5%;
 
-          span {
-            transform: rotate(-90deg);
-            display: block;
-            position: relative;
-            top: 18px;
-            font-size: 11px;
-            letter-spacing: 3px;
-            line-height: 36px;
-            color: #999999;
-            font-weight: bold;
-            padding: 0;
-          }
-
           &:hover {
-            background: #000000;
             cursor: pointer;
 
             span {
@@ -72,21 +58,7 @@
         .next-arrow {
           right: -5%;
 
-          span {
-            transform: rotate(90deg);
-            display: block;
-            position: relative;
-            top: 2px;
-            font-size: 11px;
-            letter-spacing: 3px;
-            line-height: 36px;
-            color: #999999;
-            font-weight: bold;
-            padding: 0;
-          }
-
           &:hover {
-            background: #000000;
             cursor: pointer;
 
             span {
@@ -227,10 +199,6 @@
             font-weight: bold;
             text-transform: uppercase;
 
-            &:before {
-              content: '#';
-            }
-
             &:after {
               filter: grayscale(1);
             }
@@ -265,6 +233,72 @@
 
         p {
           margin: 0;
+        }
+      }
+
+      .field--name-variations {
+        #edit-add-ons {
+          legend {
+            .variation-upsale {
+              display: none;
+            }
+          }
+          .form-checkboxes {
+            margin: 0 45px;
+            .prev-arrow {
+              left: -5%;
+              span {
+                font-size: 26px;
+                color: #facacb;
+              }
+              &:hover {
+                cursor: pointer;
+              }
+            }
+            .next-arrow {
+              right: -5%;
+              span {
+                font-size: 26px;
+                color: #facacb;
+              }
+              &:hover {
+                cursor: pointer;
+              }
+            }
+          }
+          .form-type-checkbox {
+            display: flex !important;
+            flex-direction: column-reverse;
+            .form-checkbox {
+              margin: 5px auto;
+            }
+            label {
+              text-align: center;
+              .upsale-title {
+                font-size: 18px;
+                letter-spacing: 2px;
+                line-height: 24px;
+                color: #111;
+                font-weight: 700;
+                text-transform: uppercase;
+                text-align: left;
+              }
+              .variation-upsale {
+                text-decoration: none;
+                img {
+                  margin: auto;
+                }
+
+                p, span {
+                  margin-bottom: 0.5rem;
+                  margin-top: 0.5rem;
+                }
+              }
+            }
+          }
+        }
+        .form-item-quantity {
+          display: inline-block;
         }
       }
 

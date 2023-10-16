@@ -533,50 +533,6 @@
       font-weight: bold;
     }
   }
-  .prev-arrow {
-    left: -5%;
-    span {
-      transform: rotate(-90deg);
-      display: block;
-      position: relative;
-      top: 18px;
-      font-size: 11px;
-      letter-spacing: 3px;
-      line-height: 36px;
-      color: #999999;
-      font-weight: bold;
-      padding: 0;
-    }
-    &:hover {
-      background: #000000;
-      cursor: pointer;
-      span {
-        color: #ffffff;
-      }
-    }
-  }
-  .next-arrow {
-    right: -5%;
-    span {
-      transform: rotate(90deg);
-      display: block;
-      position: relative;
-      top: 2px;
-      font-size: 11px;
-      letter-spacing: 3px;
-      line-height: 36px;
-      color: #999999;
-      font-weight: bold;
-      padding: 0;
-    }
-    &:hover {
-      background: #000000;
-      cursor: pointer;
-      span {
-        color: #ffffff;
-      }
-    }
-  }
 }
 .articles-title {
   margin-top: 100px;
