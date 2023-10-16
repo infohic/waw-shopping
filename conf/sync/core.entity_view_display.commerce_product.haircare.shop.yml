@@ -8,6 +8,7 @@ dependencies:
     - field.field.commerce_product.haircare.field_brand
     - field.field.commerce_product.haircare.field_categories
     - field.field.commerce_product.haircare.field_parent_code
+    - field.field.commerce_product.haircare.field_upsale
   module:
     - commerce_product
     - commerce_wishlist
@@ -66,6 +67,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_brand: true
+  field_upsale: true
   overall_rating: true
   search_api_excerpt: true
   stores: true

@@ -1,0 +1,15 @@
+uuid: eab8869e-5915-4066-b6ee-ae67c4d9f96b
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+  enforced:
+    module:
+      - commerce_pado
+_core:
+  default_config_hash: aiFvTzey3QCljDKcYRjf5p-J75l4uWnR-KiVN2x3RRM
+id: commerce_product.add_on
+label: 'Add On'
+targetEntityType: commerce_product
+cache: true

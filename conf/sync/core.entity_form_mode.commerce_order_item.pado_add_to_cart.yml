@@ -1,0 +1,15 @@
+uuid: 456becb5-9b5d-4dbc-8aff-82620593a5f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_order
+  enforced:
+    module:
+      - commerce_pado
+_core:
+  default_config_hash: IE19ZXlbOrv2DeLcx_TGVQwUUSAunfau0AwN832sKL0
+id: commerce_order_item.pado_add_to_cart
+label: 'PADO add to cart'
+targetEntityType: commerce_order_item
+cache: true

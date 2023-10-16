@@ -7,10 +7,10 @@ dependencies:
     - field.field.commerce_product.makeup.field_brand
     - field.field.commerce_product.makeup.field_categories
     - field.field.commerce_product.makeup.field_parent_code
+    - field.field.commerce_product.makeup.field_upsale
   module:
-    - commerce_product
+    - commerce_pado
     - commerce_product_review
-    - commerce_wishlist
     - ds
     - field_formatter_class
 id: commerce_product.makeup.default
@@ -34,6 +34,19 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
+  field_upsale:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: add_on
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 5
+    region: content
   overall_rating:
     type: commerce_product_review_overall_rating_stars
     label: hidden
@@ -55,15 +68,13 @@ content:
     weight: 0
     region: content
   variations:
-    type: commerce_add_to_cart
+    type: commerce_pado_add_to_cart
     label: hidden
     settings:
       combine: true
+      add_on_field: field_upsale
+      multiple: true
     third_party_settings:
-      commerce_wishlist:
-        show_wishlist: true
-        weight_wishlist: 99
-        label_wishlist: ''
       field_formatter_class:
         class: ''
       ds:
