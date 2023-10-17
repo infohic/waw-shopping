@@ -231,7 +231,7 @@
           },]
       });
 
-      $(context).find('#edit-add-ons .form-checkboxes').slick({
+      $(context).find('.commerce-order-item-pado-add-to-cart-form .form-wrapper .form-checkboxes').slick({
         slidesToShow: 5,
         slidesToScroll: 1,
         arrows: true,
