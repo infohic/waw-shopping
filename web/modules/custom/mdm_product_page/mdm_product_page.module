@@ -187,14 +187,6 @@ function mdm_product_page_form_commerce_order_item_pado_add_to_cart_form_alter(a
   $form['#validate'][1] = 'mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_validate';
   $form['#submit'][] = 'mdm_product_page_pado_add_to_cart_form_custom_submit';
 
-  $form['#submit_args'] = [
-    \Drupal::service('commerce_cart.cart_manager'),
-    \Drupal::service('commerce_order.price_calculator'),
-    \Drupal::service('commerce_store.current_store'),
-    \Drupal::service('commerce_price.chain_price_resolver'),
-    \Drupal::messenger(),
-  ];
-
   $form['quantity'] = [
     '#type' => 'number',
     '#default_value' => 1,
@@ -338,9 +330,6 @@ function mdm_product_page_pado_add_to_cart_form_custom_submit(array &$form, Form
   }
 }
 
-/**
- * Implements hook_form_alter().
- */
 function mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_validate(array $form, FormStateInterface $form_state) {
   // Get add to cart quantity.
   $values = $form_state->getValues();
