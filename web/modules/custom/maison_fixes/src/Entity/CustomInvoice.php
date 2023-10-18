@@ -112,5 +112,13 @@ class CustomInvoice extends BaseInvoice {
     return $shipping_price;
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public function getInvoiceState() {
+    $state = $this->getState()->getOriginalLabel();
+
+    return $state;
+  }
 }
 

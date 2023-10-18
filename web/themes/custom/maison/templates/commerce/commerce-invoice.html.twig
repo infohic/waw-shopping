@@ -109,6 +109,14 @@
           </tr>
           </tbody>
         </table>
+        <table class="invoice-items">
+          <tbody>
+          <tr>
+            <th>{{ 'Payment Status'|t }}</th>
+            <td>{{ invoice_entity.getInvoiceState|default('Canceled') }}</td>
+          </tr>
+          </tbody>
+        </table>
       </td>
       <td>
         <table class="invoice-table">

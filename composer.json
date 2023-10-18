@@ -346,7 +346,8 @@
                 "Fix warning when the canonical page for an entity is using another entity type": "https://www.drupal.org/files/issues/2023-05-12/3359891-2.patch"
             },
             "drupal/commerce_invoice": {
-                "Markup for footer text on invoice": "https://www.drupal.org/files/issues/2020-07-21/3160462-2.patch"
+                "Markup for footer text on invoice": "https://www.drupal.org/files/issues/2020-07-21/3160462-2.patch",
+                "Allow canceled order invoice creation" : "web/modules/patches/canceled_order_access.patch"
             }
         },
         "drupal-core-project-message": {

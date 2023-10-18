@@ -1,0 +1,76 @@
+diff --git a/css/commerce_invoice.entityprint.css b/css/commerce_invoice.entityprint.css
+index 70626a2..a4f17be 100644
+--- a/css/commerce_invoice.entityprint.css
++++ b/css/commerce_invoice.entityprint.css
+@@ -1,5 +1,5 @@
+ .invoice-header {
+-  padding: 20px 0;
++  padding: 10px 0;
+   position: relative;
+   width: 100%;
+ }
+@@ -22,18 +22,21 @@ table.invoice-table td {
+   border: 1px solid #ccc;
+   padding: 5px;
+   white-space: nowrap;
++  font-size: 12px;
+ }
+ table.invoice-table tr td:first-child {
+   background: #eee;
+ }
+ div.billing-information h3 {
+   margin: 0 0 10px 0;
++  font-size: 12px;
+ }
+-div.billing-information .address {
++div.billing-information {
+   margin: 0;
++  font-size: 12px;
+ }
+ .invoice-items-container {
+-  padding: 30px 0;
++  padding: 15px 0;
+ }
+ table.invoice-items {
+   border: 1px solid #cccccc;
+@@ -46,10 +49,12 @@ table.invoice-items th {
+   border: 1px solid #ccc;
+   padding: 5px;
+   text-align: left;
++  font-size: 12px;
+ }
+ table.invoice-items td {
+   border: 1px solid #ccc;
+   padding: 8px;
++  font-size: 12px;
+ }
+ div.invoice-totals-container table.table-container {
+   height: 150px;
+@@ -58,7 +63,7 @@ div.invoice-totals-container table tr {
+   text-align: right;
+ }
+ tr.invoice-total {
+-  font-size: 24px;
++  font-size: 20px;
+ }
+ div.invoice-payment-terms {
+   margin-top: 20px;
+diff --git a/src/Access/InvoiceOrderAccessCheck.php b/src/Access/InvoiceOrderAccessCheck.php
+index 33bfc18..29a0da6 100644
+--- a/src/Access/InvoiceOrderAccessCheck.php
++++ b/src/Access/InvoiceOrderAccessCheck.php
+@@ -59,10 +59,10 @@ class InvoiceOrderAccessCheck implements AccessInterface {
+     if ($route->hasRequirement('_invoice_generate_form_access')) {
+       $disallowed_order_states = ['draft'];
+ 
+-      // Credit memos (refunds) can be created for a canceled order.
+-      if ($invoice_type->id() !== 'credit_memo') {
+-        $disallowed_order_states[] = 'canceled';
+-      }
++//      // Credit memos (refunds) can be created for a canceled order.
++//      if ($invoice_type->id() !== 'credit_memo') {
++//        $disallowed_order_states[] = 'canceled';
++//      }
+       if (in_array($order->getState()->getId(), $disallowed_order_states, TRUE) || !$order->getTotalPrice()) {
+         return AccessResult::forbidden()->mergeCacheMaxAge(0);
+       }

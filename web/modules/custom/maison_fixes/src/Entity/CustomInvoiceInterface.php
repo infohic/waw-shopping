@@ -16,10 +16,19 @@ interface CustomInvoiceInterface extends BaseInvoiceInterface {
    *
    * @return $this
    */
+
   public function getShippingTaxExcluded();
 
   /**
    * Get the invoice shipping price tax excluded.
+   *
+   * @return $this
+   */
+
+  public function getInvoiceState();
+
+  /**
+   * Get the invoice state.
    *
    * @return $this
    */
