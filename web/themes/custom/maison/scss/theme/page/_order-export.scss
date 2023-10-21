@@ -1,0 +1,18 @@
+.order-export {
+  legend {
+    color: #383739;
+    font-weight: 700;
+    margin: 0;
+    font-size: 14px;
+  }
+  .form-item-state {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-item-placed-min, .form-item-placed-max {
+    label {
+      display: none;
+    }
+  }
+}

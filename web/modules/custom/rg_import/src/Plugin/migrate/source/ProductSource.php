@@ -122,7 +122,7 @@ class ProductSource extends SourcePluginExtension
       }
     }
     else {
-      $urls = ['https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetProductDetails?sku=aaa'];
+      $urls = [];
     }
     return $urls;
   }

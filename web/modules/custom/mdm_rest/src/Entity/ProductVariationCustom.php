@@ -15,7 +15,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getProductUse()
   {
-    if($this->hasField('use')) {
+    if($this->hasField('use') && $this->get('use')->getValue()) {
       $variation_use = $this->get('use')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_use[0]['value'])));
     }
@@ -24,7 +24,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getTexture()
   {
-    if($this->hasField('texture')) {
+    if($this->hasField('texture') && $this->get('texture')->getValue()) {
       $variation_texture = $this->get('texture')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_texture[0]['value'])));
     }
@@ -33,7 +33,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getConcern()
   {
-    if($this->hasField('concern')) {
+    if($this->hasField('concern') && $this->get('concern')->getValue()) {
       $concern = $this->get('concern')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($concern[0]['value'])));
     }
@@ -97,7 +97,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getShortDescription()
   {
-    if($this->hasField('shodes')) {
+    if ($this->hasField('shodes') && $this->get('shodes')->getValue()) {
       $variation_short_description = $this->get('shodes')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_short_description[0]['value'])));
     }
@@ -106,7 +106,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getDescription()
   {
-    if($this->hasField('description')) {
+    if ($this->hasField('description') && $this->get('description')->getValue()) {
       $variation_description = $this->get('description')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
     }
@@ -115,7 +115,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getProductIngredients()
   {
-    if($this->hasField('productingredients')) {
+    if ($this->hasField('productingredients') && $this->get('productingredients')->getValue()) {
       $variation_ingredients = $this->get('productingredients')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_ingredients[0]['value'])));
     }
@@ -124,7 +124,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getCountryOfDistribution()
   {
-    if($this->hasField('couofdis')) {
+    if ($this->hasField('couofdis') && $this->get('couofdis')->getValue()) {
       $variation_country_of_dis = $this->get('couofdis')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_dis[0]['value'])));
     }
@@ -133,7 +133,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getCountryOfOrigin()
   {
-    if($this->hasField('couofori')) {
+    if ($this->hasField('couofori') && $this->get('couofori')->getValue()) {
       $variation_country_of_or = $this->get('couofori')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_or[0]['value'])));
     }
@@ -162,7 +162,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getColorName()
   {
-    if ($this->hasField('attribute_color')) {
+    if ($this->hasField('attribute_color') && $this->getAttributeValue('attribute_color')) {
       $color = $this->getAttributeValue('attribute_color');
       return $color->name->value;
     }
@@ -171,7 +171,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getColorCode()
   {
-    if ($this->hasField('attribute_color')) {
+    if ($this->hasField('attribute_color') && $this->getAttributeValue('attribute_color')) {
       $color = $this->getAttributeValue('attribute_color');
       return $color->field_color->color;
     }
@@ -193,7 +193,7 @@ class ProductVariationCustom extends ProductVariation
   }
 
   public function getSaleMessage() {
-    if($this->hasField('salemessage')) {
+    if ($this->hasField('salemessage') && $this->get('salemessage')->getValue()) {
       $sale_message = $this->get('salemessage')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($sale_message[0]['value'])));
     }
