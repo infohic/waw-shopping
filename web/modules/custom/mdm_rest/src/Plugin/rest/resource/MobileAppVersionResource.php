@@ -28,9 +28,29 @@ class MobileAppVersionResource extends ResourceBase
    */
   public function get()
   {
+    $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+    $query = $entity_storage->getQuery()
+      ->condition('status', 1)
+      ->sort('changed', 'DESC')
+      ->range(0, 1)
+      ->accessCheck(false);
+
+    $id = $query->execute();
+
+    if (!empty($id)) {
+      $product_id = reset($id);
+      $product = $entity_storage->load($product_id);
+      $timestamp = $product->get('changed')->value;
+      $changedDate = \Drupal::service('date.formatter')->format($timestamp, 'custom', 'Y-m-d H:i:s');
+    } else {
+      $changedDate = NULL;
+    }
+
     $data = [
       'iosVersion' => '2.5',
       'androidVersion' => '1.0.14',
+      'timestamp' => $changedDate
     ];
 
     $response = [
