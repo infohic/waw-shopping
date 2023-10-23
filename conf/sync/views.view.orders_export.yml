@@ -11,6 +11,7 @@ dependencies:
     - rest
     - serialization
     - state_machine
+    - user
     - views_data_export
 id: orders_export
 label: 'Orders export'
@@ -398,8 +399,9 @@ display:
                   collapsible: false
                   is_secondary: false
       access:
-        type: none
-        options: {  }
+        type: perm
+        options:
+          perm: 'access commerce_order overview'
       cache:
         type: tag
         options: {  }
@@ -620,6 +622,7 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
+        - user.permissions
       tags: {  }
   data_export_1:
     id: data_export_1
@@ -664,6 +667,7 @@ display:
         - 'languages:language_interface'
         - request_format
         - url
+        - user.permissions
       tags: {  }
   page_1:
     id: page_1
@@ -684,4 +688,5 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
+        - user.permissions
       tags: {  }
