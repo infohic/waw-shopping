@@ -42,7 +42,7 @@ class MobileAppVersionResource extends ResourceBase
       $product_id = reset($id);
       $product = $entity_storage->load($product_id);
       $timestamp = $product->get('changed')->value;
-      $changedDate = \Drupal::service('date.formatter')->format($timestamp, 'custom', 'Y-m-d H:i:s');
+      $changedDate = \Drupal::service('date.formatter')->format($timestamp, 'custom', 'Y-m-d H:i:s', 'UTC');
     } else {
       $changedDate = NULL;
     }
