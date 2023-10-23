@@ -18,10 +18,13 @@ class OrderItemDataBuilder extends DataBuilder {
     $product = Product::load($productId);
 
     $category_id = $product->field_categories->getString();
-    $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
+
+    $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+    $relatedProductsQuery = $entity_storage->getQuery()
       ->condition('field_categories', $category_id)
       ->condition('status', 1)
-      ->condition('product_id', $product->id() ,'!=')
+      ->condition('product_id', $product->id(), '!=')
       ->range(0, 10)
       ->sort('created', 'DESC')
       ->accessCheck(false);

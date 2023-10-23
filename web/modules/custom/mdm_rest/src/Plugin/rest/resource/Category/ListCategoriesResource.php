@@ -37,10 +37,13 @@ class ListCategoriesResource extends ResourceBase
       $termDataAll[$key]["name"] = $term->name;
       $termDataAll[$key]["image"] = $image;
 
-      $query = \Drupal::entityQuery('commerce_product_variation')
+      $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+
+      $query = $entity_storage->getQuery()
         ->condition('field_category', $term->tid)
         ->condition('status', 1)
         ->accessCheck(false);
+
       $vids = $query->execute();
       $variations = ProductVariation::loadMultiple($vids);
       foreach ($variations as $variation) {
@@ -53,10 +56,11 @@ class ListCategoriesResource extends ResourceBase
         $termDataAll[$key]['subcategories'][$key_2]["id"] = $term_2->tid;
         $termDataAll[$key]['subcategories'][$key_2]["name"] = $term_2->name;
 
-        $query_2 = \Drupal::entityQuery('commerce_product_variation')
-          ->condition('field_category', $term_2->tid)
+        $query_2 = $entity_storage->getQuery()
+          ->condition('field_category', $term->tid)
           ->condition('status', 1)
           ->accessCheck(false);
+
         $vids_2 = $query_2->execute();
         $variations_2 = ProductVariation::loadMultiple($vids_2);
         foreach ($variations_2 as $variation_2) {
@@ -69,10 +73,11 @@ class ListCategoriesResource extends ResourceBase
           $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["id"] = $term_3->tid;
           $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["name"] = $term_3->name;
 
-          $query_3 = \Drupal::entityQuery('commerce_product_variation')
-            ->condition('field_category', $term_3->tid)
+          $query_3 = $entity_storage->getQuery()
+            ->condition('field_category', $term->tid)
             ->condition('status', 1)
             ->accessCheck(false);
+
           $vids_3 = $query_3->execute();
           $variations_3 = ProductVariation::loadMultiple($vids_3);
 

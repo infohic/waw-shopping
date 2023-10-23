@@ -4,6 +4,7 @@ namespace Drupal\mdm_rest\Helpers\DataBuilder\Product;
 
 
 use Drupal\commerce_product\Entity\Product;
+use Drupal\Core\Entity\EntityTypeManager;
 use Drupal\Core\Url;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 
@@ -15,13 +16,23 @@ class ProductDataBuilder extends DataBuilder
     parent::__construct();
     $categoryIds = $product->field_categories->getString();
 
-    $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
+    $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+    $relatedProductsQuery = $entity_storage->getQuery()
       ->condition('field_categories', $categoryIds)
       ->condition('status', 1)
       ->condition('product_id', $product->id(), '!=')
       ->range(0, 10)
       ->sort('created', 'DESC')
       ->accessCheck(false);
+
+//    $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
+//      ->condition('field_categories', $categoryIds)
+//      ->condition('status', 1)
+//      ->condition('product_id', $product->id(), '!=')
+//      ->range(0, 10)
+//      ->sort('created', 'DESC')
+//      ->accessCheck(false);
 
     $variations = $product->getVariations();
     $variationsData = [];

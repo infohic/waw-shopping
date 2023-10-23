@@ -29,10 +29,13 @@ class ListProductsCategoriesResource extends ResourceBase
 
     $category = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($category_id);
 
-    $query = \Drupal::entityQuery('commerce_product_variation')
+    $product_entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+    $query = $product_entity_storage->getQuery()
       ->condition('field_category', $category_id)
       ->condition('status', 1)
       ->accessCheck(false);
+
     $vids = $query->execute();
     $variations = ProductVariation::loadMultiple($vids);
     foreach ($variations as $variation) {
@@ -45,7 +48,10 @@ class ListProductsCategoriesResource extends ResourceBase
       $products = array_values($products);
       foreach ($products as $k => $product) {
         $category_id = $product->field_categories->getString();
-        $related_products_query = \Drupal::entityQuery('commerce_product')
+
+        $variation_entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+
+        $related_products_query = $variation_entity_storage->getQuery()
           ->condition('field_categories', $category_id)
           ->condition('status', 1)
           ->range(0, 10)

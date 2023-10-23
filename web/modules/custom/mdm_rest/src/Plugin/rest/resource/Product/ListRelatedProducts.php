@@ -31,12 +31,15 @@ class ListRelatedProducts extends ResourceBase
 
    $category_id = $product->field_categories->getString();
 
-   $query = \Drupal::entityQuery('commerce_product')
+   $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+   $query = $entity_storage->getQuery()
       ->condition('field_categories', $category_id)
       ->condition('status', 1)
       ->range(0, 10)
       ->sort('created', 'DESC')
       ->accessCheck(false);
+
    $product_ids = $query->execute();
    // Excluding current product id
    unset($product_ids[$product_id]);

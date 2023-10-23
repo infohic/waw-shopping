@@ -39,10 +39,13 @@ class ListCollectionsResource extends ResourceBase {
       $termDataAll[$key]["image"] = $image;
       $termDataAll[$key]["link"] = $link;
 
-      $query = \Drupal::entityQuery('commerce_product_variation')
+      $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+
+      $query = $entity_storage->getQuery()
         ->condition('field_collection', $term->tid)
         ->condition('status', 1)
         ->accessCheck(false);
+
       $vids = $query->execute();
       $variations = ProductVariation::loadMultiple($vids);
       foreach ($variations as $variation) {

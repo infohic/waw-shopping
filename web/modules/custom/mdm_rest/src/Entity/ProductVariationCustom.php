@@ -185,7 +185,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getCapacity()
   {
-    if ($this->hasField('attribute_capacity')) {
+    if ($this->hasField('attribute_capacity') && $this->getAttributeValue('attribute_capacity')) {
       $capacity = $this->getAttributeValue('attribute_capacity');
       return $capacity->name->value;
     }

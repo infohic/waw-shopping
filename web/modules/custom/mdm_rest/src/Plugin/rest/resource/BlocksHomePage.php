@@ -88,10 +88,13 @@ class BlocksHomePage extends ResourceBase
           $blockData['collections'][$key]["body"] = trim(preg_replace('/\s+/', ' ', strip_tags($term_obj->description->value)));
           $blockData['collections'][$key]["image"] = $image;
 
-          $query = \Drupal::entityQuery('commerce_product_variation')
+          $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+
+          $query = $entity_storage->getQuery()
             ->condition('field_collection', $collection_id)
             ->condition('status', 1)
             ->accessCheck(false);
+
           $vids = $query->execute();
           $variations = ProductVariation::loadMultiple($vids);
            foreach ($variations as $variation) {

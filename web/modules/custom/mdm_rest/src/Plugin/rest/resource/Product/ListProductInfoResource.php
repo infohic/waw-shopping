@@ -27,7 +27,10 @@ class ListProductInfoResource extends ResourceBase
     $data = [];
     $product = Product::load($product_id);
     $category_id = $product->field_categories->getString();
-    $related_products_query = \Drupal::entityQuery('commerce_product')
+
+    $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+
+    $related_products_query = $entity_storage->getQuery()
       ->condition('field_categories', $category_id)
       ->condition('status', 1)
       ->range(0, 10)
