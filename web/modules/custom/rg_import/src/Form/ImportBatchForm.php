@@ -59,6 +59,10 @@ class ImportBatchForm extends FormBase {
       '#value' => t('Execute'),
     ];
 
+    $form['update_akeneo_fields'] = [
+      '#markup' => '<a href="http://akeneo.hicmedia.com/customapi/scripts/import-lists.php" target="_blank">Update Akeneo fields</a>',
+    ];
+
     $form['migrations_to_execute'] = [
       '#type' => 'checkboxes',
       '#title' => $this->t('Migrations'),
