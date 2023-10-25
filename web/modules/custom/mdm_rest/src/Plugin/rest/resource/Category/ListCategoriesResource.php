@@ -57,7 +57,7 @@ class ListCategoriesResource extends ResourceBase
         $termDataAll[$key]['subcategories'][$key_2]["name"] = $term_2->name;
 
         $query_2 = $entity_storage->getQuery()
-          ->condition('field_category', $term->tid)
+          ->condition('field_category', $term_2->tid)
           ->condition('status', 1)
           ->accessCheck(false);
 
@@ -74,7 +74,7 @@ class ListCategoriesResource extends ResourceBase
           $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["name"] = $term_3->name;
 
           $query_3 = $entity_storage->getQuery()
-            ->condition('field_category', $term->tid)
+            ->condition('field_category', $term_3->tid)
             ->condition('status', 1)
             ->accessCheck(false);
 
