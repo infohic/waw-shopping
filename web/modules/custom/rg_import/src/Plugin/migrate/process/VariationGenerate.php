@@ -411,7 +411,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
           foreach ($atr_values->getValues() as $atr_value) {
             if ($machine_name === 'capacity') {
-              $attribute = (int) $attribute;
+              $attribute = (float) $attribute;
               $attribute = (string) $attribute . ' ml';
             }
 
