@@ -11,6 +11,7 @@ namespace Drupal\rg_import\Plugin\migrate\destination;
 use Drupal\commerce_product\Entity\Product;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\migrate\Plugin\migrate\destination\EntityContentBase;
@@ -200,6 +201,13 @@ class ProductPage extends EntityContentBase
               'name' => $values,
               'vid' => $vocabulary->id(),
             ]);
+          if (!isset($term)) {
+            $term = Term::create([
+              'name' => $values,
+              'vid' => $vocabulary->id(),
+            ]);
+            $term->save();
+          }
           $field->setValue($term);
         } elseif ($field_name == 'field_categories' && !empty($field->getValue()) && !empty($values)) {
           $values = max($values);

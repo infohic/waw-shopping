@@ -58,7 +58,7 @@ class ListProductsByBrand extends ResourceBase
 
     $response = [
       'status' => 200,
-      'type' => 'Products by Ids',
+      'type' => 'Products by Brands',
       'message' => t('Success'),
       'data' => $productsData,
     ];
