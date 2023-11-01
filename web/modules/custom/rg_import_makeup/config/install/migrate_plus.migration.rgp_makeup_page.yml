@@ -46,6 +46,9 @@ source:
     - name: brand
       label: 'Brand'
       selector: attr/Manufacturer
+    - name: associations
+      label: 'Associations'
+      selector: associations
     - name: attr
       label: 'attr'
       selector: attr
@@ -64,6 +67,11 @@ process:
   title:
     - plugin: get_attribute_value
       attribute: Name
+
+  field_upsale:
+    - plugin: skip_on_empty
+      source: associations
+      method: process
 
   field_brand:
     - plugin: skip_on_empty
@@ -94,3 +102,4 @@ destination:
     - title
     - field_categories
     - field_brand
+    - field_upsale

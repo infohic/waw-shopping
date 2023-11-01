@@ -193,7 +193,7 @@ class ProductPage extends EntityContentBase
           $updated_values = array_merge($old_values, [$values]);
           $updated_values = array_unique($updated_values);
           $field->setValue($updated_values);
-        } elseif ($field_name == 'field_brand' && !empty($field->getValue())) {
+        } elseif ($field_name == 'field_brand' && !empty($values)) {
           $vocabulary = Vocabulary::load('brands');
           $term = \Drupal::entityTypeManager()
             ->getStorage('taxonomy_term')
@@ -209,9 +209,27 @@ class ProductPage extends EntityContentBase
             $term->save();
           }
           $field->setValue($term);
-        } elseif ($field_name == 'field_categories' && !empty($field->getValue()) && !empty($values)) {
+        } elseif ($field_name == 'field_categories' && !empty($values)) {
           $values = max($values);
           $field->setValue($values);
+        } elseif ($field_name == 'field_upsale' && !empty($values)) {
+          foreach ($values as $value) {
+            if ($value['key'] === 'UPSELL' && !empty($value['products'])) {
+              $skus = $value['products'];
+              $query = \Drupal::entityQuery('commerce_product_variation')
+                ->accessCheck(FALSE)
+                ->condition('sku', $skus, 'IN')
+                ->condition('status', 1);
+              $variations_ids = $query->execute();
+              $variations = ProductVariation::loadMultiple($variations_ids);
+              foreach ($variations as $variation) {
+                $product_ids[] = $variation->getProductId();
+              }
+              $field->setValue($product_ids);
+            } elseif ($value['key'] === 'UPSELL' && empty($value['products'])) {
+              $field->setValue(NULL);
+            }
+          }
         }
         else {
           $field->setValue($values);
