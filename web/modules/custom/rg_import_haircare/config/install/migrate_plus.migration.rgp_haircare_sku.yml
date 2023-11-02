@@ -1,11 +1,16 @@
-id: rgp_haircare_sku
-label: 'Product variation sku'
-migration_group: haircare
+langcode: en
+status: true
 dependencies:
   enforced:
     module:
       - rg_import
-
+id: rgp_haircare_sku
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: haircare
+label: 'Product variation sku'
 source:
   plugin: product_list_source
   data_fetcher_plugin: http
@@ -16,26 +21,23 @@ source:
     type: maxpage
     selector: data
   updates_only: true
-
   urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetHaircareProducts'
   item_selector: data/products
-
   authentication:
     plugin: oauth2
     grant_type: client_credentials
-    base_uri: https://akeneo.hicmedia.com
+    base_uri: 'https://akeneo.hicmedia.com'
     token_url: /customapi/api/en_US/V1/GetToken
     client_id: wawbeauty
     client_secret: 'Sd[eW_d;YNN7'
-
   fields:
-    - name: sku
-      label: 'Sku'
+    -
+      name: sku
+      label: Sku
       selector: sku
   ids:
     sku:
       type: string
-
 process:
   sku: sku
   status:
@@ -43,20 +45,15 @@ process:
     default_value: 0
   type:
     plugin: default_value
-    default_value: 'haircare'
-
+    default_value: haircare
 destination:
   plugin: table
-  # Table which is installed in hook schema.
   table_name: product_sku
-  # Fields which will be used by the migration to map a unique table row.
   id_fields:
     sku:
       type: string
-  # Fields which will be inserted in the table columns.
   fields:
     sku: sku
     type: type
     status: status
-
-
+migration_dependencies: null
