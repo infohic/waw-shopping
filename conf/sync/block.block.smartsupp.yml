@@ -1,6 +1,6 @@
 uuid: 8b738463-397c-4b9f-b909-8061e4fbf3b6
 langcode: en
-status: false
+status: true
 dependencies:
   content:
     - 'block_content:basic:59eeb0a4-872e-4d88-ae84-0653e7000ce2'
@@ -16,7 +16,7 @@ provider: null
 plugin: 'block_content:59eeb0a4-872e-4d88-ae84-0653e7000ce2'
 settings:
   id: 'block_content:59eeb0a4-872e-4d88-ae84-0653e7000ce2'
-  label: Smartsupp
+  label: Whatsapp
   label_display: '0'
   provider: block_content
   status: true
