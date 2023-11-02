@@ -13,6 +13,6 @@ targetEntityType: commerce_invoice
 plugin: infinite
 configuration:
   pattern: 'WBIN00/[pattern:number]'
-  initial_number: 1
+  initial_number: 59
   padding: 0
   per_store_sequence: true
