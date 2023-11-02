@@ -30,8 +30,12 @@ order_custom:
       to: completed
     shipped_by_octopus:
       label: 'Shipped by octopus'
-      from: [ completed ]
+      from: [completed]
       to: by_octopus
+    switch:
+      label: 'Complete order'
+      from: [by_octopus]
+      to: completed
     cancel:
       label: 'Cancel order'
       from: [draft, pending, processed]
