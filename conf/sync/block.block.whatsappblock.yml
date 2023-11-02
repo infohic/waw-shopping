@@ -1,0 +1,20 @@
+uuid: f55becf6-c32b-40af-98c5-f425d3621690
+langcode: en
+status: true
+dependencies:
+  module:
+    - whatsapp
+  theme:
+    - maison
+id: whatsappblock
+theme: maison
+region: footer_third
+weight: 0
+provider: null
+plugin: whatsapp_block
+settings:
+  id: whatsapp_block
+  label: 'WhatsApp block'
+  label_display: '0'
+  provider: whatsapp
+visibility: {  }
