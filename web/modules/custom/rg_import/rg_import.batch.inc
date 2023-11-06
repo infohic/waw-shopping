@@ -1,5 +1,4 @@
 <?php
-
 use Drupal\migrate\MigrateMessage;
 use Drupal\migrate\Plugin\MigrationInterface;
 use Drupal\migrate_tools\MigrateExecutable;
@@ -7,84 +6,99 @@ use Drupal\migrate_tools\MigrateExecutable;
 /**
  * Batch execution.
  *
- * @param $number
- *   Number of times to execute.
+ * @param array $migrations
+ *   An array of migration IDs.
  * @param array $context
- *   An array of contextual key/value information for rebuild batch process.
+ *   An array of contextual key/value information for the batch process.
  */
-function _awesome_batch($migrations, &$context)
+function _awesome_batch(array $migrations, array &$context)
 {
-  if ($migrations) {
 
-    // Initiate multistep processing.
-    if (empty($context['sandbox'])) {
-      $context['sandbox']['progress'] = 0;
-      $context['sandbox']['max'] = count($migrations);
+  $batch_size = 1;
+
+  if (empty($migrations)) {
+    \Drupal::messenger()->addError(t('No migrations found.'));
+    return;
+  }
+
+  if (empty($context['sandbox'])) {
+    $context['sandbox']['progress'] = 0;
+    $context['sandbox']['max'] = count($migrations);
+  }
+
+  for ($i = $context['sandbox']['progress']; $i < $context['sandbox']['max']; $i++) {
+    $migration_id = $migrations[$i];
+    $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
+
+    if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
+      $migration->setStatus(MigrationInterface::STATUS_IDLE);
     }
 
-    // Process the next 1 if there are at least 1 left. Otherwise,
-    // we process the remaining number.
-    $batch_size = 1;
-    $max = $context['sandbox']['progress'] + $batch_size;
-    if ($max > $context['sandbox']['max']) {
-      $max = $context['sandbox']['max'];
+    if (strpos($migration_id, 'sku') || strpos($migration_id, 'page')) {
+      $migration->setTrackLastImported(TRUE);
+      $migration->getIdMap()->prepareUpdate();
     }
 
-    // Start where we left off last time.
-    $start = $context['sandbox']['progress'];
-    for ($i = $start; $i < $max; $i++) {
-      // Run migration.
-      $migration_id = $migrations[$i];
+    processInBatches($migration, $batch_size, $migration_id);
 
-      if (empty($migrations)) {
-        $this->logger->error(dt('No migrations found.'));
-      }
-      $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
-      if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
-        $migration->setStatus(MigrationInterface::STATUS_IDLE);
-      }
-      // Migrations for products needs updates.
-      if (strpos($migration_id, 'sku') || strpos($migration_id, 'page')) {
-        $migration->setTrackLastImported(TRUE);
-        $migration->getIdMap()->prepareUpdate();
-      }
-      $executable = new MigrateExecutable($migration, new MigrateMessage());
-      $result = $executable->import();
+    $context['sandbox']['progress'] = $i + 1;
 
-      if ($result) {
-        $current_time = \Drupal::time()->getRequestTime();
-        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-        $migrate_last_imported_store->set($migration_id, $current_time * 1000);
-      }
-      $created = (string) $executable->getCreatedCount();
-      $updated = (string) $executable->getUpdatedCount();
-      $ignored = (string) $executable->getIgnoredCount();
+    $context['message'] = t(
+      'Processed @current of @total migrations.',
+      ['@current' => $context['sandbox']['progress'], '@total' => $context['sandbox']['max']]
+    );
 
-
-      // Send report.
-      $message = t(
-        '@migration_id : created - @created, updated - @updated, ignored - @ignored',
-        [
-          '@migration_id' => $migration_id,
-          '@created' => $created,
-          '@updated' => $updated,
-          '@ignored' => $ignored,
-        ]);
-      \Drupal::messenger()->addMessage($message);
-
-      // Update our progress!
-      $context["message"] = t('Completed @current of @total.',
-        [
-          '@current' => $context['sandbox']['progress'],
-          '@total' => $context['sandbox']['max'],
-        ]
-      );
-      $context['sandbox']['progress']++;
-    }
-
-    // Multistep processing : report progress.
-    if ($context['sandbox']['progress'] != $context['sandbox']['max']) {
-      $context['finished'] = $context['sandbox']['progress'] / $context['sandbox']['max'];
-    }
+    // Update progress.
+    $context['finished'] = $context['sandbox']['progress'] / $context['sandbox']['max'];
   }
 }
+
+/**
+ * Process data in smaller batches using custom query batching.
+ *
+ * @param \Drupal\migrate\Plugin\MigrationInterface $migration
+ *   The migration instance.
+ * @param int $batch_size
+ *   The batch size for query batching.
+ * @param string $migration_id
+ *   The ID of the migration for tracking statistics.
+ */
+function processInBatches(MigrationInterface $migration, $batch_size, $migration_id) {
+  $sourcePlugin = $migration->getSourcePlugin();
+  $executable = new MigrateExecutable($migration, new MigrateMessage());
+
+  $sourcePlugin->rewind();
+
+  while ($sourcePlugin->valid()) {
+    $batch = [];
+
+    for ($i = 0; $i < $batch_size && $sourcePlugin->valid(); $i++) {
+      $batch[] = $sourcePlugin->current();
+      $sourcePlugin->next();
+    }
+
+    foreach ($batch as $row) {
+      // Process each row.
+      // ...
+    }
+
+    $executable->import();
+
+    $created = (string) $executable->getCreatedCount();
+    $updated = (string) $executable->getUpdatedCount();
+    $ignored = (string) $executable->getIgnoredCount();
+
+    $message = t(
+      '@migration_id : created - @created, updated - @updated, ignored - @ignored',
+      [
+        '@migration_id' => $migration_id,
+        '@created' => $created,
+        '@updated' => $updated,
+        '@ignored' => $ignored,
+      ]
+    );
+
+    \Drupal::messenger()->addMessage($message);
+  }
+}
+
