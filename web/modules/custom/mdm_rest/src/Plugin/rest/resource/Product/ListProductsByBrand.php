@@ -37,24 +37,24 @@ class ListProductsByBrand extends ResourceBase
      */
     foreach ($terms as $key => $term) {
       $term = Term::load($term->tid);
-      // Temporary excluding brands from api
-      if ($term->getName() !== 'Caudalie' && $term->getName() !== 'Nuxe') {
-        $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
-        $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
+      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
+      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
 
         foreach ($productsVariations as $variation) {
-          if (!in_array($productId = (int)$variation->getProductId(), $products) && $variation->isActive()) {
+          if (!in_array($productId = (int)$variation->getProductId(), $products) && $variation->status->value !== "0") {
             $products[] = $productId;
           }
         }
-        $productData = [
-          'id' => $term->id(),
-          'name' => $term->getName(),
-          'product_ids' => $products
-        ];
-        $productsData[] = $productData;
+        if (!empty($products)) {
+          $productData = [
+            'id' => $term->id(),
+            'name' => $term->getName(),
+            'product_ids' => $products
+          ];
+          $productsData[] = $productData;
+        }
       }
-    }
+
 
     $response = [
       'status' => 200,
