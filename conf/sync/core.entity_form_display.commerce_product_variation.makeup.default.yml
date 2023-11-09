@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_product.commerce_product_variation_type.makeup
+    - field.field.commerce_product_variation.makeup.attribute_capacity
     - field.field.commerce_product_variation.makeup.attribute_color
     - field.field.commerce_product_variation.makeup.benefits
     - field.field.commerce_product_variation.makeup.capacity
@@ -69,6 +70,12 @@ targetEntityType: commerce_product_variation
 bundle: makeup
 mode: default
 content:
+  attribute_capacity:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   attribute_color:
     type: options_select
     weight: 4

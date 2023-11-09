@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.makeup
     - core.entity_view_mode.commerce_product_variation.small_featured
+    - field.field.commerce_product_variation.makeup.attribute_capacity
     - field.field.commerce_product_variation.makeup.attribute_color
     - field.field.commerce_product_variation.makeup.benefits
     - field.field.commerce_product_variation.makeup.capacity
@@ -116,6 +117,7 @@ content:
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
+  attribute_capacity: true
   attribute_color: true
   benefits: true
   capacity: true
