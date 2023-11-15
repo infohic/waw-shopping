@@ -117,23 +117,38 @@ class OrderRepository
       ]);
       $payment_method->save();
       $this->order->set('payment_method', $payment_method->id());
+
+      $payment = Payment::create([
+        'state' => 'Pending',
+        'amount' => $this->order->getTotalPrice(),
+        'payment_gateway' => $payment_gateway->id(),
+        'order_id' => $this->order->id(),
+        'completed' => null,
+        'remote_id' => $remoteId,
+        'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
+        'expires' => 0,
+        'uid' => $current_user,
+        'payment_method' => $payment_method->id() ? $payment_method->id() : NULL,
+      ]);
+      $payment->save();
+
+      $this->order->save();
+    } else {
+      $payment = Payment::create([
+        'state' => 'Pending',
+        'amount' => $this->order->getTotalPrice(),
+        'payment_gateway' => $payment_gateway->id(),
+        'order_id' => $this->order->id(),
+        'completed' => null,
+        'remote_id' => $remoteId,
+        'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
+        'expires' => 0,
+        'uid' => $current_user,
+      ]);
+      $payment->save();
+
+      $this->order->save();
     }
-
-    $payment = Payment::create([
-      'state' => 'Pending',
-      'amount' => $this->order->getTotalPrice(),
-      'payment_gateway' => $payment_gateway->id(),
-      'order_id' => $this->order->id(),
-      'completed' => null,
-      'remote_id' => $remoteId,
-      'payment_gateway_mode' => $payment_gateway->getPlugin()->getMode(),
-      'expires' => 0,
-      'uid' => $current_user,
-      'payment_method' => $payment_method->id() ? $payment_method->id() : NULL,
-    ]);
-    $payment->save();
-
-    $this->order->save();
   }
 
   /**
