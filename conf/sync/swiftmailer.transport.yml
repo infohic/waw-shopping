@@ -1,17 +1,14 @@
 _core:
   default_config_hash: RSNbRD3ekSaZoE19f3eHhm93gKOcD2PtmaAVmV3XMes
-transport: sendmail
-smtp_host: 127.0.0.1
-smtp_port: 25
-smtp_encryption: ''
+transport: smtp
+smtp_host: smtp.mandrillapp.com
+smtp_port: 587
+smtp_encryption: tls
 sendmail_path: /usr/sbin/sendmail
 sendmail_mode: bs
 smtp_credential_provider: swiftmailer
 smtp_credentials:
   swiftmailer:
-    username: ''
-    password: ''
-  key:
-    username: ''
-    password: ''
+    username: WAW
+    password: md-i3U3ETWpdMoa5suLnktmtw
 spool_directory: ''

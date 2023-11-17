@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - filter.format.mailchimp_campaign
     - rest.resource.add_product_review
     - rest.resource.blocks_on_home_page_resource
     - rest.resource.categories_resource
@@ -153,6 +154,7 @@ permissions:
   - 'update own customer profile'
   - 'use search_api_autocomplete for shop'
   - 'use text format basic_html'
+  - 'use text format mailchimp_campaign'
   - 'view commerce_product'
   - 'view commerce_product_review'
   - 'view commerce_promotion'
