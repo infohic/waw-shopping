@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: B-qrrA7oRcyy2W-a4OjHSgOhpMNFBK4dP9yb2KHC6v4
+api_key: md-i3U3ETWpdMoa5suLnktmtw
+domain: waw.beauty
+use_oauth: true
+api_timeout: 10
+cron: false
+batch_limit: 100
+api_classname: Mailchimp\Mailchimp
+test_mode: false
+enable_connected: false
+connected_id: null
+connected_paths: null
+webhook_hash: 6c448e1329ca801027381128a6ec8b8f
+optin_check_email_msg: 'Please check your email to confirm your subscription.'

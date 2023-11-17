@@ -106,6 +106,7 @@ module:
   layout_discovery: 0
   link: 0
   locker: 0
+  mailchimp: 0
   mailsystem: 0
   maison_fixes: 0
   maison_user: 0
