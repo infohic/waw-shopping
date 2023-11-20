@@ -2,9 +2,10 @@
 
 namespace Drupal\mdm_rest\Helpers\DataBuilder\Node;
 
-
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
+use Drupal\taxonomy\Entity\Term;
 
 class LinkDataBuilder extends DataBuilder
 {
@@ -22,23 +23,35 @@ class LinkDataBuilder extends DataBuilder
       'v' => 'product',
       'category' => 'category',
       'collection' => 'collection',
+      'brands' => 'brands'
     ]);
 
-    $brandName = DataHelper::findWordAfterFirstSpecificWord('brand', $pathSegments);
-    if ($linkType == null && $brandName != null) {
-      $linkType = 'brand';
+    if ($linkType == 'brands') {
+      $term = Term::load($linkId);
+      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
+      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
+    } elseif ($linkType == 'category') {
+      $term = Term::load($linkId);
+      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_categories' => $term->getName()]));
+      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_category' => $term->id()]);
+    } elseif ($linkType == 'product') {
+      $products[] = $linkId;
+      $productsVariations[] = ProductVariation::load($linkId);
     }
 
-    if ($linkType == null && (str_contains($path, 'shop'))) {
-      $linkType = 'shop';
-      $shopProducts = DataHelper::getProductsFromView('shop', 'default');
+    if (isset($productsVariations)) {
+      foreach ($productsVariations as $variation) {
+        if (!in_array($productId = (int)$variation->getProductId(), $products) && $variation->status->value !== "0") {
+          $productIds[] = $productId;
+          $productIds = array_unique($productIds);
+        }
+      }
     }
 
     $this->data = [
-      'product_ids' => $shopProducts ?? null,
+      'product_ids' => $productIds ?? null,
       'linkType' => $linkType ?? null,
-      'linkId' => $linkId,
-      'brandName' => $brandName
+      'linkId' => $linkId ?? null
     ];
 
   }

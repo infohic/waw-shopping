@@ -30,18 +30,16 @@ class SlideDataBuilder extends DataBuilder
       'linkType' => $linkType,
       'linkId' => $linkId,
       'product_ids' => $productIds,
-      'brandName' => $brandName,
     ] = LinkDataBuilder::create($link)->getData();
 
     $this->data['link'] = $link ?? null;
     $this->data['showOnMobile'] = $showOnMobile;
     $this->data['linkId'] = $linkId ?? null;
-    $this->data['brandName'] = $brandName ?? null;
-    $this->data['product_ids'] = $productIds ?? null;
     $this->data['linkType'] = $linkType ?? null;
     $this->data['image'] = $imageSrc;
     $this->data['provider'] = $videoProvider ?? null;
     $this->data['video'] = $videoLink ?? null;
+    $this->data['product_ids'] = $productIds ?? null;
   }
 
 }
