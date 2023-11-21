@@ -10,11 +10,12 @@ description: 'This is an example newsletter. Change it.'
 format: plain
 priority: 0
 receipt: true
-from_name: 'Maison Du Mec'
+from_name: 'WAW Beauty'
 subject: '[[simplenews-newsletter:name]] [node:title]'
-from_address: admin@be.du
+from_address: waw@waw.beauty
 hyperlinks: false
 allowed_handlers:
+  0: '0'
   simplenews_all: '0'
 new_account: 'on'
 access: default
