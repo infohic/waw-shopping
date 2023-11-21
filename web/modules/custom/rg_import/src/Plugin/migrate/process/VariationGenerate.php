@@ -385,6 +385,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $discount_amount = new Price((float)$attribute, $currency);
           continue;
         }
+        if ($fieldName == 'discountpercent') {
+          $percent_discount = (float)$attribute/100;
+          $discount_amount = $original_price->multiply($percent_discount);
+          continue;
+        }
         if ($fieldName == 'weight') {
           $attribute = explode(' ', $attribute);
           $attribute = new Weight($attribute[0], WeightUnit::KILOGRAM);
