@@ -20,7 +20,7 @@ class BrandDataBuilder extends DataBuilder {
     $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $category->id()]);
 
     foreach ($productsVariations as $variation){
-      if(!in_array($productId = (int)$variation->getProductId(), $products)) {
+      if(!in_array($productId = (int)$variation->getProductId(), $products) && $variation->status->value !== "0") {
         $products[] = $productId;
       }
     }
