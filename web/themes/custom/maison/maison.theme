@@ -10,6 +10,23 @@ use Drupal\Core\Url;
 use Drupal\views_infinite_scroll\Plugin\views\pager\InfiniteScroll;
 
 /**
+ * Preprocess function for commerce-product--details.html.twig.
+ */
+function maison_preprocess_commerce_product__details(&$variables) {
+  $product = $variables['product'];
+
+  if (isset($product['variation_field_gallery']) && count($product['variation_field_gallery']) > 6) {
+    for ($i = 1; $i < 5; $i++) {
+      if (isset($product['variation_field_gallery'][$i])) {
+        unset($product['variation_field_gallery'][$i]);
+      }
+    }
+
+    $variables['product']['variation_field_gallery'] = $product['variation_field_gallery'];
+  }
+}
+
+/**
  * Implements hook_preprocess_HOOK() for HTML document templates.
  *
  * Adds body classes if certain regions have content.
