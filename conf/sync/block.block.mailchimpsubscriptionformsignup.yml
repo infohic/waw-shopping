@@ -1,0 +1,20 @@
+uuid: 71c54979-b38e-4d3a-8578-483fd5ca0640
+langcode: en
+status: true
+dependencies:
+  module:
+    - mailchimp_signup
+  theme:
+    - maison
+id: mailchimpsubscriptionformsignup
+theme: maison
+region: footer_third
+weight: -39
+provider: null
+plugin: 'mailchimp_signup_subscribe_block:sign_up'
+settings:
+  id: 'mailchimp_signup_subscribe_block:sign_up'
+  label: 'Sign Up'
+  label_display: visible
+  provider: mailchimp_signup
+visibility: {  }

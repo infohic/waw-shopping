@@ -7,6 +7,7 @@ dependencies:
     - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_agree
     - field.field.user.user.field_date_of_birth
+    - field.field.user.user.field_subscription
     - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
     - image.style.thumbnail
@@ -34,8 +35,12 @@ content:
 hidden:
   commerce_remote_id: true
   customer_profiles: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_agree: true
   field_date_of_birth: true
+  field_subscription: true
   field_telephone: true
   member_for: true
   search_api_excerpt: true

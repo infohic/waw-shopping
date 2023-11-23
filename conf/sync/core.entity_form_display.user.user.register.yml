@@ -7,10 +7,12 @@ dependencies:
     - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_agree
     - field.field.user.user.field_date_of_birth
+    - field.field.user.user.field_subscription
     - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
   module:
     - datetime
+    - mailchimp_lists
     - user
 _core:
   default_config_hash: K-1rBM8mTIkFp9RqOC2tMRUukOQ1xbRCfSKK8dEddnA
@@ -26,7 +28,7 @@ content:
     third_party_settings: {  }
   field_agree:
     type: boolean_checkbox
-    weight: 4
+    weight: 3
     region: content
     settings:
       display_label: true
@@ -34,6 +36,12 @@ content:
   field_date_of_birth:
     type: datetime_default
     weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_subscription:
+    type: mailchimp_lists_select
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -47,6 +55,11 @@ content:
     third_party_settings: {  }
   simplenews:
     weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  social_auth:
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }

@@ -71,7 +71,6 @@ dependencies:
     - rest
     - search
     - search_api_autocomplete
-    - simplenews
     - system
 _core:
   default_config_hash: pq_mEIu_B4widZN7Ap81iCJSjShFFdcL0jEiCi8VrDk
@@ -143,7 +142,6 @@ permissions:
   - 'restful post user_login'
   - 'restful post user_registration'
   - 'search content'
-  - 'subscribe to newsletters'
   - 'use search_api_autocomplete for shop'
   - 'use text format restricted_html'
   - 'view commerce_product'

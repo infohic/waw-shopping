@@ -7,7 +7,6 @@ dependencies:
     - commerce_order
     - commerce_price
     - commerce_promotion
-    - price_difference_formatter
   enforced:
     module:
       - commerce_cart
@@ -28,147 +27,6 @@ display:
     position: 0
     display_options:
       fields:
-        unit_price__number_3:
-          id: unit_price__number_3
-          table: commerce_order_item
-          field: unit_price__number
-          relationship: order_items
-          group_type: group
-          admin_label: ''
-          entity_type: commerce_order_item
-          entity_field: unit_price
-          plugin_id: field
-          label: 'Original price'
-          exclude: true
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: true
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: true
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: number
-          type: price_difference_formatter
-          settings:
-            strip_trailing_zeroes: 0
-            currency_display: none
-            adjustment_types:
-              tax: tax
-              fee: 0
-              promotion: 0
-              shipping: 0
-              shipping_promotion: 0
-            display_elements:
-              discount_percentage: 0
-              discount_currency: 0
-          group_column: ''
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-        unit_price__number_2:
-          id: unit_price__number_2
-          table: commerce_order_item
-          field: unit_price__number
-          relationship: order_items
-          group_type: group
-          admin_label: ''
-          entity_type: commerce_order_item
-          entity_field: unit_price
-          plugin_id: field
-          label: 'Final price'
-          exclude: true
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: true
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: true
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: number
-          type: commerce_price_default
-          settings:
-            strip_trailing_zeroes: false
-            currency_display: none
-          group_column: ''
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
         remove_button:
           id: remove_button
           table: commerce_order_item
@@ -284,15 +142,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        unit_price__number_1:
-          id: unit_price__number_1
+        purchased_entity_2:
+          id: purchased_entity_2
           table: commerce_order_item
-          field: unit_price__number
+          field: purchased_entity
           relationship: order_items
           group_type: group
           admin_label: ''
           entity_type: commerce_order_item
-          entity_field: unit_price
+          entity_field: purchased_entity
           plugin_id: field
           label: 'Original Price'
           exclude: false
@@ -335,21 +193,11 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: number
-          type: price_difference_formatter
+          click_sort_column: target_id
+          type: entity_reference_entity_view
           settings:
-            strip_trailing_zeroes: 0
-            currency_display: symbol
-            adjustment_types:
-              tax: tax
-              fee: 0
-              promotion: 0
-              shipping: 0
-              shipping_promotion: 0
-            display_elements:
-              discount_percentage: 0
-              discount_currency: 0
-          group_column: ''
+            view_mode: stock
+          group_column: target_id
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -359,19 +207,21 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        nothing:
-          id: nothing
-          table: views
-          field: nothing
-          relationship: none
+        purchased_entity_1:
+          id: purchased_entity_1
+          table: commerce_order_item
+          field: purchased_entity
+          relationship: order_items
           group_type: group
           admin_label: ''
-          plugin_id: custom
+          entity_type: commerce_order_item
+          entity_field: purchased_entity
+          plugin_id: field
           label: Discount
           exclude: false
           alter:
-            alter_text: true
-            text: "{% set original_price = unit_price__number_3|render %}\r\n{% set discounted_price = unit_price__number_2|render %}\r\n\r\n{% set numeric_variable_1 = original_price|number_format(2, '.', '') %}\r\n{% set numeric_variable_2 = discounted_price|number_format(2, '.', '') %}\r\n\r\n{% set result = numeric_variable_1 - numeric_variable_2 %}\r\n\r\n-${{ result }}"
+            alter_text: false
+            text: ''
             make_link: false
             path: ''
             absolute: false
@@ -407,7 +257,21 @@ display:
           empty: ''
           hide_empty: false
           empty_zero: false
-          hide_alter_empty: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_entity_view
+          settings:
+            view_mode: small_featured
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         unit_price__number:
           id: unit_price__number
           table: commerce_order_item
@@ -422,7 +286,7 @@ display:
           exclude: false
           alter:
             alter_text: false
-            text: ''
+            text: '{{ unit_price__number|commerce_price_format }}'
             make_link: false
             path: ''
             absolute: false

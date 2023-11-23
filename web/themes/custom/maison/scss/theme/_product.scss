@@ -104,11 +104,15 @@
         font-weight: bold;
         margin-top: 25px;
         display: flex;
-        .field--name-field-original-price {
-          margin-right: 15px;
+        .field--name-field-price-original {
+          margin-right: 10px;
           text-decoration: line-through;
         }
         .field--name-price {
+          .price-with-discount {
+            display: flex;
+            gap: 15px;
+          }
           .price {
             .original-price {
               display: flex;

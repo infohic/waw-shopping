@@ -9,7 +9,7 @@
       product_cards.each(function() {
         let original_price = $(this).find('.original-price');
         let final_price = $(this).find('.final-price');
-        let discount_price = $(this).find('.field--name-field-original-price');
+        let discount_price = $(this).find('.field--name-field-price-original');
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
@@ -28,7 +28,7 @@
 
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
-      let full_discount_price = $('.product-full .field--name-field-original-price');
+      let full_discount_price = $('.product-full .field--name-field-price-original');
       let timer = $('.product-full .timer');
       let endDate = $(".field--name-field-promo-end-date");
       endDate.css('display', 'none');

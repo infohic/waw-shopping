@@ -109,6 +109,9 @@ module:
   mailchimp: 0
   mailchimp_campaign: 0
   mailchimp_lists: 0
+  mailchimp_signup: 0
+  mailchimp_transactional: 0
+  mailchimp_transactional_template: 0
   mailsystem: 0
   maison_fixes: 0
   maison_user: 0
@@ -171,7 +174,6 @@ module:
   simple_instagram_feed: 0
   simple_sitemap: 0
   simple_sitemap_views: 0
-  simplenews: 0
   site_settings: 0
   social_api: 0
   social_auth: 0

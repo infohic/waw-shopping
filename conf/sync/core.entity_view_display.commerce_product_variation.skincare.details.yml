@@ -23,9 +23,11 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
     - field.field.commerce_product_variation.skincare.field_collection
+    - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
     - field.field.commerce_product_variation.skincare.field_original_price
+    - field.field.commerce_product_variation.skincare.field_price_original
     - field.field.commerce_product_variation.skincare.field_promo_end_date
     - field.field.commerce_product_variation.skincare.field_stock
     - field.field.commerce_product_variation.skincare.height
@@ -61,6 +63,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.width
     - image.style.webp_product_page_560x850
   module:
+    - commerce_order
     - field_formatter_class
     - image
     - price_difference_formatter
@@ -108,12 +111,21 @@ content:
         class: ''
     weight: 5
     region: content
-  field_original_price:
-    type: string
+  field_price_original:
+    type: commerce_price_calculated
     label: hidden
     settings:
-      link_to_entity: false
-    third_party_settings: {  }
+      strip_trailing_zeroes: false
+      currency_display: symbol
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 3
     region: content
   onsale:
@@ -190,6 +202,8 @@ hidden:
   field_brand: true
   field_category: true
   field_collection: true
+  field_discount_amount: true
+  field_original_price: true
   field_promo_end_date: true
   field_stock: true
   height: true

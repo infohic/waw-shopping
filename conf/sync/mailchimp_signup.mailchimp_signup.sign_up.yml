@@ -1,0 +1,40 @@
+uuid: 95761a1d-386d-4dc5-a8c8-fa0f7abbf7c7
+langcode: en
+status: null
+dependencies: {  }
+id: sign_up
+title: 'Sign Up'
+mc_lists:
+  1619274b95: 1619274b95
+mode: 1
+mergefields:
+  EMAIL: true
+  BIRTHDAY: false
+  FNAME: false
+  LNAME: false
+  MMERGE6: false
+description: "Stay up-to-date with our latest news and products.\r\n"
+doublein: false
+send_welcome: null
+include_interest_groups: false
+settings:
+  path: ''
+  submit_button: Subscribe
+  confirmation_message: 'You have been successfully subscribed.'
+  description: "Stay up-to-date with our latest news and products.\r\n"
+  destination: ''
+  ajax_submit: true
+  mergefields:
+    EMAIL: "O:8:\"stdClass\":8:{s:3:\"tag\";s:5:\"EMAIL\";s:4:\"name\";O:48:\"Drupal\\Core\\StringTranslation\\TranslatableMarkup\":3:{s:9:\"\0*\0string\";s:13:\"Email Address\";s:12:\"\0*\0arguments\";a:0:{}s:10:\"\0*\0options\";a:0:{}}s:4:\"type\";s:5:\"email\";s:8:\"required\";b:1;s:13:\"default_value\";s:0:\"\";s:6:\"public\";b:1;s:13:\"display_order\";i:1;s:7:\"options\";O:8:\"stdClass\":1:{s:4:\"size\";i:25;}}"
+    BIRTHDAY: '0'
+    FNAME: '0'
+    LNAME: '0'
+    MMERGE6: '0'
+  doublein: false
+  include_interest_groups: false
+  safe_interest_groups: false
+  configure_groups: false
+  gdpr_consent: false
+  gdpr_checkbox_label: ''
+  gdpr_consent_required: false
+  tags: 'WAW Beauty'

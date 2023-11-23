@@ -8,7 +8,6 @@ use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Order\OrderDataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\profile\Entity\Profile;
-use Drupal\simplenews\Entity\Subscriber;
 use Drupal\user\Entity\User;
 
 class UserDataBuilder extends DataBuilder
@@ -25,11 +24,6 @@ class UserDataBuilder extends DataBuilder
       $addresses[] = AddressBookDataBuilder::create(Profile::load($profile->target_id))->getData();
     }
 
-    $subscriber = Subscriber::loadByUid($user->id());
-    if ($subscriber) {
-      $subscriptions = SubscriberDataBuilder::create($subscriber)->getData();
-    }
-
     $orders = Drupal::entityTypeManager()
       ->getStorage('commerce_order')
       ->loadByProperties(['uid' => $user->id()]);
@@ -38,6 +32,16 @@ class UserDataBuilder extends DataBuilder
       if (!$order->cart->value) {
         $ordersData[] = OrderDataBuilder::create($order, false)->getData();
       }
+    }
+
+    $userEmail = $user->getEmail();
+    $listId = '1619274b95';
+    $userSubscribed = mailchimp_is_subscribed($listId, $userEmail);
+
+    if ($userSubscribed === TRUE) {
+      $subscriptions = TRUE;
+    } else {
+      $subscriptions = FALSE;
     }
 
     $socials = [

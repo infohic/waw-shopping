@@ -51,11 +51,6 @@ class YourAccount extends BlockBase {
       ],
       [
         '#type' => 'link',
-        '#url' => Url::fromRoute('simplenews.newsletter_subscriptions_user', ['user' => $user_id]),
-        '#title' => $this->t('Newsletters'),
-      ],
-      [
-        '#type' => 'link',
         '#url' => Url::fromRoute('entity.user.edit_form', ['user' => $user_id]),
         '#title' => $this->t('Edit profile'),
       ],

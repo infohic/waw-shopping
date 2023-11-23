@@ -165,6 +165,8 @@ td {
 td.views-field-unit-price__number,
 td.views-field-total-price__number,
 td.views-field-unit-price__number-1,
+td.views-field-purchased-entity-1,
+td.views-field-purchased-entity-2,
 td.views-field-nothing {
   font-size: 18px;
   line-height: 24px;
@@ -317,8 +319,8 @@ td.views-field-edit-quantity {
       display: none !important;
     }
   }
-  td.views-field-unit-price__number,
-  td.views-field-unit-price__number-1,
+  td.views-field-purchased-entity-1,
+  td.views-field-purchased-entity-2,
   td.views-field-nothing {
     display: none;
   }

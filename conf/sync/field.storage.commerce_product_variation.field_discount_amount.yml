@@ -1,0 +1,19 @@
+uuid: 454e793b-8091-4ab3-b270-9a0c2e7def51
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_price
+    - commerce_product
+id: commerce_product_variation.field_discount_amount
+field_name: field_discount_amount
+entity_type: commerce_product_variation
+type: commerce_price
+settings: {  }
+module: commerce_price
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

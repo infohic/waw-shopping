@@ -374,20 +374,22 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         //price field
         if ($fieldName == 'pritaxexc') {
           $variation->set('pritaxexc', $value['attr']['PriTaxExc']);
-          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
-          $attribute = new Price((float)$attribute, $currency);
+          $attribute = new Price((float)$attribute, 'USD');
           $original_price = $attribute;
+          $variation->set('field_price_original', $attribute);
           $variation->set('price', $attribute);
           continue;
         }
         if ($fieldName == 'discountamount') {
-          $currency = $this->row->getDestinationProperty('temp_currency') ?: 'USD';
-          $discount_amount = new Price((float)$attribute, $currency);
+          $discount_amount = new Price((float)$attribute, 'USD');
+          $variation->set('field_discount_amount', $discount_amount);
           continue;
         }
         if ($fieldName == 'discountpercent') {
           $percent_discount = (float)$attribute/100;
           $discount_amount = $original_price->multiply($percent_discount);
+          $discount_amount = \Drupal::getContainer()->get('commerce_price.rounder')->round($discount_amount);
+          $variation->set('field_discount_amount', $discount_amount);
           continue;
         }
         if ($fieldName == 'weight') {
@@ -463,13 +465,10 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
-      $currency_price = '$' . $value['attr']['Price'];
-      $variation->set('field_original_price', $currency_price);
-
       $calculated_price = $original_price->subtract($discount_amount);
       $variation->set('price', $calculated_price);
     } else {
-      $variation->set('field_original_price', NULL);
+      $variation->set('field_discount_amount', NULL);
     }
 
     //set title

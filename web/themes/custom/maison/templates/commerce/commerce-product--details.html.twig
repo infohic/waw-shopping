@@ -52,8 +52,8 @@
       </h4>
       {{ product.variation_salemessage }}
       <div class="price-section">
-        {% if product.variation_field_original_price|render|striptags|trim %}
-          {{ product.variation_field_original_price }}
+        {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+          {{ product.variation_field_price_original }}
         {% endif %}
           {{ product.variation_price }}
       </div>

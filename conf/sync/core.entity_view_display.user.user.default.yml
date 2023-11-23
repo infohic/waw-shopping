@@ -6,9 +6,11 @@ dependencies:
     - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_agree
     - field.field.user.user.field_date_of_birth
+    - field.field.user.user.field_subscription
     - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
   module:
+    - mailchimp_lists
     - user
 _core:
   default_config_hash: V51QPCKkgNREKtSmB9Iu2wmAMEpktVpnzklWaZV8UYo
@@ -16,10 +18,21 @@ id: user.user.default
 targetEntityType: user
 bundle: user
 mode: default
-content: {  }
+content:
+  field_subscription:
+    type: mailchimp_lists_subscribe_default
+    label: above
+    settings:
+      show_interest_groups: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
   commerce_remote_id: true
   customer_profiles: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_agree: true
   field_date_of_birth: true
   field_telephone: true

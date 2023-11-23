@@ -269,6 +269,16 @@
       padding-right: 0;
     }
   }
+  .field--name-field-price-original {
+    text-decoration: line-through;
+    background: #383739;
+    padding: 0 10px;
+    max-height: 25px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #ffffff;
+    font-weight: bold;
+  }
   .price {
     display: inline-flex;
     gap: 10px;
@@ -278,9 +288,7 @@
     font-weight: bold;
 
     .original-price {
-      background: #383739;
-      padding: 0 10px;
-      max-height: 25px;
+      display: none;
     }
 
     .final-price {

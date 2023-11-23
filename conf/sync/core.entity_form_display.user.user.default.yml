@@ -6,6 +6,7 @@ dependencies:
     - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_agree
     - field.field.user.user.field_date_of_birth
+    - field.field.user.user.field_subscription
     - field.field.user.user.field_telephone
     - field.field.user.user.user_picture
     - image.style.thumbnail
@@ -13,6 +14,7 @@ dependencies:
     - datetime
     - image
     - inline_entity_form
+    - mailchimp_lists
     - user
 _core:
   default_config_hash: K-1rBM8mTIkFp9RqOC2tMRUukOQ1xbRCfSKK8dEddnA
@@ -50,6 +52,12 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_subscription:
+    type: mailchimp_lists_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_telephone:
     type: string_textfield
     weight: 2
@@ -59,6 +67,11 @@ content:
       placeholder: ''
     third_party_settings: {  }
   simplenews:
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  social_auth:
     weight: 5
     region: content
     settings: {  }

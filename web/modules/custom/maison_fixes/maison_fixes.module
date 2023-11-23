@@ -13,25 +13,6 @@ use Drupal\user\Entity\User;
 use Drupal\views\ViewExecutable;
 use Symfony\Component\DependencyInjection\Reference;
 
-/**
- * Implements hook_form_alter().
- */
-function maison_fixes_form_alter(&$form, FormStateInterface $form_state, $form_id)
-{
-  if ($form_id == 'simplenews_subscriptions_block_frontpage_subscription') {
-    $form['group'] = [
-      '#type' => 'container',
-      '#attributes' => ['class' => 'submit-on-input'],
-    ];
-    unset($form['mail']['#group']);
-    $form['group']['mail'] = $form['mail'];
-    $form['group']['actions'] = $form['actions'];
-    unset($form['mail']);
-    unset($form['actions']);
-    $form['message']['#weight'] = -1;
-  }
-}
-
 function maison_fixes_views_pre_render(ViewExecutable $view) {
 
   if ($view->id() == 'products' && $view->current_display == 'block_1') {
@@ -53,17 +34,6 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
       $new_result[] = $tid;
     }
   }
-}
-
-/**
- * Implements hook_form_FORM_ID_alter().
- */
-function maison_fixes_form_simplenews_subscriber_validate_alter(&$form, FormStateInterface $form_state, $form_id) {
-  $form['explain'] = [
-    '#prefix' => '<h1 class="container text-center">',
-    '#markup' => t('Request an email'),
-    '#suffix' => '</h1>',
-  ];
 }
 
 /**
