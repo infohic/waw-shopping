@@ -39,9 +39,9 @@ class UserDataBuilder extends DataBuilder
     $userSubscribed = mailchimp_is_subscribed($listId, $userEmail);
 
     if ($userSubscribed === TRUE) {
-      $subscriptions = TRUE;
+      $subscriptions[] = TRUE;
     } else {
-      $subscriptions = FALSE;
+      $subscriptions[] = FALSE;
     }
 
     $socials = [
