@@ -1,0 +1,10 @@
+uuid: 8d9021f1-9827-4c11-8229-5a095d02efc6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.sku
+label: SKU
+targetEntityType: commerce_product_variation
+cache: true
