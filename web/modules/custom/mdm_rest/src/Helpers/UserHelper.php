@@ -65,7 +65,7 @@ class UserHelper
         'name' => $user->getAccountName()
       ],
       'csrf_token' => $csrfToken,
-      'logout_loken' => $logoutToken,
+      'logout_token' => $logoutToken,
     ];
   }
 }
