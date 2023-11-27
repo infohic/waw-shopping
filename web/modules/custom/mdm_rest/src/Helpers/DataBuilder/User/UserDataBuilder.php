@@ -35,13 +35,20 @@ class UserDataBuilder extends DataBuilder
     }
 
     $userEmail = $user->getEmail();
-    $listId = '1619274b95';
+    $lists = mailchimp_get_lists();
+    foreach ($lists as $list) {
+      if ($list->name === 'WAW Beauty') {
+        $listId = $list->id;
+      } else {
+        $listId = '1619274b95';
+      }
+    }
     $userSubscribed = mailchimp_is_subscribed($listId, $userEmail);
 
     if ($userSubscribed === TRUE) {
-      $subscriptions[] = TRUE;
+      $subscriptions = TRUE;
     } else {
-      $subscriptions[] = FALSE;
+      $subscriptions = FALSE;
     }
 
     $socials = [
