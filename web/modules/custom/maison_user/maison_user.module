@@ -88,4 +88,28 @@ function maison_user_link_alter(&$variables) {
   }
 }
 
+/**
+ * Implements hook_form_alter().
+ */
+function maison_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id == 'commerce_checkout_flow_multistep_default') {
+    $form['#validate'][] = 'custom_email_validation';
+  }
+}
+
+/**
+ * Custom validation function to check if the user has provided an email.
+ */
+function custom_email_validation($form, FormStateInterface $form_state) {
+  $user = \Drupal::currentUser();
+  if ($user->isAuthenticated()) {
+    $email = $user->getEmail();
+    if (empty($email)) {
+      $user_edit_link = Url::fromRoute('entity.user.edit_form', ['user' => $user->id()])->toString();
+      $error_message = t('Please <a href=":edit_link">provide your account email address</a> to proceed.', [':edit_link' => $user_edit_link]);
+
+      $form_state->setErrorByName('account', $error_message);
+    }
+  }
+}
 
