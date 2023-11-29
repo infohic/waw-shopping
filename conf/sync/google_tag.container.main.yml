@@ -65,10 +65,13 @@ conditions:
     negate: false
     context_mapping:
       node: '@node.node_route_context:node'
-    bundles: {  }
+    bundles:
+      article: article
+      page: page
   'entity_bundle:taxonomy_term':
     id: 'entity_bundle:taxonomy_term'
     negate: false
     context_mapping:
       taxonomy_term: '@taxonomy_term.taxonomy_term_route_context:taxonomy_term'
-    bundles: {  }
+    bundles:
+      brands: brands
