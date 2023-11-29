@@ -259,7 +259,7 @@
     content: "\f058";
   }
   .checkout-progress__Complete:after {
-    content: "➜";
+    content: "";
     font-weight: normal;
     color: #ffffff;
   }
@@ -271,11 +271,11 @@
 }
 
 @media (max-width: 1200px) {
-  .path-checkout {
-    legend {
-      padding-top: 30px;
-    }
-  }
+  //.path-checkout {
+  //  legend {
+  //    padding-top: 30px;
+  //  }
+  //}
   .checkout-pane-payment-information,
   .checkout-pane-contact-information {
     width: 100%;
@@ -340,9 +340,8 @@
     }
   }
   .checkout-progress {
-    margin-top: 2rem;
+    margin: 0;
     .checkout-progress--step {
-      display: flex;
       font-size: 8px;
     }
     .checkout-progress--step:before, .checkout-progress--step:after {

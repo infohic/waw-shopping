@@ -271,6 +271,11 @@
 }
 
 @media (max-width: 767px) {
+  .footer-bottom {
+    h2 {
+      text-align: center;
+    }
+  }
   .paragraph--type--collections {
     .field--name-field-collection {
       flex-wrap: wrap;

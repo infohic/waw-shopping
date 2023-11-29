@@ -563,61 +563,75 @@
         padding: 0;
       }
     }
-    .overlay-wrapper {
-      .overlay-links {
-        display: flex;
-        position: absolute;
-        left: 82%;
-        top: 5%;
-        transform: translate(-50%, -50%);
-        .title-link {
-          font-size: 0;
-          &::before {
-            content: url(/themes/custom/maison/images/search.png);
+
+    .product-wrapper {
+      .gallery-section {
+        .overlay-wrapper {
+          .overlay-links {
+            display: flex;
             position: absolute;
-            z-index: 1;
-            left: 10%;
-            top: 17%;
-          }
-        }
-        .add-to-wishlist-link {
-          font-size: 0;
-          &::before {
-            content: url(/themes/custom/maison/images/wishlist.png);
-          }
-        }
-        .add-to-cart-link {
-          font-size: 0;
-          &::before {
-            content: url(/themes/custom/maison/images/cart.png);
-          }
-        }
-        div {
-          width: 30px;
-          height: 30px;
-          position: relative;
-          margin: 0 5px;
-          background: #ffffff;
-          border-radius: 50%;
+            left: 82%;
+            top: 5%;
+            transform: translate(-50%, -50%);
 
-          div {
-            margin: 0;
-          }
+            .title-link {
+              font-size: 0;
 
-          a {
-            &:before {
-              position: absolute;
-              top: 50%;
-              left: 50%;
-              transform: translate(-50%, -50%);
-              padding: 6px;
+              &::before {
+                content: url(/themes/custom/maison/images/search.png);
+                position: absolute;
+                z-index: 1;
+                left: 10%;
+                top: 17%;
+              }
             }
-            &:hover:before{
-              filter: brightness(0) invert(1);
+
+            .add-to-wishlist-link {
+              font-size: 0;
+
+              &::before {
+                content: url(/themes/custom/maison/images/wishlist.png);
+              }
             }
-          }
-          &:hover {
-            background: #000000;
+
+            .add-to-cart-link {
+              font-size: 0;
+
+              &::before {
+                content: url(/themes/custom/maison/images/cart.png);
+              }
+            }
+
+            div {
+              width: 30px;
+              height: 30px;
+              position: relative;
+              margin: 0 5px;
+              background: #ffffff;
+              border-radius: 50%;
+
+              div {
+                margin: 0;
+              }
+
+              a {
+                &:before {
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  padding: 6px;
+                }
+
+                &:hover:before {
+                  filter: brightness(0) invert(1);
+                }
+              }
+
+              &:hover {
+                background: #000000;
+              }
+            }
           }
         }
       }
