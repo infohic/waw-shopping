@@ -33,10 +33,6 @@ class ListCategoriesResource extends ResourceBase
       $term_obj = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($term->tid);
       $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image);
 
-      $termDataAll[$key]["id"] = $term->tid;
-      $termDataAll[$key]["name"] = $term->name;
-      $termDataAll[$key]["image"] = $image;
-
       $entity_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
 
       $query = $entity_storage->getQuery()
@@ -45,54 +41,68 @@ class ListCategoriesResource extends ResourceBase
         ->accessCheck(false);
 
       $vids = $query->execute();
-      $variations = ProductVariation::loadMultiple($vids);
-      foreach ($variations as $variation) {
-        $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
-        $termDataAll[$key]["product_ids"] = array_unique($termDataAll[$key]["product_ids"]);
-      }
+      if (!empty($vids)) {
+        $variations = ProductVariation::loadMultiple($vids);
 
-      $terms_2 =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $term->tid, 1);
-      foreach($terms_2 as $key_2 => $term_2){
-        $termDataAll[$key]['subcategories'][$key_2]["id"] = $term_2->tid;
-        $termDataAll[$key]['subcategories'][$key_2]["name"] = $term_2->name;
+        $termDataAll[$key]["id"] = $term->tid;
+        $termDataAll[$key]["name"] = $term->name;
+        $termDataAll[$key]["image"] = $image;
 
-        $query_2 = $entity_storage->getQuery()
-          ->condition('field_category', $term_2->tid)
-          ->condition('status', 1)
-          ->accessCheck(false);
-
-        $vids_2 = $query_2->execute();
-        $variations_2 = ProductVariation::loadMultiple($vids_2);
-        foreach ($variations_2 as $variation_2) {
-          $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
-          $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
+        foreach ($variations as $variation) {
+          $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
+          $termDataAll[$key]["product_ids"] = array_unique($termDataAll[$key]["product_ids"]);
         }
 
-        $terms_3 =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $term_2->tid, 1);
-        foreach($terms_3 as $key_3 => $term_3){
-          $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["id"] = $term_3->tid;
-          $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["name"] = $term_3->name;
+        $terms_2 = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $term->tid, 1);
+        foreach ($terms_2 as $key_2 => $term_2) {
+          $termDataAll[$key]['subcategories'][$key_2]["id"] = $term_2->tid;
+          $termDataAll[$key]['subcategories'][$key_2]["name"] = $term_2->name;
 
-          $query_3 = $entity_storage->getQuery()
-            ->condition('field_category', $term_3->tid)
+          $query_2 = $entity_storage->getQuery()
+            ->condition('field_category', $term_2->tid)
             ->condition('status', 1)
             ->accessCheck(false);
 
-          $vids_3 = $query_3->execute();
-          $variations_3 = ProductVariation::loadMultiple($vids_3);
+          $vids_2 = $query_2->execute();
+          if (!empty($vids_2)) {
+            $variations_2 = ProductVariation::loadMultiple($vids_2);
+            foreach ($variations_2 as $variation_2) {
+              $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
+              $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
+            }
 
-          foreach ($variations_3 as $variation_3) {
-            $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
-            $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
+            $terms_3 = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $term_2->tid, 1);
+            foreach ($terms_3 as $key_3 => $term_3) {
+              $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["id"] = $term_3->tid;
+              $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["name"] = $term_3->name;
+
+              $query_3 = $entity_storage->getQuery()
+                ->condition('field_category', $term_3->tid)
+                ->condition('status', 1)
+                ->accessCheck(false);
+
+              $vids_3 = $query_3->execute();
+              if (!empty($vids_3)) {
+                $variations_3 = ProductVariation::loadMultiple($vids_3);
+
+                foreach ($variations_3 as $variation_3) {
+                  $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
+                  $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
+                }
+              }
+            }
           }
         }
       }
     }
+
+    $data = array_values($termDataAll);
+
     $response = [
       'status' => 200,
       'type' => 'Categories',
       'message' => t('Success'),
-      'data' => $termDataAll,
+      'data' => $data,
     ];
     $build = [
       '#cache' => [
