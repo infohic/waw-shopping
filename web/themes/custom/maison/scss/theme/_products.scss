@@ -113,6 +113,22 @@
           }
         }
 
+        .out-of-stock {
+          width: 90px;
+          margin-left: -45px;
+          text-align: center;
+          position: absolute;
+          left: 50%;
+          bottom: 1%;
+          z-index: 999;
+          padding: 8px;
+          background-color: #facacb;
+          color: #ffffff;
+          border-radius: 25% / 50%;
+          font-weight: bold;
+          font-size: 12px;
+        }
+
         .overlay-images {
           .gallery-image {
             opacity: 0;
@@ -213,6 +229,9 @@
               &:hover {
                 background: #000000;
               }
+            }
+            &.nostock {
+              left: 91%;
             }
           }
         }

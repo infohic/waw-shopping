@@ -60,6 +60,7 @@ dependencies:
     - image.style.webp_product_page_560x850
   module:
     - commerce_order
+    - commerce_stock_field
     - field_formatter_class
     - image
     - price_difference_formatter
@@ -72,12 +73,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   field_gallery:
     type: image
@@ -122,7 +123,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 5
+    weight: 6
+    region: content
+  field_stock:
+    type: commerce_stock_level_simple
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
     region: content
   onsale:
     type: string
@@ -130,7 +138,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   price:
     type: price_difference_formatter
@@ -150,14 +158,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 6
+    weight: 7
     region: content
   salemessage:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   title:
     type: string
@@ -165,7 +173,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
 hidden:
   attribute_capacity: true
@@ -190,7 +198,6 @@ hidden:
   field_discount_amount: true
   field_original_price: true
   field_promo_end_date: true
-  field_stock: true
   height: true
   imageready: true
   isbn: true
