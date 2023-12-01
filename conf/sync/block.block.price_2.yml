@@ -1,6 +1,6 @@
 uuid: 2af66ad9-78b8-44ed-b681-d884ce2b2b18
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - facets.facet.price
@@ -16,7 +16,7 @@ third_party_settings:
 id: price_2
 theme: maison
 region: breadcrumbs
-weight: -25
+weight: -34
 provider: null
 plugin: 'facet_block:price'
 settings:

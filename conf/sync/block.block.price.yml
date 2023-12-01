@@ -1,6 +1,6 @@
 uuid: b31e026c-f051-4889-a944-dc3d10c5ba46
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - facets.facet.price
@@ -16,7 +16,7 @@ third_party_settings:
 id: price
 theme: maison
 region: sitebar_first
-weight: -31
+weight: -37
 provider: null
 plugin: 'facet_block:price'
 settings:

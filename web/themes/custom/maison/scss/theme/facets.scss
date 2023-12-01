@@ -1,6 +1,5 @@
 .facet, .facet-active {
-  width: 250px;
-  max-width: 250px;
+  width: 225px;
   label {
     //display: flex;
     //gap: 4px;
@@ -51,11 +50,10 @@
     width: 253px;
   }
 }
-.type-facet, .concern-facet {
+.type-facet, .concern-facet, .brand-facet {
   select {
     padding: 11px 30px 12px 10px;
-    max-width: 250px;
-    width: 250px;
+    width: 225px;
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -283,8 +281,11 @@
   .price-facet {
     .facets-widget-range_slider {
       width: 100%;
-      li {
-        padding: 0 30px;
+      ul {
+        width: 100%;
+        li {
+          padding: 0 30px;
+        }
       }
     }
   }
@@ -340,7 +341,7 @@
       margin: 0;
     }
   }
-  .type-facet select, .concern-facet select {
+  .type-facet select, .concern-facet select, .brand-facet select {
     max-width: 100%;
     width: 100%;
   }

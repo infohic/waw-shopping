@@ -16,7 +16,7 @@ third_party_settings:
 id: concern_2
 theme: maison
 region: breadcrumbs
-weight: -32
+weight: -31
 provider: null
 plugin: 'facet_block:concern'
 settings:
