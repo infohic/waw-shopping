@@ -24,7 +24,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_discount_amount
     - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
-    - field.field.commerce_product_variation.makeup.field_original_price
+    - field.field.commerce_product_variation.makeup.field_out_of_stock
     - field.field.commerce_product_variation.makeup.field_price_original
     - field.field.commerce_product_variation.makeup.field_promo_end_date
     - field.field.commerce_product_variation.makeup.field_stock
@@ -162,6 +162,14 @@ content:
       field_formatter_class:
         class: ''
     weight: 6
+    region: content
+  field_out_of_stock:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 21
     region: content
   field_price_original:
     type: commerce_price_calculated
@@ -301,7 +309,6 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_collection: true
-  field_original_price: true
   finish: true
   height: true
   imageready: true

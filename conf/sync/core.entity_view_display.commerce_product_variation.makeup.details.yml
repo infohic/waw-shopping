@@ -25,7 +25,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_discount_amount
     - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
-    - field.field.commerce_product_variation.makeup.field_original_price
+    - field.field.commerce_product_variation.makeup.field_out_of_stock
     - field.field.commerce_product_variation.makeup.field_price_original
     - field.field.commerce_product_variation.makeup.field_promo_end_date
     - field.field.commerce_product_variation.makeup.field_stock
@@ -63,7 +63,6 @@ dependencies:
     - image.style.webp_product_page_560x850
   module:
     - commerce_order
-    - commerce_stock_field
     - field_formatter_class
     - image
     - price_difference_formatter
@@ -119,6 +118,14 @@ content:
         class: ''
     weight: 7
     region: content
+  field_out_of_stock:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
   field_price_original:
     type: commerce_price_calculated
     label: hidden
@@ -135,13 +142,6 @@ content:
       field_formatter_class:
         class: ''
     weight: 3
-    region: content
-  field_stock:
-    type: commerce_stock_level_simple
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 5
     region: content
   onsale:
     type: string
@@ -216,8 +216,8 @@ hidden:
   field_brand: true
   field_collection: true
   field_discount_amount: true
-  field_original_price: true
   field_promo_end_date: true
+  field_stock: true
   finish: true
   height: true
   imageready: true

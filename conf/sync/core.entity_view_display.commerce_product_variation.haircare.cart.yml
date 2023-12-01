@@ -23,7 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_discount_amount
     - field.field.commerce_product_variation.haircare.field_gallery
     - field.field.commerce_product_variation.haircare.field_image
-    - field.field.commerce_product_variation.haircare.field_original_price
+    - field.field.commerce_product_variation.haircare.field_out_of_stock
     - field.field.commerce_product_variation.haircare.field_price_original
     - field.field.commerce_product_variation.haircare.field_promo_end_date
     - field.field.commerce_product_variation.haircare.field_stock
@@ -111,7 +111,7 @@ hidden:
   field_collection: true
   field_discount_amount: true
   field_gallery: true
-  field_original_price: true
+  field_out_of_stock: true
   field_price_original: true
   field_promo_end_date: true
   field_stock: true

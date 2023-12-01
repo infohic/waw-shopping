@@ -499,7 +499,13 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $stock_service_manager->createTransaction($variation, 1, '', (int) $value['attr']['Quantity'], 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
     }
 
+    if ($value['attr']['Quantity'] === 0) {
+      $variation->set('field_out_of_stock', 'Out of stock');
+    } else {
+      $variation->set('field_out_of_stock', NULL);
+    }
 
+    $variation->save();
     return $variation->id();
   }
 

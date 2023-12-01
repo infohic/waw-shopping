@@ -1,11 +1,11 @@
-uuid: 578b89c4-31c7-4fbd-b1c6-17167be197de
+uuid: 2ad98c97-502d-4929-9b5c-432e54c17049
 langcode: en
 status: true
 dependencies:
   module:
     - commerce_product
-id: commerce_product_variation.field_original_price
-field_name: field_original_price
+id: commerce_product_variation.field_out_of_stock
+field_name: field_out_of_stock
 entity_type: commerce_product_variation
 type: string
 settings:
