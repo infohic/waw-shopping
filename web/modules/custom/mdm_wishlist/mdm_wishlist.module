@@ -34,10 +34,11 @@ function mdm_wishlist_preprocess_commerce_wishlist_user_form(&$variables)
           '#template' => '{{ price|commerce_price_format }}',
           '#context' => ['price' => $calculated_price],
         ];
-//      $stock_value = $product_variation->field_stock_status->value;
-//      $stock_class = $stock_value == 'in stock' ? 'green' : 'red';
-//      $variables['form']['items'][$key]['stock_class'] = $stock_class;
-//      $variables['form']['items'][$key]['stock_status'] = $product_variation->field_stock_status->view('stock');
+      $stock_value = $product_variation->getQuantity();
+      $stock_class = (int) $stock_value == '0' ? 'red' : 'green';
+      $stock_state = (int) $stock_value == '0' ? 'Out of stock' : 'In stock';
+      $variables['form']['items'][$key]['stock_class'] = $stock_class;
+      $variables['form']['items'][$key]['stock_status'] = $stock_state;
     }
   }
 }
