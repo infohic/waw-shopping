@@ -1,7 +1,9 @@
 uuid: a4e28122-45f0-4ee5-b8cf-f1fbcb921959
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - mdm_rest
 id: manual
 label: 'Cash on Delivery'
 weight: -9
@@ -17,5 +19,10 @@ configuration:
     format: plain_text
   payment_gateway_image:
     - '13246'
-conditions: {  }
+conditions:
+  -
+    plugin: order_shipping_method
+    configuration:
+      shipping_methods:
+        - 80e15731-e723-4c4a-9d45-e418dba0f6d3
 conditionOperator: AND
