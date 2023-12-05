@@ -1,0 +1,13 @@
+_core:
+  default_config_hash: SL0DVGS65GjL2me-T8MZHI8NLWQRNugv2VnE86qDvPc
+timeout: 2880
+history_limit: 21600
+batch_limit: 5
+from_email: waw@waw.beauty
+from_name: 'WAW Beauty'
+subject: 'Your order is incomplete.'
+customer_service_phone_number: ''
+bcc_active: false
+bcc_email: ''
+testmode: true
+testmode_email: sviatoslav.bednarchuk@hicmedia.com

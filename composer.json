@@ -178,6 +178,7 @@
         "drupal/colorbox": "^1.6",
         "drupal/colorbutton": "^1.2",
         "drupal/commerce": "^2.21",
+        "drupal/commerce_abandoned_carts": "^2.0",
         "drupal/commerce_add_to_cart_link": "^2.0",
         "drupal/commerce_cart_api": "^1.6",
         "drupal/commerce_checkout_order_fields": "^1.1",
