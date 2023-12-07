@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\commerce_price\Price;
 use Drupal\Core\Url;
 
 function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$variables)
@@ -38,4 +39,16 @@ function mdm_shop_menu_links_discovered_alter(&$links) {
       $link['load arguments'] = [];
     }
   }
+}
+
+/**
+ * Implements hook_commerce_condition_info().
+ */
+function mdm_shop_commerce_condition_info() {
+  return [
+    'same_order_items_price' => [
+      'entity_types' => ['commerce_order'],
+      'class' => '\Drupal\mdm_shop\Plugin\Commerce\Condition\SameOrderItemsPrice',
+    ],
+  ];
 }
