@@ -312,7 +312,12 @@
 
         input {
           padding: 19px 26px 16px 26px;
+          &:disabled {
+            background-color: #383739;
+            cursor: not-allowed;
+          }
         }
+
       }
 
       .extra-fields {

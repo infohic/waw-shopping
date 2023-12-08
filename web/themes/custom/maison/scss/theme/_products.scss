@@ -160,6 +160,7 @@
             }
 
             &:hover {
+              animation: pulse 1s infinite;
               background: #facacb;
             }
           }
@@ -188,6 +189,7 @@
 
         .field--name-field-out-of-stock {
           background-color: #383739;
+          cursor: not-allowed;
         }
 
         .overlay-images {
@@ -725,5 +727,17 @@
 
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
   }
 }
