@@ -12,7 +12,7 @@ order_custom:
     completed:
       label: Completed
     by_octopus:
-      label: Shipped by octopus
+      label: Shipped
     canceled:
       label: Canceled
   transitions:
@@ -29,7 +29,7 @@ order_custom:
       from: [processed]
       to: completed
     shipped_by_octopus:
-      label: 'Shipped by octopus'
+      label: 'Shipped'
       from: [completed]
       to: by_octopus
     switch:
