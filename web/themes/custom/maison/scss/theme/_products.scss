@@ -179,11 +179,15 @@
           padding: 8px;
           background-color: #facacb;
           color: #ffffff;
-          border-radius: 5% / 10%;
+          box-shadow: inset 0 0 3px 0 #ffffff;
           font-weight: bold;
           font-size: 9px;
           text-decoration: none;
           text-transform: uppercase;
+        }
+
+        .field--name-field-out-of-stock {
+          background-color: #383739;
         }
 
         .overlay-images {
