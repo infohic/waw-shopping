@@ -26,10 +26,8 @@
       <div class="overlay-wrapper">
         <div class="overlay-links">
           {{ product.variation_add_to_wishlist_link }}
-          {% if not product.variation_field_out_of_stock.0 %}
-          {{ product.variation_add_to_cart_link }}
-          {% endif %}
         </div>
+          {{ product.variation_add_to_cart_link }}
           {{ product.variation_field_out_of_stock }}
         <div class="overlay-images">
           {% if product.variation_field_gallery.0 %}
