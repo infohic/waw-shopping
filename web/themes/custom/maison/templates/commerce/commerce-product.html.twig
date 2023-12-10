@@ -40,6 +40,7 @@
         {{ product.variation_price }}
       </div>
       <div class="price-description">{{ price_description }}</div>
+      <div class="loyalty">Receive {{ product.variation_field_loyalty_points|render|striptags|trim }} loyalty points for buying this item</div>
       {{ product.variation_salemessage }}
       <div class="timer">
         {{ product.variation_field_promo_end_date }}

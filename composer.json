@@ -186,6 +186,7 @@
         "drupal/commerce_currency_resolver": "^1.60",
         "drupal/commerce_google_tag_manager": "^2.0@beta",
         "drupal/commerce_invoice": "^2.0@RC",
+        "drupal/commerce_loyalty_points": "^1.1",
         "drupal/commerce_pado": "^1.1",
         "drupal/commerce_paypal": "^1.0@RC",
         "drupal/commerce_product_feeds": "^2.1",

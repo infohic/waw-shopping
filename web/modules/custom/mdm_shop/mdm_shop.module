@@ -52,3 +52,17 @@ function mdm_shop_commerce_condition_info() {
     ],
   ];
 }
+
+/**
+ * Implements hook_loyalty_points_alter().
+ */
+function mdm_shop_loyalty_points_alter($operation, Price &$loyalty_points) {
+
+  // Make loyalty points into a whole number.
+  if ($operation == 'add' || $operation == 'deduct') {
+    $currency_code = $loyalty_points->getCurrencyCode();
+    $number = $loyalty_points->getNumber();
+    $number = round($number,0,PHP_ROUND_HALF_DOWN);
+    $loyalty_points = new Price((string)$number, $currency_code);
+  }
+}

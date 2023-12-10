@@ -481,6 +481,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     $variation->set('title', trim(strip_tags($title)));
 
+    // Setting 1 loyalty point per currency point for each variation
+    $variation->set('field_loyalty_points', new Price('1', 'USD'));
+
     $variation->save();
 
     // Updating stock

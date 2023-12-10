@@ -39,6 +39,7 @@ module:
   commerce_google_tag_manager: 0
   commerce_invoice: 0
   commerce_log: 0
+  commerce_loyalty_points: 0
   commerce_number_pattern: 0
   commerce_order: 0
   commerce_pado: 0

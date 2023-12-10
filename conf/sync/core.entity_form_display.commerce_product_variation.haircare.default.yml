@@ -22,6 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_discount_amount
     - field.field.commerce_product_variation.haircare.field_gallery
     - field.field.commerce_product_variation.haircare.field_image
+    - field.field.commerce_product_variation.haircare.field_loyalty_points
     - field.field.commerce_product_variation.haircare.field_out_of_stock
     - field.field.commerce_product_variation.haircare.field_price_original
     - field.field.commerce_product_variation.haircare.field_promo_end_date
@@ -69,6 +70,12 @@ targetEntityType: commerce_product_variation
 bundle: haircare
 mode: default
 content:
+  'Loyalty points offered':
+    type: number_decimal
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   attribute_capacity:
     type: options_select
     weight: 3
@@ -177,7 +184,7 @@ content:
     third_party_settings: {  }
   field_discount_amount:
     type: commerce_price_default
-    weight: 51
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -197,9 +204,16 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
+  field_loyalty_points:
+    type: number
+    weight: 53
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   field_out_of_stock:
     type: string_textfield
-    weight: 53
+    weight: 52
     region: content
     settings:
       size: 60
@@ -207,13 +221,13 @@ content:
     third_party_settings: {  }
   field_price_original:
     type: commerce_price_default
-    weight: 52
+    weight: 51
     region: content
     settings: {  }
     third_party_settings: {  }
   field_promo_end_date:
     type: string_textfield
-    weight: 50
+    weight: 49
     region: content
     settings:
       size: 60

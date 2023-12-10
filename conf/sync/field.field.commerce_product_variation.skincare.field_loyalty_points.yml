@@ -1,0 +1,23 @@
+uuid: 4cd3abb0-6374-4b93-9d1c-61051d5b1eec
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.field_loyalty_points
+id: commerce_product_variation.skincare.field_loyalty_points
+field_name: field_loyalty_points
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Loyalty points offered'
+description: 'For example, Loyalty points offered a to customer per dollar spent on this product. This value will be multiplied with price of product on successful checkout and the resulting points offered to customer as loyalty points.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: float

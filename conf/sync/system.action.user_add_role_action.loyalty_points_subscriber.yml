@@ -1,0 +1,14 @@
+uuid: 06dd3335-d688-4eec-8d88-6c40068114f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.loyalty_points_subscriber
+  module:
+    - user
+id: user_add_role_action.loyalty_points_subscriber
+label: 'Add the Loyalty points subscriber role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: loyalty_points_subscriber

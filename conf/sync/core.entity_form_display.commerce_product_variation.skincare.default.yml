@@ -25,6 +25,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
+    - field.field.commerce_product_variation.skincare.field_loyalty_points
     - field.field.commerce_product_variation.skincare.field_out_of_stock
     - field.field.commerce_product_variation.skincare.field_price_original
     - field.field.commerce_product_variation.skincare.field_promo_end_date
@@ -73,6 +74,12 @@ targetEntityType: commerce_product_variation
 bundle: skincare
 mode: default
 content:
+  'Loyalty points offered':
+    type: number_decimal
+    weight: 59
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   attribute_capacity:
     type: options_select
     weight: 10
@@ -210,7 +217,7 @@ content:
     third_party_settings: {  }
   field_discount_amount:
     type: commerce_price_default
-    weight: 56
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -230,9 +237,16 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
+  field_loyalty_points:
+    type: number
+    weight: 58
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   field_out_of_stock:
     type: string_textfield
-    weight: 58
+    weight: 57
     region: content
     settings:
       size: 60
@@ -240,13 +254,13 @@ content:
     third_party_settings: {  }
   field_price_original:
     type: commerce_price_default
-    weight: 57
+    weight: 56
     region: content
     settings: {  }
     third_party_settings: {  }
   field_promo_end_date:
     type: string_textfield
-    weight: 55
+    weight: 54
     region: content
     settings:
       size: 60

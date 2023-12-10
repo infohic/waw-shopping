@@ -1,0 +1,12 @@
+uuid: 00afb842-9926-48e6-9fce-915517a998f9
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_loyalty_points
+id: loyalty_points_subscriber
+label: 'Loyalty points subscriber'
+weight: 6
+is_admin: null
+permissions:
+  - 'access loyalty points overview'
