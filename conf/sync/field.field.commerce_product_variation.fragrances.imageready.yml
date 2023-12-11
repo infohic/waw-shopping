@@ -1,0 +1,19 @@
+uuid: 5dea3928-a583-414a-9736-d5a2cc9c9596
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.imageready
+id: commerce_product_variation.fragrances.imageready
+field_name: imageready
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Image Ready'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

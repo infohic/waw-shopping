@@ -1,0 +1,148 @@
+uuid: 814bbb78-8a8d-48d0-88e2-561746225619
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - core.entity_view_mode.commerce_product_variation.cart
+    - field.field.commerce_product_variation.fragrances.attribute_capacity
+    - field.field.commerce_product_variation.fragrances.benefits
+    - field.field.commerce_product_variation.fragrances.capacity
+    - field.field.commerce_product_variation.fragrances.collections
+    - field.field.commerce_product_variation.fragrances.color
+    - field.field.commerce_product_variation.fragrances.costprice
+    - field.field.commerce_product_variation.fragrances.depth
+    - field.field.commerce_product_variation.fragrances.description
+    - field.field.commerce_product_variation.fragrances.discountamount
+    - field.field.commerce_product_variation.fragrances.discountpercent
+    - field.field.commerce_product_variation.fragrances.field_brand
+    - field.field.commerce_product_variation.fragrances.field_category
+    - field.field.commerce_product_variation.fragrances.field_collection
+    - field.field.commerce_product_variation.fragrances.field_discount_amount
+    - field.field.commerce_product_variation.fragrances.field_gallery
+    - field.field.commerce_product_variation.fragrances.field_image
+    - field.field.commerce_product_variation.fragrances.field_loyalty_points
+    - field.field.commerce_product_variation.fragrances.field_out_of_stock
+    - field.field.commerce_product_variation.fragrances.field_price_original
+    - field.field.commerce_product_variation.fragrances.field_promo_end_date
+    - field.field.commerce_product_variation.fragrances.field_stock
+    - field.field.commerce_product_variation.fragrances.for
+    - field.field.commerce_product_variation.fragrances.height
+    - field.field.commerce_product_variation.fragrances.imageready
+    - field.field.commerce_product_variation.fragrances.manufacturer
+    - field.field.commerce_product_variation.fragrances.metadescription
+    - field.field.commerce_product_variation.fragrances.metakeywords
+    - field.field.commerce_product_variation.fragrances.metatitle
+    - field.field.commerce_product_variation.fragrances.name
+    - field.field.commerce_product_variation.fragrances.onsale
+    - field.field.commerce_product_variation.fragrances.packing
+    - field.field.commerce_product_variation.fragrances.pritaxexc
+    - field.field.commerce_product_variation.fragrances.productingredients
+    - field.field.commerce_product_variation.fragrances.producttype
+    - field.field.commerce_product_variation.fragrances.proenddat
+    - field.field.commerce_product_variation.fragrances.proendhou
+    - field.field.commerce_product_variation.fragrances.prostahou
+    - field.field.commerce_product_variation.fragrances.pstadat
+    - field.field.commerce_product_variation.fragrances.quantity
+    - field.field.commerce_product_variation.fragrances.reatopub
+    - field.field.commerce_product_variation.fragrances.salemessage
+    - field.field.commerce_product_variation.fragrances.shodes
+    - field.field.commerce_product_variation.fragrances.size
+    - field.field.commerce_product_variation.fragrances.suppliername
+    - field.field.commerce_product_variation.fragrances.timestamp
+    - field.field.commerce_product_variation.fragrances.typofpro
+    - field.field.commerce_product_variation.fragrances.use
+    - field.field.commerce_product_variation.fragrances.volume
+    - field.field.commerce_product_variation.fragrances.weight
+    - field.field.commerce_product_variation.fragrances.width
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.fragrances.cart
+targetEntityType: commerce_product_variation
+bundle: fragrances
+mode: cart
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  benefits: true
+  capacity: true
+  collections: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_discount_amount: true
+  field_gallery: true
+  field_loyalty_points: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  for: true
+  height: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  packing: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  productingredients: true
+  producttype: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sku: true
+  suppliername: true
+  timestamp: true
+  typofpro: true
+  use: true
+  volume: true
+  weight: true
+  width: true

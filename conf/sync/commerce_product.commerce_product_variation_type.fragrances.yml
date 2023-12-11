@@ -1,0 +1,11 @@
+uuid: e3ff4e57-d40f-4e8b-9b19-b7bc30f69818
+langcode: en
+status: true
+dependencies: {  }
+id: fragrances
+label: Fragrances
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

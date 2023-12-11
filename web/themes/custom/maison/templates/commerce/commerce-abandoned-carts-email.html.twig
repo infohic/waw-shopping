@@ -1,0 +1,86 @@
+{#
+/**
+ * @file
+ * Template for the mail to the customer who did not finish their order.
+ *
+ * Available variables:
+ * - order: The order entity.
+ * - order_number: The order number.
+ * - site_name: The name of the website.
+ * - phone: The customer service phone number, configured on the abandoned carts
+ *   settings page.
+ *
+ * @ingroup themeable
+ */
+#}
+<table style="margin: 15px auto 0 auto; max-width: 768px; font-family: arial,sans-serif">
+  <tbody>
+  <tr>
+    <td>
+      <table style="text-align: center; min-width: 450px; margin: 5px auto 0 auto; border: 1px solid #cccccc; border-radius: 5px; padding: 40px 15px 30px 15px;">
+        <tbody>
+        <tr>
+          <td style="font-size: 24px; padding-bottom: 15px">{{ "Don't Forget Your Favorites! Complete Your Purchase Today"|t }}</td>
+        </tr>
+        <tr>
+          <td style="font-size: 30px; padding-bottom: 20px">{{ "🛍"|t }}</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold; padding-top:15px; padding-bottom: 15px; text-align: left; border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc">
+            <p>{{ "Dear @customer,"|t({'@customer': order.getCustomer.getDisplayName}) }}<br>
+              {{ "We noticed that you left some fantastic items in your shopping cart at WAW Beauty. Your selections are waiting for you, and we don't want you to miss out!"|t }}<br><br>
+              {{ "Here's a quick reminder of the items in your cart:" }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            {% block order_items %}
+              <table style="padding-top: 15px; padding-bottom:15px; width: 100%">
+                <tbody style="text-align: left;">
+                {% for order_item in order.getItems %}
+                  <tr>
+                    <td>
+                      <img height="40" width="40"
+                           src="{{ file_url(order_item.getPurchasedEntity.field_image[0].entity.fileuri) }}" alt="{{ order_item.label }}">
+                    </td>
+                    <td>
+                      {{ order_item.getQuantity|number_format }} x
+                    </td>
+                    <td>
+                      <span>{{ order_item.label }}</span>
+                      <br>
+                      <span>{{ order_item.getPurchasedEntity.getSku }}</span>
+                    </td>
+                    <td>
+                      <span style="float: right; font-weight: bold;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+                </tbody>
+              </table>
+            {% endblock %}
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 100%; padding-top:15px; padding-bottom: 15px; border-top: 1px solid #cccccc;">
+            {% block additional_information %}
+              <p>
+                If you have any questions or need assistance, feel free to reach out. We'd love to help make your shopping experience seamless.<br><br>
+                Whatsapp Number: +961 70 416 736<br><br>
+                Complete your purchase now and bring home the items you've been eyeing. Click the link below to revisit your cart:<br>
+                <a href="{{ url('<front>') }}/cart">Cart</a><br>
+                🛒<br>
+                Thank you for choosing WAW BEAUTY – we appreciate your interest in our products!<br><br>
+                Best regards,<br>
+                WAW BEAUTY TEAM<br><br>
+                <a href="https://www.instagram.com/waw.beautyshop/" target="_blank"><font color="#1155cc">Instagram</font></a><font color="#222222">, </font><a href="https://www.facebook.com/people/Waw-Beauty-Shop/100094541921646/" target="_blank"><font color="#1155cc">Facebook</font></a><font color="#222222">, </font><a href="https://www.tiktok.com/@waw.beautyshop?lang=en" target="_blank"><font color="#1155cc">TikTok</font></a><br><br>
+              </p>
+            {% endblock %}
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+</table>

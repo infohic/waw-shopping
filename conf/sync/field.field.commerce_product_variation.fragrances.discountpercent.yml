@@ -1,0 +1,23 @@
+uuid: 948f506c-2ab5-4f7a-b823-28cea8120b99
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.fragrances.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

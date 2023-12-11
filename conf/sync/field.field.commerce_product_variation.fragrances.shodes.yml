@@ -1,0 +1,21 @@
+uuid: ed100044-ab4f-4ba8-975f-06658a038e73
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.fragrances.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

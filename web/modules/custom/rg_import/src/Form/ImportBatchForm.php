@@ -39,6 +39,13 @@ class ImportBatchForm extends FormBase {
 //    'rgp_skincare_default_view',
     'rgp_skincare_sku',
     'rgp_skincare_page',
+
+//    'rgp_fragrances_field_storage',
+//    'rgp_fragrances_field_instance',
+//    'rgp_fragrances_field_form_mode',
+//    'rgp_fragrances_default_view',
+    'rgp_fragrances_sku',
+    'rgp_fragrances_page',
   ];
 
   /**

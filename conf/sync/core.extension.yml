@@ -158,6 +158,7 @@ module:
   rest_export_nested: 0
   restui: 0
   rg_import: 0
+  rg_import_fragrances: 0
   rg_import_haircare: 0
   rg_import_makeup: 0
   rg_import_skincare: 0

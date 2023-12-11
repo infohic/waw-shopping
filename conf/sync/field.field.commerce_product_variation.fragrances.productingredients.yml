@@ -1,0 +1,21 @@
+uuid: af8a526b-7e06-4a11-91e6-93b3fe6c90eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.productingredients
+  module:
+    - text
+id: commerce_product_variation.fragrances.productingredients
+field_name: productingredients
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Product Ingredients'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

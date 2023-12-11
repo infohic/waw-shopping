@@ -1,0 +1,21 @@
+uuid: adaa3d4e-6333-4e81-a82a-2dd1e94d2c19
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.benefits
+  module:
+    - text
+id: commerce_product_variation.fragrances.benefits
+field_name: benefits
+entity_type: commerce_product_variation
+bundle: fragrances
+label: Benefits
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

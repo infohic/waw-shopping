@@ -1,0 +1,23 @@
+uuid: 536179e3-bc3a-4561-8727-4aee1949af83
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.fragrances.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

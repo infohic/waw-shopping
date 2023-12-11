@@ -1,0 +1,10 @@
+uuid: c9104da9-3dd0-4c70-9899-863516d21f3b
+langcode: en
+status: true
+dependencies: {  }
+id: fragrances
+label: fragrances
+description: ''
+source_type: null
+module: null
+shared_configuration: null

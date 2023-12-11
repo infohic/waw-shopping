@@ -1,0 +1,19 @@
+uuid: bf08764b-0a9f-48ac-9dad-2a6912c422c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.producttype
+id: commerce_product_variation.fragrances.producttype
+field_name: producttype
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Product Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

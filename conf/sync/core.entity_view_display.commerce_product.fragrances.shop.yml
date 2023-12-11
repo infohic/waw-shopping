@@ -1,0 +1,74 @@
+uuid: ecac2298-6d89-4332-aed4-560917168d6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.fragrances
+    - core.entity_view_mode.commerce_product.shop
+    - field.field.commerce_product.fragrances.field_brand
+    - field.field.commerce_product.fragrances.field_categories
+    - field.field.commerce_product.fragrances.field_parent_code
+    - field.field.commerce_product.fragrances.field_upsale
+  module:
+    - commerce_product
+    - commerce_wishlist
+    - ds
+    - field_formatter_class
+id: commerce_product.fragrances.shop
+targetEntityType: commerce_product
+bundle: fragrances
+mode: shop
+content:
+  field_categories:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_parent_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+    third_party_settings:
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_upsale: true
+  overall_rating: true
+  search_api_excerpt: true
+  stores: true
+  uid: true

@@ -1,0 +1,21 @@
+uuid: bdc98abd-50ed-40be-ad24-0a26e23b2a64
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.use
+  module:
+    - text
+id: commerce_product_variation.fragrances.use
+field_name: use
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Product Use'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

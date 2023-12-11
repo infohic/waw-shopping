@@ -1,0 +1,23 @@
+uuid: 9200e484-ca7b-4a9e-a0e2-615c4978e68b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.field_price_original
+  module:
+    - commerce_price
+id: commerce_product_variation.fragrances.field_price_original
+field_name: field_price_original
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Price Original'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price
