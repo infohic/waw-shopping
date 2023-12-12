@@ -21,8 +21,10 @@ configuration:
     - '13246'
 conditions:
   -
-    plugin: order_shipping_method
+    plugin: order_shipping_address
     configuration:
-      shipping_methods:
-        - 80e15731-e723-4c4a-9d45-e418dba0f6d3
+      zone:
+        territories:
+          -
+            country_code: LB
 conditionOperator: AND
