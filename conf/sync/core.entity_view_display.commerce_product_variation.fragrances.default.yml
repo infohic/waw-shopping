@@ -20,7 +20,6 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.field_discount_amount
     - field.field.commerce_product_variation.fragrances.field_gallery
     - field.field.commerce_product_variation.fragrances.field_image
-    - field.field.commerce_product_variation.fragrances.field_loyalty_points
     - field.field.commerce_product_variation.fragrances.field_out_of_stock
     - field.field.commerce_product_variation.fragrances.field_price_original
     - field.field.commerce_product_variation.fragrances.field_promo_end_date
@@ -57,7 +56,6 @@ dependencies:
     - image.style.webp_product_page_560x850
   module:
     - colorbox
-    - commerce_loyalty_points
     - commerce_order
     - commerce_price
     - commerce_stock_field
@@ -144,19 +142,6 @@ content:
       field_formatter_class:
         class: ''
     weight: 7
-    region: content
-  field_loyalty_points:
-    type: loyalty_points
-    label: hidden
-    settings:
-      thousand_separator: ''
-      decimal_separator: .
-      scale: '0'
-      prefix_suffix: '1'
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 5
     region: content
   field_out_of_stock:
     type: string

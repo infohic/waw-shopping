@@ -20,7 +20,6 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.field_discount_amount
     - field.field.commerce_product_variation.fragrances.field_gallery
     - field.field.commerce_product_variation.fragrances.field_image
-    - field.field.commerce_product_variation.fragrances.field_loyalty_points
     - field.field.commerce_product_variation.fragrances.field_out_of_stock
     - field.field.commerce_product_variation.fragrances.field_price_original
     - field.field.commerce_product_variation.fragrances.field_promo_end_date
@@ -176,13 +175,6 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
-    third_party_settings: {  }
-  field_loyalty_points:
-    type: number
-    weight: 23
-    region: content
-    settings:
-      placeholder: ''
     third_party_settings: {  }
   field_out_of_stock:
     type: string_textfield

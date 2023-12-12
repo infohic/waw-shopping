@@ -26,7 +26,6 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_gallery
     - field.field.commerce_product_variation.skincare.field_image
-    - field.field.commerce_product_variation.skincare.field_loyalty_points
     - field.field.commerce_product_variation.skincare.field_out_of_stock
     - field.field.commerce_product_variation.skincare.field_price_original
     - field.field.commerce_product_variation.skincare.field_promo_end_date
@@ -114,7 +113,6 @@ hidden:
   field_collection: true
   field_gallery: true
   field_image: true
-  field_loyalty_points: true
   field_out_of_stock: true
   field_price_original: true
   field_promo_end_date: true
