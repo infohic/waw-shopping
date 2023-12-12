@@ -372,16 +372,21 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
 
         //price field
+        if ($fieldName == 'price') {
+          $attribute = new Price((string)$attribute, 'USD');
+          $variation->set('field_final_price', $attribute);
+          continue;
+        }
         if ($fieldName == 'pritaxexc') {
           $variation->set('pritaxexc', $value['attr']['PriTaxExc']);
-          $attribute = new Price((float)$attribute, 'USD');
+          $attribute = new Price((string)$attribute, 'USD');
           $original_price = $attribute;
           $variation->set('field_price_original', $attribute);
           $variation->set('price', $attribute);
           continue;
         }
         if ($fieldName == 'discountamount') {
-          $discount_amount = new Price((float)$attribute, 'USD');
+          $discount_amount = new Price((string)$attribute, 'USD');
           $variation->set('field_discount_amount', $discount_amount);
           continue;
         }
@@ -482,7 +487,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $variation->set('title', trim(strip_tags($title)));
 
     // Setting 1 loyalty point per currency point for each variation
-    $variation->set('field_loyalty_points', new Price('1', 'USD'));
+//    $variation->set('field_loyalty_points', new Price('1', 'USD'));
 
     $variation->save();
 

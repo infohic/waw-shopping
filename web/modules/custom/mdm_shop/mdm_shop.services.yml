@@ -1,0 +1,4 @@
+services:
+  mdm_shop.variation_sort_service:
+    class: Drupal\mdm_shop\Plugin\Events\VariationSortService
+    arguments: ['@entity_type.manager']

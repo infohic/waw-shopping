@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\commerce_price\Price;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Url;
 
 function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$variables)
@@ -65,4 +66,12 @@ function mdm_shop_loyalty_points_alter($operation, Price &$loyalty_points) {
     $number = round($number,0,PHP_ROUND_HALF_DOWN);
     $loyalty_points = new Price((string)$number, $currency_code);
   }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for commerce_product.
+ */
+function mdm_shop_commerce_product_presave(EntityInterface $product) {
+  $variationSortService = \Drupal::service('mdm_shop.variation_sort_service');
+  $variationSortService->reorderVariations($product);
 }
