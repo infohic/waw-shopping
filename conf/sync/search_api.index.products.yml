@@ -9,6 +9,7 @@ dependencies:
     - field.storage.commerce_product_variation.field_collection
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
+    - field.storage.commerce_product_variation.field_final_price
     - field.storage.commerce_product_variation.typofpro
     - search_api.server.shop
   module:
@@ -83,6 +84,16 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product_variation.field_collection
+      module:
+        - commerce_product
+  final_price:
+    label: 'Variations » Product variation » Final Price » Number'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_final_price:number'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_final_price
       module:
         - commerce_product
   manufacturer:
@@ -172,6 +183,7 @@ datasource_settings:
 processor_settings:
   add_url: {  }
   aggregated_field: {  }
+  custom_value: {  }
   entity_status: {  }
   entity_type: {  }
   html_filter:

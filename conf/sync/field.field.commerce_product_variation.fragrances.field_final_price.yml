@@ -1,0 +1,23 @@
+uuid: 4f6f5d95-fc94-4bd2-98d5-44ce01034875
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.field_final_price
+  module:
+    - commerce_price
+id: commerce_product_variation.fragrances.field_final_price
+field_name: field_final_price
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Final Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

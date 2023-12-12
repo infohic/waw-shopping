@@ -1,0 +1,23 @@
+uuid: ac74fd24-e00f-40a5-9736-05de953fa17b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.field_final_price
+  module:
+    - commerce_price
+id: commerce_product_variation.skincare.field_final_price
+field_name: field_final_price
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Final Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price
