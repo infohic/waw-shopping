@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.fragrances
     - field.field.commerce_product_variation.fragrances.attribute_capacity
+    - field.field.commerce_product_variation.fragrances.attribute_color
     - field.field.commerce_product_variation.fragrances.benefits
     - field.field.commerce_product_variation.fragrances.capacity
     - field.field.commerce_product_variation.fragrances.collections
@@ -14,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.description
     - field.field.commerce_product_variation.fragrances.discountamount
     - field.field.commerce_product_variation.fragrances.discountpercent
+    - field.field.commerce_product_variation.fragrances.ean13
     - field.field.commerce_product_variation.fragrances.field_brand
     - field.field.commerce_product_variation.fragrances.field_category
     - field.field.commerce_product_variation.fragrances.field_collection
@@ -28,6 +30,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.for
     - field.field.commerce_product_variation.fragrances.height
     - field.field.commerce_product_variation.fragrances.imageready
+    - field.field.commerce_product_variation.fragrances.isbn
     - field.field.commerce_product_variation.fragrances.manufacturer
     - field.field.commerce_product_variation.fragrances.metadescription
     - field.field.commerce_product_variation.fragrances.metakeywords
@@ -80,6 +83,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 11
+    region: content
+  ean13:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 22
     region: content
   field_brand:
     type: entity_reference_label
@@ -193,6 +204,14 @@ content:
     third_party_settings: {  }
     weight: 16
     region: content
+  isbn:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 23
+    region: content
   onsale:
     type: string
     label: hidden
@@ -276,6 +295,7 @@ content:
 hidden:
   add_to_cart_link: true
   attribute_capacity: true
+  attribute_color: true
   benefits: true
   capacity: true
   collections: true

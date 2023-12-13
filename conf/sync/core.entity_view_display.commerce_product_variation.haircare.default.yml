@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
     - field.field.commerce_product_variation.haircare.attribute_capacity
+    - field.field.commerce_product_variation.haircare.attribute_color
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.collections
     - field.field.commerce_product_variation.haircare.concern
@@ -295,6 +296,7 @@ content:
 hidden:
   add_to_cart_link: true
   attribute_capacity: true
+  attribute_color: true
   capacity: true
   collections: true
   commerce_variation_cart_form: true

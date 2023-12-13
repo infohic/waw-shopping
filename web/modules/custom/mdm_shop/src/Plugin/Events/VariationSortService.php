@@ -16,30 +16,17 @@ class VariationSortService {
     $variations = $product->get('variations')->referencedEntities();
 
     usort($variations, function ($variationA, $variationB) {
-      $attributeA = $variationA->get('attribute_color')->entity;
-      $attributeB = $variationB->get('attribute_color')->entity;
-
-      if (!$attributeA || !$attributeB) {
-        return 0;
+      // Sorting based on attribute_color (natural sort)
+      $labelA = $variationA->get('attribute_color')->entity->label();
+      $labelB = $variationB->get('attribute_color')->entity->label();
+      $colorSort = strnatcmp($labelA, $labelB);
+      if ($colorSort !== 0) {
+        return $colorSort;
       }
 
-      $labelA = $attributeA->label();
-      $labelB = $attributeB->label();
-
-      // Use natural sorting to sort alphanumeric strings
-      return strnatcmp($labelA, $labelB);
-    });
-
-    usort($variations, function ($variationA, $variationB) {
-      $attributeA = $variationA->get('attribute_capacity')->entity;
-      $attributeB = $variationB->get('attribute_capacity')->entity;
-
-      if (!$attributeA || !$attributeB) {
-        return 0;
-      }
-
-      $labelA = $attributeA->label();
-      $labelB = $attributeB->label();
+      // Sorting based on attribute_capacity (numeric sort)
+      $labelA = $variationA->get('attribute_capacity')->entity->label();
+      $labelB = $variationB->get('attribute_capacity')->entity->label();
 
       preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
       preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
@@ -47,12 +34,14 @@ class VariationSortService {
       $numericValueA = isset($matchesA[0]) ? (float)$matchesA[0] : 0;
       $numericValueB = isset($matchesB[0]) ? (float)$matchesB[0] : 0;
 
-      return $numericValueA <=> $numericValueB;
-    });
+      $capacitySort = $numericValueA <=> $numericValueB;
+      if ($capacitySort !== 0) {
+        return $capacitySort;
+      }
 
-    usort($variations, function ($a, $b) {
-      $quantityA = $a->get('quantity')->value;
-      $quantityB = $b->get('quantity')->value;
+      // Sorting based on quantity (placing '0' values at the end)
+      $quantityA = $variationA->get('quantity')->value;
+      $quantityB = $variationB->get('quantity')->value;
 
       if ($quantityA == 0 && $quantityB != 0) {
         return 1;

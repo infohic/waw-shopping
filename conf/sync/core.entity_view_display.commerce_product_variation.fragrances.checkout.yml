@@ -6,6 +6,7 @@ dependencies:
     - commerce_product.commerce_product_variation_type.fragrances
     - core.entity_view_mode.commerce_product_variation.checkout
     - field.field.commerce_product_variation.fragrances.attribute_capacity
+    - field.field.commerce_product_variation.fragrances.attribute_color
     - field.field.commerce_product_variation.fragrances.benefits
     - field.field.commerce_product_variation.fragrances.capacity
     - field.field.commerce_product_variation.fragrances.collections
@@ -15,6 +16,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.description
     - field.field.commerce_product_variation.fragrances.discountamount
     - field.field.commerce_product_variation.fragrances.discountpercent
+    - field.field.commerce_product_variation.fragrances.ean13
     - field.field.commerce_product_variation.fragrances.field_brand
     - field.field.commerce_product_variation.fragrances.field_category
     - field.field.commerce_product_variation.fragrances.field_collection
@@ -29,6 +31,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.for
     - field.field.commerce_product_variation.fragrances.height
     - field.field.commerce_product_variation.fragrances.imageready
+    - field.field.commerce_product_variation.fragrances.isbn
     - field.field.commerce_product_variation.fragrances.manufacturer
     - field.field.commerce_product_variation.fragrances.metadescription
     - field.field.commerce_product_variation.fragrances.metakeywords
@@ -89,6 +92,7 @@ hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   benefits: true
   capacity: true
   collections: true
@@ -99,6 +103,7 @@ hidden:
   description: true
   discountamount: true
   discountpercent: true
+  ean13: true
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
@@ -115,6 +120,7 @@ hidden:
   for: true
   height: true
   imageready: true
+  isbn: true
   list_price: true
   manufacturer: true
   metadescription: true

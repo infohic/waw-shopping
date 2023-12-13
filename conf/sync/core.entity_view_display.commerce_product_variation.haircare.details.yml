@@ -6,6 +6,7 @@ dependencies:
     - commerce_product.commerce_product_variation_type.haircare
     - core.entity_view_mode.commerce_product_variation.details
     - field.field.commerce_product_variation.haircare.attribute_capacity
+    - field.field.commerce_product_variation.haircare.attribute_color
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.collections
     - field.field.commerce_product_variation.haircare.concern
@@ -178,6 +179,7 @@ content:
     region: content
 hidden:
   attribute_capacity: true
+  attribute_color: true
   capacity: true
   collections: true
   commerce_variation_cart_form: true

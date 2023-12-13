@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.fragrances
     - field.field.commerce_product_variation.fragrances.attribute_capacity
+    - field.field.commerce_product_variation.fragrances.attribute_color
     - field.field.commerce_product_variation.fragrances.benefits
     - field.field.commerce_product_variation.fragrances.capacity
     - field.field.commerce_product_variation.fragrances.collections
@@ -14,6 +15,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.description
     - field.field.commerce_product_variation.fragrances.discountamount
     - field.field.commerce_product_variation.fragrances.discountpercent
+    - field.field.commerce_product_variation.fragrances.ean13
     - field.field.commerce_product_variation.fragrances.field_brand
     - field.field.commerce_product_variation.fragrances.field_category
     - field.field.commerce_product_variation.fragrances.field_collection
@@ -28,6 +30,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.for
     - field.field.commerce_product_variation.fragrances.height
     - field.field.commerce_product_variation.fragrances.imageready
+    - field.field.commerce_product_variation.fragrances.isbn
     - field.field.commerce_product_variation.fragrances.manufacturer
     - field.field.commerce_product_variation.fragrances.metadescription
     - field.field.commerce_product_variation.fragrances.metakeywords
@@ -78,6 +81,12 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  attribute_color:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   benefits:
     type: text_textarea
     weight: 18
@@ -123,6 +132,14 @@ content:
     region: content
     settings:
       rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  ean13:
+    type: string_textfield
+    weight: 93
+    region: content
+    settings:
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_brand:
@@ -217,6 +234,14 @@ content:
   imageready:
     type: string_textfield
     weight: 24
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  isbn:
+    type: string_textfield
+    weight: 94
     region: content
     settings:
       size: 60

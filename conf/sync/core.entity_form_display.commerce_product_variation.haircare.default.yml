@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.haircare
     - field.field.commerce_product_variation.haircare.attribute_capacity
+    - field.field.commerce_product_variation.haircare.attribute_color
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.collections
     - field.field.commerce_product_variation.haircare.concern
@@ -79,6 +80,12 @@ content:
   attribute_capacity:
     type: options_select
     weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_color:
+    type: options_select
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
