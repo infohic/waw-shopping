@@ -17,26 +17,31 @@ class VariationSortService {
 
     usort($variations, function ($variationA, $variationB) {
       // Sorting based on attribute_color (natural sort)
-      $labelA = $variationA->get('attribute_color')->entity->label();
-      $labelB = $variationB->get('attribute_color')->entity->label();
-      $colorSort = strnatcmp($labelA, $labelB);
-      if ($colorSort !== 0) {
-        return $colorSort;
+      if ($variationA->get('attribute_color')->entity !== NULL && $variationB->get('attribute_color')->entity !== NULL) {
+        $labelA = $variationA->get('attribute_color')->entity->label();
+        $labelB = $variationB->get('attribute_color')->entity->label();
+        $colorSort = strnatcmp($labelA, $labelB);
+        if ($colorSort !== 0) {
+          return $colorSort;
+        }
       }
 
+
       // Sorting based on attribute_capacity (numeric sort)
-      $labelA = $variationA->get('attribute_capacity')->entity->label();
-      $labelB = $variationB->get('attribute_capacity')->entity->label();
+      if ($variationA->get('attribute_capacity')->entity !== NULL && $variationB->get('attribute_capacity')->entity !== NULL) {
+        $labelA = $variationA->get('attribute_capacity')->entity->label();
+        $labelB = $variationB->get('attribute_capacity')->entity->label();
 
-      preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
-      preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
+        preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
+        preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
 
-      $numericValueA = isset($matchesA[0]) ? (float)$matchesA[0] : 0;
-      $numericValueB = isset($matchesB[0]) ? (float)$matchesB[0] : 0;
+        $numericValueA = isset($matchesA[0]) ? (float)$matchesA[0] : 0;
+        $numericValueB = isset($matchesB[0]) ? (float)$matchesB[0] : 0;
 
-      $capacitySort = $numericValueA <=> $numericValueB;
-      if ($capacitySort !== 0) {
-        return $capacitySort;
+        $capacitySort = $numericValueA <=> $numericValueB;
+        if ($capacitySort !== 0) {
+          return $capacitySort;
+        }
       }
 
       // Sorting based on quantity (placing '0' values at the end)
