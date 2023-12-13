@@ -25,14 +25,11 @@ class VariationSortService {
 
       $labelA = $attributeA->label();
       $labelB = $attributeB->label();
+      
+      $labelAWithoutNumeric = preg_replace('/\d+(\.\d+)?/', '', $labelA);
+      $labelBWithoutNumeric = preg_replace('/\d+(\.\d+)?/', '', $labelB);
 
-      preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
-      preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
-
-      $numericValueA = isset($matchesA[0]) ? (float)$matchesA[0] : 0;
-      $numericValueB = isset($matchesB[0]) ? (float)$matchesB[0] : 0;
-
-      return $numericValueA <=> $numericValueB;
+      return strcmp($labelAWithoutNumeric, $labelBWithoutNumeric);
     });
 
     usort($variations, function ($variationA, $variationB) {
