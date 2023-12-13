@@ -25,11 +25,9 @@ class VariationSortService {
 
       $labelA = $attributeA->label();
       $labelB = $attributeB->label();
-      
-      $labelAWithoutNumeric = preg_replace('/\d+(\.\d+)?/', '', $labelA);
-      $labelBWithoutNumeric = preg_replace('/\d+(\.\d+)?/', '', $labelB);
 
-      return strcmp($labelAWithoutNumeric, $labelBWithoutNumeric);
+      // Use natural sorting to sort alphanumeric strings
+      return strnatcmp($labelA, $labelB);
     });
 
     usort($variations, function ($variationA, $variationB) {
