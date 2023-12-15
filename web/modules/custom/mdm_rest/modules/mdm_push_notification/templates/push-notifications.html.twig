@@ -58,17 +58,56 @@
               <label>
                 <h2> Description </h2>
                 <textarea name="description" cols="40" rows="5" placeholder="Description"></textarea>
-{#                <input name="description" type="text" placeholder="Description" style="width:200px;">#}
               </label>
+
+              <div class="push-input">
+                <input type="radio" name="select_type" id="brand_radio" class="push-selection">
+                <label for="brand_radio" class="push-selection">Brand</label>
+
+                <div class="select-section" id="brand_section">
+                  <label>
+                    <h2> Select Brand </h2>
+                    <select name="brands_dropdown">
+                      <option value="">Select Brand</option>
+                      {% for tid, name in brands_options %}
+                        <option value="{{ tid }}">{{ name }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+
+
+              <div class="push-input">
+                <input type="radio" name="select_type" id="category_radio" class="push-selection">
+                <label for="category_radio" class="push-selection">Category</label>
+
+                <div class="select-section" id="category_section">
+                  <label>
+                    <h2> Select Category </h2>
+                    <select name="categories_dropdown">
+                      <option value="">Select Category</option>
+                      {% for tid, name in categories_options %}
+                        <option value="{{ tid }}">{{ name }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+
+
+
             </div>
 
             <div class="item-notify general-notify"
                  data-notify-url="{{ notification.notifyUrl }}"
                  data-type="{{ notificationType }}"
-
             ><a> Notify </a></div>
 
           {% endif %}
+
 
         </div>
       </div>

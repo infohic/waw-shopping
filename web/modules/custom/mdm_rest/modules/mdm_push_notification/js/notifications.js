@@ -27,10 +27,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (type === 'general') {
         const title = document.querySelector(".generalNotification input[name='title']").value;
         const description = document.querySelector(".generalNotification textarea[name='description']").value;
-        console.log(title, description, document.querySelector(".generalNotification"));
+
+        // Get the selected value from the dropdown
+        const categoriesDropdown = document.querySelector(".generalNotification select[name='categories_dropdown']");
+        const selectedCategory = categoriesDropdown.options[categoriesDropdown.selectedIndex].value;
+        const brandDropdown = document.querySelector(".generalNotification select[name='brands_dropdown']");
+        const selectedBrand = brandDropdown.options[brandDropdown.selectedIndex].value;
+
+
+        console.log(title, description, selectedBrand, selectedCategory);
         pushNotify({
           title: title,
-          description: description
+          description: description,
+          selectedCategory: selectedCategory,
+          selectedBrand: selectedBrand
         }, notifyUrl);
       }
 
@@ -40,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, notifyUrl);
       }
 
-        item.remove();
+      item.remove();
 
     });
   });

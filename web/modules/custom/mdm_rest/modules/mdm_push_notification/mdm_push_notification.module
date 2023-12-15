@@ -4,7 +4,8 @@ function mdm_push_notification_theme() {
   return [
     'push_notifications' => [
       'variables' => [
-        'notifications' => null
+        'notifications' => null,
+        'taxonomy_options' => null
       ],
     ],
   ];
@@ -15,4 +16,33 @@ function mdm_push_notification_page_attachments(array &$attachments) {
     $attachments['#attached']['library'][] = 'mdm_push_notification/push-notification';
     $attachments['#attached']['library'][] = 'maison/axios';
   }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for push-notifications.html.twig.
+ */
+function mdm_push_notification_preprocess_push_notifications(&$variables) {
+  // Load the taxonomy terms from a brands vocabulary.
+  $brands_tree = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->loadTree('brands');
+
+  $brands_options = [];
+  foreach ($brands_tree as $term) {
+    $brands_options[$term->tid] = $term->name;
+  }
+
+  $variables['brands_options'] = $brands_options;
+
+  // Load the taxonomy terms from a categories vocabulary.
+  $categories_tree = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->loadTree('categories');
+
+  $categories_options = [];
+  foreach ($categories_tree as $term) {
+    $categories_options[$term->tid] = $term->name;
+  }
+
+  $variables['categories_options'] = $categories_options;
 }

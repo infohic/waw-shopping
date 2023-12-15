@@ -124,3 +124,20 @@
   cursor: pointer;
   padding: 5px;
 }
+
+.select-section {
+  display: none;
+  padding: 5px 0;
+}
+
+.push-selection {
+  display: inline-block;
+}
+
+#brand_radio:checked ~ .select-section#brand_section {
+  display: block;
+}
+
+#category_radio:checked ~ .select-section#category_section {
+  display: block;
+}

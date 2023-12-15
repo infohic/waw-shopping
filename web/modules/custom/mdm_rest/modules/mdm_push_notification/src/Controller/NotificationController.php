@@ -32,6 +32,45 @@ class NotificationController extends ControllerBase
       $message = (new GeneralPayload($data))->getPayload();
       $additionalData = $message;
       $additionalData['type'] = $type;
+      $categoryId = $data['selectedCategory'];
+      $brandId = $data['selectedBrand'];
+      if ($categoryId !== "") {
+        $additionalData['type'] = 'category';
+        $additionalData['categoryId'] = $categoryId;
+//        $additionalData['categoryName'] = Term::load($categoryId)->label();
+
+        $query = \Drupal::entityQuery('commerce_product_variation')
+          ->condition('field_category', $categoryId)
+          ->condition('status', 1)
+          ->accessCheck(false);
+        $variationIds = $query->execute();
+        $variations = ProductVariation::loadMultiple($variationIds);
+        $productIds = [];
+        foreach ($variations as $variation) {
+          $productIds[] = $variation->get('product_id')->getString();
+          $productIds = array_unique($productIds);
+        }
+        $additionalData['products'] = $productIds;
+      }
+      if ($brandId !== "") {
+        $additionalData['type'] = 'brand';
+        $additionalData['brandId'] = $brandId;
+//        $additionalData['brandName'] = Term::load($brandId)->label();
+
+        $query = \Drupal::entityQuery('commerce_product_variation')
+          ->condition('field_brand', $brandId)
+          ->condition('status', 1)
+          ->accessCheck(false);
+        $variationIds = $query->execute();
+        $variations = ProductVariation::loadMultiple($variationIds);
+        $productIds = [];
+        foreach ($variations as $variation) {
+          $productIds[] = $variation->get('product_id')->getString();
+          $productIds = array_unique($productIds);
+        }
+        $additionalData['products'] = $productIds;
+      }
+
       $response = $this->deviceService->pushNotification($message, $additionalData);
     }
 
@@ -62,7 +101,6 @@ class NotificationController extends ControllerBase
       $productVariation = ProductVariationCustom::load($data['id']);
       $message = (new ProductVariationPayload($productVariation))->getPayload();
       $additionalData = $message;
-      $additionalData['variationId'] = $productVariation->id();
       $additionalData['type'] = $type;
       $additionalData['productId'] = $productVariation->getProductId();
       $response = $this->deviceService->pushNotification($message, $additionalData);
@@ -93,13 +131,16 @@ class NotificationController extends ControllerBase
     $variations = [];
     foreach ($results as $result) {
       $variation = ProductVariation::load($result->variation_id);
-      $variations[] = [
-        'name' => $variation->getTitle(),
-        'id' => $variation->id(),
-        'changed' => $variation->getChangedTime(),
-        'link' =>
-          Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $variation->getProductId()])->toString() . "?v=" . $variation->id(),
-      ];
+      if ($variation !== NULL) {
+
+        $variations[] = [
+          'name' => $variation->getTitle(),
+          'id' => $variation->id(),
+          'changed' => $variation->getChangedTime(),
+          'link' =>
+            Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $variation->getProductId()])->toString() . "?v=" . $variation->id(),
+        ];
+      }
     }
     $notifications['productVariations'] = [
       'title' => 'Product Variations Notification',
