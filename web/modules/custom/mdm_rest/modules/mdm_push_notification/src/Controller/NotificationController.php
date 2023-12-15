@@ -34,6 +34,7 @@ class NotificationController extends ControllerBase
       $additionalData['type'] = $type;
       $categoryId = $data['selectedCategory'];
       $brandId = $data['selectedBrand'];
+      $productId = $data['selectedProduct'];
       if ($categoryId !== "") {
         $additionalData['type'] = 'category';
         $additionalData['categoryId'] = $categoryId;
@@ -69,6 +70,10 @@ class NotificationController extends ControllerBase
           $productIds = array_unique($productIds);
         }
         $additionalData['products'] = $productIds;
+      }
+      if ($productId !== "") {
+        $additionalData['type'] = 'productVariation';
+        $additionalData['productId'] = $productId;
       }
 
       $response = $this->deviceService->pushNotification($message, $additionalData);

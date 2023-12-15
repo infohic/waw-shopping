@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\commerce_product\Entity\Product;
+
 function mdm_push_notification_theme() {
   return [
     'push_notifications' => [
@@ -45,4 +47,14 @@ function mdm_push_notification_preprocess_push_notifications(&$variables) {
   }
 
   $variables['categories_options'] = $categories_options;
+
+// Load products.
+  $products = Product::loadMultiple();
+
+  $product_options = [];
+  foreach ($products as $product) {
+    $product_options[$product->id()] = $product->getTitle();
+  }
+
+  $variables['product_options'] = $product_options;
 }

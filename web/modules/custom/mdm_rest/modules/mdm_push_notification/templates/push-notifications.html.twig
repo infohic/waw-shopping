@@ -1,3 +1,5 @@
+{{ attach_library('mdm_push_notification/select2') }}
+
 <div class="simple-tabs-wrapper">
   <div class="tabs">
 
@@ -77,8 +79,6 @@
                 </div>
               </div>
 
-
-
               <div class="push-input">
                 <input type="radio" name="select_type" id="category_radio" class="push-selection">
                 <label for="category_radio" class="push-selection">Category</label>
@@ -96,9 +96,20 @@
                 </div>
               </div>
 
+              <div class="push-input">
+                <input type="radio" name="select_type" id="product_radio" class="push-selection">
+                <label for="product_radio" class="push-selection">Product</label>
 
-
-
+                <div class="select-section" id="product_section">
+                  <label for="product_select">Select Product</label>
+                  <input list="products" name="product_select" id="product_select" autocomplete="off">
+                  <datalist id="products">
+                    {% for id, name in product_options %}
+                    <option value="{{ id }}">{{ name }}</option>
+                      {% endfor %}
+                  </datalist>
+                </div>
+              </div>
             </div>
 
             <div class="item-notify general-notify"

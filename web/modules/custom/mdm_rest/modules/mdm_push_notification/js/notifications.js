@@ -33,14 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectedCategory = categoriesDropdown.options[categoriesDropdown.selectedIndex].value;
         const brandDropdown = document.querySelector(".generalNotification select[name='brands_dropdown']");
         const selectedBrand = brandDropdown.options[brandDropdown.selectedIndex].value;
+        const productAutofill = document.querySelector(".generalNotification input[name='product_select']");
+        const selectedProduct = productAutofill.value;
 
 
-        console.log(title, description, selectedBrand, selectedCategory);
+        console.log(title, description, selectedBrand, selectedCategory, selectedProduct);
         pushNotify({
           title: title,
           description: description,
           selectedCategory: selectedCategory,
-          selectedBrand: selectedBrand
+          selectedBrand: selectedBrand,
+          selectedProduct: selectedProduct
         }, notifyUrl);
       }
 

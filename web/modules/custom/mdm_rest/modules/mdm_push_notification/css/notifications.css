@@ -134,10 +134,18 @@
   display: inline-block;
 }
 
+.select-section input {
+  width: 300px;
+}
+
 #brand_radio:checked ~ .select-section#brand_section {
   display: block;
 }
 
 #category_radio:checked ~ .select-section#category_section {
+  display: block;
+}
+
+#product_radio:checked ~ .select-section#product_section {
   display: block;
 }
