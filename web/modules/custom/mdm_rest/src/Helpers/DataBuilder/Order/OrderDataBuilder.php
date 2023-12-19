@@ -42,6 +42,9 @@ class OrderDataBuilder extends DataBuilder
       $adjustment_transformer = \Drupal::service('commerce_order.adjustment_transformer');
       $adjustments = $adjustment_transformer->combineAdjustments($adjustments);
       $adjustments = $adjustment_transformer->roundAdjustments($adjustments);
+      $taxAmount = null;
+      $discountAmount = null;
+
       foreach ($adjustments as $adjustment) {
         if ($adjustment->getType() == 'tax') {
           $taxAmount = $taxAmount ? $taxAmount->subtract($adjustment->getAmount()) : $adjustment->getAmount();
