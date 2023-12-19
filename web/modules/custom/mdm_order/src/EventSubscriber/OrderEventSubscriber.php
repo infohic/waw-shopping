@@ -59,18 +59,6 @@ class OrderEventSubscriber implements EventSubscriberInterface
     /** @var OrderInterface $order */
     $order = $event->getEntity();
     $order_items = $order->getItems();
-    $order_payments = \Drupal::service('entity_type.manager')
-      ->getStorage('commerce_payment')
-      ->loadByProperties(['order_id' => $order->id()]);
-    $payment = reset($order_payments);
-    $payment_gateway_plugin = PaymentGateway::load($payment->getPaymentGatewayId());
-    $payment_label = $payment_gateway_plugin->label();
-    $payment_value = $order->get('field_payment')->getString();
-
-    if (empty($payment_value)) {
-      $order->set('field_payment', $payment_label);
-      $order->save();
-    }
 
     $client = new Client();
     $environment = Settings::get('environment');

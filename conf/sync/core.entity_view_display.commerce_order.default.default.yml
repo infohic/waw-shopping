@@ -1,4 +1,4 @@
-uuid: 02aa2bca-7d7a-46d6-9545-91ff879dfbf4
+uuid: 39157c5c-34f2-4a8e-9d76-ce969882a4ae
 langcode: en
 status: true
 dependencies:
@@ -13,13 +13,12 @@ dependencies:
   module:
     - commerce_order
     - entity_print
-    - state_machine
-    - user
+    - options
 third_party_settings:
   entity_print:
     pdf_label: 'View PDF'
 _core:
-  default_config_hash: evnV-nUZotGAM4kgVWKzCtGRJQMstQX5RxlGG7kx3fg
+  default_config_hash: XRgGhXKcDeqhvgwHROyCDmRx7wfApZmGqxYl_9fE7SU
 id: commerce_order.default.default
 targetEntityType: commerce_order
 bundle: default
@@ -29,7 +28,7 @@ content:
     type: timestamp
     label: inline
     settings:
-      date_format: short
+      date_format: medium
       custom_date_format: ''
       timezone: ''
     third_party_settings: {  }
@@ -50,14 +49,6 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-  field_device:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 11
-    region: content
   field_order_notes:
     type: basic_string
     label: above
@@ -65,33 +56,9 @@ content:
     third_party_settings: {  }
     weight: 10
     region: content
-  field_payment:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 12
-    region: content
-  field_payment_intent_id:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 13
-    region: content
-  field_paypal_order_id:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 14
-    region: content
   ip_address:
     type: string
-    label: inline
+    label: above
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -123,11 +90,9 @@ content:
     weight: 4
     region: content
   state:
-    type: state_transition_form
+    type: list_default
     label: hidden
-    settings:
-      require_confirmation: false
-      use_modal: false
+    settings: {  }
     third_party_settings: {  }
     weight: 9
     region: content
@@ -139,9 +104,10 @@ content:
     weight: 2
     region: content
   uid:
-    type: author
+    type: entity_reference_label
     label: inline
-    settings: {  }
+    settings:
+      link: true
     third_party_settings: {  }
     weight: 6
     region: content
@@ -150,6 +116,10 @@ hidden:
   billing_profile: true
   entity_print_view_epub: true
   entity_print_view_word_docx: true
+  field_device: true
+  field_payment: true
+  field_payment_intent_id: true
+  field_paypal_order_id: true
   order_number: true
   search_api_excerpt: true
   shipments: true

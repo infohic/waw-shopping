@@ -1,0 +1,10 @@
+uuid: 6e03c2a4-c6a9-4f30-8aa6-496329dea373
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_order
+id: commerce_order.promotion
+label: Promotion
+targetEntityType: commerce_order
+cache: true

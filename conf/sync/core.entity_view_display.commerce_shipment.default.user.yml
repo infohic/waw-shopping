@@ -6,7 +6,8 @@ dependencies:
     - commerce_shipping.commerce_shipment_type.default
     - core.entity_view_mode.commerce_shipment.user
   module:
-    - commerce_shipping
+    - commerce_price
+    - field_formatter_class
 _core:
   default_config_hash: _aTxdvXljvuXCB4wfNW8kQtUas_BE-_VmFH8lzSAJ7E
 id: commerce_shipment.default.user
@@ -14,22 +15,18 @@ targetEntityType: commerce_shipment
 bundle: default
 mode: user
 content:
-  shipping_method:
-    type: commerce_shipping_method
-    weight: 0
-    label: above
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  tracking_code:
-    type: commerce_tracking_link
-    weight: 1
+  amount:
+    type: commerce_price_default
     label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
     region: content
-    settings: {  }
-    third_party_settings: {  }
 hidden:
-  amount: true
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
@@ -37,8 +34,10 @@ hidden:
   original_amount: true
   package_type: true
   search_api_excerpt: true
+  shipping_method: true
   shipping_profile: true
   shipping_service: true
   state: true
   title: true
+  tracking_code: true
   weight: true

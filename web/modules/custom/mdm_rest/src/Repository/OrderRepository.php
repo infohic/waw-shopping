@@ -70,6 +70,7 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
+      ->set('field_payment', 'Stripe')
       ->set('total_paid', $this->order->getTotalPrice())
       ->save();
     $this->attachPaymentToOrder('stripe', $latestCharge);
@@ -80,6 +81,7 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'pending')
+      ->set('field_payment', 'Cash on delivery')
       ->save();
     $this->attachPaymentToOrder('manual');
   }
@@ -93,6 +95,7 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'completed')
+      ->set('field_payment', 'Paypal')
       ->set('total_paid', $this->order->getTotalPrice())
       ->save();
     $this->attachPaymentToOrder('paypal', $paypalOrderId);
