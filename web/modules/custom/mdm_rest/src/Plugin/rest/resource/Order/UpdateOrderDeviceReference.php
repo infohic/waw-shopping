@@ -33,11 +33,9 @@ class UpdateOrderDeviceReference extends ResourceBase
   {
     $order = Order::load($data['orderId']);
     $device = $data['device'];
-    $os = $data['payment'];
 
-    if (!empty($order) && !empty($device) && !empty($os)) {
+    if (!empty($order) && !empty($device)) {
       $order->set('field_device', $device);
-      $order->set('field_payment', $os);
       $order->save();
 
       $response = [
