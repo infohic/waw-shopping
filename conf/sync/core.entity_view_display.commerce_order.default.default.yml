@@ -4,14 +4,20 @@ status: true
 dependencies:
   config:
     - commerce_order.commerce_order_type.default
+    - field.field.commerce_order.default.field_device
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment
     - field.field.commerce_order.default.field_payment_intent_id
     - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
   module:
     - commerce_order
+    - entity_print
     - state_machine
     - user
+third_party_settings:
+  entity_print:
+    pdf_label: 'View PDF'
 _core:
   default_config_hash: evnV-nUZotGAM4kgVWKzCtGRJQMstQX5RxlGG7kx3fg
 id: commerce_order.default.default
@@ -27,7 +33,7 @@ content:
       custom_date_format: ''
       timezone: ''
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   completed:
     type: timestamp
@@ -37,19 +43,51 @@ content:
       custom_date_format: ''
       timezone: ''
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   entity_print_view_pdf:
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 1
+    region: content
+  field_device:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 11
     region: content
   field_order_notes:
     type: basic_string
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 9
+    weight: 10
+    region: content
+  field_payment:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_payment_intent_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_paypal_order_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 14
     region: content
   ip_address:
     type: string
@@ -57,19 +95,20 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   mail:
     type: basic_string
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   order_items:
     type: commerce_order_item_table
     label: hidden
-    settings: {  }
+    settings:
+      view: commerce_order_item_table
     third_party_settings: {  }
     weight: 0
     region: content
@@ -81,36 +120,36 @@ content:
       custom_date_format: ''
       timezone: ''
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   state:
     type: state_transition_form
     label: hidden
-    settings: {  }
+    settings:
+      require_confirmation: false
+      use_modal: false
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   total_price:
     type: commerce_order_total_summary
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   uid:
     type: author
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
 hidden:
   balance: true
   billing_profile: true
   entity_print_view_epub: true
   entity_print_view_word_docx: true
-  field_payment_intent_id: true
-  field_paypal_order_id: true
   order_number: true
   search_api_excerpt: true
   shipments: true

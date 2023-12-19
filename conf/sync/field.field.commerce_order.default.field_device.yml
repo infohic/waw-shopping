@@ -1,0 +1,21 @@
+uuid: 4b74c295-770f-4b27-9860-689f7936455e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_order.commerce_order_type.default
+    - field.storage.commerce_order.field_device
+id: commerce_order.default.field_device
+field_name: field_device
+entity_type: commerce_order
+bundle: default
+label: Device
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: Website
+default_value_callback: ''
+settings: {  }
+field_type: string

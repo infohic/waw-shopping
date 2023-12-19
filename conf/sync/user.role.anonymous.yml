@@ -49,6 +49,7 @@ dependencies:
     - rest.resource.social_register
     - rest.resource.terms
     - rest.resource.trims_resource
+    - rest.resource.update-order-device
     - rest.resource.update_device
     - rest.resource.update_shipping_method
     - rest.resource.update_socails
@@ -136,6 +137,7 @@ permissions:
   - 'restful post order info enter'
   - 'restful post social_login'
   - 'restful post social_register'
+  - 'restful post update-order-device'
   - 'restful post update_device'
   - 'restful post update_shipping_method'
   - 'restful post update_socails'
