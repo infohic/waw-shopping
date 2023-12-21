@@ -17,15 +17,16 @@ function mdm_order_cron() {
         ->getStorage('commerce_payment')
         ->loadByProperties(['order_id' => $order->id()]);
       $payment = reset($order_payments);
-      $payment_gateway_plugin = PaymentGateway::load($payment->getPaymentGatewayId());
-      $payment_label = $payment_gateway_plugin->label();
-      $payment_value = $order->get('field_payment')->getString();
+      if ($payment !== false) {
+        $payment_gateway_plugin = PaymentGateway::load($payment->getPaymentGatewayId());
+        $payment_label = $payment_gateway_plugin->label();
+        $payment_value = $order->get('field_payment')->getString();
 
-      if (empty($payment_value)) {
-        $order->set('field_payment', $payment_label);
-        $order->save();
+        if (empty($payment_value)) {
+          $order->set('field_payment', $payment_label);
+          $order->save();
+        }
       }
     }
   }
 }
-

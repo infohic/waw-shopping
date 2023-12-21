@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "01f6a6319df6dccb7556c9fe7568d612",
+    "content-hash": "a221830a56d8fdcc40fb30ad8052bf63",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -9750,6 +9750,57 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/social_auth_google",
                 "issues": "https://www.drupal.org/project/issues/social_auth_google"
+            }
+        },
+        {
+            "name": "drupal/spammaster",
+            "version": "2.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/spammaster.git",
+                "reference": "8.x-2.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/spammaster-8.x-2.7.zip",
+                "reference": "8.x-2.7",
+                "shasum": "7d739d60832194480fd11c2887ef233246362907"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-2.7",
+                    "datestamp": "1703156087",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Pedro Alves",
+                    "homepage": "https://www.drupal.org/u/pedro-alves",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "This module provides a Dacast handler for Video Embed Field.",
+            "homepage": "https://www.drupal.org/project/spammaster",
+            "keywords": [
+                "Drupal",
+                "Security",
+                "Spam Master"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/spammaster",
+                "issues": "https://www.drupal.org/project/issues/spammaster"
             }
         },
         {
