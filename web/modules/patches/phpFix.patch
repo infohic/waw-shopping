@@ -1,0 +1,14 @@
+diff --git a/src/SpamMasterFormService.php b/src/SpamMasterFormService.php
+index 49bfd36..526105c 100644
+--- a/src/SpamMasterFormService.php
++++ b/src/SpamMasterFormService.php
+@@ -289,6 +289,9 @@ class SpamMasterFormService {
+             'webform',
+             'comment',
+           ];
++          // Default data.
++          $blog_threat_type = 'registration';
++          $spam_master_leaning_url = 'aHR0cHM6Ly93d3cuc3BhbW1hc3Rlci5vcmcvd3AtY29udGVudC9wbHVnaW5zL3NwYW0tbWFzdGVyLWFkbWluaXN0cmF0b3IvaW5jbHVkZXMvbGVhcm5pbmcvZ2V0X2xlYXJuX3JlZ18yLnBocA==';
+           foreach ($spammaster_router_needle as $router) {
+             if (stristr($spamFormId, $router) !== FALSE) {
+               switch ($router) {

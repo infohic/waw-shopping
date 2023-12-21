@@ -357,6 +357,9 @@
             },
             "drupal/commerce_abandoned_carts": {
                 "Fix for email twig template": "web/modules/patches/carts_email.patch"
+            },
+            "drupal/spammaster": {
+                "Fix for php 8.1 compability": "web/modules/patches/phpFix.patch"
             }
         },
         "drupal-core-project-message": {
