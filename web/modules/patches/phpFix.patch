@@ -7,8 +7,8 @@ index 49bfd36..526105c 100644
              'comment',
            ];
 +          // Default data.
-+          $blog_threat_type = 'registration';
-+          $spam_master_leaning_url = 'aHR0cHM6Ly93d3cuc3BhbW1hc3Rlci5vcmcvd3AtY29udGVudC9wbHVnaW5zL3NwYW0tbWFzdGVyLWFkbWluaXN0cmF0b3IvaW5jbHVkZXMvbGVhcm5pbmcvZ2V0X2xlYXJuX3JlZ18yLnBocA==';
++          $blog_threat_type = 'HAF';
++          $spam_master_leaning_url = 'aHR0cHM6Ly93d3cuc3BhbW1hc3Rlci5vcmcvd3AtY29udGVudC9wbHVnaW5zL3NwYW0tbWFzdGVyLWFkbWluaXN0cmF0b3IvaW5jbHVkZXMvbGVhcm5pbmcvZ2V0X2xlYXJuX2hhZi5waHA=';
            foreach ($spammaster_router_needle as $router) {
              if (stristr($spamFormId, $router) !== FALSE) {
                switch ($router) {
