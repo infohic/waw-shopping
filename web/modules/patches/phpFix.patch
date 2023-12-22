@@ -1,14 +1,16 @@
-diff --git a/src/SpamMasterFormService.php b/src/SpamMasterFormService.php
-index 49bfd36..526105c 100644
---- a/src/SpamMasterFormService.php
-+++ b/src/SpamMasterFormService.php
-@@ -289,6 +289,9 @@ class SpamMasterFormService {
-             'webform',
-             'comment',
-           ];
-+          // Default data.
-+          $blog_threat_type = 'HAF';
-+          $spam_master_leaning_url = 'aHR0cHM6Ly93d3cuc3BhbW1hc3Rlci5vcmcvd3AtY29udGVudC9wbHVnaW5zL3NwYW0tbWFzdGVyLWFkbWluaXN0cmF0b3IvaW5jbHVkZXMvbGVhcm5pbmcvZ2V0X2xlYXJuX2hhZi5waHA=';
-           foreach ($spammaster_router_needle as $router) {
-             if (stristr($spamFormId, $router) !== FALSE) {
-               switch ($router) {
+diff --git a/src/SpamMasterElusiveService.php b/src/SpamMasterElusiveService.php
+index 644378c..34a107c 100644
+--- a/src/SpamMasterElusiveService.php
++++ b/src/SpamMasterElusiveService.php
+@@ -286,6 +286,11 @@ class SpamMasterElusiveService {
+               $params[$key] = $value;
+             }
+             if (!empty($params) && is_array($params)) {
++              foreach ($params as &$param) {
++                if (is_array($param)) {
++                  $param = '';
++                }
++              }
+               $matches = preg_grep('/[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,3})/i', $params);
+               if ($matches) {
+                 foreach ($matches as $key => $val) {
