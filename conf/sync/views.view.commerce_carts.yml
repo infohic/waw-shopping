@@ -869,12 +869,15 @@ display:
             commerce_order_bulk_form: commerce_order_bulk_form
             type: type
             store_id: store_id
+            created: created
             uid: uid
             mail: uid
-            total_price__number: total_price__number
+            field_device: field_device
+            ip_address: ip_address
             changed: changed
+            total_price__number: total_price__number
             operations: operations
-          default: changed
+          default: created
           info:
             commerce_order_bulk_form:
               align: ''
@@ -895,6 +898,13 @@ display:
               separator: ''
               empty_column: true
               responsive: priority-medium
+            created:
+              sortable: true
+              default_sort_order: desc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
             uid:
               sortable: false
               default_sort_order: asc
@@ -909,7 +919,14 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            total_price__number:
+            field_device:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            ip_address:
               sortable: true
               default_sort_order: asc
               align: ''
@@ -922,6 +939,13 @@ display:
               align: ''
               separator: ''
               empty_column: true
+              responsive: ''
+            total_price__number:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
               responsive: ''
             operations:
               align: ''
