@@ -1,0 +1,13 @@
+diff --git a/src/Plugin/rest/resource/CartAddResource.php b/src/Plugin/rest/resource/CartAddResource.php
+index fe20014..7e237b2 100644
+--- a/src/Plugin/rest/resource/CartAddResource.php
++++ b/src/Plugin/rest/resource/CartAddResource.php
+@@ -191,6 +191,8 @@ class CartAddResource extends CartResourceBase {
+       $cart = $this->cartProvider->getCart($order_type_id, $store);
+       if (!$cart) {
+         $cart = $this->cartProvider->createCart($order_type_id, $store);
++        $cart->set('field_device', $order_item_data['device']);
++        $cart->save();
+       }
+       if (!isset($order_item_data['combine'])) {
+         $order_item_data['combine'] = TRUE;

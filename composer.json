@@ -358,6 +358,9 @@
             "drupal/commerce_abandoned_carts": {
                 "Fix for email twig template": "web/modules/patches/carts_email.patch"
             },
+            "drupal/commerce_cart_api": {
+                "Adding device reference": "web/modules/patches/cartDevice.patch"
+            },
             "drupal/spammaster": {
                 "Fix for type conversion": "web/modules/patches/conversionFix.patch"
             }

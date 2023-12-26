@@ -21,6 +21,8 @@ class OrderDataBuilder extends DataBuilder
     $dateFormatter = Drupal::service('date.formatter');
 
     $orderItems = [];
+    if (!empty($order->getItems())) {
+
     /** @var OrderItem $item */
     foreach ($order->getItems() as $item) {
       /** @var ProductVariation $productVariation */
@@ -28,6 +30,7 @@ class OrderDataBuilder extends DataBuilder
       if($productVariation && $productVariation->getProductId()) {
         $orderItems[] = OrderItemDataBuilder::create($item, TRUE)->getData();
       }
+    }
     }
 
     $coupons = [];
@@ -57,17 +60,17 @@ class OrderDataBuilder extends DataBuilder
 
     /** @var EntityReferenceItem $firstShipment */
     $firstShipment = $order->shipments->first();
-    $firstShipmentEntity = $firstShipment->entity;
+    $firstShipmentEntity = $firstShipment ? $firstShipment->entity : null;
 
     $this->data = [
       'id' => $order->id(),
       'orderNumber' => $order->getOrderNumber(),
-      'totalAmount' => (float)$order->getTotalPrice()->getNumber(),
-      'paidAmount' => (float)$order->getTotalPaid()->getNumber(),
-      'subtotalAmount' => (float)$order->getSubtotalPrice()->getNumber(),
+      'totalAmount' => $order->getTotalPrice() ? (float)$order->getTotalPrice()->getNumber() : null,
+      'paidAmount' => $order->getTotalPaid() ? (float)$order->getTotalPaid()->getNumber() : null,
+      'subtotalAmount' => $order->getSubtotalPrice() ? (float)$order->getSubtotalPrice()->getNumber() : null,
       'discountAmount' => $discountAmount ? (float)$discountAmount->getNumber() : 0,
       'taxAmount' => $taxAmount ? (float)$taxAmount->getNumber() : 0,
-      'currency' => $order->getTotalPrice()->getCurrencyCode(),
+      'currency' => $order->getTotalPrice() ? $order->getTotalPrice()->getCurrencyCode() : null,
       'customerEmail' => $order->getCustomer()->getEmail(),
       'email' => $order->getEmail(),
       'placed' => $order->placed->value ? $dateFormatter->format($order->placed->value, 'short') : null,

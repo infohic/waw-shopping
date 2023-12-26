@@ -19,7 +19,7 @@ class CartDataBuilder extends DataBuilder
     $storeDefault = $entityManager->getStorage('commerce_store')->loadDefault();
     $cartProvider = \Drupal::service('commerce_cart.cart_provider');
     $cart = $cartProvider->getCart('default', $storeDefault, $user);
-    if ($cart->cart->value && !empty($cart->getItems())) {
+    if ($cart->cart->value) {
       $orderData = OrderDataBuilder::create($cart, TRUE);
 
       $this->data = $orderData->getData();
