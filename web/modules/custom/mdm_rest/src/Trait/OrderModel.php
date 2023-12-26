@@ -16,7 +16,7 @@ trait OrderModel
 
   public function getAmountInCents(): int
   {
-    return (int)$this->order->getTotalPrice()->getNumber() * 100;
+    return (float)$this->order->getTotalPrice()->getNumber() * 100;
   }
 
   public function getAmount(): float
