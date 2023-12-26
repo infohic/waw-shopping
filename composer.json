@@ -250,7 +250,7 @@
         "drupal/social_auth": "^4.0",
         "drupal/social_auth_facebook": "^4.0",
         "drupal/social_auth_google": "^4.0",
-        "drupal/spammaster": "^2.9",
+        "drupal/spammaster": "^2.11",
         "drupal/superfish": "^1.4",
         "drupal/swiftmailer": "^2.0",
         "drupal/taxonomy_menu": "^3.4",
@@ -359,7 +359,7 @@
                 "Fix for email twig template": "web/modules/patches/carts_email.patch"
             },
             "drupal/spammaster": {
-                "Fix for php 8.1 compability": "web/modules/patches/phpFix.patch"
+                "Fix for type conversion": "web/modules/patches/conversionFix.patch"
             }
         },
         "drupal-core-project-message": {

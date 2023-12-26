@@ -1,16 +1,16 @@
 diff --git a/src/SpamMasterElusiveService.php b/src/SpamMasterElusiveService.php
-index 644378c..34a107c 100644
+index e6e7d61..b24b40c 100644
 --- a/src/SpamMasterElusiveService.php
 +++ b/src/SpamMasterElusiveService.php
-@@ -286,6 +286,11 @@ class SpamMasterElusiveService {
+@@ -295,6 +295,11 @@ class SpamMasterElusiveService {
                $params[$key] = $value;
              }
              if (!empty($params) && is_array($params)) {
-+              foreach ($params as &$param) {
++               foreach ($params as &$param) {
 +                if (is_array($param)) {
 +                  $param = '';
 +                }
 +              }
-               $matches = preg_grep('/[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,3})/i', $params);
+               $match_string = implode(' ', $params);
+               $match_string = preg_match('/[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,3})/i', $match_string, $matches);
                if ($matches) {
-                 foreach ($matches as $key => $val) {
