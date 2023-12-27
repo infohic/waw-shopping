@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_order.field_device
-    - field.storage.commerce_order.field_payment
     - field.storage.commerce_order.shipments
   module:
     - commerce
@@ -605,13 +604,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_payment:
-          id: field_payment
-          table: commerce_order__field_payment
-          field: field_payment
+        payment_gateway:
+          id: payment_gateway
+          table: commerce_order
+          field: payment_gateway
           relationship: none
           group_type: group
           admin_label: ''
+          entity_type: commerce_order
+          entity_field: payment_gateway
           plugin_id: field
           label: Payment
           exclude: false
@@ -654,11 +655,11 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: value
-          type: string
+          click_sort_column: target_id
+          type: entity_reference_label
           settings:
-            link_to_entity: false
-          group_column: value
+            link: false
+          group_column: target_id
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -1050,7 +1051,8 @@ display:
             mail: uid
             state: state
             field_device: field_device
-            field_payment: field_payment
+            payment_gateway: payment_gateway
+            shipments: shipments
             total_price__number: total_price__number
             operations: operations
           default: placed
@@ -1116,9 +1118,14 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            field_payment:
+            payment_gateway:
               sortable: true
               default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            shipments:
               align: ''
               separator: ''
               empty_column: false
@@ -1171,7 +1178,6 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
-        - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
       cacheable: false
   page_1:
@@ -1227,6 +1233,5 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
-        - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
       cacheable: false

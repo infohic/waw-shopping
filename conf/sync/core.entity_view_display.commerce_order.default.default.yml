@@ -6,7 +6,6 @@ dependencies:
     - commerce_order.commerce_order_type.default
     - field.field.commerce_order.default.field_device
     - field.field.commerce_order.default.field_order_notes
-    - field.field.commerce_order.default.field_payment
     - field.field.commerce_order.default.field_payment_intent_id
     - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
@@ -121,7 +120,6 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_word_docx: true
   field_device: true
-  field_payment: true
   field_payment_intent_id: true
   field_paypal_order_id: true
   order_number: true
