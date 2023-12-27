@@ -6,6 +6,7 @@ dependencies:
     - commerce_order.commerce_order_type.default
     - field.field.commerce_order.default.field_device
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment
     - field.field.commerce_order.default.field_payment_intent_id
     - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
@@ -62,6 +63,14 @@ content:
     region: content
     settings:
       rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_payment:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_payment_intent_id:

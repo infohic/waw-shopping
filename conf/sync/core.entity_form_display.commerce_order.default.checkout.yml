@@ -7,6 +7,7 @@ dependencies:
     - core.entity_form_mode.commerce_order.checkout
     - field.field.commerce_order.default.field_device
     - field.field.commerce_order.default.field_order_notes
+    - field.field.commerce_order.default.field_payment
     - field.field.commerce_order.default.field_payment_intent_id
     - field.field.commerce_order.default.field_paypal_order_id
     - field.field.commerce_order.default.shipments
@@ -41,6 +42,7 @@ hidden:
   cart: true
   created: true
   field_device: true
+  field_payment: true
   field_payment_intent_id: true
   field_paypal_order_id: true
   ip_address: true
