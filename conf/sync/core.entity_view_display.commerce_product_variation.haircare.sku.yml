@@ -29,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_price_original
     - field.field.commerce_product_variation.haircare.field_promo_end_date
     - field.field.commerce_product_variation.haircare.field_stock
+    - field.field.commerce_product_variation.haircare.field_supplier
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.imageready
     - field.field.commerce_product_variation.haircare.isbn
@@ -103,6 +104,7 @@ hidden:
   field_price_original: true
   field_promo_end_date: true
   field_stock: true
+  field_supplier: true
   height: true
   imageready: true
   isbn: true

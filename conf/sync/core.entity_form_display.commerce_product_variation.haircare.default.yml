@@ -28,6 +28,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_price_original
     - field.field.commerce_product_variation.haircare.field_promo_end_date
     - field.field.commerce_product_variation.haircare.field_stock
+    - field.field.commerce_product_variation.haircare.field_supplier
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.imageready
     - field.field.commerce_product_variation.haircare.isbn
@@ -247,6 +248,16 @@ content:
       step: '1'
       custom_transaction_note: false
       default_transaction_note: 'Transaction issued by stock level field.'
+    third_party_settings: {  }
+  field_supplier:
+    type: entity_reference_autocomplete
+    weight: 56
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   height:
     type: string_textfield

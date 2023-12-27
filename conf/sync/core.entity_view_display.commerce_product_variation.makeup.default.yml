@@ -29,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_price_original
     - field.field.commerce_product_variation.makeup.field_promo_end_date
     - field.field.commerce_product_variation.makeup.field_stock
+    - field.field.commerce_product_variation.makeup.field_supplier
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
     - field.field.commerce_product_variation.makeup.imageready
@@ -66,7 +67,6 @@ dependencies:
     - commerce_order
     - commerce_price
     - commerce_stock_field
-    - ds
     - field_formatter_class
     - price_difference_formatter
     - text
@@ -212,6 +212,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 20
+    region: content
+  field_supplier:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 24
     region: content
   onsale:
     type: string

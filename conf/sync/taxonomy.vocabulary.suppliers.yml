@@ -1,0 +1,8 @@
+uuid: b78cb2f9-2d6b-4ddf-8c9c-789161993228
+langcode: en
+status: true
+dependencies: {  }
+name: Suppliers
+vid: suppliers
+description: ''
+weight: 0

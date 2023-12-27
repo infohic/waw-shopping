@@ -27,6 +27,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.field_price_original
     - field.field.commerce_product_variation.fragrances.field_promo_end_date
     - field.field.commerce_product_variation.fragrances.field_stock
+    - field.field.commerce_product_variation.fragrances.field_supplier
     - field.field.commerce_product_variation.fragrances.for
     - field.field.commerce_product_variation.fragrances.height
     - field.field.commerce_product_variation.fragrances.imageready
@@ -230,6 +231,16 @@ content:
       step: '1'
       custom_transaction_note: false
       default_transaction_note: 'Transaction issued by stock level field.'
+    third_party_settings: {  }
+  field_supplier:
+    type: entity_reference_autocomplete
+    weight: 95
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   imageready:
     type: string_textfield

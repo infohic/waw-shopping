@@ -350,6 +350,31 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $variation->set('field_collection', NULL);
     }
 
+    // Setting Suppliers taxonomy
+    if ($value['attr']['SupplierName']) {
+      $suppliers_vocabulary = Vocabulary::load('suppliers');
+
+      $suppliers_term_exists = \Drupal::entityTypeManager()
+        ->getStorage('taxonomy_term')
+        ->loadByProperties([
+          'name' => $value['attr']['SupplierName'],
+          'vid' => $suppliers_vocabulary->id()
+        ]);
+
+      if (empty($suppliers_term_exists)) {
+        $supplier_term = Term::create([
+          'vid' => $suppliers_vocabulary->id(),
+          'name' => $value['attr']['SupplierName'],
+          'parent' => 0,
+        ]);
+        $supplier_term->save();
+        $variation->set('field_supplier', $supplier_term);
+      } else {
+        $supplier_term = reset($suppliers_term_exists);
+        $variation->set('field_supplier', $supplier_term);
+      }
+    }
+
     //to set values for fields
     foreach ($value["attr"] as $key => $attribute) {
       //skip field process if no value
