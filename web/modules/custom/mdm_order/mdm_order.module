@@ -8,25 +8,27 @@ use Drupal\commerce_payment\Entity\PaymentGateway;
  *
  * Check for orders and update fields after they're placed.
  */
-//function mdm_order_cron() {
-//  $orders = Order::loadMultiple();
-//
-//  foreach ($orders as $order) {
-//    if ($order->cart->value !== '1') {
-//      $order_payments = Drupal::service('entity_type.manager')
-//        ->getStorage('commerce_payment')
-//        ->loadByProperties(['order_id' => $order->id()]);
-//      $payment = reset($order_payments);
-//      if ($payment !== false) {
-//        $payment_gateway_plugin = PaymentGateway::load($payment->getPaymentGatewayId());
-//        $payment_label = $payment_gateway_plugin->label();
-//        $payment_value = $order->get('field_payment')->getString();
-//
-//        if (empty($payment_value)) {
-//          $order->set('field_payment', $payment_label);
-//          $order->save();
-//        }
-//      }
-//    }
-//  }
-//}
+function mdm_order_cron() {
+  $query = \Drupal::entityQuery('commerce_order')
+    ->condition('cart', 0)->accessCheck(false);
+  $order_ids = $query->execute();
+
+  $orders = Order::loadMultiple($order_ids);
+
+  foreach ($orders as $order) {
+      $order_payments = Drupal::service('entity_type.manager')
+        ->getStorage('commerce_payment')
+        ->loadByProperties(['order_id' => $order->id()]);
+      $payment = reset($order_payments);
+      if ($payment !== false) {
+        $payment_gateway_plugin = PaymentGateway::load($payment->getPaymentGatewayId());
+        $payment_label = $payment_gateway_plugin->label();
+        $payment_value = $order->get('field_payment')->getString();
+
+        if (empty($payment_value)) {
+          $order->set('field_payment', $payment_label);
+          $order->save();
+        }
+      }
+  }
+}

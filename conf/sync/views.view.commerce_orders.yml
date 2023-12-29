@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_order.field_device
+    - field.storage.commerce_order.field_payment
     - field.storage.commerce_order.shipments
   module:
     - commerce
@@ -541,15 +542,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_device:
-          id: field_device
-          table: commerce_order__field_device
-          field: field_device
+        field_payment:
+          id: field_payment
+          table: commerce_order__field_payment
+          field: field_payment
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Device
+          label: Payment
           exclude: false
           alter:
             alter_text: false
@@ -604,17 +605,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        payment_gateway:
-          id: payment_gateway
-          table: commerce_order
-          field: payment_gateway
+        field_device:
+          id: field_device
+          table: commerce_order__field_device
+          field: field_device
           relationship: none
           group_type: group
           admin_label: ''
-          entity_type: commerce_order
-          entity_field: payment_gateway
           plugin_id: field
-          label: Payment
+          label: Device
           exclude: false
           alter:
             alter_text: false
@@ -655,11 +654,11 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
+          click_sort_column: value
+          type: string
           settings:
-            link: false
-          group_column: target_id
+            link_to_entity: false
+          group_column: value
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -1178,6 +1177,7 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
+        - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
       cacheable: false
   page_1:
@@ -1233,5 +1233,6 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
+        - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
       cacheable: false
