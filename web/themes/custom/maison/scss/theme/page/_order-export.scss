@@ -16,4 +16,12 @@
       display: none;
     }
   }
+  .views-row {
+    flex: 1 0 100%;
+    padding: 30px;
+    border: 1px solid;
+    td {
+      width: 300px;
+    }
+  }
 }
