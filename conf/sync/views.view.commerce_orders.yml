@@ -1276,7 +1276,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: '<a href="/orders-export">Export orders</a>'
+            value: '<a href="/admin/commerce/orders/orders-export">Export orders</a>'
             format: full_html
           tokenize: false
       display_extenders:
