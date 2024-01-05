@@ -79,6 +79,11 @@
       }
     }
   }
+  .order-information {
+    .views-field-field-supplier, .views-field-costprice {
+      display: none;
+    }
+  }
 }
 
 @media (max-width: 1200px) {

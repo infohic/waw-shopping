@@ -1,0 +1,5 @@
+admin_styling:
+  version: VERSION
+  css:
+    theme:
+      css/admin-styling.css: {}

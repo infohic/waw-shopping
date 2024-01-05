@@ -309,3 +309,12 @@ function maison_fixes_entity_type_alter(array &$entity_types) {
     $entity_types['commerce_invoice']->setClass('Drupal\maison_fixes\Entity\CustomInvoice');
   }
 }
+
+/**
+ * Implements hook_page_attachments().
+ */
+function maison_fixes_page_attachments(array &$attachments) {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    $attachments['#attached']['library'][] = 'maison_fixes/admin_styling';
+  }
+}
