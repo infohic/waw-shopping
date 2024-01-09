@@ -200,6 +200,9 @@ module:
   video: 0
   video_embed_field: 0
   video_embed_html5: 0
+  views_aggregator: 0
+  views_aggregator_more_functions: 0
+  views_bulk_operations: 0
   views_data_export: 0
   views_field_view: 0
   views_ui: 0
