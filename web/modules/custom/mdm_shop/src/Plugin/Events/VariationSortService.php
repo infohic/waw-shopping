@@ -17,46 +17,41 @@ class VariationSortService {
 
     usort($variations, function ($variationA, $variationB) {
       // Sorting based on attribute_color (natural sort)
-      if ($variationA->get('attribute_color')->entity !== NULL && $variationB->get('attribute_color')->entity !== NULL) {
-        $labelA = $variationA->get('attribute_color')->entity->label();
-        $labelB = $variationB->get('attribute_color')->entity->label();
-        $colorSort = strnatcmp($labelA, $labelB);
-        if ($colorSort !== 0) {
-          return $colorSort;
-        }
-      }
+      $labelA = $variationA->get('attribute_color')->entity ? $variationA->get('attribute_color')->entity->label() : '';
+      $labelB = $variationB->get('attribute_color')->entity ? $variationB->get('attribute_color')->entity->label() : '';
+      $colorSort = strnatcmp($labelA, $labelB);
 
-
-      // Sorting based on attribute_capacity (numeric sort)
-      if ($variationA->get('attribute_capacity')->entity !== NULL && $variationB->get('attribute_capacity')->entity !== NULL) {
-        $labelA = $variationA->get('attribute_capacity')->entity->label();
-        $labelB = $variationB->get('attribute_capacity')->entity->label();
-
-        preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
-        preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
-
-        $numericValueA = isset($matchesA[0]) ? (float)$matchesA[0] : 0;
-        $numericValueB = isset($matchesB[0]) ? (float)$matchesB[0] : 0;
-
-        $capacitySort = $numericValueA <=> $numericValueB;
-        if ($capacitySort !== 0) {
-          return $capacitySort;
-        }
-      }
-
-      // Sorting based on quantity (placing '0' values at the end)
-      $quantityA = $variationA->get('quantity')->value;
-      $quantityB = $variationB->get('quantity')->value;
-
-      if ($quantityA == 0 && $quantityB != 0) {
-        return 1;
-      } elseif ($quantityA != 0 && $quantityB == 0) {
-        return -1;
-      } else {
-        return strcmp($quantityA, $quantityB);
+      if ($colorSort !== 0) {
+        return $colorSort;
       }
     });
 
+    usort($variations, function ($variationA, $variationB) {
+      // Sorting based on attribute_capacity (numeric sort)
+      $labelA = $variationA->get('attribute_capacity')->entity ? $variationA->get('attribute_capacity')->entity->label() : '';
+      $labelB = $variationB->get('attribute_capacity')->entity ? $variationB->get('attribute_capacity')->entity->label() : '';
+      preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
+      preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
+      $numericValueA = isset($matchesA[0]) ? (float) $matchesA[0] : 0;
+      $numericValueB = isset($matchesB[0]) ? (float) $matchesB[0] : 0;
+      $capacitySort = $numericValueA <=> $numericValueB;
+
+      if ($capacitySort !== 0) {
+        return $capacitySort;
+      }
+
+    });
+
+    usort($variations, function ($variationA, $variationB) {
+
+      // Sorting based on quantity (numeric sort)
+      $quantityA = $variationA->get('quantity')->value;
+      $quantityB = $variationB->get('quantity')->value;
+
+      return $quantityB <=> $quantityA;
+    });
+
     $product->set('variations', $variations);
+
   }
 }
