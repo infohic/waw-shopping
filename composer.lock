@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e5559428773c61a0dae5cc49a9dd8880",
+    "content-hash": "9a5712a6d0ea169d62712371e2bcca7d",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -9754,17 +9754,17 @@
         },
         {
             "name": "drupal/spammaster",
-            "version": "2.11.0",
+            "version": "2.12.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/spammaster.git",
-                "reference": "8.x-2.11"
+                "reference": "8.x-2.12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/spammaster-8.x-2.11.zip",
-                "reference": "8.x-2.11",
-                "shasum": "771f984f3f10fb8c34d9d22ec8928d276784e481"
+                "url": "https://ftp.drupal.org/files/projects/spammaster-8.x-2.12.zip",
+                "reference": "8.x-2.12",
+                "shasum": "8fce9799d63da0446210735042464a064793c63d"
             },
             "require": {
                 "drupal/core": "^8 || ^9 || ^10"
@@ -9772,8 +9772,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-2.11",
-                    "datestamp": "1703324967",
+                    "version": "8.x-2.12",
+                    "datestamp": "1704891923",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
