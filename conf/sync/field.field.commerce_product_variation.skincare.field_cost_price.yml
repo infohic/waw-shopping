@@ -1,0 +1,23 @@
+uuid: 35cbb480-bbe9-4590-bf1e-e299cb5d8567
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.field_cost_price
+  module:
+    - commerce_price
+id: commerce_product_variation.skincare.field_cost_price
+field_name: field_cost_price
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Cost Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

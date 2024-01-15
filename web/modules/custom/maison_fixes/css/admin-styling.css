@@ -31,6 +31,14 @@
   text-align: left;
 }
 
+.order-export .views-row .views-field .order-total-line .order-total-line-label {
+  font-weight: bold;
+}
+
+.order-export .views-row .views-field .views-label {
+  font-weight: bold;
+}
+
 .order-export .views-row td {
   width: 300px;
 }

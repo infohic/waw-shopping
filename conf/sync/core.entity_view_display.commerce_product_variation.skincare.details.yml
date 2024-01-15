@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
     - field.field.commerce_product_variation.skincare.field_collection
+    - field.field.commerce_product_variation.skincare.field_cost_price
     - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_final_price
     - field.field.commerce_product_variation.skincare.field_gallery
@@ -154,9 +155,9 @@ content:
       adjustment_types:
         promotion: promotion
         tax: tax
-        shipping_promotion: shipping_promotion
         fee: 0
         shipping: 0
+        shipping_promotion: 0
       strip_trailing_zeroes: 0
       display_elements:
         discount_percentage: 0
@@ -212,6 +213,7 @@ hidden:
   field_brand: true
   field_category: true
   field_collection: true
+  field_cost_price: true
   field_discount_amount: true
   field_final_price: true
   field_promo_end_date: true

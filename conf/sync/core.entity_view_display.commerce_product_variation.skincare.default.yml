@@ -22,6 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
     - field.field.commerce_product_variation.skincare.field_collection
+    - field.field.commerce_product_variation.skincare.field_cost_price
     - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_final_price
     - field.field.commerce_product_variation.skincare.field_gallery
@@ -126,6 +127,15 @@ content:
       ds:
         ds_limit: ''
     weight: 0
+    region: content
+  field_cost_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 27
     region: content
   field_discount_amount:
     type: commerce_price_default
@@ -248,10 +258,10 @@ content:
         fee: 0
         shipping: 0
         shipping_promotion: 0
-      display_elements:
-        discount_percentage: discount_percentage
-        discount_currency: 0
       strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
     third_party_settings:
       field_formatter_class:
         class: ''

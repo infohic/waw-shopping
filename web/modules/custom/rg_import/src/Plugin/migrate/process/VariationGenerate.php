@@ -402,6 +402,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $variation->set('field_final_price', $attribute);
           continue;
         }
+        if ($fieldName == 'costprice') {
+          $attribute = new Price((string)$attribute, 'USD');
+          $variation->set('field_cost_price', $attribute);
+          continue;
+        }
         if ($fieldName == 'pritaxexc') {
           $variation->set('pritaxexc', $value['attr']['PriTaxExc']);
           $attribute = new Price((string)$attribute, 'USD');

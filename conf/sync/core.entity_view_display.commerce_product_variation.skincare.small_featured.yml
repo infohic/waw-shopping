@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_brand
     - field.field.commerce_product_variation.skincare.field_category
     - field.field.commerce_product_variation.skincare.field_collection
+    - field.field.commerce_product_variation.skincare.field_cost_price
     - field.field.commerce_product_variation.skincare.field_discount_amount
     - field.field.commerce_product_variation.skincare.field_final_price
     - field.field.commerce_product_variation.skincare.field_gallery
@@ -113,6 +114,7 @@ hidden:
   field_brand: true
   field_category: true
   field_collection: true
+  field_cost_price: true
   field_final_price: true
   field_gallery: true
   field_image: true

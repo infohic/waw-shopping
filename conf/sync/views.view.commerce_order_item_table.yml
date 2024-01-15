@@ -3,12 +3,15 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.commerce_product_variation.costprice
+    - field.storage.commerce_product_variation.field_brand
+    - field.storage.commerce_product_variation.field_cost_price
     - field.storage.commerce_product_variation.field_supplier
   module:
     - commerce_order
     - commerce_price
     - commerce_product
+    - price_difference_formatter
+    - views_aggregator
 id: commerce_order_item_table
 label: 'Order items'
 module: views
@@ -154,6 +157,69 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_brand:
+          id: field_brand
+          table: commerce_product_variation__field_brand
+          field: field_brand
+          relationship: commerce_product_variation
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: Brand
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: false
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         field_supplier:
           id: field_supplier
           table: commerce_product_variation__field_supplier
@@ -217,83 +283,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        costprice:
-          id: costprice
-          table: commerce_product_variation__costprice
-          field: costprice
+        field_cost_price:
+          id: field_cost_price
+          table: commerce_product_variation__field_cost_price
+          field: field_cost_price
           relationship: commerce_product_variation
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: 'Cost Price'
-          exclude: false
-          alter:
-            alter_text: true
-            text: '${{ costprice }}'
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: number_decimal
-          settings:
-            thousand_separator: ''
-            decimal_separator: .
-            scale: 2
-            prefix_suffix: true
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-        unit_price__number:
-          id: unit_price__number
-          table: commerce_order_item
-          field: unit_price__number
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: commerce_order_item
-          entity_field: unit_price
-          plugin_id: field
-          label: 'Unit price'
+          label: 'Cost Price ex VAT'
           exclude: false
           alter:
             alter_text: false
@@ -338,6 +336,72 @@ display:
           type: commerce_price_default
           settings:
             strip_trailing_zeroes: false
+            currency_display: symbol
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        unit_price__number:
+          id: unit_price__number
+          table: commerce_order_item
+          field: unit_price__number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order_item
+          entity_field: unit_price
+          plugin_id: field
+          label: 'Selling price ex VAT'
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: number
+          type: commerce_price_default
+          settings:
+            strip_trailing_zeroes: true
             currency_display: symbol
           group_column: ''
           group_columns: {  }
@@ -417,6 +481,55 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        nothing_1:
+          id: nothing_1
+          table: views
+          field: nothing
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: custom
+          label: 'Total cost price ex VAT'
+          exclude: false
+          alter:
+            alter_text: true
+            text: "{% set cost_price = field_cost_price|render|striptags|trim %}\r\n{% set price = cost_price|replace({'$': ''})|number_format(2, '.', '') %}\r\n{% set q = quantity|striptags %}\r\n\r\n{% set total = price|number_format(2) * q|number_format(2) %}\r\n{% set total_with_currency = '$' ~ total %}\r\n\r\n{{ total_with_currency }}\r\n"
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: false
         total_price__number:
           id: total_price__number
           table: commerce_order_item
@@ -427,7 +540,7 @@ display:
           entity_type: commerce_order_item
           entity_field: total_price
           plugin_id: field
-          label: 'Total price'
+          label: 'Total selling price ex VAT'
           exclude: false
           alter:
             alter_text: false
@@ -471,7 +584,7 @@ display:
           click_sort_column: number
           type: commerce_price_default
           settings:
-            strip_trailing_zeroes: false
+            strip_trailing_zeroes: true
             currency_display: symbol
           group_column: ''
           group_columns: {  }
@@ -483,6 +596,130 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        total_price__number_1:
+          id: total_price__number_1
+          table: commerce_order_item
+          field: total_price__number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order_item
+          entity_field: total_price
+          plugin_id: field
+          label: 'Total selling price VAT '
+          exclude: true
+          alter:
+            alter_text: false
+            text: '{{ total_price__number_1__number / 1.11 }}'
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: number
+          type: price_difference_formatter
+          settings:
+            strip_trailing_zeroes: 1
+            currency_display: symbol
+            adjustment_types:
+              tax: tax
+              fee: 0
+              promotion: 0
+              shipping: 0
+              shipping_promotion: 0
+            display_elements:
+              discount_percentage: 0
+              discount_currency: 0
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        nothing:
+          id: nothing
+          table: views
+          field: nothing
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: custom
+          label: Profit
+          exclude: false
+          alter:
+            alter_text: true
+            text: "{% set cost_price = field_cost_price|render|striptags|trim %}\r\n{% set selling_price = unit_price__number|render|striptags|trim %}\r\n\r\n{% set numeric_variable_1 = cost_price|replace({'$': '', ',': ''})|number_format(2, '.', '') %}\r\n{% set numeric_variable_2 = selling_price|replace({'$': '', ',': ''})|number_format(2, '.', '') %}\r\n\r\n{% set difference = numeric_variable_2 - numeric_variable_1 %}\r\n{% set profit = difference * quantity|render|striptags|trim  %}\r\n\r\n${{ profit|number_format(2, '.', '') }}"
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: false
       pager:
         type: none
         options:
@@ -556,16 +793,22 @@ display:
           not: false
       filters: {  }
       style:
-        type: table
+        type: views_aggregator_plugin_style_table
         options:
-          grouping: {  }
           row_class: ''
           default_row_class: true
           columns:
             title: title
+            purchased_entity: purchased_entity
+            field_brand: field_brand
+            field_supplier: field_supplier
+            field_cost_price: field_cost_price
             unit_price__number: unit_price__number
             quantity: quantity
+            nothing_1: nothing_1
             total_price__number: total_price__number
+            total_price__number_1: total_price__number_1
+            nothing: nothing
           default: '-1'
           info:
             title:
@@ -575,6 +818,69 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_replace
+              aggr_par_column: TOTAL
+            purchased_entity:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: false
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            field_brand:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: false
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            field_supplier:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: false
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            field_cost_price:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: false
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
             unit_price__number:
               sortable: false
               default_sort_order: asc
@@ -582,6 +888,13 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: false
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
             quantity:
               sortable: false
               default_sort_order: asc
@@ -589,6 +902,25 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            nothing_1:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_sum: views_aggregator_sum
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
             total_price__number:
               sortable: false
               default_sort_order: asc
@@ -596,12 +928,59 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            total_price__number_1:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
+            nothing:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+              has_aggr: false
+              aggr:
+                views_aggregator_first: views_aggregator_first
+              aggr_par: ''
+              has_aggr_column: true
+              aggr_column: views_aggregator_sum
+              aggr_par_column: ''
           override: true
           sticky: false
           summary: ''
           empty_table: true
           caption: ''
           description: ''
+          group_aggregation:
+            group_aggregation_results: '0'
+            grouping_field_class: ''
+            result_label_prefix: ''
+            result_label_suffix: ''
+            grouping_row_class: ''
+          column_aggregation:
+            totals_row_position:
+              2: 2
+              1: 0
+              3: 0
+            totals_per_page: '1'
+            precision: '2'
+            totals_row_class: ''
       row:
         type: fields
         options:
@@ -630,7 +1009,11 @@ display:
           required: false
       header: {  }
       footer: {  }
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
+        simple_sitemap_display_extender: {  }
     cache_metadata:
       max-age: -1
       contexts:
@@ -638,5 +1021,6 @@ display:
         - 'languages:language_interface'
         - url
       tags:
-        - 'config:field.storage.commerce_product_variation.costprice'
+        - 'config:field.storage.commerce_product_variation.field_brand'
+        - 'config:field.storage.commerce_product_variation.field_cost_price'
         - 'config:field.storage.commerce_product_variation.field_supplier'

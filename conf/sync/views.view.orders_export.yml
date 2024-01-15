@@ -1119,7 +1119,7 @@ display:
           entity_type: commerce_order
           entity_field: created
           plugin_id: field
-          label: Created
+          label: 'Created: '
           exclude: false
           alter:
             alter_text: false
@@ -1251,7 +1251,7 @@ display:
           entity_type: commerce_order
           entity_field: state
           plugin_id: field
-          label: State
+          label: 'State: '
           exclude: false
           alter:
             alter_text: false

@@ -20,6 +20,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.field_brand
     - field.field.commerce_product_variation.fragrances.field_category
     - field.field.commerce_product_variation.fragrances.field_collection
+    - field.field.commerce_product_variation.fragrances.field_cost_price
     - field.field.commerce_product_variation.fragrances.field_discount_amount
     - field.field.commerce_product_variation.fragrances.field_final_price
     - field.field.commerce_product_variation.fragrances.field_gallery
@@ -287,6 +288,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_collection: true
+  field_cost_price: true
   field_final_price: true
   field_supplier: true
   for: true

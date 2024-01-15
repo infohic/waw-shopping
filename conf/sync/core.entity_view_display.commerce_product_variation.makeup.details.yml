@@ -22,6 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_brand
     - field.field.commerce_product_variation.makeup.field_category
     - field.field.commerce_product_variation.makeup.field_collection
+    - field.field.commerce_product_variation.makeup.field_cost_price
     - field.field.commerce_product_variation.makeup.field_discount_amount
     - field.field.commerce_product_variation.makeup.field_final_price
     - field.field.commerce_product_variation.makeup.field_gallery
@@ -161,9 +162,9 @@ content:
       adjustment_types:
         promotion: promotion
         tax: tax
-        shipping_promotion: shipping_promotion
         fee: 0
         shipping: 0
+        shipping_promotion: 0
       strip_trailing_zeroes: 0
       display_elements:
         discount_percentage: 0
@@ -217,6 +218,7 @@ hidden:
   entity_print_view_word_docx: true
   field_brand: true
   field_collection: true
+  field_cost_price: true
   field_discount_amount: true
   field_final_price: true
   field_promo_end_date: true
