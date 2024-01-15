@@ -42,19 +42,31 @@ class DeviceService
   }
 
   public function pushNotification($message, $additionalData = null){
-
     $ids = $this->deviceRepository->getTokensOfAllSubscribedDevices();
 
-    if($ids) {
-      return $this->googleApiClient->post('fcm/send', [
-        'json' => [
-          'registration_ids' => $ids,
-          'notification' => $message,
-          'data' => $additionalData,
-        ]
-      ])->getBody()->getContents();
+    if ($ids) {
+      $idChunks = array_chunk($ids, 500);
+      $responses = [];
+      foreach ($idChunks as $chunk) {
+        $response = $this->sendNotificationChunk($chunk, $message, $additionalData);
+        $responses[] = $response;
+      }
+
+      return $responses;
     }
+
     return [];
   }
+
+  private function sendNotificationChunk($registrationIds, $message, $additionalData = null) {
+    return $this->googleApiClient->post('fcm/send', [
+      'json' => [
+        'registration_ids' => $registrationIds,
+        'notification' => $message,
+        'data' => $additionalData,
+      ]
+    ])->getBody()->getContents();
+  }
+
 
 }
