@@ -2,6 +2,8 @@ uuid: 7b6fea42-faae-45a7-941a-73954e88f036
 langcode: en
 status: true
 dependencies:
+  config:
+    - system.menu.admin
   module:
     - better_exposed_filters
     - commerce_order
@@ -27,7 +29,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Orders export'
+      title: Dashboard
       fields:
         order_number:
           id: order_number
@@ -1039,7 +1041,8 @@ display:
           tokenize: false
         simple_sitemap_display_extender:
           variants: {  }
-      path: admin/commerce/orders/orders-export
+        views_dynamic_fields_and_filters: {  }
+      path: admin/commerce/dashboard
       displays:
         page_1: page_1
         default: '0'
@@ -1130,17 +1133,17 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        created:
-          id: created
+        placed:
+          id: placed
           table: commerce_order
-          field: created
+          field: placed
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: commerce_order
-          entity_field: created
+          entity_field: placed
           plugin_id: field
-          label: 'Created: '
+          label: 'Placed: '
           exclude: false
           alter:
             alter_text: false
@@ -1184,7 +1187,7 @@ display:
           click_sort_column: value
           type: timestamp
           settings:
-            date_format: short
+            date_format: medium
             custom_date_format: ''
             timezone: ''
           group_column: value
@@ -1602,7 +1605,7 @@ display:
                 value:
                   min: ''
                   max: ''
-                  value: '-1 day'
+                  value: '-24 hours'
                   type: offset
               2:
                 title: 'Last 7 days'
@@ -1710,7 +1713,16 @@ display:
             dff9: ''
           settings:
             case_insensitive: 0
-      path: admin/commerce/orders/orders-export
+      path: admin/commerce/dashboard
+      menu:
+        type: normal
+        title: Dashboard
+        description: ''
+        weight: 0
+        expanded: false
+        menu_name: admin
+        parent: commerce.admin_commerce
+        context: '0'
     cache_metadata:
       max-age: -1
       contexts:
