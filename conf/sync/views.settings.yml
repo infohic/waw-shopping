@@ -3,6 +3,7 @@ _core:
 display_extenders:
   0: metatag_display_extender
   simple_sitemap_display_extender: simple_sitemap_display_extender
+  1: views_dynamic_fields_and_filters
 skip_cache: false
 sql_signature: false
 ui:

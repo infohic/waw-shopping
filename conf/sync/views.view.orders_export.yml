@@ -440,10 +440,10 @@ display:
           text_input_required_format: full_html
           bef:
             general:
-              autosubmit: false
-              autosubmit_exclude_textfield: false
+              autosubmit: true
+              autosubmit_exclude_textfield: true
               autosubmit_textfield_delay: 500
-              autosubmit_hide: false
+              autosubmit_hide: true
               input_required: false
               allow_secondary: false
               secondary_label: 'Advanced options'
@@ -451,9 +451,20 @@ display:
               reset_button_always_show: false
             filter:
               state:
-                plugin_id: default
+                plugin_id: bef
                 advanced:
                   sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+                select_all_none: false
+                select_all_none_nested: false
+                display_inline: true
+              placed_1:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
@@ -619,6 +630,16 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        placed_1:
+          id: placed_1
+          table: commerce_order
+          field: placed
+          entity_type: commerce_order
+          entity_field: placed
+          plugin_id: date
+          expose:
+            operator_limit_selection: false
+            operator_list: {  }
       style:
         type: default
         options:
@@ -1434,9 +1455,240 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+      filters:
+        state:
+          id: state
+          table: commerce_order
+          field: state
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order
+          entity_field: state
+          plugin_id: state_machine_state
+          operator: in
+          value:
+            pending: pending
+            processed: processed
+            by_octopus: by_octopus
+            completed: completed
+            canceled: canceled
+          group: 1
+          exposed: true
+          expose:
+            operator_id: state_op
+            label: State
+            description: ''
+            use_operator: false
+            operator: state_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: state
+            required: false
+            remember: false
+            multiple: true
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              editor: '0'
+              driver: '0'
+              customer: '0'
+            reduce: true
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+        state_1:
+          id: state_1
+          table: commerce_order
+          field: state
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order
+          entity_field: state
+          plugin_id: state_machine_state
+          operator: 'not in'
+          value:
+            draft: draft
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+        placed_1:
+          id: placed_1
+          table: commerce_order
+          field: placed
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order
+          entity_field: placed
+          plugin_id: date
+          operator: '='
+          value:
+            min: ''
+            max: ''
+            value: ''
+            type: date
+          group: 1
+          exposed: true
+          expose:
+            operator_id: placed_1_op
+            label: Placed
+            description: null
+            use_operator: false
+            operator: placed_1_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: placed_1
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            min_placeholder: null
+            max_placeholder: null
+            placeholder: null
+          is_grouped: true
+          group_info:
+            label: Period
+            description: ''
+            identifier: placed_1
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: '1'
+            default_group_multiple: {  }
+            group_items:
+              1:
+                title: Today
+                operator: '>'
+                value:
+                  min: ''
+                  max: ''
+                  value: '-1 day'
+                  type: offset
+              2:
+                title: 'Last 7 days'
+                operator: '>'
+                value:
+                  min: ''
+                  max: ''
+                  value: '-7 day'
+                  type: offset
+              3:
+                title: 'Last 30 days'
+                operator: '>'
+                value:
+                  min: ''
+                  max: ''
+                  value: '-30 day'
+                  type: offset
+              4:
+                title: 'Choose period'
+                operator: '<'
+                value:
+                  min: ''
+                  max: ''
+                  value: '-1 minutes'
+                  type: offset
+        placed:
+          id: placed
+          table: commerce_order
+          field: placed
+          relationship: none
+          group_type: group
+          admin_label: dff3|4|
+          entity_type: commerce_order
+          entity_field: placed
+          plugin_id: date
+          operator: between
+          value:
+            min: ''
+            max: ''
+            value: ''
+            type: date
+          group: 1
+          exposed: true
+          expose:
+            operator_id: placed_op
+            label: ''
+            description: ''
+            use_operator: false
+            operator: placed_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: placed
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              editor: '0'
+              driver: '0'
+              customer: '0'
+            min_placeholder: From
+            max_placeholder: To
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
       defaults:
         group_by: false
         fields: false
+        filters: false
+        filter_groups: false
       group_by: true
       display_extenders:
         metatag_display_extender:
@@ -1444,6 +1696,20 @@ display:
           tokenize: false
         simple_sitemap_display_extender:
           variants: {  }
+        views_dynamic_fields_and_filters:
+          views_dynamic_fields_and_filters:
+            help_text: ''
+            dff1: ''
+            dff2: ''
+            dff3: placed_1
+            dff4: placed
+            dff5: ''
+            dff6: ''
+            dff7: ''
+            dff8: ''
+            dff9: ''
+          settings:
+            case_insensitive: 0
       path: admin/commerce/orders/orders-export
     cache_metadata:
       max-age: -1

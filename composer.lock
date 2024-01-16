@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a5712a6d0ea169d62712371e2bcca7d",
+    "content-hash": "cd8d1973361d592af9f8eddb28c0e202",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -10774,6 +10774,51 @@
             "homepage": "https://www.drupal.org/project/views_data_export",
             "support": {
                 "source": "https://git.drupalcode.org/project/views_data_export"
+            }
+        },
+        {
+            "name": "drupal/views_dynamic_fields_and_filters",
+            "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/views_dynamic_fields_and_filters.git",
+                "reference": "1.1.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/views_dynamic_fields_and_filters-1.1.0.zip",
+                "reference": "1.1.0",
+                "shasum": "62348c439d30419d63e102d618ebeae21e7345c0"
+            },
+            "require": {
+                "drupal/core": "^8.8.0 || ^9.0 || ^10.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.1.0",
+                    "datestamp": "1681644845",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Sascha Meissner",
+                    "homepage": "https://www.drupal.org/u/sascha_meissner",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "Enables site builders to easily enable or disable fields and filters in a view display conditionally based on the values of exposed/contextual filters or basically any request parameters.",
+            "homepage": "https://www.drupal.org/project/views_dynamic_fields_and_filters",
+            "support": {
+                "source": "https://git.drupalcode.org/project/views_dynamic_fields_and_filters"
             }
         },
         {
