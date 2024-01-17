@@ -10,6 +10,7 @@ dependencies:
     - commerce_order
     - commerce_price
     - commerce_product
+    - price_difference_formatter
     - views_aggregator
 id: commerce_order_item_table
 label: 'Order items'
@@ -398,10 +399,19 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: number
-          type: commerce_price_default
+          type: price_difference_formatter
           settings:
-            strip_trailing_zeroes: true
+            strip_trailing_zeroes: 1
             currency_display: symbol
+            adjustment_types:
+              fee: 0
+              promotion: 0
+              tax: 0
+              shipping: 0
+              shipping_promotion: 0
+            display_elements:
+              discount_percentage: 0
+              discount_currency: 0
           group_column: ''
           group_columns: {  }
           group_rows: true
@@ -529,21 +539,19 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: false
-        total_price__number:
-          id: total_price__number
-          table: commerce_order_item
-          field: total_price__number
+        nothing_2:
+          id: nothing_2
+          table: views
+          field: nothing
           relationship: none
           group_type: group
           admin_label: ''
-          entity_type: commerce_order_item
-          entity_field: total_price
-          plugin_id: field
+          plugin_id: custom
           label: 'Total selling price ex VAT'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: "{% set selling_price = unit_price__number|render|striptags|trim %}\r\n{% set price = selling_price|replace({'$': ''})|number_format(2, '.', '') %}\r\n{% set q = quantity|striptags %}\r\n\r\n{% set total = price|number_format(2) * q|number_format(2) %}\r\n{% set total_with_currency = '$' ~ total %}\r\n\r\n{{ total_with_currency }}\r\n"
             make_link: false
             path: ''
             absolute: false
@@ -579,88 +587,7 @@ display:
           empty: ''
           hide_empty: false
           empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: number
-          type: commerce_price_default
-          settings:
-            strip_trailing_zeroes: true
-            currency_display: symbol
-          group_column: ''
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-        total_price__number_1:
-          id: total_price__number_1
-          table: commerce_order_item
-          field: total_price__number
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: commerce_order_item
-          entity_field: total_price
-          plugin_id: field
-          label: 'Total selling price VAT '
-          exclude: true
-          alter:
-            alter_text: false
-            text: '{{ total_price__number_1__number / 1.11 }}'
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: number
-          type: commerce_price_default
-          settings:
-            strip_trailing_zeroes: true
-            currency_display: symbol
-          group_column: ''
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
+          hide_alter_empty: false
         nothing:
           id: nothing
           table: views
@@ -797,8 +724,8 @@ display:
             quantity: quantity
             nothing_1: nothing_1
             total_price__number: total_price__number
-            total_price__number_1: total_price__number_1
             nothing: nothing
+            nothing_2: nothing_2
           default: '-1'
           info:
             title:
@@ -922,12 +849,10 @@ display:
               aggr:
                 views_aggregator_first: views_aggregator_first
               aggr_par: ''
-              has_aggr_column: true
+              has_aggr_column: false
               aggr_column: views_aggregator_sum
               aggr_par_column: ''
-            total_price__number_1:
-              sortable: false
-              default_sort_order: asc
+            nothing:
               align: ''
               separator: ''
               empty_column: false
@@ -939,7 +864,7 @@ display:
               has_aggr_column: true
               aggr_column: views_aggregator_sum
               aggr_par_column: ''
-            nothing:
+            nothing_2:
               align: ''
               separator: ''
               empty_column: false
@@ -1004,6 +929,7 @@ display:
           metatags: {  }
           tokenize: false
         simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
     cache_metadata:
       max-age: -1
       contexts:

@@ -21,15 +21,21 @@
 #}
 {%
   set classes = [
-    'price',
-    discount_percentage or discount_currency ? 'price-with-discount'
-  ]
+  'price',
+  discount_percentage or discount_currency ? 'price-with-discount'
+]
 %}
 <div{{ attributes.addClass(classes) }}>
-    {% if original_price != final_price %}
-      <div class="original-price">
-        -<p>{{ discount_percentage }}</p>
-      </div>
-    {% endif %}
-    <div class="final-price">{{ final_price }}</div>
+  {% if original_price != final_price %}
+    <div class="original-price">
+      <s>{{ original_price }}</s>
+    </div>
+  {% endif %}
+  {% if discount_percentage %}
+    <div class="discount-percentage">- {{ discount_percentage }}</div>
+  {% endif %}
+  {% if discount_currency %}
+    <div class="discount-currency">- {{ discount_currency }}</div>
+  {% endif %}
+  <div class="final-price">{{ final_price }}</div>
 </div>

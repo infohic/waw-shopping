@@ -1600,7 +1600,7 @@ display:
             default_group_multiple: {  }
             group_items:
               1:
-                title: Today
+                title: '24 hours'
                 operator: '>'
                 value:
                   min: ''
