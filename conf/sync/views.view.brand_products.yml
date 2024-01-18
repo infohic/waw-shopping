@@ -238,7 +238,7 @@ display:
       style:
         type: default
         options:
-          row_class: 'col-12 col-sm-6 col-md-4 col-lg-2'
+          row_class: 'col-6 col-sm-6 col-md-4 col-lg-2'
           default_row_class: true
           uses_fields: false
       row:
@@ -313,6 +313,7 @@ display:
           metatags: {  }
           tokenize: false
         simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
       block_hide_empty: true
     cache_metadata:
       max-age: -1

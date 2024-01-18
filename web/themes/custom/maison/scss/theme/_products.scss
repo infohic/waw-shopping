@@ -572,13 +572,14 @@
     }
 
     .product-wrapper {
+      padding: 0 10px;
       .gallery-section {
         .overlay-wrapper {
           .overlay-links {
             display: flex;
             position: absolute;
-            left: 82%;
-            top: 5%;
+            left: 90%;
+            top: 6%;
             transform: translate(-50%, -50%);
 
             .title-link {
@@ -641,6 +642,9 @@
             }
           }
         }
+      }
+      .product-info-section {
+        padding: 0 5px;
       }
     }
   }
