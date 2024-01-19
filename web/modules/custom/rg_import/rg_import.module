@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\Core\Site\Settings;
 use Drupal\migrate\MigrateExecutable;
 use Drupal\migrate\MigrateMessage;
 use Drupal\migrate\Plugin\MigrationInterface;
@@ -95,7 +96,7 @@ function rg_import_update_9005(&$sandbox)
  */
 function rg_import_cron() {
   // Make an HTTP request to the custom akeneo script using \Drupal::httpClient()
-  $environment = \Drupal::config('system.site')->get('environment');
+  $environment = Settings::get('environment');
 
   if ($environment === 'live') {
     $script_url = 'http://akeneo.hicmedia.com/customapi/scripts/import-lists.php';
