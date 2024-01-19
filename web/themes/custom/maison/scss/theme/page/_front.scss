@@ -240,5 +240,9 @@
   }
   .highlights {
     border: none;
+    margin-bottom: 0;
+    ul {
+      margin: 0;
+    }
   }
 }

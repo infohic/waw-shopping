@@ -18,9 +18,9 @@ content:
     label: hidden
     settings:
       shape: circle
-      width: '25'
-      height: '25'
-      opacity: false
+      width: '24'
+      height: '24'
+      opacity: true
       data_attribute: false
     third_party_settings:
       field_formatter_class:
