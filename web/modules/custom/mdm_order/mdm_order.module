@@ -2,6 +2,7 @@
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\PaymentGateway;
+use Drupal\commerce_product\Entity\ProductVariation;
 
 /**
  * Implements hook_cron().
@@ -30,5 +31,20 @@ function mdm_order_cron() {
           $order->save();
         }
       }
+      // Checking order item variation reference
+    foreach ($order->getItems() as $line_item) {
+      // Check if the line item is missing a product variation.
+      if (!$line_item->getPurchasedEntity()) {
+        $title = $line_item->getTitle();
+        $query = \Drupal::entityQuery('commerce_product_variation')
+          ->condition('title', $title);
+
+        $result = $query->execute();
+        $result = reset($result);
+        $variation = ProductVariation::load($result);
+        $line_item->set('purchased_entity', $variation);
+        $line_item->save();
+      }
+    }
   }
 }
