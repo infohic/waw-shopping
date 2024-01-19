@@ -523,7 +523,8 @@ ul.sf-menu .sf-with-ul {
   }
 
   .logo-img {
-    padding: 0;
+    padding: 10px 0;
+    background: #ffffff;
     img {
       width: 30vw;
     }
@@ -559,10 +560,10 @@ ul.sf-menu .sf-with-ul {
         column-gap: 30px;
         align-items: center;
         justify-content: space-between;
-        //border-bottom: 1px solid #ffffff;
-        //border-top: 1px solid #ffffff;
+        border-bottom: 1px solid #facacb;
+        border-top: 1px solid #facacb;
         padding: 0;
-        background-color: #facacb;
+        background-color: #ffffff;
 
         .shop-by-brand-link {
           border: none;
@@ -580,7 +581,8 @@ ul.sf-menu .sf-with-ul {
         }
         a.sf-depth-1 {
           margin-left: 10px;
-          font-size: 16px;
+          font-size: 13px;
+          font-weight: 500;
         }
         > ul {
           padding: 0 0 0 15px;
@@ -603,14 +605,19 @@ ul.sf-menu .sf-with-ul {
           }
           .sf-depth-2, .sf-clone-parent {
             width: auto;
+            font-weight: 500;
+            padding-left: 10px;
 
             .sf-has-clone-parent {
               .sf-clone-parent {
                 padding: 0;
                 a {
-                  padding: 15px 0 10px 0;
+                  padding: 15px 0 10px 10px;
                 }
               }
+            }
+            .sf-depth-3 {
+              padding-left: 10px;
             }
           }
         }

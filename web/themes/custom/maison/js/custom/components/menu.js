@@ -12,14 +12,12 @@
           $('.menu--main').toggleClass('open');
         });
         // Move menu blocks to mobile menu
-        const logo = $("#block-maison-branding").once().clone();
+        const logo = $("#block-maison-branding").clone();
         const user = $("#block-useraccountmenu");
         const currency = $("#block-currencyblock");
         const social = $("#block-footersocialbookmarks");
 
-        $('.region-slideout').append(social);
-
-
+        $('.region-slideout').once().prepend(logo).append(social);
       }
 
       // Replacing account link title
