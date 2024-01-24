@@ -2,6 +2,7 @@
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\PaymentGateway;
+use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductVariation;
 
 /**
@@ -46,5 +47,40 @@ function mdm_order_cron() {
         $line_item->save();
       }
     }
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for commerce_order.
+ */
+function mdm_order_commerce_order_presave(Drupal\Core\Entity\EntityInterface $entity) {
+  // Check if the entity is an instance of OrderInterface.
+  if ($entity instanceof \Drupal\commerce_order\Entity\OrderInterface) {
+    $order_refresh = \Drupal::service('commerce_order.order_refresh');
+
+    mdm_order_modify_order_refresh($order_refresh, $entity);
+  }
+}
+
+/**
+ * Custom function to modify the OrderRefresh service.
+ *
+ * @param \Drupal\commerce_order\OrderRefreshInterface $order_refresh
+ *   The OrderRefresh service.
+ * @param \Drupal\commerce_order\Entity\OrderInterface $order
+ *   The order entity.
+ */
+function mdm_order_modify_order_refresh(\Drupal\commerce_order\OrderRefreshInterface $order_refresh, \Drupal\commerce_order\Entity\OrderInterface $order) {
+
+  foreach ($order->getItems() as $order_item) {
+    $purchased_entity = $order_item->getPurchasedEntity();
+    if ($purchased_entity) {
+      /** @var Price $cost_price */
+      $cost_price = $purchased_entity->get('field_cost_price')->getValue();
+      $cost_price ? $order_item->setCostPrice(new Price($cost_price[0]['number'], $cost_price[0]['currency_code'])) : $order_item->set('field_cost_price', NULL);
+      $order_item->save();
+    }
+
+    $order_refresh->refresh($order);
   }
 }

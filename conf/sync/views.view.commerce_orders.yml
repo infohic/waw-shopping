@@ -1115,9 +1115,10 @@ display:
             store_id: store_id
             uid: uid
             mail: uid
+            invoice_file__target_id: invoice_file__target_id
             state: state
+            field_payment: field_payment
             field_device: field_device
-            payment_gateway: payment_gateway
             shipments: shipments
             total_price__number: total_price__number
             operations: operations
@@ -1157,13 +1158,20 @@ display:
               empty_column: true
               responsive: priority-medium
             uid:
-              sortable: false
+              sortable: true
               default_sort_order: asc
               align: ''
               separator: '<br />'
               empty_column: false
               responsive: ''
             mail:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            invoice_file__target_id:
               sortable: false
               default_sort_order: asc
               align: ''
@@ -1177,14 +1185,14 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            field_device:
-              sortable: true
+            field_payment:
+              sortable: false
               default_sort_order: asc
               align: ''
               separator: ''
               empty_column: false
               responsive: ''
-            payment_gateway:
+            field_device:
               sortable: true
               default_sort_order: asc
               align: ''
@@ -1285,6 +1293,7 @@ display:
           tokenize: false
         simple_sitemap_display_extender:
           variants: {  }
+        views_dynamic_fields_and_filters: {  }
       path: admin/commerce/orders/list
       menu:
         type: 'default tab'
