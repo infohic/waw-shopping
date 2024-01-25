@@ -6,10 +6,13 @@ dependencies:
     - field.field.node.page.body
     - field.field.node.page.field_blocks
     - field.field.node.page.field_image
+    - field.field.node.page.field_metatags
+    - field.field.node.page.field_splashbacks
     - image.style.thumbnail
     - node.type.page
   module:
     - image
+    - metatag
     - paragraphs
     - path
     - text
@@ -62,6 +65,14 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
+  field_metatags:
+    type: metatag_firehose
+    weight: 27
+    region: content
+    settings:
+      sidebar: true
+      use_details: true
+    third_party_settings: {  }
   path:
     type: path
     weight: 6
@@ -112,4 +123,5 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-hidden: {  }
+hidden:
+  field_splashbacks: true
