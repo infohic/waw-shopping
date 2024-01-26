@@ -72,7 +72,6 @@ dependencies:
     - rest
     - search
     - search_api_autocomplete
-    - spammaster
     - system
 _core:
   default_config_hash: pq_mEIu_B4widZN7Ap81iCJSjShFFdcL0jEiCi8VrDk
@@ -86,7 +85,6 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access wishlist'
-  - 'generate spam master'
   - 'restful delete clear_cart_resource'
   - 'restful delete remove_coupon_from_cart'
   - 'restful get blocks_on_home_page_resource'
