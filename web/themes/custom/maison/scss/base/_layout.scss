@@ -114,6 +114,7 @@
         margin: 25px 0;
         .field--name-field-ad-block {
           display: flex;
+          flex-wrap: wrap;
           justify-content: space-around;
           text-align: center;
           gap: 5px;
@@ -282,6 +283,11 @@
   .paragraph--type--collections {
     .field--name-field-collection {
       flex-wrap: wrap;
+    }
+  }
+  .field--name-field-ad-block {
+    .field__item {
+      flex: 1 0 49%;
     }
   }
 }
