@@ -114,7 +114,6 @@
         margin: 25px 0;
         .field--name-field-ad-block {
           display: flex;
-          flex-wrap: wrap;
           justify-content: space-around;
           text-align: center;
           gap: 5px;
@@ -286,6 +285,7 @@
     }
   }
   .field--name-field-ad-block {
+    flex-wrap: wrap;
     .field__item {
       flex: 1 0 49%;
     }
