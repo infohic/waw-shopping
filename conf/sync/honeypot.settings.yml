@@ -9,7 +9,7 @@ unprotected_forms:
   - honeypot_settings_form
 log: true
 element_name: url
-time_limit: 0
+time_limit: 1
 expire: 300
 form_settings:
   user_register_form: false
@@ -19,5 +19,4 @@ form_settings:
   node_article_form: false
   node_gallery_form: false
   node_page_form: false
-  node_simplenews_issue_form: false
   comment_comment_form: false
