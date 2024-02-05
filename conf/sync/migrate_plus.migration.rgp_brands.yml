@@ -1,0 +1,60 @@
+uuid: 1e4aa65f-8b41-4b5b-a572-5a3939288c7c
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - rg_import
+id: rgp_brands
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: product
+label: 'Product brands'
+source:
+  plugin: multiple_urls
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  domain: akeneo.hicmedia.com
+  apiname: customapi/api
+  version: V1
+  inside_page: GetList
+  query: '?code=manufacturer'
+  track_changes: true
+  urls: 'http://akeneo.hicmedia.com/customapi/api/en_US/V1/GetList'
+  item_selector: data
+  authentication:
+    plugin: oauth2
+    grant_type: client_credentials
+    base_uri: 'http://akeneo.hicmedia.com'
+    token_url: /customapi/api/en_US/V1/GetToken
+    client_id: wawbeauty
+    client_secret: 'Sd[eW_d;YNN7'
+  fields:
+    -
+      name: code
+      label: 'Unique position identifier'
+      selector: code
+    -
+      name: label
+      label: Name
+      selector: label
+    -
+      name: parent
+      label: 'Parent term reference'
+      selector: parent
+  ids:
+    code:
+      type: string
+process:
+  name: label
+  parent:
+    plugin: default_value
+    default_value: 'Shop By Brand'
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: brands
+  overwrite_properties:
+    - name
+migration_dependencies: null

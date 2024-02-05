@@ -114,10 +114,8 @@ function rg_import_cron() {
   // Run main migrations
   $migration_ids = [
     'rgp_category',
-//    'rgp_collection',
-//    'rgp_trim',
-//    'rgp_color',
-//    'rgp_delete_sku',
+    'rgp_collections',
+    'rgp_color',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
