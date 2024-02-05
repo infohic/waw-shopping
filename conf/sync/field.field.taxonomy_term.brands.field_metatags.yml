@@ -1,0 +1,23 @@
+uuid: 4092e81a-b320-4b37-a837-a4df0e382927
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_metatags
+    - taxonomy.vocabulary.brands
+  module:
+    - metatag
+id: taxonomy_term.brands.field_metatags
+field_name: field_metatags
+entity_type: taxonomy_term
+bundle: brands
+label: Metatags
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 'a:1:{s:6:"robots";s:13:"index, follow";}'
+default_value_callback: ''
+settings: {  }
+field_type: metatag

@@ -5,10 +5,12 @@ dependencies:
   config:
     - field.field.taxonomy_term.brands.field_brand_image
     - field.field.taxonomy_term.brands.field_logo
+    - field.field.taxonomy_term.brands.field_metatags
     - image.style.thumbnail
     - taxonomy.vocabulary.brands
   module:
     - image
+    - metatag
     - path
     - text
 id: taxonomy_term.brands.default
@@ -39,6 +41,14 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_metatags:
+    type: metatag_firehose
+    weight: 6
+    region: content
+    settings:
+      sidebar: true
+      use_details: true
     third_party_settings: {  }
   name:
     type: string_textfield
