@@ -37,12 +37,11 @@ class ListProductsByBrand extends ResourceBase
      */
     foreach ($terms as $key => $term) {
       $term = Term::load($term->tid);
-      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
       $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
 
         foreach ($productsVariations as $variation) {
-          if (!in_array($productId = (int)$variation->getProductId(), $products) && $variation->status->value !== "0") {
-            $products[] = $productId;
+          if ($variation->status->value !== "0") {
+            $products[] = (int)$variation->getProductId();
           }
         }
         if (!empty($products)) {
@@ -52,6 +51,8 @@ class ListProductsByBrand extends ResourceBase
             'product_ids' => $products
           ];
           $productsData[] = $productData;
+          unset($products);
+          unset($productData);
         }
       }
 
