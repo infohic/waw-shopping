@@ -2,6 +2,22 @@
   padding: 0 30px;
 }
 
+.order-export .view-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.order-export .view-header div {
+  display: flex;
+  gap: 5px;
+}
+
+.order-export .view-header div div.orders-quantity-label {
+  font-weight: bold;
+}
+
+
 .order-export legend {
   color: #383739;
   font-weight: 700;

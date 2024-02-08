@@ -745,7 +745,20 @@ display:
           required: true
       css_class: order-export
       group_by: false
-      header: {  }
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: "<div class=\"total-quantity\"></div>\r\n<div class=\"total-shipping\"></div>\r\n<div class=\"total-vat\"></div>\r\n<div class=\"cost-total-sum-tax-ex\"></div>\r\n<div class=\"total-sum-tax-ex\"></div>\r\n<div class=\"total-sum\"></div>\r\n<div class=\"total-profit\"></div>"
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:

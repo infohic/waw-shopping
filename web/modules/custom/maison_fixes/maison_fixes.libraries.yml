@@ -3,3 +3,5 @@ admin_styling:
   css:
     theme:
       css/admin-styling.css: {}
+  js:
+    js/order.js: { }
