@@ -6,11 +6,13 @@ dependencies:
     - field.field.taxonomy_term.categories.field_color
     - field.field.taxonomy_term.categories.field_display_on_homepage
     - field.field.taxonomy_term.categories.field_image
+    - field.field.taxonomy_term.categories.field_metatags
     - image.style.thumbnail
     - taxonomy.vocabulary.categories
   module:
     - color_field
     - image
+    - metatag
     - path
     - text
 id: taxonomy_term.categories.default
@@ -48,6 +50,14 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_metatags:
+    type: metatag_firehose
+    weight: 7
+    region: content
+    settings:
+      sidebar: true
+      use_details: true
     third_party_settings: {  }
   name:
     type: string_textfield

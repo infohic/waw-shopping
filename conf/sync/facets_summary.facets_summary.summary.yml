@@ -53,12 +53,6 @@ facets:
     separator: ', '
     show_count: false
     weight: 0
-  manufacturer:
-    checked: true
-    label: Brand
-    separator: ', '
-    show_count: false
-    weight: 0
   type_of_product:
     checked: true
     label: 'Type of product'
@@ -68,6 +62,12 @@ facets:
   collections:
     checked: true
     label: Collections
+    separator: ', '
+    show_count: false
+    weight: 0
+  variations_product_variation_brand:
+    checked: true
+    label: Brand
     separator: ', '
     show_count: false
     weight: 0

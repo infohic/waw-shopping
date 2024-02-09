@@ -12,8 +12,8 @@ third_party_settings:
   facets_pretty_paths:
     coder: taxonomy_term_coder
 id: variations_product_variation_brand
-name: 'Variations » Product variation » Brand'
-weight: 0
+name: Brand
+weight: 98
 min_count: 1
 url_alias: brand
 facet_source_id: 'search_api:views_page__shop__page_1'

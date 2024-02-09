@@ -1,0 +1,23 @@
+uuid: f662550e-295c-4d3b-8900-b2ea78a90e84
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_metatags
+    - taxonomy.vocabulary.categories
+  module:
+    - metatag
+id: taxonomy_term.categories.field_metatags
+field_name: field_metatags
+entity_type: taxonomy_term
+bundle: categories
+label: Metatags
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 'a:1:{s:6:"robots";s:17:"noindex, nofollow";}'
+default_value_callback: ''
+settings: {  }
+field_type: metatag

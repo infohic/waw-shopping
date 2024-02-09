@@ -13,7 +13,7 @@ third_party_settings:
     coder: taxonomy_term_coder
 id: category
 name: Category
-weight: 0
+weight: 99
 min_count: 1
 url_alias: category
 facet_source_id: 'search_api:views_page__shop__page_1'

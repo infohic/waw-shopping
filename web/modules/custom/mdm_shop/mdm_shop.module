@@ -2,7 +2,12 @@
 
 use Drupal\commerce_price\Price;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Url;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\views\ViewEntityInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\views\Views;
 
 function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$variables)
 {
@@ -74,4 +79,62 @@ function mdm_shop_loyalty_points_alter($operation, Price &$loyalty_points) {
 function mdm_shop_commerce_product_presave(EntityInterface $product) {
   $variationSortService = \Drupal::service('mdm_shop.variation_sort_service');
   $variationSortService->reorderVariations($product);
+}
+
+/**
+ * Implements hook_metatags_alter() for dynamic change of shop view meta data.
+ */
+function mdm_shop_metatags_alter(array &$metatags, array &$context) {
+  if (!$context['entity'] instanceof ViewEntityInterface) {
+    return;
+  }
+
+  $view = $context['entity']->getExecutable();
+  // If display_id is not available, will default to Master display.
+  $route_match = \Drupal::routeMatch();
+  $display_id = $route_match->getParameter('display_id');
+  $args = [];
+  $route = $route_match->getRouteObject();
+  $route_name = $route_match->getRouteName();
+  // Check if we're on the correct view
+  if ($route_name !== 'view.shop.page_1') {
+    return;
+  }
+  $map = $route->hasOption('_view_argument_map') ? $route->getOption('_view_argument_map') : [];
+  foreach ($map as $attribute => $parameter_name) {
+    if (isset($map[$attribute])) {
+      $attribute = $map[$attribute];
+    }
+    if (!$arg = $route_match->getRawParameter($attribute)) {
+      $arg = $route_match->getParameter($attribute);
+    }
+    if (isset($arg)) {
+      $args[] = $arg;
+    }
+  }
+
+  // Loading the filters url
+  $facets_query = $route_match->getParameter('facets_query');
+
+  if (preg_match('/brand\/([^\d]+)(\d+)\/category\/([^\d]+)(\d+)/', $facets_query, $matches)) {
+    $brand_id = $matches[2];
+    $brand = Term::load($brand_id);
+    $category_id = $matches[4];
+    $category = Term::load($category_id);
+    // Apply view overrides.
+    if ($tags = metatag_views_get_view_tags($view, $display_id, $args)) {
+      $tags['title'] = "Buy " . $category->getName() . " category products from " . $brand->getName() . " brand online at the best price in Lebanon | [site:name]";
+      $tags['description'] = "Discover a vast variaty of " . $category->getName() . " category products from the well-known " . $brand->getName() . " brand online at the best price in Lebanon.";
+      $metatags = array_merge($metatags, $tags);
+    }
+  } elseif (preg_match('/category\/([^\d]+)(\d+)/', $facets_query, $matches)) {
+    $category_id = $matches[2];
+    $category = Term::load($category_id);
+    if ($formated_tags = metatag_generate_entity_overrides($category)) {
+      $tags['title'] = $formated_tags['title']['#attributes']['content'];
+      $tags['description'] = $formated_tags['description']['#attributes']['content'];
+      $metatags = array_merge($metatags, $tags);
+    }
+  }
+
 }

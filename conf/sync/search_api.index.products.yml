@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.commerce_product_variation.field_brand
     - field.storage.commerce_product_variation.manufacturer
     - field.storage.commerce_product_variation.attribute_capacity
     - field.storage.commerce_product_variation.field_category
@@ -64,6 +65,16 @@ field_settings:
     property_path: 'variations:entity:created'
     type: date
     dependencies:
+      module:
+        - commerce_product
+  field_brand:
+    label: 'Variations » Product variation » Brand'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_brand'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_brand
       module:
         - commerce_product
   field_category:
