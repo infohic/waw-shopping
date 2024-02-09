@@ -1,9 +1,9 @@
-uuid: 31bcf340-02ce-4583-b813-45eabe89a24b
+uuid: 65213db1-76a3-4c11-94df-ab0ae3120381
 langcode: en
 status: true
 dependencies:
   config:
-    - facets.facet.manufacturer
+    - facets.facet.variations_product_variation_brand
   module:
     - block_classes
     - facets
@@ -13,18 +13,18 @@ dependencies:
 third_party_settings:
   block_classes:
     block_class: 'mobile-filters facet brand-facet'
-id: manufacturer_2
+id: variationsproductvariationbrand
 theme: maison
 region: breadcrumbs
-weight: -33
+weight: -32
 provider: null
-plugin: 'facet_block:manufacturer'
+plugin: 'facet_block:variations_product_variation_brand'
 settings:
-  id: 'facet_block:manufacturer'
+  id: 'facet_block:variations_product_variation_brand'
   label: Brand
   label_display: visible
   provider: facets
-  block_id: manufacturer_2
+  block_id: variationsproductvariationbrand
 visibility:
   request_path:
     id: request_path
