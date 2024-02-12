@@ -139,5 +139,17 @@ function mdm_shop_metatags_alter(array &$metatags, array &$context) {
     }
   }
 
+  // Adding pagination reference
+  $request = \Drupal::request();
+  $query_params = $request->query->all();
+
+  if (isset($query_params['page'])) {
+    $page_parameter = $query_params['page'];
+    $pipe_position = strpos($metatags['title'], '|');
+    if ($pipe_position !== false && $page_parameter !== '0') {
+      $metatags['og_title'] = substr_replace($metatags['og_title'], " page $page_parameter |", $pipe_position, 1);
+      $metatags['title'] = substr_replace($metatags['title'], " page $page_parameter |", $pipe_position, 1);
+    }
+  }
 }
 
