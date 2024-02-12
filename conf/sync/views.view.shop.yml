@@ -434,6 +434,7 @@ display:
             title: '[current-page:title] | [site:name]'
             description: 'WAW BEAUTY is a beauty ecommerce platform offering a selection of  authentic beauty products from global renowned brands as well as local brands. Beauty Lovers: We are deeply passionate about the world of beauty. From skincare and makeup to haircare and fragrance, we live and breathe all things beauty.'
             canonical_url: '[view:url]'
+            og_title: '[current-page:title] | [site:name]'
           tokenize: false
         simple_sitemap_display_extender:
           variants:
