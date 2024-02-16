@@ -42,6 +42,7 @@ class ListProductsByBrand extends ResourceBase
         foreach ($productsVariations as $variation) {
           if ($variation->status->value !== "0") {
             $products[] = (int)$variation->getProductId();
+            $products = array_unique($products);
           }
         }
         if (!empty($products)) {
