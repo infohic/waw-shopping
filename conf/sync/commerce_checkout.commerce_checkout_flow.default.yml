@@ -25,12 +25,17 @@ configuration:
       step: login
       weight: 0
       allow_guest_checkout: true
-      allow_registration: false
+      allow_registration: true
       registration_form_mode: register
     contact_information:
       step: order_information
       weight: 1
       double_entry: false
+    shipping_information:
+      step: order_information
+      weight: 2
+      auto_recalculate: true
+      require_shipping_profile: true
     payment_information:
       step: order_information
       weight: 3
@@ -64,11 +69,6 @@ configuration:
       step: _sidebar
       weight: 10
       view: ''
-    shipping_information:
-      step: order_information
-      weight: 2
-      auto_recalculate: true
-      require_shipping_profile: true
     'order_fields:checkout':
       step: _sidebar
       weight: 11
