@@ -36,10 +36,10 @@ only_visible_when_facet_source_is_visible: true
 show_only_one_result: true
 show_title: false
 processor_configs:
-  term_weight_widget_order:
-    processor_id: term_weight_widget_order
+  display_value_widget_order:
+    processor_id: display_value_widget_order
     weights:
-      sort: 60
+      sort: 40
     settings:
       sort: ASC
   translate_entity:
