@@ -38,7 +38,7 @@ class BlocksHomePage extends ResourceBase
     foreach ($fieldBlocks as $block) {
       $blockEntity = $block->entity;
       $blockData = [
-        'title' => $blockEntity->field_name->value,
+        'title' => 'Block',
         'type' => $blockEntity->getType(),
       ];
 

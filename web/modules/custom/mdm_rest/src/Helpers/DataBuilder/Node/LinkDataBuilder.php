@@ -17,7 +17,12 @@ class LinkDataBuilder extends DataBuilder
     $url_components = parse_url($link);
     $path = urldecode($url_components['path']);
     $pathSegments = explode('/', $url_components['path']);
-    parse_str($url_components['query'], $params);
+
+    if (isset($url_components['query'])) {
+      parse_str($url_components['query'], $params);
+    } else {
+      $params = [];
+    }
 
     ['linkType' => $linkType, 'linkId' => $linkId] = DataHelper::buildLinkDataForApiFromLink($link, [
       'v' => 'product',

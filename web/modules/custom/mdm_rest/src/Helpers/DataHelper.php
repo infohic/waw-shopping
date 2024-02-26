@@ -9,10 +9,14 @@ class DataHelper
 
   public static function buildLinkDataForApiFromLink($link, $mapping)
   {
-
     $url_components = parse_url($link);
     $path = urldecode($url_components['path']);
-    parse_str($url_components['query'], $params);
+
+    if (isset($url_components['query'])) {
+      parse_str($url_components['query'], $params);
+    } else {
+      $params = [];
+    }
 
     $pathSegments = explode('/', $path);
     foreach ($mapping as $keyword => $type) {
@@ -32,6 +36,7 @@ class DataHelper
       'linkId' => $linkId ?? null
     ];
   }
+
 
   public static function getProductsFromView($viewName, $viewDisplay): array
   {
