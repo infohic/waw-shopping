@@ -123,6 +123,8 @@ module:
   mdm_push_notification: 0
   mdm_rest: 0
   mdm_wishlist: 0
+  memcache: 0
+  memcache_admin: 0
   menu_link_content: 0
   menu_ui: 0
   metatag: 0
