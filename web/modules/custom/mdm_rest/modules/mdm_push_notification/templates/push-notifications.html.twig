@@ -11,46 +11,44 @@
         <label for="tab-{{ loop.index }}" class="tab-label">{{ notification.title }}</label>
         <div class="tab-content">
 
-          <div class="notification-items">
-            {% if notificationType == 'productVariations' %}
-              {% for item in notification.items %}
-                <div class="item">
-                  <div class="item-name"><a href="{{ item.link }}"> {{ item.name }} </a></div>
-                  <div class="item-changed"><a> {{ item.changed |date("F j, Y") }} </a></div>
-                  <div class="item-notify"
-                       data-notify-url="{{ notification.notifyUrl }}"
-                       data-id="{{ item.id }}"
-                       data-type="{{ notificationType }}"
-                  >
-                    <a> Notify </a>
-                  </div>
-                </div>
-              {% endfor %}
-            {% endif %}
+{#          <div class="notification-items">#}
+{#            {% if notificationType == 'productVariations' %}#}
+{#              {% for item in notification.items %}#}
+{#                <div class="item">#}
+{#                  <div class="item-name"><a href="{{ item.link }}"> {{ item.name }} </a></div>#}
+{#                  <div class="item-changed"><a> {{ item.changed |date("F j, Y") }} </a></div>#}
+{#                  <div class="item-notify"#}
+{#                       data-notify-url="{{ notification.notifyUrl }}"#}
+{#                       data-id="{{ item.id }}"#}
+{#                       data-type="{{ notificationType }}"#}
+{#                  >#}
+{#                    <a> Notify </a>#}
+{#                  </div>#}
+{#                </div>#}
+{#              {% endfor %}#}
+{#            {% endif %}#}
 
-            {% if notificationType == 'categories' %}
-              {% for item in notification.items %}
+{#            {% if notificationType == 'categories' %}#}
+{#              {% for item in notification.items %}#}
 
-                <div class="item">
-                  <div class="item-name"><a>{{ item.name }}</a></div>
-                  <div class="item-changed"><a> {{ item.changed | date("F j, Y") }} </a></div>
-                  <div class="item-notify"
-                       data-notify-url="{{ notification.notifyUrl }}"
-                       data-id="{{ item.id }}"
-                       data-type="{{ notificationType }}"
-                  >
-                    <a> Notify </a>
-                  </div>
-                </div>
+{#                <div class="item">#}
+{#                  <div class="item-name"><a>{{ item.name }}</a></div>#}
+{#                  <div class="item-changed"><a> {{ item.changed | date("F j, Y") }} </a></div>#}
+{#                  <div class="item-notify"#}
+{#                       data-notify-url="{{ notification.notifyUrl }}"#}
+{#                       data-id="{{ item.id }}"#}
+{#                       data-type="{{ notificationType }}"#}
+{#                  >#}
+{#                    <a> Notify </a>#}
+{#                  </div>#}
+{#                </div>#}
 
 
-              {% endfor %}
-            {% endif %}
-          </div>
-
+{#              {% endfor %}#}
+{#            {% endif %}#}
+{#          </div>#}
 
           {% if notificationType == 'general' %}
-
             <div class="generalNotification">
               <label>
                 <h2> Title </h2>
@@ -116,7 +114,6 @@
                  data-notify-url="{{ notification.notifyUrl }}"
                  data-type="{{ notificationType }}"
             ><a> Notify </a></div>
-
           {% endif %}
 
 
