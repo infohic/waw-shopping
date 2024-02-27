@@ -84,6 +84,6 @@ function mdm_order_modify_order_refresh(OrderRefreshInterface $order_refresh, Or
       $order_item->save();
     }
 
-    $order_refresh->refresh($order);
+//    $order_refresh->refresh($order);
   }
 }
