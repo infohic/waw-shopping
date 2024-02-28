@@ -2,6 +2,7 @@
 
 namespace Drupal\mdm_push_notification\DataObject\Payload;
 
+use Drupal\commerce_product\Entity\Product;
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\taxonomy\Entity\Term;
@@ -23,7 +24,9 @@ class GeneralPayload
       $brand = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($brandId);
       $image = DataHelper::getImageAbsoluteSrc($brand->field_logo);
     } elseif ($productId !== "") {
-      $image = "";
+      $product = Product::load($productId);
+      $defaultVariation = $product->getDefaultVariation();
+      $image = DataHelper::getImageAbsoluteSrc($defaultVariation->field_image);
     }
 
     $payload['title'] = $generalData['title'] ?? "";

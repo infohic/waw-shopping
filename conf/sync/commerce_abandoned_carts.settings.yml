@@ -1,7 +1,7 @@
 _core:
   default_config_hash: SL0DVGS65GjL2me-T8MZHI8NLWQRNugv2VnE86qDvPc
-timeout: 2880
-history_limit: 5760
+timeout: 1440
+history_limit: 2880
 batch_limit: 5
 from_email: waw@waw.beauty
 from_name: 'WAW Beauty'
