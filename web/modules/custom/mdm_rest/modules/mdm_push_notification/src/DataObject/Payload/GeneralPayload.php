@@ -4,6 +4,7 @@ namespace Drupal\mdm_push_notification\DataObject\Payload;
 
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Helpers\DataHelper;
+use Drupal\taxonomy\Entity\Term;
 
 class GeneralPayload
 {
@@ -12,6 +13,19 @@ class GeneralPayload
 
   public function __construct($generalData)
   {
+    $categoryId = $generalData['selectedCategory'];
+    $brandId = $generalData['selectedBrand'];
+    $productId = $generalData['selectedProduct'];
+    if ($categoryId !== "") {
+      $category = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($categoryId);
+      $image = DataHelper::getImageAbsoluteSrc($category->field_image);
+    } elseif ($brandId !== "") {
+      $brand = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($brandId);
+      $image = DataHelper::getImageAbsoluteSrc($brand->field_logo);
+    } elseif ($productId !== "") {
+      $image = "";
+    }
+
     $payload['title'] = $generalData['title'] ?? "";
 //    $payload['subtitle'] = "";
 
@@ -26,7 +40,7 @@ class GeneralPayload
 //    $payload['requireInteraction'] = "";
 //    $payload['renotify'] = "";
 //    $payload['lang'] = "";
-//    $payload['image'] = "";
+    $payload['image'] = $image;
     $payload['icon'] =  DataHelper::getAbsoluteUriByPublicUri('themes/custom/maison/images/m_icon.ico');
 
     $this->payload = $payload;
