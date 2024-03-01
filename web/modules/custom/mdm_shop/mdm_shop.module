@@ -3,6 +3,7 @@
 use Drupal\commerce_price\Price;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\views\ViewEntityInterface;
@@ -26,8 +27,11 @@ function mdm_shop_menu_links_discovered_alter(&$links) {
   $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
   $facet_storage = \Drupal::entityTypeManager()->getStorage('facets_facet');
   $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
-  $view_url = Url::fromRoute('view.shop.page_1', [], ['absolute' => TRUE]);
-  $view_url = $view_url->toString();
+
+  $base_url = Settings::get('host');
+  $view_url = Url::fromRoute('view.shop.page_1', [], ['absolute' => FALSE])->toString();
+
+  $view_url = $base_url . $view_url;
 
   foreach ($links as &$link) {
     $menu_name = isset($link['menu_name']) ? $link['menu_name'] : '';
@@ -39,7 +43,9 @@ function mdm_shop_menu_links_discovered_alter(&$links) {
       $facet = $facet_storage->load('category');
       $label = $alias_cleaner->cleanString($term->label());
 
-      $link['url'] = $view_url . '/' . $facet->getUrlAlias() . '/' . $label . '-' . $term->id();
+      $url = Url::fromUri($view_url . '/' . $facet->getUrlAlias() . '/' . $label . '-' . $term->id());
+
+      $link['url'] = $url->toString();
       $link['route_name'] = '';
       $link['route_parameters'] = [];
       $link['load arguments'] = [];
