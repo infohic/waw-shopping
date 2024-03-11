@@ -85,7 +85,10 @@ class VariationDataBuilder extends DataBuilder
         'code' => $variation->getColorCode()
       ],
       'capacity' => $variation->getCapacity(),
-      'scent' => $variation->getScent(),
+      'scent' => [
+        'name' => $variation->getScentName(),
+        'image' => $variation->getScentImage()
+      ],
       'price' => $prices ?? [],
       'categories' => $categoryData,
       'saleMessage' => $variation->getSaleMessage(),

@@ -153,7 +153,9 @@ class ListProductInfoResource extends ResourceBase
 
       if ($variation->hasField('attribute_scent')) {
         $scent = $variation->getAttributeValue('attribute_scent');
-        $data[0]['variations'][$key]['scent'] = $scent->name->value;
+        $scent_image = \Drupal::entityTypeManager()->getStorage('file')->load($scent->field_image->target_id);
+        $data[0]['variations'][$key]['scent']['name'] = $scent->name->value;
+        $data[0]['variations'][$key]['scent']['image'] = $scent_image->uri->url;
       }
 
 //        $size = $variation->getAttributeValue('attribute_size');

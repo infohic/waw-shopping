@@ -192,11 +192,21 @@ class ProductVariationCustom extends ProductVariation
     return null;
   }
 
-  public function getScent()
+  public function getScentName()
   {
     if ($this->hasField('attribute_scent') && $this->getAttributeValue('attribute_scent')) {
       $scent = $this->getAttributeValue('attribute_scent');
       return $scent->name->value;
+    }
+    return null;
+  }
+
+  public function getScentImage()
+  {
+    if ($this->hasField('attribute_scent') && $this->getAttributeValue('attribute_scent')) {
+      $scent = $this->getAttributeValue('attribute_scent');
+      $scent_image = \Drupal::entityTypeManager()->getStorage('file')->load($scent->field_image->target_id);
+      return $scent_image->uri->url;
     }
     return null;
   }
