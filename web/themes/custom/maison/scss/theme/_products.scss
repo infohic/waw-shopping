@@ -384,7 +384,6 @@
           width: 100%;
           overflow: hidden;
           justify-content: center;
-          gap: 5px;
 
           .form-item {
             margin: 4px 0 2px 0;
@@ -417,6 +416,7 @@
 
           label.option {
             cursor: pointer;
+            margin: 0 2px;
 
             .color_field__swatch {
               border: 1px solid;
