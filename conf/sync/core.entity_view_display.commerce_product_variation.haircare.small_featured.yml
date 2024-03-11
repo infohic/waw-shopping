@@ -7,6 +7,7 @@ dependencies:
     - core.entity_view_mode.commerce_product_variation.small_featured
     - field.field.commerce_product_variation.haircare.attribute_capacity
     - field.field.commerce_product_variation.haircare.attribute_color
+    - field.field.commerce_product_variation.haircare.attribute_scent
     - field.field.commerce_product_variation.haircare.capacity
     - field.field.commerce_product_variation.haircare.collections
     - field.field.commerce_product_variation.haircare.concern
@@ -31,6 +32,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.field_promo_end_date
     - field.field.commerce_product_variation.haircare.field_stock
     - field.field.commerce_product_variation.haircare.field_supplier
+    - field.field.commerce_product_variation.haircare.for
     - field.field.commerce_product_variation.haircare.height
     - field.field.commerce_product_variation.haircare.imageready
     - field.field.commerce_product_variation.haircare.isbn
@@ -45,9 +47,14 @@ dependencies:
     - field.field.commerce_product_variation.haircare.pritaxexc
     - field.field.commerce_product_variation.haircare.productingredients
     - field.field.commerce_product_variation.haircare.producttype
+    - field.field.commerce_product_variation.haircare.proenddat
+    - field.field.commerce_product_variation.haircare.proendhou
+    - field.field.commerce_product_variation.haircare.prostahou
+    - field.field.commerce_product_variation.haircare.pstadat
     - field.field.commerce_product_variation.haircare.quantity
     - field.field.commerce_product_variation.haircare.reatopub
     - field.field.commerce_product_variation.haircare.salemessage
+    - field.field.commerce_product_variation.haircare.scent
     - field.field.commerce_product_variation.haircare.shippingfrom
     - field.field.commerce_product_variation.haircare.shodes
     - field.field.commerce_product_variation.haircare.size
@@ -91,6 +98,7 @@ hidden:
   add_to_wishlist_link: true
   attribute_capacity: true
   attribute_color: true
+  attribute_scent: true
   capacity: true
   collections: true
   commerce_variation_cart_form: true
@@ -118,6 +126,7 @@ hidden:
   field_promo_end_date: true
   field_stock: true
   field_supplier: true
+  for: true
   height: true
   imageready: true
   isbn: true
@@ -135,9 +144,14 @@ hidden:
   product_id: true
   productingredients: true
   producttype: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
   quantity: true
   reatopub: true
   salemessage: true
+  scent: true
   search_api_excerpt: true
   shippingfrom: true
   shodes: true

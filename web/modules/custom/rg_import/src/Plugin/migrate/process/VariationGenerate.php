@@ -96,7 +96,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected $existed_attributes = [
     'color' => 'color',
-    'capacity' => 'capacity'
+    'capacity' => 'capacity',
+    'scent' => 'scent'
   ];
 
   /**

@@ -1,0 +1,7 @@
+uuid: edbce3f2-1efa-47be-b071-557319461089
+langcode: en
+status: true
+dependencies: {  }
+id: scent
+label: Scent
+elementType: radios

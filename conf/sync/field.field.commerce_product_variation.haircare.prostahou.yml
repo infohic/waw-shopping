@@ -1,0 +1,19 @@
+uuid: 0305b3a3-ec43-4807-9564-62c4465588a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.haircare
+    - field.storage.commerce_product_variation.prostahou
+id: commerce_product_variation.haircare.prostahou
+field_name: prostahou
+entity_type: commerce_product_variation
+bundle: haircare
+label: 'promo starting hour'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
