@@ -448,6 +448,14 @@
           .product--rendered-attribute__selected.form-radio:checked:after {
             content: '';
           }
+
+          .form-item-purchased-entity-0-attributes-attribute-scent {
+            label.option {
+              .field--name-name {
+                display: block;
+              }
+            }
+          }
         }
         .link-more {
           cursor: pointer;

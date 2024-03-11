@@ -159,6 +159,15 @@
           }
         }
 
+        fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-scent"] {
+          .form-radios {
+            input[checked="checked"] + label div .field--name-name {
+              font-weight: bold;
+              color: #000000;
+            }
+          }
+        }
+
         fieldset {
           margin: 10px 0 0 0;
 
