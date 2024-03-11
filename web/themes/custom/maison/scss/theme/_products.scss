@@ -404,6 +404,10 @@
             display: none;
           }
 
+          input + label div .field--name-field-image img {
+            display: inline;
+          }
+
           input:checked + label {
             font-weight: bold;
             color: #000000;
@@ -413,7 +417,7 @@
             outline: 4px #383739 double;
             border: none;
           }
-
+          
           label.option {
             cursor: pointer;
             margin: 0 2px;
