@@ -192,6 +192,15 @@ class ProductVariationCustom extends ProductVariation
     return null;
   }
 
+  public function getScent()
+  {
+    if ($this->hasField('attribute_scent') && $this->getAttributeValue('attribute_scent')) {
+      $scent = $this->getAttributeValue('attribute_scent');
+      return $scent->name->value;
+    }
+    return null;
+  }
+
   public function getSaleMessage() {
     if ($this->hasField('salemessage') && $this->get('salemessage')->getValue()) {
       $sale_message = $this->get('salemessage')->getValue();
