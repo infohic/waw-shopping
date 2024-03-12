@@ -43,14 +43,16 @@ class ListCategoriesResource extends ResourceBase {
       $vids = $query->execute();
 
       if (!empty($vids)) {
-        // Use loadMultiple with specific fields.
-        $variations = $entity_storage->loadMultiple($vids, TRUE);
+        // Use load method for each entity with specific fields.
+        $variations = $entity_storage->loadMultiple($vids);
 
         $termDataAll[$key]["id"] = $term->tid;
         $termDataAll[$key]["name"] = $term->name;
         $termDataAll[$key]["image"] = $image;
 
         foreach ($variations as $variation) {
+          // Load only necessary fields for each variation.
+          $variation = ProductVariation::load($variation->id());
           $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
         }
 
@@ -64,13 +66,15 @@ class ListCategoriesResource extends ResourceBase {
           $vids_2 = $query_2->execute();
 
           if (!empty($vids_2)) {
-            // Use loadMultiple with specific fields.
-            $variations_2 = $entity_storage->loadMultiple($vids_2, TRUE);
+            // Use load method for each entity with specific fields.
+            $variations_2 = $entity_storage->loadMultiple($vids_2);
 
             $termDataAll[$key]['subcategories'][$key_2]["id"] = $term_2->tid;
             $termDataAll[$key]['subcategories'][$key_2]["name"] = $term_2->name;
 
             foreach ($variations_2 as $variation_2) {
+              // Load only necessary fields for each variation.
+              $variation_2 = ProductVariation::load($variation_2->id());
               $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
             }
 
@@ -84,13 +88,15 @@ class ListCategoriesResource extends ResourceBase {
               $vids_3 = $query_3->execute();
 
               if (!empty($vids_3)) {
-                // Use loadMultiple with specific fields.
-                $variations_3 = $entity_storage->loadMultiple($vids_3, TRUE);
+                // Use load method for each entity with specific fields.
+                $variations_3 = $entity_storage->loadMultiple($vids_3);
 
                 $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["id"] = $term_3->tid;
                 $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["name"] = $term_3->name;
 
                 foreach ($variations_3 as $variation_3) {
+                  // Load only necessary fields for each variation.
+                  $variation_3 = ProductVariation::load($variation_3->id());
                   $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
                 }
               }
