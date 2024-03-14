@@ -7,6 +7,7 @@ dependencies:
     - core.entity_view_mode.commerce_product_variation.summary
     - field.field.commerce_product_variation.skincare.attribute_capacity
     - field.field.commerce_product_variation.skincare.attribute_color
+    - field.field.commerce_product_variation.skincare.attribute_scent
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
     - field.field.commerce_product_variation.skincare.collections
@@ -94,6 +95,7 @@ hidden:
   add_to_wishlist_link: true
   attribute_capacity: true
   attribute_color: true
+  attribute_scent: true
   benefits: true
   capacity: true
   collections: true

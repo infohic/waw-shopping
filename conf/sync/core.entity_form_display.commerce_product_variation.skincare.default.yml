@@ -6,6 +6,7 @@ dependencies:
     - commerce_product.commerce_product_variation_type.skincare
     - field.field.commerce_product_variation.skincare.attribute_capacity
     - field.field.commerce_product_variation.skincare.attribute_color
+    - field.field.commerce_product_variation.skincare.attribute_scent
     - field.field.commerce_product_variation.skincare.benefits
     - field.field.commerce_product_variation.skincare.capacity
     - field.field.commerce_product_variation.skincare.collections
@@ -91,6 +92,12 @@ content:
   attribute_color:
     type: options_select
     weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_scent:
+    type: options_select
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
