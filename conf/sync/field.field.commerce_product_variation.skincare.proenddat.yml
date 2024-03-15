@@ -1,0 +1,21 @@
+uuid: 1296494b-843d-4534-93e3-fbac996ccf2d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.skincare
+    - field.storage.commerce_product_variation.proenddat
+  module:
+    - datetime
+id: commerce_product_variation.skincare.proenddat
+field_name: proenddat
+entity_type: commerce_product_variation
+bundle: skincare
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

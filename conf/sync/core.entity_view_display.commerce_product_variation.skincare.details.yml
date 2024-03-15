@@ -34,6 +34,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_promo_end_date
     - field.field.commerce_product_variation.skincare.field_stock
     - field.field.commerce_product_variation.skincare.field_supplier
+    - field.field.commerce_product_variation.skincare.for
     - field.field.commerce_product_variation.skincare.height
     - field.field.commerce_product_variation.skincare.imageready
     - field.field.commerce_product_variation.skincare.isbn
@@ -48,9 +49,14 @@ dependencies:
     - field.field.commerce_product_variation.skincare.pritaxexc
     - field.field.commerce_product_variation.skincare.productingredients
     - field.field.commerce_product_variation.skincare.producttype
+    - field.field.commerce_product_variation.skincare.proenddat
+    - field.field.commerce_product_variation.skincare.proendhou
+    - field.field.commerce_product_variation.skincare.prostahou
+    - field.field.commerce_product_variation.skincare.pstadat
     - field.field.commerce_product_variation.skincare.quantity
     - field.field.commerce_product_variation.skincare.reatopub
     - field.field.commerce_product_variation.skincare.salemessage
+    - field.field.commerce_product_variation.skincare.scent
     - field.field.commerce_product_variation.skincare.shippingfrom
     - field.field.commerce_product_variation.skincare.shodes
     - field.field.commerce_product_variation.skincare.size
@@ -221,6 +227,7 @@ hidden:
   field_promo_end_date: true
   field_stock: true
   field_supplier: true
+  for: true
   height: true
   imageready: true
   isbn: true
@@ -236,8 +243,13 @@ hidden:
   product_id: true
   productingredients: true
   producttype: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
   quantity: true
   reatopub: true
+  scent: true
   search_api_excerpt: true
   shippingfrom: true
   shodes: true
