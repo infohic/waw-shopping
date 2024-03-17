@@ -54,6 +54,7 @@ class ListCategoriesResource extends ResourceBase {
           // Load only necessary fields for each variation.
           $variation = ProductVariation::load($variation->id());
           $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
+          $termDataAll[$key]["product_ids"] = array_unique($termDataAll[$key]["product_ids"]);
         }
 
         // Load subcategories.
@@ -76,6 +77,7 @@ class ListCategoriesResource extends ResourceBase {
               // Load only necessary fields for each variation.
               $variation_2 = ProductVariation::load($variation_2->id());
               $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
+              $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
             }
 
             // Load sub-subcategories.
@@ -98,6 +100,7 @@ class ListCategoriesResource extends ResourceBase {
                   // Load only necessary fields for each variation.
                   $variation_3 = ProductVariation::load($variation_3->id());
                   $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
+                  $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
                 }
               }
             }
