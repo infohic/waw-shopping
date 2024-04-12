@@ -33,19 +33,25 @@ class PaymentMethodsResource extends ResourceBase
    */
   public function get(): JsonResponse
   {
-    $orderId = \Drupal::request()->query->get('orderId');
-
-    $order = Order::load($orderId);
-
     $paymentGateways = PaymentGateway::loadMultiple();
     unset($paymentGateways['stripe']);
-    $data = [];
 
-    foreach ($paymentGateways as $name => $gateway) {
-      if ($gateway->applies($order)) {
+    $orderId = \Drupal::request()->query->get('orderId');
+    $order = Order::load($orderId);
+
+    $data = [];
+    if (!empty($order)) {
+      foreach ($paymentGateways as $name => $gateway) {
+        if ($gateway->applies($order)) {
+          $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
+        }
+      }
+    } else {
+      foreach ($paymentGateways as $name => $gateway) {
         $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
       }
     }
+
 
 
     $response = [
