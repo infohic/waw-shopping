@@ -138,7 +138,7 @@ function maison_user_cron() {
       // Perform your desired action (e.g., delete the order).
       foreach ($order_ids as $order_id) {
         $cart = Order::load($order_id);
-//        $cart->delete();
+        $cart->delete();
       }
     }
   }
