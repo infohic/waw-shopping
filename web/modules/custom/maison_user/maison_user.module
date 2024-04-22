@@ -109,38 +109,38 @@ function maison_user_cron() {
   $query->condition('co.state', 'draft'); // Only draft carts.
   $result = $query->execute();
 
-  // Initialize an array to store order IDs with duplicated IPs and their creation timestamps.
-  $duplicated_orders = [];
+  // Initialize an array to store order IDs grouped by IP address.
+  $orders_by_ip = [];
 
-  // Iterate over the result set.
+  // Iterate over the result set and group orders by IP address.
   foreach ($result as $record) {
     $order_id = $record->order_id;
-    $created = $record->created;
     $ip_address = $record->ip_address;
 
-    // Check if this IP address has been encountered before.
-    if (isset($duplicated_orders[$ip_address])) {
-      // Compare the creation timestamp with the previously encountered order.
-      if ($created < $duplicated_orders[$ip_address]['created']) {
-        // If the current order was created earlier, replace the previous order ID.
-        $duplicated_orders[$ip_address] = ['order_id' => $order_id, 'created' => $created];
-      }
-    } else {
-      // If this is the first time encountering this IP address, store the order ID and creation timestamp.
-      $duplicated_orders[$ip_address] = ['order_id' => $order_id, 'created' => $created];
+    // Group order IDs by IP address.
+    if (!isset($orders_by_ip[$ip_address])) {
+      $orders_by_ip[$ip_address] = [];
     }
+    $orders_by_ip[$ip_address][] = $order_id;
   }
 
-  // Filter out the order IDs that have duplicated IPs but were created earlier.
-  $filtered_order_ids = [];
-  foreach ($duplicated_orders as $ip_address => $order_info) {
-    $filtered_order_ids[] = $order_info['order_id'];
-  }
+  // Iterate over grouped orders by IP address.
+  foreach ($orders_by_ip as $ip_address => $order_ids) {
+    // If there are duplicate order IDs for this IP address, remove the latest one.
+    if (count($order_ids) > 1) {
+      // Get the latest order ID.
+      $latest_order_id = max($order_ids);
 
-  // Do something with the filtered order IDs (e.g., delete the orders).
-  foreach ($filtered_order_ids as $order_id) {
-    $cart = Order::load($order_id);
-    $cart->delete();
+      // Remove the latest order ID from the array.
+      $key = array_search($latest_order_id, $order_ids);
+      unset($order_ids[$key]);
+
+      // Perform your desired action (e.g., delete the order).
+      foreach ($order_ids as $order_id) {
+        $cart = Order::load($order_id);
+//        $cart->delete();
+      }
+    }
   }
 }
 
