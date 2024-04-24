@@ -56,6 +56,7 @@ class VariationDataBuilder extends DataBuilder
 
     $this->data = [
       'id' => $variation->id(),
+      'status' => $variation->isPublished() ? '1' : '0',
       'sku' => $variation->getSku(),
       'title' => $variation->getTitle(),
       'brandName' => $variation->getManufacturer(),
