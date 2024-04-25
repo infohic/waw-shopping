@@ -48,8 +48,8 @@ class MobileAppVersionResource extends ResourceBase
     }
 
     $data = [
-      'iosVersion' => '4.2',
-      'androidVersion' => '1.0.34',
+      'iosVersion' => '4.3',
+      'androidVersion' => '1.0.35',
       'timestamp' => $changedDate
     ];
 
