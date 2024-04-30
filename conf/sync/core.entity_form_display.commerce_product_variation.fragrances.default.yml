@@ -29,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.field_promo_end_date
     - field.field.commerce_product_variation.fragrances.field_stock
     - field.field.commerce_product_variation.fragrances.field_supplier
+    - field.field.commerce_product_variation.fragrances.field_video
     - field.field.commerce_product_variation.fragrances.for
     - field.field.commerce_product_variation.fragrances.height
     - field.field.commerce_product_variation.fragrances.imageready
@@ -66,6 +67,7 @@ dependencies:
     - image
     - physical
     - text
+    - video
 id: commerce_product_variation.fragrances.default
 targetEntityType: commerce_product_variation
 bundle: fragrances
@@ -248,6 +250,17 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: video_upload
+    weight: 97
+    region: content
+    settings:
+      progress_indicator: throbber
+      file_directory: 'videos/[date:custom:Y]-[date:custom:m]'
+      file_extensions: 'mp4 ogv webm'
+      max_filesize: ''
+      uri_scheme: public
     third_party_settings: {  }
   imageready:
     type: string_textfield

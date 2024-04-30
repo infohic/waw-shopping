@@ -21,7 +21,7 @@ configuration:
     - '13246'
 conditions:
   -
-    plugin: order_shipping_address
+    plugin: order_billing_address
     configuration:
       zone:
         territories:

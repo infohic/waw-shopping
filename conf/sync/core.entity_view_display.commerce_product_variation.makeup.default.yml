@@ -31,6 +31,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_promo_end_date
     - field.field.commerce_product_variation.makeup.field_stock
     - field.field.commerce_product_variation.makeup.field_supplier
+    - field.field.commerce_product_variation.makeup.field_video
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
     - field.field.commerce_product_variation.makeup.imageready
@@ -71,6 +72,7 @@ dependencies:
     - field_formatter_class
     - price_difference_formatter
     - text
+    - video
 id: commerce_product_variation.makeup.default
 targetEntityType: commerce_product_variation
 bundle: makeup
@@ -84,14 +86,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 11
+    weight: 10
     region: content
   benefits:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   description:
     type: text_default
@@ -120,7 +122,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 6
+    weight: 5
     region: content
   field_cost_price:
     type: commerce_price_default
@@ -165,7 +167,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 8
+    weight: 7
     region: content
   field_image:
     type: colorbox
@@ -181,7 +183,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 7
+    weight: 6
     region: content
   field_out_of_stock:
     type: string
@@ -230,6 +232,13 @@ content:
       link: true
     third_party_settings: {  }
     weight: 24
+    region: content
+  field_video:
+    type: video_url
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
     region: content
   onsale:
     type: string
@@ -286,7 +295,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 9
+    weight: 8
     region: content
   texture:
     type: text_default
@@ -301,7 +310,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 10
+    weight: 9
     region: content
   typofpro:
     type: string

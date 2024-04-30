@@ -81,7 +81,7 @@ class OrderRepository
     $this->order->getState()->applyTransitionById('place');
     $this->order->set('cart', 0)
       ->set('state', 'pending')
-      ->set('field_payment', 'Cash on delivery')
+      ->set('field_payment', 'Cash on Delivery')
       ->save();
     $this->attachPaymentToOrder('manual');
   }

@@ -33,6 +33,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.field_promo_end_date
     - field.field.commerce_product_variation.skincare.field_stock
     - field.field.commerce_product_variation.skincare.field_supplier
+    - field.field.commerce_product_variation.skincare.field_video
     - field.field.commerce_product_variation.skincare.for
     - field.field.commerce_product_variation.skincare.height
     - field.field.commerce_product_variation.skincare.imageready
@@ -78,6 +79,7 @@ dependencies:
     - physical
     - term_reference_fancytree
     - text
+    - video
 id: commerce_product_variation.skincare.default
 targetEntityType: commerce_product_variation
 bundle: skincare
@@ -296,6 +298,17 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: video_upload
+    weight: 61
+    region: content
+    settings:
+      progress_indicator: throbber
+      file_directory: 'videos/[date:custom:Y]-[date:custom:m]'
+      file_extensions: 'mp4 ogv webm'
+      max_filesize: ''
+      uri_scheme: public
     third_party_settings: {  }
   height:
     type: string_textfield
