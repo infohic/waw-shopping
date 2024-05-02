@@ -37,6 +37,7 @@ role_list:
   anonymous: anonymous
   authenticated: authenticated
   administrator: administrator
+  customer: customer
 status_toggle: 'exclude listed'
 status_list: |-
   403
@@ -67,6 +68,7 @@ conditions:
       node: '@node.node_route_context:node'
     bundles:
       article: article
+      gallery: gallery
       page: page
   'entity_bundle:taxonomy_term':
     id: 'entity_bundle:taxonomy_term'

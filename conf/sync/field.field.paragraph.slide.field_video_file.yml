@@ -1,0 +1,27 @@
+uuid: 4619a5f8-1756-4524-b1dc-8581c9771018
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_video_file
+    - paragraphs.paragraphs_type.slide
+  module:
+    - file
+id: paragraph.slide.field_video_file
+field_name: field_video_file
+entity_type: paragraph
+bundle: slide
+label: 'Video file'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'mp4 m4v mov mpg mpeg avi'
+  max_filesize: ''
+  description_field: false
+field_type: file

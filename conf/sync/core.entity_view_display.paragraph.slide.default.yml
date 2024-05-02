@@ -8,11 +8,13 @@ dependencies:
     - field.field.paragraph.slide.field_slide_link
     - field.field.paragraph.slide.field_slide_text
     - field.field.paragraph.slide.field_video
+    - field.field.paragraph.slide.field_video_file
     - paragraphs.paragraphs_type.slide
     - responsive_image.styles.mobile_slide
   module:
     - field_formatter_class
     - field_group
+    - file
     - link
     - responsive_image
     - text
@@ -25,7 +27,7 @@ third_party_settings:
       label: 'Slider content'
       parent_name: ''
       region: content
-      weight: 3
+      weight: 4
       format_type: html_element
       format_settings:
         classes: slider-content
@@ -63,7 +65,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 4
+    weight: 5
     region: content
   field_slide_link:
     type: link
@@ -77,7 +79,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: 'button button-red'
-    weight: 2
+    weight: 3
     region: content
   field_slide_text:
     type: text_default
@@ -94,6 +96,22 @@ content:
       responsive: true
       width: 854
       height: 480
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 2
+    region: content
+  field_video_file:
+    type: file_video
+    label: hidden
+    settings:
+      controls: false
+      autoplay: true
+      loop: false
+      multiple_file_display_type: tags
+      muted: true
+      width: 1800
+      height: 400
     third_party_settings:
       field_formatter_class:
         class: ''
