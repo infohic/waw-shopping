@@ -4,6 +4,15 @@
 }
 .paragraph--type--slide {
   position: relative;
+  .field--name-field-video-file {
+    video {
+      max-height: 400px;
+      width: 100%;
+      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+    }
+  }
   img {
     width: 100%;
     display: block;

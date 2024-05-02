@@ -10,6 +10,25 @@
 
   Drupal.behaviors.global = {
     attach: function(context, settings) {
+
+      document.addEventListener('DOMContentLoaded', function() {
+        // Get the video element using querySelector
+        let video = document.querySelector('video[autoplay]');
+
+        video.addEventListener('ended', function() {
+          // When the video ends, set its currentTime to 0 to replay it
+          this.currentTime = 0;
+          this.play();
+        });
+
+        // Check if the video is paused, and play it if needed
+        document.addEventListener('DOMContentLoaded', function() {
+          if (video && video.paused) {
+            video.play();
+          }
+        });
+      });
+
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
       $('.block-system-breadcrumb-block').addClass('container');
       $('.block--type-image-link .field--name-field-item').addClass('view-content row');
