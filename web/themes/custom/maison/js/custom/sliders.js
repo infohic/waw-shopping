@@ -23,6 +23,27 @@
         }]
       });
 
+      $(context).find('.paragraph--type--product-slider-block .field--name-field-slide').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        fade: false,
+        adaptiveHeight: false,
+        infinite: true,
+        prevArrow: '<div class="prev-arrow"><span>&#9664;</span></div>',
+        nextArrow: '<div class="next-arrow"><span>&#9654;</span></div>',
+        dots: false,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [{
+          breakpoint: 992,
+          settings: {
+            adaptiveHeight: true,
+          }
+        }]
+      });
+
       $(context).find('.field--name-field-slider').slick({
         slidesToShow: 1,
         slidesToScroll: 1,

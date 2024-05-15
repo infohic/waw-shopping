@@ -1,0 +1,142 @@
+.paragraph--type--product-slider-block {
+  height: 100%;
+  width: 100%;
+  .field--name-field-slide {
+    padding-bottom: 2%;
+  }
+  .slick-dots {
+    bottom: 0;
+  }
+  .progress {
+    bottom: 0;
+    width: 30%;
+    background-color: #e0e6ef;
+  }
+  .prev-arrow {
+    left: 10px;
+    span {
+      font-size: 20px;
+      color: #facacb;
+    }
+  }
+  .next-arrow {
+    right: 0;
+    span {
+      font-size: 20px;
+      color: #facacb;
+    }
+  }
+}
+
+.paragraph--type--product-block {
+  height: 100%;
+  width: 100%;
+  .mirror-paragraph {
+    padding: 0 5%;
+  }
+  .image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .mirror_info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    h2 {
+      margin-bottom: 2rem;
+    }
+    p {
+      margin-bottom: 2rem;
+    }
+  }
+}
+
+@media (max-width: 1440px) {
+  .paragraph--type--product-slider-block {
+    .slick-dots {
+      bottom: 4%;
+    }
+    .progress {
+      bottom: 9%;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .paragraph--type--product-slider-block {
+    .progress {
+      bottom: 7%;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .paragraph--type--product-block {
+    .image {
+      img {
+        width: 70%;
+        height: auto;
+      }
+    }
+    .mirror_info {
+      h2 {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      p {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+    }
+    .order-2 {
+      order: 1 !important;
+    }
+    .order-1 {
+      order: 2 !important;
+    }
+  }
+
+  .paragraph--type--product-slider-block {
+    .slick-dots {
+      bottom: 1%;
+    }
+    .progress {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .paragraph--type--product-block {
+    .full-description {
+      display: none;
+    }
+    .short-description {
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .paragraph--type--product-block {
+    .image {
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    .mirror_info {
+      h2 {
+        font-size: 1.25rem;
+      }
+      p {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}

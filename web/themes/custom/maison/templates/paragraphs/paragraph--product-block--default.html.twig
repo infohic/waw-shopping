@@ -1,0 +1,122 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a paragraph.
+ *
+ * Available variables:
+ * - paragraph: Full paragraph entity.
+ *   Only method names starting with "get", "has", or "is" and a few common
+ *   methods such as "id", "label", and "bundle" are available. For example:
+ *   - paragraph.getCreatedTime() will return the paragraph creation timestamp.
+ *   - paragraph.id(): The paragraph ID.
+ *   - paragraph.bundle(): The type of the paragraph, for example, "image" or "text".
+ *   - paragraph.getOwnerId(): The user ID of the paragraph author.
+ *   See Drupal\paragraphs\Entity\Paragraph for a full list of public properties
+ *   and methods for the paragraph object.
+ * - content: All paragraph items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - paragraphs: The current template type (also known as a "theming hook").
+ *   - paragraphs--type-[type]: The current paragraphs type. For example, if the paragraph is an
+ *     "Image" it would result in "paragraphs--type--image". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - paragraphs--view-mode--[view_mode]: The View Mode of the paragraph; for example, a
+ *     preview would result in: "paragraphs--view-mode--preview", and
+ *     default: "paragraphs--view-mode--default".
+ * - view_mode: View mode; for example, "preview" or "full".
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_paragraph()
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+  'paragraph',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished'
+]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+
+    {% set product_fields = content.field_related[0]['#commerce_product_variation'] %}
+    {#{% set related_product_id = product_fields.product_id.value[0]['target_id'] %}#} {#  use it when will have modal window#}
+    {% set image_item = product_fields.field_image.0 %}
+    {% set image_style = 'product_slider_650x700' %}
+    {% set image_url = file_url(image_item.entity.uri.value|image_style(image_style)) %}
+    {% set title_product = product_fields.name.0.value %}
+    {% set description_product = product_fields.description.0.value %}
+    {% set stripped_description = description_product|striptags|replace({'&nbsp;': ''}) %}
+    {% set short_description = product_fields.shodes.0.value %}
+    {% set shodes_stripped = short_description|striptags|replace({'&nbsp;': ''}) %}
+
+    <div class="mirror-paragraph">
+      {% block content %}
+
+        {% set button_position = '' %}
+        <div class="row">
+          {% if content.field_image_position[0]['#markup'] == 'LEFT' %}
+            <div class="image col-lg-6">
+              <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+            </div>
+            <div class="mirror_info col-lg-6">
+              <h2>{{ title_product }}</h2>
+              <p class="full-description">{{ stripped_description }}</p>
+              <p class="short-description hidden">{{ shodes_stripped }}</p>
+
+              {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
+                {% set button_position = 'button-center' %}
+              {% elseif content.field_button_position[0]['#markup'] == 'RIGHT' %}
+                {% set button_position = 'button-right' %}
+              {% endif %}
+
+              <div class='container-buttons {{ button_position }}'>
+                <div class="button-group">
+                  {% if related_product_id is not null %}
+                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"
+                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="image text-right col-lg-6 order-2">
+              <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+            </div>
+            <div class="mirror_info col-lg-6 order-1">
+              <h2>{{ title_product }}</h2>
+              <p class="full-description">{{ stripped_description }}</p>
+              <p class="short-description hidden">{{ shodes_stripped }}</p>
+
+              {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
+                {% set button_position = 'button-center' %}
+              {% elseif content.field_button_position[0]['#markup'] == 'RIGHT' %}
+                {% set button_position = 'button-right' %}
+              {% endif %}
+
+              <div class='container-buttons {{ button_position }}'>
+                <div class="button-group">
+                  {% if related_product_id is not null %}
+                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"
+                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endblock %}
+    </div>
+  </div>
+{% endblock paragraph %}
+
