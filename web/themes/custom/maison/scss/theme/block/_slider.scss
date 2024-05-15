@@ -6,7 +6,7 @@
   position: relative;
   .field--name-field-video-file {
     video {
-      max-height: 400px;
+      max-height: 450px;
       width: 100%;
       object-fit: cover;
       height: auto;
@@ -18,7 +18,8 @@
     display: block;
   }
   .field--name-field-image img {
-    max-height: 800px;
+    max-height: 450px;
+    height: 450px;
     object-fit: cover;
   }
   .field--name-field-video iframe {
@@ -110,6 +111,21 @@
     .field--name-field-video iframe,
     .field--name-field-video {
       height: 210px;
+    }
+  }
+}
+
+
+@media (max-width: 575px) {
+  .paragraph--type--slide {
+    .field--name-field-image img {
+      height: 140px;
+      object-fit: cover;
+    }
+    .field--name-field-video-file {
+      video {
+        height: 140px;
+      }
     }
   }
 }
