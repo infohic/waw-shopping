@@ -1,0 +1,32 @@
+uuid: 8230da14-9cc3-4b44-9f00-0474b559c774
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.product_block.field_image_position
+    - field.field.paragraph.product_block.field_related
+    - paragraphs.paragraphs_type.product_block
+id: paragraph.product_block.default
+targetEntityType: paragraph
+bundle: product_block
+mode: default
+content:
+  field_image_position:
+    type: options_buttons
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_related:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

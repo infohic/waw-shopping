@@ -1,0 +1,10 @@
+uuid: 15ec2ddd-ead0-432b-8fb1-5d22f5f4eb8b
+langcode: en
+status: true
+dependencies: {  }
+id: product_block
+label: 'Product block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

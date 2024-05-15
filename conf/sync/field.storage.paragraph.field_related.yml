@@ -1,0 +1,20 @@
+uuid: c131772f-777c-4ee5-bcc2-3f4e56a3e7ab
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - paragraphs
+id: paragraph.field_related
+field_name: field_related
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: commerce_product_variation
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

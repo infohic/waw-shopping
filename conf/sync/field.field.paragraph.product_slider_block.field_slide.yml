@@ -1,0 +1,64 @@
+uuid: 46f9b5ad-862b-4f09-a997-e387d93f5eae
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide
+    - paragraphs.paragraphs_type.product_block
+    - paragraphs.paragraphs_type.product_slider_block
+  module:
+    - entity_reference_revisions
+id: paragraph.product_slider_block.field_slide
+field_name: field_slide
+entity_type: paragraph
+bundle: product_slider_block
+label: Slider
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      product_block: product_block
+    negate: 0
+    target_bundles_drag_drop:
+      ad_block:
+        weight: 13
+        enabled: false
+      ad_blocks:
+        weight: 14
+        enabled: false
+      brands:
+        weight: 15
+        enabled: false
+      card:
+        weight: 16
+        enabled: false
+      collections:
+        weight: 17
+        enabled: false
+      fullwidth_slider:
+        weight: 18
+        enabled: false
+      link:
+        weight: 19
+        enabled: false
+      product_block:
+        weight: 20
+        enabled: true
+      product_slider:
+        weight: 21
+        enabled: false
+      product_slider_block:
+        weight: 22
+        enabled: false
+      slide:
+        weight: 23
+        enabled: false
+      splashback:
+        weight: 24
+        enabled: false
+field_type: entity_reference_revisions

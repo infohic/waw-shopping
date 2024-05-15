@@ -9,7 +9,9 @@ dependencies:
     - paragraphs.paragraphs_type.brands
     - paragraphs.paragraphs_type.collections
     - paragraphs.paragraphs_type.fullwidth_slider
+    - paragraphs.paragraphs_type.product_block
     - paragraphs.paragraphs_type.product_slider
+    - paragraphs.paragraphs_type.product_slider_block
   module:
     - entity_reference_revisions
 id: node.page.field_blocks
@@ -31,6 +33,8 @@ settings:
       ad_blocks: ad_blocks
       brands: brands
       fullwidth_slider: fullwidth_slider
+      product_block: product_block
+      product_slider_block: product_slider_block
     negate: 0
     target_bundles_drag_drop:
       ad_block:
@@ -54,16 +58,19 @@ settings:
       link:
         weight: 6
         enabled: false
+      product_block:
+        weight: 19
+        enabled: true
       product_slider:
         weight: 7
+        enabled: true
+      product_slider_block:
+        weight: 22
         enabled: true
       slide:
         weight: 8
         enabled: false
       splashback:
         weight: 21
-        enabled: false
-      splashbacks:
-        weight: 22
         enabled: false
 field_type: entity_reference_revisions

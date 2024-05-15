@@ -1,0 +1,10 @@
+uuid: d270353f-78df-41d3-b949-fa98b1e908ef
+langcode: en
+status: true
+dependencies: {  }
+id: product_slider_block
+label: 'Product slider block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }
