@@ -1,0 +1,21 @@
+uuid: 9a94ce56-5325-4e34-825e-1f9edd8a9f10
+langcode: en
+status: true
+dependencies: {  }
+name: fullwidth_slider_1800x450
+label: 'Fullwidth Slider (1800x450)'
+effects:
+  cd9a1eed-fe8d-44c3-aa77-0747bf557055:
+    uuid: cd9a1eed-fe8d-44c3-aa77-0747bf557055
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1800
+      height: 450
+      anchor: center-center
+  4ee7baff-1dbc-4ec6-95b0-0346b3ff2c52:
+    uuid: 4ee7baff-1dbc-4ec6-95b0-0346b3ff2c52
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp
