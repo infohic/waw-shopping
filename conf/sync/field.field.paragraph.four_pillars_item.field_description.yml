@@ -1,0 +1,21 @@
+uuid: b8bbd20d-108b-49ea-a64f-48e302cd94d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_description
+    - paragraphs.paragraphs_type.four_pillars_item
+  module:
+    - text
+id: paragraph.four_pillars_item.field_description
+field_name: field_description
+entity_type: paragraph
+bundle: four_pillars_item
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

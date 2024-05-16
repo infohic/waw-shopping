@@ -1,0 +1,10 @@
+uuid: f5a127fa-2729-4a8f-bf05-574beea5d17f
+langcode: en
+status: true
+dependencies: {  }
+id: four_pillars_section
+label: 'Four Pillars section'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }
