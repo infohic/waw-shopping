@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.ad_blocks
     - paragraphs.paragraphs_type.brands
     - paragraphs.paragraphs_type.collections
+    - paragraphs.paragraphs_type.four_pillars_section
     - paragraphs.paragraphs_type.fullwidth_slider
     - paragraphs.paragraphs_type.product_block
     - paragraphs.paragraphs_type.product_slider
@@ -34,6 +35,7 @@ settings:
       brands: brands
       fullwidth_slider: fullwidth_slider
       product_block: product_block
+      four_pillars_section: four_pillars_section
       product_slider_block: product_slider_block
     negate: 0
     target_bundles_drag_drop:
@@ -51,6 +53,12 @@ settings:
         enabled: false
       collections:
         weight: 7
+        enabled: true
+      four_pillars_item:
+        weight: 20
+        enabled: false
+      four_pillars_section:
+        weight: 21
         enabled: true
       fullwidth_slider:
         weight: 15

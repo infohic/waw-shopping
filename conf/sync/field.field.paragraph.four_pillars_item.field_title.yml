@@ -1,0 +1,19 @@
+uuid: 1804a26c-e88c-425b-8f11-7fc27d347f8e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.four_pillars_item
+id: paragraph.four_pillars_item.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: four_pillars_item
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
