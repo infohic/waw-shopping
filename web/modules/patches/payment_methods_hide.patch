@@ -1,0 +1,13 @@
+diff --git a/modules/payment/src/Plugin/Commerce/CheckoutPane/PaymentInformation.php b/modules/payment/src/Plugin/Commerce/CheckoutPane/PaymentInformation.php
+index dd28a363..ad1dc1d2 100644
+--- a/modules/payment/src/Plugin/Commerce/CheckoutPane/PaymentInformation.php
++++ b/modules/payment/src/Plugin/Commerce/CheckoutPane/PaymentInformation.php
+@@ -162,7 +162,7 @@ class PaymentInformation extends CheckoutPaneBase {
+     $payment_gateways = $payment_gateway_storage->loadMultipleForOrder($this->order);
+     // Can't proceed without any payment gateways.
+     if (empty($payment_gateways)) {
+-      $this->messenger()->addError($this->noPaymentGatewayErrorMessage());
++      // $this->messenger()->addError($this->noPaymentGatewayErrorMessage());
+       return $pane_form;
+     }
+ 

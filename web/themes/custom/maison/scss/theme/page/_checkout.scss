@@ -202,6 +202,13 @@
       }
     }
   }
+  .layout-checkout-form {
+    .checkout-pane {
+      .form-wrapper {
+        width: 100%;
+      }
+    }
+  }
 }
 
 .stripe-form #card-number-element {

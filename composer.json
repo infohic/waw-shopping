@@ -346,7 +346,8 @@
                 "Fix for postal code validation": "https://www.drupal.org/files/issues/2023-06-12/3091072-18.patch"
             },
             "drupal/commerce": {
-                "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch"
+                "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch",
+                "Hiding payment methods until address is filled": "web/modules/patches/payment_methods_hide.patch"
             },
             "drupal/commerce_product_feeds": {
                 "Fix for object host address": "web/modules/patches/host_fix.patch"
