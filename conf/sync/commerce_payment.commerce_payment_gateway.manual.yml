@@ -21,10 +21,8 @@ configuration:
     - '13246'
 conditions:
   -
-    plugin: order_billing_address
+    plugin: order_shipping_method
     configuration:
-      zone:
-        territories:
-          -
-            country_code: LB
+      shipping_methods:
+        - a7e56390-570c-4e41-9b74-027f69f70d35
 conditionOperator: AND

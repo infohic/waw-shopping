@@ -36,5 +36,12 @@ configuration:
   enable_credit_card_icons: false
   payment_gateway_image:
     - '13411'
-conditions: {  }
+conditions:
+  -
+    plugin: order_shipping_method
+    configuration:
+      shipping_methods:
+        - a7e56390-570c-4e41-9b74-027f69f70d35
+        - ec45bd4e-6d06-48aa-a3f0-a4fb26d01b1f
+        - fa12f8d8-faa6-48f5-9888-56b185884b4d
 conditionOperator: AND
