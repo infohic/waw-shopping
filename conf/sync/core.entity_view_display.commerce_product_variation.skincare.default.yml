@@ -77,16 +77,25 @@ dependencies:
     - commerce_order
     - commerce_price
     - commerce_stock_field
+    - commerce_variation_cart_form
     - ds
     - field_formatter_class
     - price_difference_formatter
     - text
     - video
+third_party_settings:
+  commerce_variation_cart_form:
+    combine: false
 id: commerce_product_variation.skincare.default
 targetEntityType: commerce_product_variation
 bundle: skincare
 mode: default
 content:
+  add_to_cart_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 28
+    region: content
   attribute_color:
     type: entity_reference_label
     label: inline
@@ -288,6 +297,14 @@ content:
         class: ''
     weight: 5
     region: content
+  product_id:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 29
+    region: content
   productingredients:
     type: text_default
     label: hidden
@@ -355,7 +372,6 @@ content:
     weight: 19
     region: content
 hidden:
-  add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
   attribute_scent: true
@@ -387,7 +403,6 @@ hidden:
   name: true
   packing: true
   pritaxexc: true
-  product_id: true
   producttype: true
   proenddat: true
   proendhou: true
