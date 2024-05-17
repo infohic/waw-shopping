@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Default theme implementation for checkout panes.
+ *
+ * Available variables:
+ * - elements: The checkout pane's form elements.
+ *
+ * @ingroup themeable
+ */
+#}
+{#{{ elements }}#}
+<div class="row">
+  <div class="col-12 col-md-6">
+    {{ elements['guest'] }}
+    {{ elements['returning_customer'] }}
+  </div>
+  <div class="col-12 col-md-6">
+    {{ elements['register'] }}
+  </div>
+</div>

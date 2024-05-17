@@ -80,10 +80,12 @@
         </div>
       </div>
     </section>
+    {% if product.variation_field_video.0 %}
     <section class="product-video col-md-12">
       <video width="100%" height="auto" controls>
         <source src="{{ product.variation_field_video.0 }}" type="video/mp4">
       </video>
     </section>
+    {% endif %}
   </div>
 </article>
