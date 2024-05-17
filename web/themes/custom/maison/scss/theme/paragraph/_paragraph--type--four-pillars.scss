@@ -73,6 +73,14 @@
   }
 }
 
+@media (max-width: 1440px) {
+  .paragraph--type--four-pillars-item {
+    .background-image-pillars {
+      height: 700px;
+    }
+  }
+}
+
 @media (max-width: 991px) {
   .paragraph--type--four-pillars-section {
     .field--name-field-add-item {

@@ -36,3 +36,15 @@
 .btn-link:hover {
   color: #ffffff;
 }
+
+.button-style-one {
+  border: 2px solid;
+  border-radius: 3px;
+  color: #facacb;
+  transition: all .5s ease;
+
+  &:hover {
+    background-color: #facacb;
+    color: #fff;
+  }
+}

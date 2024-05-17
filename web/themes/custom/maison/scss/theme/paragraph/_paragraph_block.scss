@@ -50,6 +50,20 @@
       margin-bottom: 2rem;
     }
   }
+  .currency {
+    margin-bottom: 2rem;
+    color: rgb(56, 55, 57);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .button-group {
+    text-align: center;
+  }
+  .container-buttons {
+    margin-bottom: 2rem;
+  }
 }
 
 @media (max-width: 1440px) {

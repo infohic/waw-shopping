@@ -59,6 +59,17 @@
     {% set stripped_description = description_product|striptags|replace({'&nbsp;': ''}) %}
     {% set short_description = product_fields.shodes.0.value %}
     {% set shodes_stripped = short_description|striptags|replace({'&nbsp;': ''}) %}
+    {% set price = product_fields.field_final_price.0.value %}
+    {% set price_numeric = price['number']|round(2, 'common') %}
+    {% set currency = price['currency_code'] %}
+    {% set variation_id = product_fields.variation_id.0.value %}
+    {% set product_id = product_fields.product_id.0.value.target_id %}
+    {% set product_id_link = product_fields.product_id.0 %}
+    {% set product_entity = product_id_link.entity %}
+    {% set product_url = url('entity.commerce_product.canonical', {'commerce_product': product_entity.id}) %}
+
+
+
 
     <div class="mirror-paragraph">
       {% block content %}
@@ -67,12 +78,17 @@
         <div class="row">
           {% if content.field_image_position[0]['#markup'] == 'LEFT' %}
             <div class="image col-lg-6">
-              <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+              <a href="{{ product_url }}">
+                <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+              </a>
             </div>
             <div class="mirror_info col-lg-6">
               <h2>{{ title_product }}</h2>
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
+              <div class="currency">
+                {{ price_numeric ~ ' ' ~ currency }}
+              </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
                 {% set button_position = 'button-center' %}
@@ -82,21 +98,29 @@
 
               <div class='container-buttons {{ button_position }}'>
                 <div class="button-group">
-                  {% if related_product_id is not null %}
-                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"
-                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>
-                  {% endif %}
+                  <a href="/add-to-cart/{{ product_id }}/{{ variation_id }}" class="button button-style-one add-to-cart-link" rel="nofollow" data-variation="{{ variation_id }}">{{ 'Add to cart'|t }}</a>
+                  <a href="{{ product_url }}" class="button button-style-one view-link">View</a>
+
+{#                  {% if related_product_id is not null %}#}
+{#                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"#}
+{#                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>#}
+{#                  {% endif %}#}
                 </div>
               </div>
             </div>
           {% else %}
             <div class="image text-right col-lg-6 order-2">
-              <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+              <a href="{{ product_url }}">
+                <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+              </a>
             </div>
             <div class="mirror_info col-lg-6 order-1">
               <h2>{{ title_product }}</h2>
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
+              <div class="currency">
+                {{ price_numeric ~ ' ' ~ currency }}
+              </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
                 {% set button_position = 'button-center' %}
@@ -106,10 +130,13 @@
 
               <div class='container-buttons {{ button_position }}'>
                 <div class="button-group">
-                  {% if related_product_id is not null %}
-                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"
-                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>
-                  {% endif %}
+                  <a href="/add-to-cart/{{ product_id }}/{{ variation_id }}" class="button button-style-one add-to-cart-link" rel="nofollow" data-variation="{{ variation_id }}">{{ 'Add to cart'|t }}</a>
+                  <a href="{{ product_url }}" class="button button-style-one view-link">View</a>
+
+{#                  {% if related_product_id is not null %}#}
+{#                    <a class="modal-details button button--primary product-info-{{ related_product_id }}"#}
+{#                       data-bs-toggle="modal" data-bs-target="#product_modal_{{ related_product_id }}">Details</a>#}
+{#                  {% endif %}#}
                 </div>
               </div>
             </div>
