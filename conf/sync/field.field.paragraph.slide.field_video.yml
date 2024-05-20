@@ -12,7 +12,7 @@ field_name: field_video
 entity_type: paragraph
 bundle: slide
 label: Video
-description: ''
+description: 'Video and image must be the same size'
 required: false
 translatable: false
 default_value: {  }

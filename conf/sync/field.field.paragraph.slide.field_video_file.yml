@@ -12,7 +12,7 @@ field_name: field_video_file
 entity_type: paragraph
 bundle: slide
 label: 'Video file'
-description: ''
+description: 'The video must be uploaded with a size of 1800x600. Video and image must be the same size'
 required: false
 translatable: false
 default_value: {  }
