@@ -58,9 +58,7 @@
     {% set stripped_description = description_product|striptags|replace({'&nbsp;': ''}) %}
     {% set short_description = product_fields.shodes.0.value %}
     {% set shodes_stripped = short_description|striptags|replace({'&nbsp;': ''}) %}
-    {% set price = product_fields.field_final_price.0.value %}
-    {% set price_numeric = price['number']|round(2, 'common') %}
-    {% set currency = price['currency_code'] %}
+    {% set price = product_fields.field_final_price.0.value|commerce_price_format %}
     {% set variation_id = product_fields.variation_id.0.value %}
     {% set product_id = product_fields.product_id.0.value.target_id %}
     {% set product_id_link = product_fields.product_id.0 %}
@@ -86,7 +84,7 @@
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
               <div class="currency">
-                {{ price_numeric ~ ' ' ~ currency }}
+                {{ price }}
               </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
@@ -118,7 +116,7 @@
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
               <div class="currency">
-                {{ price_numeric ~ ' ' ~ currency }}
+                {{ price }}
               </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
