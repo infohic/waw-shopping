@@ -8,7 +8,6 @@
   }
   .field--name-field-slide-link {
     color: #fff;
-    width: 50%;
     &:hover {
       background-color: #fff;
       a {
@@ -21,8 +20,7 @@
   }
   .field--name-field-add-item {
     display: flex;
-    //height: 70%;
-    .field__item {
+    .pillars-item {
       width: 100%;
       flex-grow: 1;
       position: relative;
@@ -44,6 +42,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.paragraph--type--four-pillars-item:hover .content-text {
+  padding-bottom: 20px;
 }
 
 .paragraph--type--four-pillars-item .field--name-field-description {
@@ -85,15 +87,6 @@
     height: 800px;
     position: relative;
     z-index: 2;
-    .field__item {
-      width: 100%;
-      flex-grow: 1;
-
-      &:hover {
-        flex-grow: 1;
-        width: 100%;
-      }
-    }
   }
 }
 
@@ -110,7 +103,7 @@
     .field--name-field-add-item {
       flex-direction: column;
       height: auto;
-      .field__item {
+      .pillars-item {
         width: 100%;
         &:hover {
           width: 100%;
