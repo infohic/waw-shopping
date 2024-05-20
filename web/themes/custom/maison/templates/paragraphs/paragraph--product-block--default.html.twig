@@ -51,7 +51,7 @@
 
     {% set product_fields = content.field_related[0]['#commerce_product_variation'] %}
     {% set image_item = product_fields.field_image.0 %}
-    {% set image_style = 'product_slider_650x700' %}
+    {% set image_style = 'product_slider_600x900' %}
     {% set image_url = file_url(image_item.entity.uri.value|image_style(image_style)) %}
     {% set title_product = product_fields.name.0.value %}
     {% set description_product = product_fields.description.0.value %}

@@ -24,6 +24,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
   }
   .mirror_info {
     display: flex;
@@ -75,7 +76,7 @@
   .paragraph--type--product-block {
     .image {
       img {
-        width: 70%;
+        width: 100%;
         height: auto;
       }
     }

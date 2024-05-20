@@ -2,16 +2,16 @@ uuid: 6386b758-cedb-4958-9301-6730540fb7c5
 langcode: en
 status: true
 dependencies: {  }
-name: product_slider_650x700
-label: 'Product slider (650×700)'
+name: product_slider_600x900
+label: 'Product slider (600×900)'
 effects:
   daf1ed7c-cad3-48f8-b8a4-17e45536f174:
     uuid: daf1ed7c-cad3-48f8-b8a4-17e45536f174
     id: image_scale_and_crop
     weight: 1
     data:
-      width: 650
-      height: 700
+      width: 600
+      height: 900
       anchor: center-center
   642c44b2-4711-424d-980d-f368205a0a19:
     uuid: 642c44b2-4711-424d-980d-f368205a0a19
