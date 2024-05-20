@@ -52,14 +52,12 @@
 }
 .prev-arrow {
   top: 50%;
-  left: 5%;
-  transform: translate(0%, -50%);
+  transform: translate(0%, -240%);
   cursor: pointer;
 }
 .next-arrow {
   top: 50%;
-  right: 5%;
-  transform: translate(0%, -50%);
+  transform: translate(0%, -240%);
   cursor: pointer;
 }
 .slick-dots {
@@ -89,6 +87,32 @@
       }
     }
   }
+}
+
+.prev-arrow {
+  left: 2px;
+  span {
+    font-size: 20px;
+    color: #facacb;
+    margin-bottom: 3px;
+  }
+}
+.next-arrow {
+  right: 2px;
+  span {
+    font-size: 20px;
+    color: #facacb;
+    margin-bottom: 3px;
+  }
+}
+.arrow-slider {
+  background-color: #dfe5e7;
+  border-radius: 100%;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 @media (max-width: 992px) {

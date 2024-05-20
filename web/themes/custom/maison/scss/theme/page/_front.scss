@@ -116,10 +116,12 @@
     list-style: none;
     text-align: center;
 
-    .slick-arrow {
-      width: auto;
-      height: auto;
-      border: none;
+    .next-arrow {
+      transform: translate(0%, -50%);
+    }
+
+    .prev-arrow {
+      transform: translate(0%, -50%);
     }
 
     .slick-track {

@@ -512,7 +512,7 @@
     padding: 0 15px;
   }
   .prev-arrow {
-    left: 0.5%;
+
     span {
       font-size: 20px;
       color: #facacb;
@@ -522,7 +522,7 @@
     }
   }
   .next-arrow {
-    right: 0;
+
     span {
       font-size: 20px;
       color: #facacb;
@@ -681,12 +681,7 @@
       }
     }
 
-    .prev-arrow {
-      left: 1.5%;
-    }
-
     .next-arrow {
-      right: 1.5%;
       text-align: right;
     }
   }

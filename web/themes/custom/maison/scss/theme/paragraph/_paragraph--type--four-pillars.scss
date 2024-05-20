@@ -6,6 +6,19 @@
   .field--name-field-description {
     display: none;
   }
+  .field--name-field-slide-link {
+    color: #fff;
+    width: 50%;
+    &:hover {
+      background-color: #fff;
+      a {
+        color: #383739;
+      }
+    }
+    a {
+      color: #fff;
+    }
+  }
   .field--name-field-add-item {
     display: flex;
     //height: 70%;
@@ -22,6 +35,17 @@
     }
   }
 }
+
+.paragraph--type--four-pillars-item .field--name-field-slide-link {
+  display: none;
+}
+
+.paragraph--type--four-pillars-item:hover .field--name-field-slide-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .paragraph--type--four-pillars-item .field--name-field-description {
   margin: 10% 0 15%;
   padding: 0 7%;

@@ -50,7 +50,6 @@
   <div{{ attributes.addClass(classes) }}>
 
     {% set product_fields = content.field_related[0]['#commerce_product_variation'] %}
-    {#{% set related_product_id = product_fields.product_id.value[0]['target_id'] %}#} {#  use it when will have modal window#}
     {% set image_item = product_fields.field_image.0 %}
     {% set image_style = 'product_slider_650x700' %}
     {% set image_url = file_url(image_item.entity.uri.value|image_style(image_style)) %}

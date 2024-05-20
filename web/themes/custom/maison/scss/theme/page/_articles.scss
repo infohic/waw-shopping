@@ -30,10 +30,12 @@
   .prev-arrow {
     top: 35%;
     left: 10%;
+    transform: translate(0%, -50%);
   }
   .next-arrow {
     top: 35%;
     right: 10%;
+    transform: translate(0%, -50%);
   }
   .slick-dots {
     margin-top: 40px;
