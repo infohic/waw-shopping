@@ -5,10 +5,13 @@ dependencies:
   config:
     - field.field.paragraph.four_pillars_item.field_description
     - field.field.paragraph.four_pillars_item.field_image
+    - field.field.paragraph.four_pillars_item.field_slide_link
     - field.field.paragraph.four_pillars_item.field_title
     - paragraphs.paragraphs_type.four_pillars_item
   module:
+    - field_formatter_class
     - image
+    - link
     - text
 id: paragraph.four_pillars_item.default
 targetEntityType: paragraph
@@ -32,6 +35,20 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_slide_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: 'button button-style-one'
+    weight: 3
     region: content
   field_title:
     type: string

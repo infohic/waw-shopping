@@ -5,11 +5,13 @@ dependencies:
   config:
     - field.field.paragraph.four_pillars_item.field_description
     - field.field.paragraph.four_pillars_item.field_image
+    - field.field.paragraph.four_pillars_item.field_slide_link
     - field.field.paragraph.four_pillars_item.field_title
     - image.style.thumbnail
     - paragraphs.paragraphs_type.four_pillars_item
   module:
     - image
+    - link
     - text
 id: paragraph.four_pillars_item.default
 targetEntityType: paragraph
@@ -31,6 +33,14 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_slide_link:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
   field_title:
     type: string_textfield
