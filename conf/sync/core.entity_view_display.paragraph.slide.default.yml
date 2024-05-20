@@ -9,14 +9,14 @@ dependencies:
     - field.field.paragraph.slide.field_slide_text
     - field.field.paragraph.slide.field_video
     - field.field.paragraph.slide.field_video_file
-    - image.style.fullwidth_slider_1800x450
     - paragraphs.paragraphs_type.slide
+    - responsive_image.styles.mobile_slide
   module:
     - field_formatter_class
     - field_group
     - file
-    - image
     - link
+    - responsive_image
     - text
 third_party_settings:
   field_group:
@@ -44,13 +44,11 @@ bundle: slide
 mode: default
 content:
   field_image:
-    type: image
+    type: responsive_image
     label: hidden
     settings:
+      responsive_image_style: mobile_slide
       image_link: ''
-      image_style: fullwidth_slider_1800x450
-      image_loading:
-        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -99,7 +97,7 @@ content:
       multiple_file_display_type: tags
       muted: true
       width: 1800
-      height: 450
+      height: 600
     third_party_settings:
       field_formatter_class:
         class: ''
