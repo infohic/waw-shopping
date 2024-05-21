@@ -98,51 +98,51 @@ function maison_user_form_alter(&$form, FormStateInterface $form_state, $form_id
   }
 }
 
-/**
- * Implements hook_cron().
- * @throws \Drupal\Core\Entity\EntityStorageException
- */
-function maison_user_cron() {
-  $query = \Drupal::database()->select('commerce_order', 'co');
-  $query->fields('co', ['order_id', 'created', 'ip_address']);
-  $query->condition('co.uid', 0); // Anonymous user.
-  $query->condition('co.state', 'draft'); // Only draft carts.
-  $result = $query->execute();
-
-  // Initialize an array to store order IDs grouped by IP address.
-  $orders_by_ip = [];
-
-  // Iterate over the result set and group orders by IP address.
-  foreach ($result as $record) {
-    $order_id = $record->order_id;
-    $ip_address = $record->ip_address;
-
-    // Group order IDs by IP address.
-    if (!isset($orders_by_ip[$ip_address])) {
-      $orders_by_ip[$ip_address] = [];
-    }
-    $orders_by_ip[$ip_address][] = $order_id;
-  }
-
-  // Iterate over grouped orders by IP address.
-  foreach ($orders_by_ip as $ip_address => $order_ids) {
-    // If there are duplicate order IDs for this IP address, remove the latest one.
-    if (count($order_ids) > 1) {
-      // Get the latest order ID.
-      $latest_order_id = max($order_ids);
-
-      // Remove the latest order ID from the array.
-      $key = array_search($latest_order_id, $order_ids);
-      unset($order_ids[$key]);
-
-      // Perform your desired action (e.g., delete the order).
-      foreach ($order_ids as $order_id) {
-        $cart = Order::load($order_id);
-        $cart->delete();
-      }
-    }
-  }
-}
+///**
+// * Implements hook_cron().
+// * @throws \Drupal\Core\Entity\EntityStorageException
+// */
+//function maison_user_cron() {
+//  $query = \Drupal::database()->select('commerce_order', 'co');
+//  $query->fields('co', ['order_id', 'created', 'ip_address']);
+//  $query->condition('co.uid', 0); // Anonymous user.
+//  $query->condition('co.state', 'draft'); // Only draft carts.
+//  $result = $query->execute();
+//
+//  // Initialize an array to store order IDs grouped by IP address.
+//  $orders_by_ip = [];
+//
+//  // Iterate over the result set and group orders by IP address.
+//  foreach ($result as $record) {
+//    $order_id = $record->order_id;
+//    $ip_address = $record->ip_address;
+//
+//    // Group order IDs by IP address.
+//    if (!isset($orders_by_ip[$ip_address])) {
+//      $orders_by_ip[$ip_address] = [];
+//    }
+//    $orders_by_ip[$ip_address][] = $order_id;
+//  }
+//
+//  // Iterate over grouped orders by IP address.
+//  foreach ($orders_by_ip as $ip_address => $order_ids) {
+//    // If there are duplicate order IDs for this IP address, remove the latest one.
+//    if (count($order_ids) > 1) {
+//      // Get the latest order ID.
+//      $latest_order_id = max($order_ids);
+//
+//      // Remove the latest order ID from the array.
+//      $key = array_search($latest_order_id, $order_ids);
+//      unset($order_ids[$key]);
+//
+//      // Perform your desired action (e.g., delete the order).
+//      foreach ($order_ids as $order_id) {
+//        $cart = Order::load($order_id);
+//        $cart->delete();
+//      }
+//    }
+//  }
+//}
 
 /**
  * Custom validation function to check if the user has provided an email.
