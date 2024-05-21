@@ -125,6 +125,14 @@
     .field--name-field-title {
       padding: 2% 0;
     }
+    .field--name-field-title::after {
+      content: "ᐯ";
+      display: inline-block;
+      font-size: 14px;
+      position: absolute;
+      right: 15px;
+      top: 14px;
+    }
   }
   .paragraph--type--four-pillars-item .field--name-field-description {
     margin: 0;
