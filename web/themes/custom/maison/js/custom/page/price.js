@@ -26,6 +26,30 @@
         }
       });
 
+      //Discount price for product block
+      let product_block = $('.paragraph--type--product-block');
+
+      product_block.each(function() {
+        let original_price = $(this).find('.original-price');
+        let final_price = $(this).find('.final-price');
+        let discount_price = $(this).find('.field--name-field-price-original');
+
+        if (original_price.length > 0) {
+          // If original price is present, apply additional styling
+          $(this).find('.image a').once().append('<div class="sale-label">S A L E</div>');
+          original_price.css('text-decoration', 'line-through');
+          final_price.css('background', '#ff4747');
+        }
+        if (discount_price.length > 0) {
+          $(this).find('.image a').once().append('<img alt="discount" src="/themes/custom/maison/images/discount.png" class="discount-label"/>');
+          $(this).find('.discount-label').show();
+          discount_price.css('text-decoration', 'line-through');
+          final_price.css('background', '#ff4747');
+        } else {
+          $(this).find('.discount-label').hide();
+        }
+      });
+
       let full_default_price = $('.product-full .price .original-price');
       let full_sale_price = $('.product-full .price .final-price');
       let full_discount_price = $('.product-full .field--name-field-price-original');

@@ -12,6 +12,12 @@
     width: 30%;
     background-color: #e0e6ef;
   }
+  .image.order-2 {
+    a {
+      display: flex;
+      justify-content: right;
+    }
+  }
 }
 
 .paragraph--type--product-block {
@@ -19,12 +25,6 @@
   width: 100%;
   .mirror-paragraph {
     padding: 0 5%;
-  }
-  .image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
   }
   .mirror_info {
     display: flex;
@@ -35,6 +35,25 @@
     }
     p {
       margin-bottom: 2rem;
+    }
+  }
+  .discount-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .price-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 40px;
+  }
+  .order-2 {
+    .discount-label {
+      left: auto;
+      right: 0;
     }
   }
   .currency {
@@ -74,11 +93,8 @@
 
 @media (max-width: 991px) {
   .paragraph--type--product-block {
-    .image {
-      img {
-        width: 100%;
-        height: auto;
-      }
+    .product-image {
+      width: 100%;
     }
     .mirror_info {
       h2 {
@@ -92,6 +108,10 @@
     }
     .order-2 {
       order: 1 !important;
+      .discount-label {
+        left: 0;
+        right: auto;
+      }
     }
     .order-1 {
       order: 2 !important;
@@ -125,12 +145,6 @@
 
 @media (max-width: 380px) {
   .paragraph--type--product-block {
-    .image {
-      img {
-        width: 100%;
-        height: auto;
-      }
-    }
     .mirror_info {
       h2 {
         font-size: 1.25rem;

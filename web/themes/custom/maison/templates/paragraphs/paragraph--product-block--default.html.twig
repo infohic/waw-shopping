@@ -58,15 +58,15 @@
     {% set stripped_description = description_product|striptags|replace({'&nbsp;': ''}) %}
     {% set short_description = product_fields.shodes.0.value %}
     {% set shodes_stripped = short_description|striptags|replace({'&nbsp;': ''}) %}
-    {% set price = product_fields.field_final_price.0.value|commerce_price_format %}
+    {% set price_original_taxinc = product_fields.field_final_price.0.value|commerce_price_format %}
+    {% set original_price = original_price|commerce_price_format %}
+    {% set discount_amount = discount_amount|commerce_price_format %}
+    {% set calculated_price = calculated_price|commerce_price_format %}
     {% set variation_id = product_fields.variation_id.0.value %}
     {% set product_id = product_fields.product_id.0.value.target_id %}
     {% set product_id_link = product_fields.product_id.0 %}
     {% set product_entity = product_id_link.entity %}
     {% set product_url = url('entity.commerce_product.canonical', {'commerce_product': product_entity.id}) %}
-
-
-
 
     <div class="mirror-paragraph">
       {% block content %}
@@ -76,15 +76,19 @@
           {% if content.field_image_position[0]['#markup'] == 'LEFT' %}
             <div class="image col-lg-6">
               <a href="{{ product_url }}">
-                <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+                <img class="product-image" src="{{ image_url }}" alt="{{ image_item.alt }}">
               </a>
             </div>
             <div class="mirror_info col-lg-6">
               <h2>{{ title_product }}</h2>
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
-              <div class="currency">
-                {{ price }}
+
+              <div class="price-section">
+                {% if price_original_taxinc|render|striptags|trim != calculated_price|render|striptags|trim %}
+                  <div class="field--name-field-price-original"> {{ price_original_taxinc }} </div>
+                {% endif %}
+                <div class="final-price">{{ calculated_price }}</div>
               </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
@@ -108,15 +112,19 @@
           {% else %}
             <div class="image text-right col-lg-6 order-2">
               <a href="{{ product_url }}">
-                <img src="{{ image_url }}" alt="{{ image_item.alt }}">
+                <img class="product-image" src="{{ image_url }}" alt="{{ image_item.alt }}">
               </a>
             </div>
             <div class="mirror_info col-lg-6 order-1">
               <h2>{{ title_product }}</h2>
               <p class="full-description">{{ stripped_description }}</p>
               <p class="short-description hidden">{{ shodes_stripped }}</p>
-              <div class="currency">
-                {{ price }}
+
+              <div class="price-section">
+                {% if price_original_taxinc|render|striptags|trim != calculated_price|render|striptags|trim %}
+                  <div class="field--name-field-price-original"> {{ price_original_taxinc }} </div>
+                {% endif %}
+                <div class="final-price">{{ calculated_price }}</div>
               </div>
 
               {% if content.field_button_position[0]['#markup'] == 'CENTER' %}
