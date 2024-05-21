@@ -16,7 +16,6 @@ dependencies:
     - image
     - link
     - text
-    - video_embed_field
 id: paragraph.slide.default
 targetEntityType: paragraph
 bundle: slide
@@ -32,14 +31,14 @@ content:
     third_party_settings: {  }
   field_show_on_mobile:
     type: boolean_checkbox
-    weight: 5
+    weight: 4
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_slide_link:
     type: link_default
-    weight: 4
+    weight: 3
     region: content
     settings:
       placeholder_url: ''
@@ -47,17 +46,11 @@ content:
     third_party_settings: {  }
   field_slide_text:
     type: text_textarea
-    weight: 3
+    weight: 2
     region: content
     settings:
       rows: 3
       placeholder: ''
-    third_party_settings: {  }
-  field_video:
-    type: video_embed_field_textfield
-    weight: 2
-    region: content
-    settings: {  }
     third_party_settings: {  }
   field_video_file:
     type: file_generic
@@ -68,4 +61,5 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_video: true
   status: true
