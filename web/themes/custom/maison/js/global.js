@@ -78,6 +78,15 @@
         }
       );
 
+      $('.paragraph--type--four-pillars-item').hover(
+        function () {
+          $(this).find('.field--name-field-title').addClass('open');
+        },
+        function () {
+          $(this).find('.field--name-field-title').removeClass('open');
+        }
+      );
+
       // Product variations colors hide
       var products = $('.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios').once('global');
       products.each(function (key, product) {
