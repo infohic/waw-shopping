@@ -108,6 +108,8 @@ module:
   locker: 0
   mailchimp: 0
   mailchimp_campaign: 0
+  mailchimp_ecommerce: 0
+  mailchimp_ecommerce_commerce: 0
   mailchimp_lists: 0
   mailchimp_signup: 0
   mailchimp_transactional: 0
