@@ -198,6 +198,7 @@
           background-color: #383739;
           color: white;
           cursor: not-allowed;
+          opacity: 1;
         }
 
         .overlay-images {
@@ -423,7 +424,7 @@
             outline: 4px #383739 double;
             border: none;
           }
-          
+
           label.option {
             cursor: pointer;
             margin: 0 2px;
