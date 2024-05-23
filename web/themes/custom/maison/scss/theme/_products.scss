@@ -172,10 +172,9 @@
 
         .add-to-cart-link, .field--name-field-out-of-stock {
           width: 90%;
-          margin-left: -90px;
           text-align: center;
           position: absolute;
-          left: 50%;
+          left: 5%;
           bottom: 1%;
           z-index: 999;
           padding: 8px;
@@ -188,6 +187,8 @@
           text-transform: uppercase;
           transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
           border: 1px solid #383739;
+          background: #f3f1f1;
+          opacity: .7;
           &:hover {
             transform: scale(1.1);
           }
@@ -281,13 +282,13 @@
   }
   .field--name-field-price-original {
     text-decoration: line-through;
-    background: #383739;
+    // background: #383739;
     padding: 0 10px;
     max-height: 25px;
     font-size: 14px;
     line-height: 24px;
-    color: #ffffff;
-    font-weight: bold;
+    color: #383739;
+    // font-weight: bold;
   }
   .price {
     display: inline-flex;
@@ -302,10 +303,10 @@
     }
 
     .final-price {
-      // background: #383739;
+      // background: none !important;
       padding: 0 10px;
       max-height: 25px;
-      color: black;
+      color: #383739;
       font-weight: normal;
     }
   }
