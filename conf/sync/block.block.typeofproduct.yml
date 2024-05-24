@@ -12,11 +12,11 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'facet type-facet'
+    block_class: 'facet type-facet facet-checkbox'
 id: typeofproduct
 theme: maison
 region: sitebar_first
-weight: -37
+weight: -38
 provider: null
 plugin: 'facet_block:type_of_product'
 settings:

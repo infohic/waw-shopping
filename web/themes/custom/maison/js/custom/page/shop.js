@@ -25,7 +25,7 @@
           $('.price-facet h2').toggleClass('closed');
         });
         $('.brand-facet h2').once('shop').click(function () {
-          $('.brand-facet .facets-widget-dropdown').toggle();
+          $('.brand-facet .facets-widget-checkbox').toggle();
           $('.brand-facet h2').toggleClass('closed');
         });
         $('.concern-facet h2').once('shop').click(function () {

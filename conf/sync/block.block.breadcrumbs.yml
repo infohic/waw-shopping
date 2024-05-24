@@ -9,7 +9,7 @@ dependencies:
 id: breadcrumbs
 theme: maison
 region: breadcrumbs
-weight: -39
+weight: -40
 provider: null
 plugin: system_breadcrumb_block
 settings:

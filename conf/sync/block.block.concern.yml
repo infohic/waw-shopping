@@ -12,11 +12,11 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'facet concern-facet'
+    block_class: 'facet concern-facet facet-checkbox'
 id: concern
 theme: maison
 region: sitebar_first
-weight: -36
+weight: -37
 provider: null
 plugin: 'facet_block:concern'
 settings:

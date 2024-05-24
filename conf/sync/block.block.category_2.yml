@@ -16,7 +16,7 @@ third_party_settings:
 id: category_2
 theme: maison
 region: breadcrumbs
-weight: -36
+weight: -37
 provider: null
 plugin: 'facet_block:category'
 settings:
