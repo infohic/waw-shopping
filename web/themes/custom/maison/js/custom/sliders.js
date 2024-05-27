@@ -312,20 +312,20 @@
           cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
         });
 
-        $(context).find('.field--name-field-ad-block').slick({
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: false,
-          prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-          nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-          dots: true,
-          speed: 400,
-          infinite: false,
-          useTransform: true,
-          variableWidth: false,
-          fade: true,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-        });
+        // $(context).find('.field--name-field-ad-block').slick({
+        //   slidesToShow: 1,
+        //   slidesToScroll: 1,
+        //   arrows: false,
+        //   prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+        //   nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+        //   dots: true,
+        //   speed: 400,
+        //   infinite: false,
+        //   useTransform: true,
+        //   variableWidth: false,
+        //   fade: true,
+        //   cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        // });
       }
       if (screen.width < 992) {
         $('.view-collections > .view-content > .views-row').addClass('container-fluid');
