@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "818340cb1e3c9548bf7857eeb2e4884d",
+    "content-hash": "103410a97d27e6bfa18078602b3f9cd4",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -3435,6 +3435,57 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/commerce_add_to_cart_link",
                 "issues": "https://drupal.org/project/issues/commerce_add_to_cart_link"
+            }
+        },
+        {
+            "name": "drupal/commerce_ajax_atc",
+            "version": "1.0.0-rc2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/commerce_ajax_atc.git",
+                "reference": "1.0.0-rc2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/commerce_ajax_atc-1.0.0-rc2.zip",
+                "reference": "1.0.0-rc2",
+                "shasum": "60db37aeff55754d83289bc74babf4d8714cafb9"
+            },
+            "require": {
+                "drupal/commerce": "^2.36",
+                "drupal/commerce_cart": "*",
+                "drupal/core": "^9.3 || ^10"
+            },
+            "require-dev": {
+                "drupal/colorbox_load": "^1.2",
+                "drupal/commerce_vado": "^2.0",
+                "drupal/commerce_variation_cart_form": "^1.2"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc2",
+                    "datestamp": "1706581681",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "RC releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "tonytheferg",
+                    "homepage": "https://www.drupal.org/user/3592641"
+                }
+            ],
+            "description": "Commerce Ajax ATC is a flexible ajax solution.",
+            "homepage": "http://drupal.org/project/commerce_ajax_atc",
+            "support": {
+                "source": "https://git.drupalcode.org/project/commerce_ajax_atc"
             }
         },
         {
@@ -12965,61 +13016,6 @@
             "time": "2023-06-21T14:59:35+00:00"
         },
         {
-            "name": "mailchimp/marketing",
-            "version": "3.0.80",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/mailchimp/mailchimp-marketing-php.git",
-                "reference": "c1a38f7248d8de7de412418fed8dae759b9e4b97"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/mailchimp/mailchimp-marketing-php/zipball/c1a38f7248d8de7de412418fed8dae759b9e4b97",
-                "reference": "c1a38f7248d8de7de412418fed8dae759b9e4b97",
-                "shasum": ""
-            },
-            "require": {
-                "ext-curl": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "guzzlehttp/guzzle": "^6.4 || ^7.2",
-                "guzzlehttp/psr7": "^1.7 || ^2.0",
-                "php": ">=7.2"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "~2.12",
-                "phpunit/phpunit": "^7",
-                "squizlabs/php_codesniffer": "~2.6"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "MailchimpMarketing\\": "lib/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "proprietary"
-            ],
-            "authors": [
-                {
-                    "name": "Mailchimp",
-                    "homepage": "https://github.com/mailchimp/mailchimp-marketing-php"
-                }
-            ],
-            "homepage": "http://swagger.io",
-            "keywords": [
-                "api",
-                "php",
-                "sdk",
-                "swagger"
-            ],
-            "support": {
-                "source": "https://github.com/mailchimp/mailchimp-marketing-php/tree/v3.0.80"
-            },
-            "time": "2022-11-02T19:19:48+00:00"
-        },
-        {
             "name": "mailchimp/transactional",
             "version": "1.0.50",
             "source": {
@@ -18282,6 +18278,7 @@
     "stability-flags": {
         "drupal/advagg": 15,
         "drupal/better_exposed_filters": 10,
+        "drupal/commerce_ajax_atc": 5,
         "drupal/commerce_combine_carts": 5,
         "drupal/commerce_google_tag_manager": 10,
         "drupal/commerce_invoice": 5,

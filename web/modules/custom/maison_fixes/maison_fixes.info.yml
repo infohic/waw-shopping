@@ -6,3 +6,6 @@ package: Custom
 version: '9.x-1.0'
 dependencies:
   - simple_sitemap:simple_sitemap
+  - drupal:commerce
+  - drupal:commerce_cart
+  - drupal:commerce_cart_ajax

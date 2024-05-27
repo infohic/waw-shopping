@@ -180,6 +180,7 @@
         "drupal/commerce": "^2.21",
         "drupal/commerce_abandoned_carts": "^2.0",
         "drupal/commerce_add_to_cart_link": "^2.0",
+        "drupal/commerce_ajax_atc": "^1.0@RC",
         "drupal/commerce_cart_api": "^1.6",
         "drupal/commerce_checkout_order_fields": "^1.1",
         "drupal/commerce_combine_carts": "^1.0@RC",
@@ -278,7 +279,6 @@
         "jackmoore/colorbox": "^1.6",
         "jsanahuja/jqueryinstagramfeed": "^1.4",
         "kenwheeler/slick": "^1.6",
-        "mailchimp/marketing": "^3.0",
         "phpoffice/phpspreadsheet": "^1.16"
     },
     "conflict": {

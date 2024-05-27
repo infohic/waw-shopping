@@ -5,13 +5,10 @@ use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
 use Drupal\Component\Plugin\Exception\PluginNotFoundException;
 use Drupal\Component\Render\FormattableMarkup;
-use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\maison_fixes\ProductHelper;
-use Drupal\user\Entity\User;
 use Drupal\views\ViewExecutable;
-use Symfony\Component\DependencyInjection\Reference;
 
 function maison_fixes_views_pre_render(ViewExecutable $view) {
 
@@ -317,4 +314,12 @@ function maison_fixes_page_attachments(array &$attachments) {
   if (\Drupal::service('router.admin_context')->isAdminRoute()) {
     $attachments['#attached']['library'][] = 'maison_fixes/admin_styling';
   }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ */
+function maison_fixes_preprocess_page(&$variables) {
+  // Attach the add_to_cart library.
+  $variables['#attached']['library'][] = 'maison_fixes/add_to_cart';
 }

@@ -194,6 +194,18 @@
           }
         }
 
+        .add-to-cart-message, .add-to-cart-ajax {
+          position: absolute;
+          margin: 0;
+          width: 100%;
+          z-index: 1;
+        }
+
+        .add-to-cart-ajax {
+          bottom: -4%;
+          text-align: center;
+        }
+
         .field--name-field-out-of-stock {
           background-color: #383739;
           color: white;
