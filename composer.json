@@ -278,6 +278,7 @@
         "jackmoore/colorbox": "^1.6",
         "jsanahuja/jqueryinstagramfeed": "^1.4",
         "kenwheeler/slick": "^1.6",
+        "mailchimp/marketing": "^3.0",
         "phpoffice/phpspreadsheet": "^1.16"
     },
     "conflict": {
