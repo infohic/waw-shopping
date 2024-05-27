@@ -9,6 +9,7 @@ dependencies:
     - commerce_promotion
     - commerce_shipping
     - commerce_stripe
+    - mailchimp_ecommerce_commerce
 _core:
   default_config_hash: W37E6amSN5ZwF0sP-cmLtXFkJXrwBk0M7fiqWgXXclI
 label: Default
@@ -74,7 +75,15 @@ configuration:
       weight: 11
       wrapper_element: fieldset
       display_label: 'Additional information'
-    coupon_redemption:
+    subscription_information:
       step: _disabled
       weight: 12
+      label: 'Subscribe to our newsletter'
+      review: 0
+      review_label: 'Subscribe to newsletter:'
+      review_label_on: 'Yes'
+      review_label_off: 'No'
+    coupon_redemption:
+      step: _disabled
+      weight: 13
       allow_multiple: false
