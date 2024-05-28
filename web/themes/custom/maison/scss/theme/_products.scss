@@ -170,36 +170,6 @@
           }
         }
 
-        .add-to-cart-link, .field--name-field-out-of-stock {
-          width: 90%;
-          text-align: center;
-          position: absolute;
-          left: 5%;
-          bottom: 1%;
-          z-index: 999;
-          padding: 8px;
-          color: #383739;
-          -webkit-box-shadow: inset 0 0 3px 0 #fff;
-          box-shadow: inset 0 0 3px 0 #fff;
-          font-weight: 700;
-          font-size: 12px;
-          text-decoration: none;
-          text-transform: uppercase;
-          transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
-          border: 1px solid #383739;
-          background: #f3f1f1;
-          opacity: .7;
-          &:hover {
-            transform: scale(1.1);
-          }
-        }
-
-        .field--name-field-out-of-stock {
-          background-color: #383739;
-          color: white;
-          cursor: not-allowed;
-        }
-
         .overlay-images {
           .gallery-image {
             opacity: 0;
@@ -229,20 +199,50 @@
         }
       }
     }
+    .add-to-cart-link, .field--name-field-out-of-stock {
+      width: 75%;
+      text-align: center;
+      position: absolute;
+      left: 13%;
+      bottom: 0%;
+      z-index: 999;
+      padding: 4px;
+      color: #383739;
+      -webkit-box-shadow: inset 0 0 3px 0 #fff;
+      box-shadow: inset 0 0 3px 0 #fff;
+      font-weight: 700;
+      font-size: 11px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
+      border: 1px solid #383739;
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .field--name-field-out-of-stock {
+      background-color: #383739;
+      color: white;
+      cursor: not-allowed;
+    }
   }
 
   h3 {
-    font-size: 13px;
-    font-weight: 500;
-    color: #6c757d;
+    font-size: 7px;
+    font-weight: 600;
+    color: #383739;
     text-transform: uppercase;
-    margin: 13px 0 0 0;
-    text-align: center;
+    margin: 5px 12px 10px;
+    text-align: start;
     overflow: hidden;
     text-overflow: ellipsis;
-    display: -webkit-box;
+    display: flex;
+    justify-content: start;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+    padding-bottom: 5px;
+
   }
   .product-title.hover {
     overflow: unset;
@@ -303,8 +303,6 @@
     }
 
     .final-price {
-      // background: none !important;
-      padding: 0 10px;
       max-height: 25px;
       color: #383739;
       font-weight: normal;
@@ -317,7 +315,6 @@
   .price-section {
     display: flex;
     justify-content: center;
-    gap: 10px;
       .field--name-field-original-price {
         text-decoration: line-through;
         max-height: 25px;
@@ -367,6 +364,9 @@
     top: 0;
     left: 0;
     right: auto;
+    background: #ed557f;
+    color: white;
+    padding: 2px 15px
   }
 
   .pager {
@@ -389,21 +389,27 @@
           display: inline-flex;
           width: 100%;
           overflow: hidden;
-          justify-content: center;
+          justify-content: start;
+          font-size: 0.5rem;
 
           .form-item {
             margin: 4px 0 2px 0;
             flex: 0 0 20%;
             order: 1;
+            background:none;
           }
 
           .form-item.form-item-purchased-entity-0-attributes-attribute-capacity {
             flex: 0 0 22%;
             margin: 4px 2px 2px 2px;
+            // background: #ed557f;
+            // color: #fff;
+            // padding: 3px;
           }
 
           .form-item:has(.product--rendered-attribute__selected) {
             order: -1;
+            background:none;
           }
 
           input {
@@ -469,6 +475,7 @@
         }
         .link-more {
           cursor: pointer;
+          color: #ed557f;
         }
       }
         .form-actions {
@@ -735,12 +742,8 @@
       }
     }
     .product-wrapper {
-      .gallery-section {
-        .overlay-wrapper {
-          .add-to-cart-link, .field--name-field-out-of-stock{
-            width: 100%;
-          }
-        }
+      .add-to-cart-link, .field--name-field-out-of-stock{
+        width: 100%;
       }
     }
   }
