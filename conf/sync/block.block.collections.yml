@@ -1,6 +1,6 @@
 uuid: 0750e464-87e8-4950-91f9-17d933218eda
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - facets.facet.collections
