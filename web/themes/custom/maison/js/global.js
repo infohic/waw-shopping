@@ -97,11 +97,10 @@
 
       //Added open class to mobile-filter for changing styles when it open
       $('.mobile-filters').on('click', function() {
-        if ($(this).find('.closed').length) {
-          $(this).addClass('open');
-        } else {
+        $('.mobile-filters').each(function() {
           $(this).removeClass('open');
-        }
+        });
+        $(this).addClass('open');
       });
 
       // Product variations colors hide
