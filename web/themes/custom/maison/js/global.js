@@ -48,6 +48,17 @@
         }
       });
 
+      //Added open class to facet-checkbox for displaying item-list-checkbox
+      document.addEventListener('DOMContentLoaded', function() {
+        $(document).off('click', '.facet-checkbox').on('click', '.facet-checkbox', function(event) {
+          if ($(this).hasClass('open')) {
+            $(this).removeClass('open');
+          } else {
+            $(this).addClass('open');
+          }
+        });
+      });
+
       if (screen.width < 992) {
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');
@@ -91,17 +102,6 @@
         } else {
           $(this).removeClass('open');
         }
-      });
-
-      //Added open class to facet-checkbox for displaying item-list-checkbox
-      document.addEventListener('DOMContentLoaded', function() {
-        $(document).off('click', '.facet-checkbox').on('click', '.facet-checkbox', function(event) {
-          if ($(this).hasClass('open')) {
-            $(this).removeClass('open');
-          } else {
-            $(this).addClass('open');
-          }
-        });
       });
 
       // Product variations colors hide
