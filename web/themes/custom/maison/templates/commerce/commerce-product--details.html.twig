@@ -27,8 +27,6 @@
         <div class="overlay-links">
           {{ product.variation_add_to_wishlist_link }}
         </div>
-          {{ product.variation_add_to_cart_link }}
-          {{ product.variation_field_out_of_stock }}
         <div class="overlay-images">
           {% if product.variation_field_gallery.0 %}
             <div class="main-image">
@@ -44,20 +42,22 @@
       </div>
     </section>
     <section class="product-info-section col-md-12">
-      {{- product.variations -}}
-      <h3 class="product-title">{{ product.variation_title }}</h3>
-      <h4 class="product-attributes">
-        {{ product.variation_attributes.variation_attribute_color }}
-        {{ product.variation_attributes.variation_attribute_size }}
-        {{ product.variation_attributes.variation_attribute_material }}
-      </h4>
-      {{ product.variation_salemessage }}
       <div class="price-section">
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
           {{ product.variation_field_price_original }}
         {% endif %}
           {{ product.variation_price }}
       </div>
+      <h3 class="product-title">{{ product.variation_title }}</h3>
+      {{- product.variations -}}
+      <h4 class="product-attributes">
+        {{ product.variation_attributes.variation_attribute_color }}
+        {{ product.variation_attributes.variation_attribute_size }}
+        {{ product.variation_attributes.variation_attribute_material }}
+      </h4>
+      {{ product.variation_salemessage }}
+      {{ product.variation_add_to_cart_link }}
+      {{ product.variation_field_out_of_stock }}
     </section>
   </div>
 </article>
