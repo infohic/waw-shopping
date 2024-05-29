@@ -204,7 +204,7 @@
       text-align: center;
       position: absolute;
       left: 13%;
-      bottom: 0%;
+      bottom: -5px;
       z-index: 999;
       padding: 4px;
       color: #383739;
@@ -229,7 +229,7 @@
   }
 
   h3 {
-    font-size: 7px;
+    font-size: 9px;
     font-weight: 600;
     color: #383739;
     text-transform: uppercase;
@@ -433,16 +433,18 @@
           input:checked + label[for*="capacity"] {
             background-color: #000000;
             color: #ffffff;
-            width: 35px;
-            display: flex;
+            width: 38px;
             padding: 2px;
+            font-size: 9px;
+            display: block;
           }
           input + label[for*="capacity"] {
             background-color: #e0e0e0;
             color: #000;
-            width: 35px;
-            display: flex;
+            width: 38px;
             padding: 2px;
+            font-size: 9px;
+            display: block;
           }
           
           label.option {
@@ -758,8 +760,8 @@
     }
     .product-wrapper {
       .add-to-cart-link, .field--name-field-out-of-stock{
-        width: 100%;
-        left: 8%;
+        width: 90%;
+        left: 5%;
       }
     }
   }
