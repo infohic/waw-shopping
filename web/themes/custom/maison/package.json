@@ -17,7 +17,6 @@
   "dependencies": {
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",
-    "gulp-cli": "^3.0.0",
     "jquery": "^3.7.1",
     "popper.js": "^1.14.3"
   },
@@ -28,6 +27,7 @@
     "gulp": "^5.0.0",
     "gulp-autoprefixer": "^9.0.0",
     "gulp-clean-css": "^4.3.0",
+    "gulp-cli": "^3.0.0",
     "gulp-concat": "^2.6.1",
     "gulp-html-replace": "^1.6.2",
     "gulp-postcss": "^10.0.0",
@@ -37,6 +37,7 @@
     "gulp-sourcemaps": "^3.0.0",
     "gulp-uglify": "^3.0.2",
     "merge-stream": "^2.0.0",
-    "sass": "^1.76.0"
+    "sass": "^1.76.0",
+    "undertaker": "^2.0.0"
   }
 }

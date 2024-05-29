@@ -20,7 +20,7 @@
         if (discount_price.length > 0) {
           $(this).find('.gallery-section').once().append('<img alt="discount" src="/themes/custom/maison/images/discount.png" class="discount-label"/>');
           $(this).find('.discount-label').show();
-          final_price.css('background', '#ff4747');
+          final_price.css('color', '#ff4747');
         } else {
           $(this).find('.discount-label').hide();
         }

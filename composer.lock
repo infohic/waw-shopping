@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b2f395d2eb50d0906a67b08942daa8d8",
+    "content-hash": "103410a97d27e6bfa18078602b3f9cd4",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -3435,6 +3435,57 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/commerce_add_to_cart_link",
                 "issues": "https://drupal.org/project/issues/commerce_add_to_cart_link"
+            }
+        },
+        {
+            "name": "drupal/commerce_ajax_atc",
+            "version": "1.0.0-rc2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/commerce_ajax_atc.git",
+                "reference": "1.0.0-rc2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/commerce_ajax_atc-1.0.0-rc2.zip",
+                "reference": "1.0.0-rc2",
+                "shasum": "60db37aeff55754d83289bc74babf4d8714cafb9"
+            },
+            "require": {
+                "drupal/commerce": "^2.36",
+                "drupal/commerce_cart": "*",
+                "drupal/core": "^9.3 || ^10"
+            },
+            "require-dev": {
+                "drupal/colorbox_load": "^1.2",
+                "drupal/commerce_vado": "^2.0",
+                "drupal/commerce_variation_cart_form": "^1.2"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc2",
+                    "datestamp": "1706581681",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "RC releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "tonytheferg",
+                    "homepage": "https://www.drupal.org/user/3592641"
+                }
+            ],
+            "description": "Commerce Ajax ATC is a flexible ajax solution.",
+            "homepage": "http://drupal.org/project/commerce_ajax_atc",
+            "support": {
+                "source": "https://git.drupalcode.org/project/commerce_ajax_atc"
             }
         },
         {
@@ -7566,6 +7617,177 @@
             ],
             "description": "Mailchimp is an integration with the Mailchimp Mass email tool.",
             "homepage": "http://drupal.org/project/mailchimp",
+            "support": {
+                "source": "https://git.drupalcode.org/project/mailchimp"
+            }
+        },
+        {
+            "name": "drupal/mailchimp_ecommerce",
+            "version": "2.1.0-beta1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/mailchimp_ecommerce.git",
+                "reference": "2.1.0-beta1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/mailchimp_ecommerce-2.1.0-beta1.zip",
+                "reference": "2.1.0-beta1",
+                "shasum": "7eb85047c6931ed8e868d1d362d8d35f7cfe5d89"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10",
+                "drupal/mailchimp": ">=2.0",
+                "drupal/mailchimp_lists": "*"
+            },
+            "require-dev": {
+                "drupal/commerce": "*",
+                "drupal/commerce_cart": "*",
+                "drupal/commerce_checkout": "*",
+                "drupal/commerce_order": "*",
+                "drupal/commerce_price": "*",
+                "drupal/commerce_product": "*",
+                "drupal/ubercart": "*"
+            },
+            "suggest": {
+                "drupal/commerce": "Required for Mailchimp E-Commerce Commerce, which provides the products and orders to sync."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.1.0-beta1",
+                    "datestamp": "1686170435",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Beta releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Dan Ruscoe (ruscoe)",
+                    "homepage": "https://www.drupal.org/u/ruscoe",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Amy Vaillancourt-Sals (amyvs)",
+                    "homepage": "https://www.drupal.org/u/amyvs",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "gcb",
+                    "homepage": "https://www.drupal.org/user/1682976"
+                },
+                {
+                    "name": "kescoto-thinkshout",
+                    "homepage": "https://www.drupal.org/user/3664824"
+                },
+                {
+                    "name": "levelos",
+                    "homepage": "https://www.drupal.org/user/54135"
+                },
+                {
+                    "name": "maximumpotter",
+                    "homepage": "https://www.drupal.org/user/3653774"
+                },
+                {
+                    "name": "mshaver",
+                    "homepage": "https://www.drupal.org/user/39079"
+                },
+                {
+                    "name": "tauno",
+                    "homepage": "https://www.drupal.org/user/105595"
+                }
+            ],
+            "description": "Add E-Commerce functionality with Mailchimp email service.",
+            "homepage": "https://www.drupal.org/project/mailchimp_ecommerce",
+            "support": {
+                "source": "http://cgit.drupalcode.org/mailchimp_ecommerce",
+                "issues": "https://www.drupal.org/project/issues/mailchimp_ecommerce"
+            }
+        },
+        {
+            "name": "drupal/mailchimp_lists",
+            "version": "2.2.3",
+            "require": {
+                "drupal/core": "^8.7.7 || ^9 || ^10",
+                "drupal/mailchimp": "*"
+            },
+            "type": "metapackage",
+            "extra": {
+                "drupal": {
+                    "version": "2.2.3",
+                    "datestamp": "1715883765",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "aprice42",
+                    "homepage": "https://www.drupal.org/user/369147"
+                },
+                {
+                    "name": "bdimaggio",
+                    "homepage": "https://www.drupal.org/user/70688"
+                },
+                {
+                    "name": "brendanthinkshout",
+                    "homepage": "https://www.drupal.org/user/3578399"
+                },
+                {
+                    "name": "gcb",
+                    "homepage": "https://www.drupal.org/user/1682976"
+                },
+                {
+                    "name": "kescoto-thinkshout",
+                    "homepage": "https://www.drupal.org/user/3664824"
+                },
+                {
+                    "name": "levelos",
+                    "homepage": "https://www.drupal.org/user/54135"
+                },
+                {
+                    "name": "mariacha1",
+                    "homepage": "https://www.drupal.org/user/2210776"
+                },
+                {
+                    "name": "maximumpotter",
+                    "homepage": "https://www.drupal.org/user/3653774"
+                },
+                {
+                    "name": "mshaver",
+                    "homepage": "https://www.drupal.org/user/39079"
+                },
+                {
+                    "name": "olivier.bouwman",
+                    "homepage": "https://www.drupal.org/user/2799483"
+                },
+                {
+                    "name": "tauno",
+                    "homepage": "https://www.drupal.org/user/105595"
+                },
+                {
+                    "name": "wxactly",
+                    "homepage": "https://www.drupal.org/user/3181097"
+                },
+                {
+                    "name": "xenophyle",
+                    "homepage": "https://www.drupal.org/user/664428"
+                }
+            ],
+            "description": "Manage and integrate Mailchimp audiences.",
+            "homepage": "https://www.drupal.org/project/mailchimp",
             "support": {
                 "source": "https://git.drupalcode.org/project/mailchimp"
             }
@@ -18056,6 +18278,7 @@
     "stability-flags": {
         "drupal/advagg": 15,
         "drupal/better_exposed_filters": 10,
+        "drupal/commerce_ajax_atc": 5,
         "drupal/commerce_combine_carts": 5,
         "drupal/commerce_google_tag_manager": 10,
         "drupal/commerce_invoice": 5,
@@ -18063,6 +18286,7 @@
         "drupal/commerce_product_review": 15,
         "drupal/commerce_shipping": 5,
         "drupal/commerce_wishlist": 10,
+        "drupal/mailchimp_ecommerce": 10,
         "drupal/security_review": 15,
         "drupal/simplenews": 10,
         "drupal/term_reference_fancytree": 5,
