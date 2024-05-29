@@ -12,7 +12,7 @@ dependencies:
 id: shopbanner
 theme: maison
 region: breadcrumbs
-weight: -28
+weight: -29
 provider: null
 plugin: 'block_content:9f4d38b0-04c2-4251-a566-1634d8fc7ea3'
 settings:

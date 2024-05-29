@@ -59,6 +59,26 @@ function maison_preprocess_commerce_wishlist_block(&$variables)
 }
 
 function maison_preprocess_page(&$variables) {
+  if (isset($variables['page']['breadcrumbs'])) {
+    $content = $variables['page']['breadcrumbs'];
+
+    if (isset($content['category_2'])) {
+      $variables['category_filter'] = $content['category_2'];
+    }
+    if (isset($content['variationsproductvariationbrand'])) {
+      $variables['brand_filter'] = $content['variationsproductvariationbrand'];
+    }
+    if (isset($content['typeofproduct_2'])) {
+      $variables['typeofproduct_filter'] = $content['typeofproduct_2'];
+    }
+    if (isset($content['concern_2'])) {
+      $variables['concern_filter'] = $content['concern_2'];
+    }
+    if (isset($content['price_2'])) {
+      $variables['price_filter'] = $content['price_2'];
+    }
+  }
+
   $slideout = $variables['page']['slideout'];
   $sitebar_first = $variables['page']['sitebar_first'];
   $sitebar_second = $variables['page']['sitebar_second'];
@@ -166,4 +186,3 @@ function maison_preprocess_paragraph(array &$variables) {
     $variables['discount_amount'] = $product_variation->get('field_discount_amount')->value;
   }
 }
-

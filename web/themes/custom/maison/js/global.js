@@ -12,21 +12,17 @@
     attach: function(context, settings) {
 
       document.addEventListener('DOMContentLoaded', function() {
-        // Get the video element using querySelector
         let video = document.querySelector('video[autoplay]');
+        if (video) {
+          video.addEventListener('ended', function() {
+            this.currentTime = 0;
+            this.play();
+          });
 
-        video.addEventListener('ended', function() {
-          // When the video ends, set its currentTime to 0 to replay it
-          this.currentTime = 0;
-          this.play();
-        });
-
-        // Check if the video is paused, and play it if needed
-        document.addEventListener('DOMContentLoaded', function() {
-          if (video && video.paused) {
+          if (video.paused) {
             video.play();
           }
-        });
+        }
       });
 
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
@@ -50,6 +46,17 @@
           $searchToggle.removeClass('active');
           $searchForm.removeClass('active');
         }
+      });
+
+      //Added open class to facet-checkbox for displaying item-list-checkbox
+      document.addEventListener('DOMContentLoaded', function() {
+        $(document).off('click', '.facet-checkbox').on('click', '.facet-checkbox', function(event) {
+          if ($(this).hasClass('open')) {
+            $(this).removeClass('open');
+          } else {
+            $(this).addClass('open');
+          }
+        });
       });
 
       if (screen.width < 992) {
@@ -78,6 +85,7 @@
         }
       );
 
+      //Animation for arrows in mobile view in Four pillars section
       $('.paragraph--type--four-pillars-item').hover(
         function () {
           $(this).find('.field--name-field-title').addClass('open');
@@ -86,6 +94,14 @@
           $(this).find('.field--name-field-title').removeClass('open');
         }
       );
+
+      //Added open class to mobile-filter for changing styles when it open
+      $('.mobile-filters').on('click', function() {
+        $('.mobile-filters').each(function() {
+          $(this).removeClass('open');
+        });
+        $(this).addClass('open');
+      });
 
       // Product variations colors hide
       var products = $('.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios').once('global');

@@ -16,13 +16,13 @@ third_party_settings:
 id: filterby
 theme: maison
 region: breadcrumbs
-weight: -38
+weight: -39
 provider: null
 plugin: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
 settings:
   id: 'block_content:c895c775-4c26-40df-877e-213b81980a11'
   label: 'FILTER BY'
-  label_display: visible
+  label_display: '0'
   provider: block_content
   status: true
   info: ''

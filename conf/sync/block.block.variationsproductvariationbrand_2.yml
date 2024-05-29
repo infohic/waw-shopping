@@ -12,7 +12,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'facet brand-facet'
+    block_class: 'facet brand-facet facet-checkbox'
 id: variationsproductvariationbrand_2
 theme: maison
 region: sitebar_first
