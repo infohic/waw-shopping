@@ -1,0 +1,7 @@
+maison_fixes.ajax_add:
+  path: '/maison_fixes/ajax/add'
+  defaults:
+    _controller: '\Drupal\maison_fixes\Controller\AjaxAddToCartController::add'
+    _title: 'Add to Cart'
+  requirements:
+    _permission: 'access content'

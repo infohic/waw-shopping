@@ -170,6 +170,52 @@
           }
         }
 
+<<<<<<< HEAD
+=======
+        .add-to-cart-link, .field--name-field-out-of-stock {
+          width: 90%;
+          text-align: center;
+          position: absolute;
+          left: 5%;
+          bottom: 1%;
+          z-index: 999;
+          padding: 8px;
+          color: #383739;
+          -webkit-box-shadow: inset 0 0 3px 0 #fff;
+          box-shadow: inset 0 0 3px 0 #fff;
+          font-weight: 700;
+          font-size: 12px;
+          text-decoration: none;
+          text-transform: uppercase;
+          transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
+          border: 1px solid #383739;
+          background: #f3f1f1;
+          opacity: .7;
+          &:hover {
+            transform: scale(1.1);
+          }
+        }
+
+        .add-to-cart-message, .add-to-cart-ajax {
+          position: absolute;
+          margin: 0;
+          width: 100%;
+          z-index: 1;
+        }
+
+        .add-to-cart-ajax {
+          bottom: -4%;
+          text-align: center;
+        }
+
+        .field--name-field-out-of-stock {
+          background-color: #383739;
+          color: white;
+          cursor: not-allowed;
+          opacity: 1;
+        }
+
+>>>>>>> bed_dev
         .overlay-images {
           .gallery-image {
             opacity: 0;
@@ -444,7 +490,7 @@
             display: flex;
             padding: 2px;
           }
-          
+
           label.option {
             cursor: pointer;
             margin: 0 2px;

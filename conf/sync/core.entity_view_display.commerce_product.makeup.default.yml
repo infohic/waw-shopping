@@ -9,8 +9,10 @@ dependencies:
     - field.field.commerce_product.makeup.field_parent_code
     - field.field.commerce_product.makeup.field_upsale
   module:
-    - commerce_pado
+    - commerce_ajax_atc
+    - commerce_product
     - commerce_product_review
+    - commerce_wishlist
     - ds
     - field_formatter_class
 id: commerce_product.makeup.default
@@ -68,13 +70,17 @@ content:
     weight: 0
     region: content
   variations:
-    type: commerce_pado_add_to_cart
+    type: commerce_add_to_cart
     label: hidden
     settings:
       combine: true
-      add_on_field: field_upsale
-      multiple: true
     third_party_settings:
+      commerce_ajax_atc:
+        enable_ajax: true
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
       field_formatter_class:
         class: ''
       ds:
