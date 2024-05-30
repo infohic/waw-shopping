@@ -56,7 +56,9 @@
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
       {{ product.variation_salemessage }}
-      {{ product.variation_add_to_cart_link }}
+      {% if product.variation_field_out_of_stock|render|striptags|trim is empty %}
+        {{ product.variation_add_to_cart_link }}
+      {% endif %}
       {{ product.variation_field_out_of_stock }}
     </section>
   </div>

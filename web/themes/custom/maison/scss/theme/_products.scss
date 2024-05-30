@@ -212,7 +212,7 @@
           cursor: not-allowed;
           opacity: 1;
         }
-        
+
         .overlay-images {
           .gallery-image {
             opacity: 0;
@@ -243,22 +243,18 @@
       }
     }
     .add-to-cart-link, .field--name-field-out-of-stock {
-      width: 75%;
+      display: block;
+      width: 90%;
       text-align: center;
-      position: absolute;
-      left: 13%;
-      bottom: -5px;
-      z-index: 999;
+      margin: 0 auto 10px;
       padding: 4px;
       color: #383739;
-      -webkit-box-shadow: inset 0 0 3px 0 #fff;
-      box-shadow: inset 0 0 3px 0 #fff;
       font-weight: 700;
       font-size: 11px;
       text-decoration: none;
       text-transform: uppercase;
-      transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
       border: 1px solid #383739;
+      transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
       &:hover {
         transform: scale(1.1);
       }
@@ -358,16 +354,16 @@
   .price-section {
     display: flex;
     justify-content: center;
-      .field--name-field-original-price {
-        text-decoration: line-through;
-        max-height: 25px;
-        padding: 0 10px;
-        background: #383739;
-        color: #ffffff;
-        font-weight: bold;
-        font-size: 14px;
-        line-height: 24px;
-      }
+    .field--name-field-original-price {
+      text-decoration: line-through;
+      max-height: 25px;
+      padding: 0 10px;
+      background: #383739;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 14px;
+      line-height: 24px;
+    }
     .main-price {
       .price {
         .final-price {
@@ -421,136 +417,136 @@
     display: none;
   }
 
-    .product-info-section {
-      text-align: center;
-      .field--name-quantity {
-        display: none;
-      }
+  .product-info-section {
+    text-align: center;
+    .field--name-quantity {
+      display: none;
+    }
 
-      .commerce-order-item-add-to-cart-form {
-        .form-radios {
-          display: inline-flex;
-          width: 100%;
-          overflow: hidden;
-          justify-content: start;
-          font-size: 0.5rem;
+    .commerce-order-item-add-to-cart-form {
+      .form-radios {
+        display: inline-flex;
+        width: 100%;
+        overflow: hidden;
+        justify-content: start;
+        font-size: 0.5rem;
 
-          .form-item {
-            margin: 4px 0 2px 0;
-            flex: 0 0 20%;
-            order: 1;
-            background:none;
+        .form-item {
+          margin: 4px 0 2px 0;
+          flex: 0 0 20%;
+          order: 1;
+          background:none;
+        }
+
+        .form-item.form-item-purchased-entity-0-attributes-attribute-capacity {
+          flex: 0 0 22%;
+          margin: 4px 2px 2px 2px;
+          // background: #ed557f;
+          // color: #fff;
+          // padding: 3px;
+        }
+
+        .form-item:has(.product--rendered-attribute__selected) {
+          order: -1;
+          background:none;
+        }
+
+        input {
+          display: none;
+        }
+
+        input + label div .field--name-field-image img {
+          display: inline;
+        }
+
+        input:checked + label {
+          font-weight: bold;
+          color: #000000;
+        }
+
+        input:checked + label div .field--name-field-color .color_field__swatch {
+          outline: 4px #383739 double;
+          border: none;
+        }
+
+        input:checked + label[for*="capacity"] {
+          background-color: #000000;
+          color: #ffffff;
+          width: 38px;
+          padding: 2px;
+          font-size: 9px;
+          display: block;
+        }
+        input + label[for*="capacity"] {
+          background-color: #e0e0e0;
+          color: #000;
+          width: 38px;
+          padding: 2px;
+          font-size: 9px;
+          display: block;
+        }
+
+        label.option {
+          cursor: pointer;
+          margin: 0 2px;
+
+          .color_field__swatch {
+            border: 1px solid;
           }
 
-          .form-item.form-item-purchased-entity-0-attributes-attribute-capacity {
-            flex: 0 0 22%;
-            margin: 4px 2px 2px 2px;
-            // background: #ed557f;
-            // color: #fff;
-            // padding: 3px;
-          }
-
-          .form-item:has(.product--rendered-attribute__selected) {
-            order: -1;
-            background:none;
-          }
-
-          input {
+          .field--name-name {
             display: none;
           }
+        }
 
-          input + label div .field--name-field-image img {
-            display: inline;
-          }
+        .ajax-progress {
+          position: absolute;
+          top: 25%;
+        }
 
-          input:checked + label {
-            font-weight: bold;
-            color: #000000;
-          }
+        .product--rendered-attribute__selected.form-radio {
+          display: inline-block;
+          position: absolute;
+          border: none;
+          background: none;
+          padding: 3px 42px 3px 3px;
+          border-radius: unset;
+        }
 
-          input:checked + label div .field--name-field-color .color_field__swatch {
-            outline: 4px #383739 double;
-            border: none;
-          }
+        .product--rendered-attribute__selected.form-radio:checked {
+          //border-bottom: #000000 2px solid;
+        }
 
-          input:checked + label[for*="capacity"] {
-            background-color: #000000;
-            color: #ffffff;
-            width: 38px;
-            padding: 2px;
-            font-size: 9px;
-            display: block;
-          }
-          input + label[for*="capacity"] {
-            background-color: #e0e0e0;
-            color: #000;
-            width: 38px;
-            padding: 2px;
-            font-size: 9px;
-            display: block;
-          }
+        .product--rendered-attribute__selected.form-radio:checked:after {
+          content: '';
+        }
 
+        .form-item-purchased-entity-0-attributes-attribute-scent {
           label.option {
-            cursor: pointer;
-            margin: 0 2px;
-
-            .color_field__swatch {
-              border: 1px solid;
-            }
-
             .field--name-name {
-              display: none;
-            }
-          }
-
-          .ajax-progress {
-            position: absolute;
-            top: 25%;
-          }
-
-          .product--rendered-attribute__selected.form-radio {
-            display: inline-block;
-            position: absolute;
-            border: none;
-            background: none;
-            padding: 3px 42px 3px 3px;
-            border-radius: unset;
-          }
-
-          .product--rendered-attribute__selected.form-radio:checked {
-            //border-bottom: #000000 2px solid;
-          }
-
-          .product--rendered-attribute__selected.form-radio:checked:after {
-            content: '';
-          }
-
-          .form-item-purchased-entity-0-attributes-attribute-scent {
-            label.option {
-              .field--name-name {
-                display: block;
-              }
+              display: block;
             }
           }
         }
-        .link-more {
-          cursor: pointer;
-          color: #ed557f;
-        }
       }
-        .form-actions {
-          display: none;
-        }
-      .field--name-variations {
-        fieldset {
-          margin-top: 10px;
-        }
-        fieldset:has(.form-type-radio:only-child) {
-          display: none;
-        }
+      .link-more {
+        cursor: pointer;
+        color: #ed557f;
       }
+    }
+    .form-actions {
+      display: none;
+    }
+    .field--name-variations {
+      fieldset {
+        margin-top: 10px;
       }
+      fieldset:has(.form-type-radio:only-child) {
+        display: none;
+      }
+    }
   }
+}
 .region-content .block-views-exposed-filter-blockshop-page-1 {
   position: absolute;
   right: 0;
