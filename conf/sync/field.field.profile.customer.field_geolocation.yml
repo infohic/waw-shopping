@@ -1,0 +1,21 @@
+uuid: 3de19fc7-f956-4a61-89ca-9db510dcbc96
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.profile.field_geolocation
+    - profile.type.customer
+  module:
+    - geolocation
+id: profile.customer.field_geolocation
+field_name: field_geolocation
+entity_type: profile
+bundle: customer
+label: Geolocation
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: geolocation

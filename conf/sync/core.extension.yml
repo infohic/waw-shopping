@@ -93,6 +93,10 @@ module:
   field_ui: 0
   file: 0
   filter: 0
+  geofield: 0
+  geolocation: 0
+  geolocation_address: 0
+  geolocation_google_maps: 0
   google_tag: 0
   help: 0
   honeypot: 0
@@ -100,8 +104,10 @@ module:
   image: 0
   inline_entity_form: 0
   jquery_ui: 0
+  jquery_ui_autocomplete: 0
   jquery_ui_datepicker: 0
   jquery_ui_effects: 0
+  jquery_ui_menu: 0
   jquery_ui_slider: 0
   jquery_ui_touch_punch: 0
   layout_discovery: 0
