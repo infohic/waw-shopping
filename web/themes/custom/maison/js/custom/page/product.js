@@ -37,8 +37,8 @@
                 $('.cart--cart-block').replaceWith(response.cart_block_html);
               }
 
-              // Add a message near the clicked add to cart button.
-              $button.after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
+              // Add a message after overlay-links div
+              $button.closest('.product-wrapper').find('.overlay-links').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
             } else {
               alert('An error occurred while adding the product to the cart 1.');
             }
