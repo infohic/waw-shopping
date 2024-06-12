@@ -96,8 +96,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected $existed_attributes = [
     'color' => 'color',
+    'netweight' => 'netweight',
     'capacity' => 'capacity',
-    'scent' => 'scent'
+    'size' => 'wpsize'
   ];
 
   /**
@@ -296,7 +297,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Brand taxonomy
-    if ($value['attr']['Manufacturer']) {
+    if ($value['attr']['BrandName']) {
       $vocabulary = Vocabulary::load('brands');
 
       $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
@@ -305,7 +306,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $value['attr']['Manufacturer'],
+          'name' => $value['attr']['BrandName'],
           'vid' => $vocabulary->id(),
           'parent' => $parent_term->id(),
         ]);
@@ -313,7 +314,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       if (empty($term_exists)) {
         $term = Term::create([
           'vid' => $vocabulary->id(),
-          'name' => $value['attr']['Manufacturer'],
+          'name' => $value['attr']['BrandName'],
           'parent' => $parent_term->id(),
         ]);
         $term->save();
@@ -352,20 +353,20 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Suppliers taxonomy
-    if ($value['attr']['SupplierName']) {
+    if ($value['attr']['wawpetsuppliername']) {
       $suppliers_vocabulary = Vocabulary::load('suppliers');
 
       $suppliers_term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $value['attr']['SupplierName'],
+          'name' => $value['attr']['wawpetsuppliername'],
           'vid' => $suppliers_vocabulary->id()
         ]);
 
       if (empty($suppliers_term_exists)) {
         $supplier_term = Term::create([
           'vid' => $suppliers_vocabulary->id(),
-          'name' => $value['attr']['SupplierName'],
+          'name' => $value['attr']['wawpetsuppliername'],
           'parent' => 0,
         ]);
         $supplier_term->save();
@@ -453,9 +454,28 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $atr_values = ProductAttribute::load($machine_name);
 
           foreach ($atr_values->getValues() as $atr_value) {
+            if ($machine_name === 'netweight') {
+              $attribute = (float) $attribute;
+              if ($attribute < 1) {
+                $attribute = $attribute * 1000;
+                $attribute = $attribute . ' g';
+                break;
+              } else {
+                $attribute = $attribute . ' kg';
+                break;
+              }
+            }
+
             if ($machine_name === 'capacity') {
               $attribute = (float) $attribute;
-              $attribute = (string) $attribute . ' ml';
+              if ($attribute < 1) {
+                $attribute = $attribute * 1000;
+                $attribute = $attribute . ' ml';
+                break;
+              } else {
+                $attribute = $attribute . ' l';
+                break;
+              }
             }
 
             if ($atr_value->getName() === trim($attribute)) {
@@ -533,9 +553,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
       $stock_difference = (int)$value['attr']['Quantity'] - $stock_level;
 
-      $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
-    } else {
-      $stock_service_manager->createTransaction($variation, 1, '', (int)$value['attr']['Quantity'], 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
+      if ($stock_difference !== 0) {
+        $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
+      }
     }
 
     if ((int)$value['attr']['Quantity'] === 0) {

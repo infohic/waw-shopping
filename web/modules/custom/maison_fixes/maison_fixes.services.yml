@@ -3,3 +3,8 @@ services:
     class: Drupal\maison_fixes\EventSubscriber\ProductFeedsEventSubscriber
     tags:
       - { name: event_subscriber }
+
+  maison_fixes.commands:
+    class: \Drupal\maison_fixes\Commands\DeleteFiles
+    tags:
+      - { name: drush.command }
