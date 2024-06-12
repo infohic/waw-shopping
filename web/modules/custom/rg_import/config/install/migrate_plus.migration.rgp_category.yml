@@ -14,10 +14,10 @@ source:
   domain: 'akeneo.hicmedia.com'
   apiname: 'customapi/api'
   version: 'V1'
-  inside_page: 'GetCategories'
+  inside_page: 'GetShoppingCategories'
   query: ''
   track_changes: true
-  urls: 'http://akeneo.hicmedia.com/customapi/api/en/v1/GetCategories'
+  urls: 'http://akeneo.hicmedia.com/customapi/api/en/v1/GetShoppingCategories'
   item_selector: data
 
   # The http fetcher plugin calls the authentication plugin (if present),
@@ -60,7 +60,7 @@ process:
       plugin: skip_on_value
       source: parent
       method: process
-      value: waw_beauty
+      value: ws
     -
       plugin: migration_lookup
       migration: rgp_category
