@@ -1,0 +1,23 @@
+uuid: 8c8ea6d9-2b64-4bb5-b046-9ea4b89dcefe
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.electronics.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: electronics
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

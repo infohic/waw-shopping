@@ -1,0 +1,21 @@
+uuid: 4185bd9b-228b-420c-bfa6-32fef45a7cb3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.targetaudience
+  module:
+    - text
+id: commerce_product_variation.electronics.targetaudience
+field_name: targetaudience
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Target Audience'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

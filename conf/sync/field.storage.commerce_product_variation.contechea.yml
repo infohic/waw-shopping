@@ -1,0 +1,19 @@
+uuid: 5b411dd0-8870-4e83-a0c5-769cbd4dc6d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.contechea
+field_name: contechea
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

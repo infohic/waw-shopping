@@ -1,0 +1,10 @@
+uuid: 9290718c-4217-4aa4-b4d2-101f5bb4967c
+langcode: en
+status: true
+dependencies: {  }
+id: electronics
+label: electronics
+description: ''
+source_type: null
+module: null
+shared_configuration: null

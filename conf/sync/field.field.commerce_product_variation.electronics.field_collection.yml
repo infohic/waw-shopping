@@ -1,0 +1,29 @@
+uuid: ca7ca2be-5a3a-4c95-a963-f2e4199e3a04
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.field_collection
+    - taxonomy.vocabulary.product_collections
+id: commerce_product_variation.electronics.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
+bundle: electronics
+label: Collection
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_collections: product_collections
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

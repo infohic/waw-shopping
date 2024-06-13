@@ -1,0 +1,23 @@
+uuid: 68e1c055-f03f-4b95-af3d-0b8f2f943416
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.costprice
+id: commerce_product_variation.electronics.costprice
+field_name: costprice
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Cost Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

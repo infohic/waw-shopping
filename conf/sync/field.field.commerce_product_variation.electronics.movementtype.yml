@@ -1,0 +1,19 @@
+uuid: 50ad6328-d098-4081-bacc-8a937598ec67
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.movementtype
+id: commerce_product_variation.electronics.movementtype
+field_name: movementtype
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Movement Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

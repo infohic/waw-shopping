@@ -1,0 +1,19 @@
+uuid: 21afdb94-ec8a-473a-bf8e-b8336025da9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.materialiomi
+id: commerce_product_variation.electronics.materialiomi
+field_name: materialiomi
+entity_type: commerce_product_variation
+bundle: electronics
+label: Material
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,20 @@
+name: Migration for electronics products
+description: Custom module for migrating electronics products
+package: Custom
+type: module
+core_version_requirement: ^8 || ^9
+dependencies:
+  - drupal:migrate
+  - commerce_product:commerce_product
+  - migrate_plus:migrate_plus  (>=4.0-beta2)
+  - migrate_tools:migrate_tools  (>=4.0-beta2)
+  - config_devel:config_devel
+
+config_devel:
+  install:
+    - migrate_plus.migration.rgp_electronics_field_storage
+    - migrate_plus.migration.rgp_electronics_field_instance
+    - migrate_plus.migration.rgp_electronics_default_view
+    - migrate_plus.migration.rgp_electronics_field_form_mode
+    - migrate_plus.migration.rgp_electronics_sku
+    - migrate_plus.migration.rgp_electronics_page

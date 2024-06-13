@@ -1,0 +1,19 @@
+uuid: 4c8f2419-8621-45ab-aeca-dda073739d23
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.sizews
+id: commerce_product_variation.electronics.sizews
+field_name: sizews
+entity_type: commerce_product_variation
+bundle: electronics
+label: Size
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

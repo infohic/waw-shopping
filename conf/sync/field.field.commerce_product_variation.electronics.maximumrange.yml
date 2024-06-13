@@ -1,0 +1,19 @@
+uuid: d6b14866-4cd9-4ac6-af83-f91420cb06dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.maximumrange
+id: commerce_product_variation.electronics.maximumrange
+field_name: maximumrange
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Maximum Range'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

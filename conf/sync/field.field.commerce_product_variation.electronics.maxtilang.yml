@@ -1,0 +1,19 @@
+uuid: a31102b0-cfaa-4449-a5d1-6e0c0c80cce8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.maxtilang
+id: commerce_product_variation.electronics.maxtilang
+field_name: maxtilang
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Maximum Tilt Angle'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

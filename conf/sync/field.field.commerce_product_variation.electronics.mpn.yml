@@ -1,0 +1,19 @@
+uuid: c13a8ed2-9245-4a8a-9c15-1c00438facd4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.mpn
+id: commerce_product_variation.electronics.mpn
+field_name: mpn
+entity_type: commerce_product_variation
+bundle: electronics
+label: mpn
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

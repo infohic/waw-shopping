@@ -1,0 +1,19 @@
+uuid: 24edff12-4ec3-427b-b08b-376521afc70b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.batcappho
+id: commerce_product_variation.electronics.batcappho
+field_name: batcappho
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Battery Capacity'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

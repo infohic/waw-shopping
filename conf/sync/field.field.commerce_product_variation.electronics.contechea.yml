@@ -1,0 +1,21 @@
+uuid: b12b3157-234c-43a8-8e89-5a7f105f707d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.contechea
+  module:
+    - text
+id: commerce_product_variation.electronics.contechea
+field_name: contechea
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Connectivity Technology'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

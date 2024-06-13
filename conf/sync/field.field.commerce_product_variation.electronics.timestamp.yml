@@ -1,0 +1,23 @@
+uuid: af6ce807-6c3a-4130-bc5c-b76ed8f09a3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.electronics.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: electronics
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

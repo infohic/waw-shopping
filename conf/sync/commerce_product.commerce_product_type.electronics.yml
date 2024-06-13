@@ -1,0 +1,14 @@
+uuid: 76fe2014-790d-4a03-9a09-7cac8e5c9f77
+langcode: en
+status: true
+dependencies: {  }
+id: electronics
+label: Electronics
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - electronics
+multipleVariations: true
+injectVariationFields: true

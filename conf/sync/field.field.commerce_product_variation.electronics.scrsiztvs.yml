@@ -1,0 +1,19 @@
+uuid: ddb1bddf-edef-4dd1-a32d-b6c982291163
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.scrsiztvs
+id: commerce_product_variation.electronics.scrsiztvs
+field_name: scrsiztvs
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Screen Size'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

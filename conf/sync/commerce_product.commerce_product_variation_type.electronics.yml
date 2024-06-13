@@ -1,0 +1,11 @@
+uuid: 3c2cb928-5256-4978-a5f1-cafec65b2b04
+langcode: en
+status: true
+dependencies: {  }
+id: electronics
+label: Electronics
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

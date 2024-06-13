@@ -1,0 +1,19 @@
+uuid: 75f5f016-2d0e-462a-ad32-1d218a7fb06b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.memstocaplap
+id: commerce_product_variation.electronics.memstocaplap
+field_name: memstocaplap
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Memory Storage Capacity '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

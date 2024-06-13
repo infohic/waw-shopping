@@ -1,0 +1,21 @@
+uuid: ae49465e-d817-431d-ac88-e8f66c073557
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.contectvs
+  module:
+    - text
+id: commerce_product_variation.electronics.contectvs
+field_name: contectvs
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Connectivity Technology'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

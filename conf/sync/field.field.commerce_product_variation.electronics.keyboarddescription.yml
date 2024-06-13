@@ -1,0 +1,21 @@
+uuid: f6d5d330-cd30-4f27-a435-425c3b40d632
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.keyboarddescription
+  module:
+    - text
+id: commerce_product_variation.electronics.keyboarddescription
+field_name: keyboarddescription
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Keyboard Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

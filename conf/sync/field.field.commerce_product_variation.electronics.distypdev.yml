@@ -1,0 +1,19 @@
+uuid: a5f48b92-7170-4f4d-b986-d4ecd574e614
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.distypdev
+id: commerce_product_variation.electronics.distypdev
+field_name: distypdev
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Display Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

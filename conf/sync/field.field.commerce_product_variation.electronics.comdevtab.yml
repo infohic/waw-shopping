@@ -1,0 +1,21 @@
+uuid: 9966cb0b-b0c7-4779-93d1-22202a6434ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.comdevtab
+  module:
+    - text
+id: commerce_product_variation.electronics.comdevtab
+field_name: comdevtab
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Compatible Devices'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

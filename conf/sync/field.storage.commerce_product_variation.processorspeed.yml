@@ -1,0 +1,21 @@
+uuid: 1b6e4f53-f6fd-4bfd-9b5b-a9cfcd8d3d56
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.processorspeed
+field_name: processorspeed
+entity_type: commerce_product_variation
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+uuid: 0c511ab2-f462-4428-9b05-4dedee1b8d78
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.comphomodpho
+id: commerce_product_variation.electronics.comphomodpho
+field_name: comphomodpho
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Compatible Phone Models'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

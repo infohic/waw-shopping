@@ -1,0 +1,21 @@
+uuid: a6e577c3-7864-4984-9cf0-a248746d4a1b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.electronics.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

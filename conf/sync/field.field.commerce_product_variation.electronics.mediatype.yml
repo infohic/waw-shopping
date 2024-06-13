@@ -1,0 +1,21 @@
+uuid: 8d9d9cf9-da88-4994-9225-7e45c5218307
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.mediatype
+  module:
+    - text
+id: commerce_product_variation.electronics.mediatype
+field_name: mediatype
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Media Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

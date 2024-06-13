@@ -1,0 +1,21 @@
+uuid: 62a1365f-6e8d-454a-ba1c-aedda26b1a57
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.conteccam
+  module:
+    - text
+id: commerce_product_variation.electronics.conteccam
+field_name: conteccam
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Connectivity Technology'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

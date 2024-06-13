@@ -1,0 +1,21 @@
+uuid: 6cd2768d-adc4-4e07-82d4-ce47dcd9c064
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.contypspe
+  module:
+    - text
+id: commerce_product_variation.electronics.contypspe
+field_name: contypspe
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Controller Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

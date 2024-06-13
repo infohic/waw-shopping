@@ -1,0 +1,21 @@
+uuid: a07a6daa-aed4-4da7-94a3-8991ba8bbf2c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.powsoucam
+  module:
+    - text
+id: commerce_product_variation.electronics.powsoucam
+field_name: powsoucam
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Power Source'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

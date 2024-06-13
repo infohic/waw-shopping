@@ -1,0 +1,19 @@
+uuid: 55d39f92-3fee-4a98-bdc8-233ce8eb758c
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.comdevspe
+field_name: comdevspe
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

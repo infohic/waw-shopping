@@ -1,0 +1,19 @@
+uuid: a12b7839-e670-4867-83b0-ecb54672fe8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.contypgam
+id: commerce_product_variation.electronics.contypgam
+field_name: contypgam
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Controller Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

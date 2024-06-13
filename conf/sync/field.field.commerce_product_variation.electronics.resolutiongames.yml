@@ -1,0 +1,19 @@
+uuid: 3fc0f5c6-3e17-442d-bbad-610bee485aa6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.resolutiongames
+id: commerce_product_variation.electronics.resolutiongames
+field_name: resolutiongames
+entity_type: commerce_product_variation
+bundle: electronics
+label: Resolution
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

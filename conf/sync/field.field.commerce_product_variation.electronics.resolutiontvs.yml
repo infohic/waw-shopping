@@ -1,0 +1,19 @@
+uuid: cc4aeca2-272a-45ce-9972-ba41e9d2605d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.resolutiontvs
+id: commerce_product_variation.electronics.resolutiontvs
+field_name: resolutiontvs
+entity_type: commerce_product_variation
+bundle: electronics
+label: Resolution
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

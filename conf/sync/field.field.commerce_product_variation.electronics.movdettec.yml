@@ -1,0 +1,19 @@
+uuid: 4b7408b6-e2ad-4e9d-9623-efc582425a73
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.movdettec
+id: commerce_product_variation.electronics.movdettec
+field_name: movdettec
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Movement Detection Technology'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

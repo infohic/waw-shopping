@@ -1,0 +1,21 @@
+uuid: ac3a2336-9c2d-4a6c-a918-f643b3ab7ac6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.wirnettec
+  module:
+    - text
+id: commerce_product_variation.electronics.wirnettec
+field_name: wirnettec
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Wireless Network Technology'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

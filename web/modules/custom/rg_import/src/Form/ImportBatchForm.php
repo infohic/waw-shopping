@@ -47,6 +47,13 @@ class ImportBatchForm extends FormBase {
 //    'rgp_fragrances_default_view',
     'rgp_fragrances_sku',
     'rgp_fragrances_page',
+
+//    'rgp_electronics_field_storage',
+//    'rgp_electronics_field_instance',
+//    'rgp_electronics_field_form_mode',
+//    'rgp_electronics_default_view',
+    'rgp_electronics_sku',
+    'rgp_electronics_page',
   ];
 
   /**

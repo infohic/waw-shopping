@@ -1,0 +1,19 @@
+uuid: 3e56c13e-59cc-4808-968e-53e437bcdcdc
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.comdevcam
+field_name: comdevcam
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

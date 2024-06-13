@@ -1,0 +1,19 @@
+uuid: 79a6b63c-8550-4f55-9e47-9cb4081307d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.screentype
+id: commerce_product_variation.electronics.screentype
+field_name: screentype
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Screen Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

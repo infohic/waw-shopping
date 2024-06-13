@@ -1,0 +1,19 @@
+uuid: d48221eb-e9b8-4c4f-b920-c62ed318088b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.refreshrate
+id: commerce_product_variation.electronics.refreshrate
+field_name: refreshrate
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Refresh Rate'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

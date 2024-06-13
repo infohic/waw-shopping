@@ -1,0 +1,19 @@
+uuid: d6f1afd2-8106-433c-be38-651ed2f7ea57
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.standardmemory
+id: commerce_product_variation.electronics.standardmemory
+field_name: standardmemory
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Standard Memory'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

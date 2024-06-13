@@ -1,0 +1,19 @@
+uuid: b3563cea-7dce-4056-ba1b-76a0eeba0e01
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.gracardes
+id: commerce_product_variation.electronics.gracardes
+field_name: gracardes
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Graphics Card Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

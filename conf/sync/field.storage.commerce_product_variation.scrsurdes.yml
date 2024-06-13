@@ -1,0 +1,21 @@
+uuid: 10e4dce8-2b2d-4a3e-ae60-81b437ea87a9
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.scrsurdes
+field_name: scrsurdes
+entity_type: commerce_product_variation
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

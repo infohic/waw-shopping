@@ -1,0 +1,21 @@
+uuid: 83b25644-3762-4a80-b996-9b91eb4d52b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.couofori
+  module:
+    - text
+id: commerce_product_variation.electronics.couofori
+field_name: couofori
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Country Of Origin'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

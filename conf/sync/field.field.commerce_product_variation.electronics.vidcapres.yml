@@ -1,0 +1,21 @@
+uuid: 9db0afc2-3ff6-4926-93bc-2d95312cda8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.vidcapres
+  module:
+    - text
+id: commerce_product_variation.electronics.vidcapres
+field_name: vidcapres
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Video Capture Resolution'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,19 @@
+uuid: 117fcb28-5e0d-4551-8a0c-c3677af1c4f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.wattage
+id: commerce_product_variation.electronics.wattage
+field_name: wattage
+entity_type: commerce_product_variation
+bundle: electronics
+label: Wattage
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

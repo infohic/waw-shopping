@@ -1,0 +1,21 @@
+uuid: 6df1e97a-70cb-40a1-902b-9d9c7957e530
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.electronics.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: electronics
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

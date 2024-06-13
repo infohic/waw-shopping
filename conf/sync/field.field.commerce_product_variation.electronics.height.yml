@@ -1,0 +1,19 @@
+uuid: 0a0bf500-e89a-417f-9eb9-3fddaf3ff630
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.height
+id: commerce_product_variation.electronics.height
+field_name: height
+entity_type: commerce_product_variation
+bundle: electronics
+label: Height
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 22d7871c-606c-4475-a4f6-b5d96100cf0f
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.wirnettec
+field_name: wirnettec
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

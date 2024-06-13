@@ -1,0 +1,19 @@
+uuid: 7de4dc34-7ec5-4db3-a725-d14bf2a15e96
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.batlifdev
+id: commerce_product_variation.electronics.batlifdev
+field_name: batlifdev
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Battery Life'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 3e31ee5f-0d64-4ca2-aaa3-3b251187bcba
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.instyplap
+id: commerce_product_variation.electronics.instyplap
+field_name: instyplap
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Installation Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

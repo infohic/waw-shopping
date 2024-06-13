@@ -1,0 +1,19 @@
+uuid: 92624d81-5fdb-434f-822b-c9e76d6d5090
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.supfilfor
+id: commerce_product_variation.electronics.supfilfor
+field_name: supfilfor
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Supported File Format'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

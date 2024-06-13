@@ -1,0 +1,29 @@
+uuid: 2bab7fe6-073a-4540-8734-eadefe97bc2d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.field_brand
+    - taxonomy.vocabulary.brands
+id: commerce_product_variation.electronics.field_brand
+field_name: field_brand
+entity_type: commerce_product_variation
+bundle: electronics
+label: Brand
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      brands: brands
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

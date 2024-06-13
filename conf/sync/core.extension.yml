@@ -115,12 +115,8 @@ module:
   locker: 0
   mailchimp: 0
   mailchimp_campaign: 0
-  mailchimp_ecommerce: 0
-  mailchimp_ecommerce_commerce: 0
   mailchimp_lists: 0
   mailchimp_signup: 0
-  mailchimp_transactional: 0
-  mailchimp_transactional_template: 0
   mailsystem: 0
   maison_fixes: 0
   maison_user: 0
@@ -166,6 +162,7 @@ module:
   rest_export_nested: 0
   restui: 0
   rg_import: 0
+  rg_import_electronics: 0
   robotstxt: 0
   schema_article: 0
   schema_item_list: 0

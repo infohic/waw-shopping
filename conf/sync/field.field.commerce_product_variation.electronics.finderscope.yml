@@ -1,0 +1,19 @@
+uuid: 4b2a30d6-57a8-4126-b8ba-ce22cee7a9f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.finderscope
+id: commerce_product_variation.electronics.finderscope
+field_name: finderscope
+entity_type: commerce_product_variation
+bundle: electronics
+label: Finderscope
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

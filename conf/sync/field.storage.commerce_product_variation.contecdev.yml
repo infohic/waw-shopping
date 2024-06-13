@@ -1,0 +1,19 @@
+uuid: 4d54388c-f7a5-48d2-aa4f-8e94ebf84477
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.contecdev
+field_name: contecdev
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

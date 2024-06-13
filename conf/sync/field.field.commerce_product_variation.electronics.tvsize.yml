@@ -1,0 +1,19 @@
+uuid: 488b3687-faef-46b0-a7fa-70f583fb998c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.tvsize
+id: commerce_product_variation.electronics.tvsize
+field_name: tvsize
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'TV Size'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,24 @@
+uuid: d17529e1-b5e8-4b43-bee3-da7b9cfc9843
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.capacity
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.attribute_capacity
+id: commerce_product_variation.electronics.attribute_capacity
+field_name: attribute_capacity
+entity_type: commerce_product_variation
+bundle: electronics
+label: Capacity
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      - capacity
+field_type: entity_reference

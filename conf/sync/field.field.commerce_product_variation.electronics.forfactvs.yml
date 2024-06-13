@@ -1,0 +1,19 @@
+uuid: cf135757-5487-4fc9-b1a1-866a7b226ea7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.forfactvs
+id: commerce_product_variation.electronics.forfactvs
+field_name: forfactvs
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Form Factor'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
