@@ -164,6 +164,7 @@ module:
   rg_import: 0
   rg_import_electronics: 0
   rg_import_makeup: 0
+  rg_import_skincare: 0
   robotstxt: 0
   schema_article: 0
   schema_item_list: 0

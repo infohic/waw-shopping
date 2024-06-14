@@ -1,10 +1,12 @@
-uuid: 16c609a2-4ba6-4e00-ba97-bfd449e516fc
+uuid: d58f4da5-f118-4b85-aa8f-5e28bff1ffda
 langcode: en
 status: true
 dependencies:
   enforced:
     module:
       - rg_import
+_core:
+  default_config_hash: lToN_b2SUsz01Luf_dRKXIPdg-gv8etPlFSCKcjTvqU
 id: rgp_skincare_page
 class: null
 field_plugin_method: null
@@ -21,8 +23,8 @@ source:
   domain: akeneo.hicmedia.com
   apiname: customapi/api
   version: V1
-  inside_page: GetProductDetails
-  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetProductDetails?sku=aaa'
+  inside_page: GetShoppingProductDetails
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetShoppingProductDetails?sku=aaa'
   item_selector: data
   authentication:
     plugin: oauth2

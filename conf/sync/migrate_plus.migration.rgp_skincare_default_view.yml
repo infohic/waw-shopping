@@ -1,10 +1,12 @@
-uuid: 67b550c5-7bee-476a-8f50-44eda9701943
+uuid: b10735f6-d201-41be-b69a-9541c73836ac
 langcode: en
 status: true
 dependencies:
   enforced:
     module:
       - rg_import
+_core:
+  default_config_hash: zOK9PDcBwvkunQCoT3dGRWC7vDiEsXaK2lAp4vBDJVY
 id: rgp_skincare_default_view
 class: null
 field_plugin_method: null
