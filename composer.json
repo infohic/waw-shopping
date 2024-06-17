@@ -204,6 +204,7 @@
         "drupal/core-composer-scaffold": "^9",
         "drupal/core-project-message": "^9",
         "drupal/core-recommended": "^9",
+        "drupal/csv_importer": "^1.16",
         "drupal/devel_entity_updates": "^3.0",
         "drupal/display_field_copy": "^2.0",
         "drupal/ds": "^3.9",
