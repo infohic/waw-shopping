@@ -1,10 +1,12 @@
-uuid: 2feb2d4d-1945-4a0c-bc22-471ed8fba7ea
+uuid: b44c9eee-cede-4703-92d2-5ea0aaaed58a
 langcode: en
 status: true
 dependencies:
   enforced:
     module:
       - rg_import
+_core:
+  default_config_hash: egxs4_9iScs5kGWOGq8jesQFClOUv4LJ1Gfj48kHLDg
 id: rgp_haircare_field_storage
 class: null
 field_plugin_method: null

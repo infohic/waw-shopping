@@ -1,4 +1,4 @@
-uuid: dc1f2c30-7df1-41b9-950f-3da4683b1721
+uuid: a0981b0e-bd22-44b6-a660-a48f218d1613
 langcode: en
 status: true
 dependencies:
@@ -6,7 +6,7 @@ dependencies:
     module:
       - rg_import
 _core:
-  default_config_hash: 5Quv6Xf-HPZjTIHlOFozzEOKFocii09GohBLOXR4BS0
+  default_config_hash: 6GqM92_vuDVWifnNo5BNElkRvf4NZVO09EskNLowjlE
 id: rgp_fragrances_page
 class: null
 field_plugin_method: null
@@ -23,8 +23,8 @@ source:
   domain: akeneo.hicmedia.com
   apiname: customapi/api
   version: V1
-  inside_page: GetProductDetails
-  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetProductDetails?sku=aaa'
+  inside_page: GetShoppingProductDetails
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetShoppingProductDetails?sku=aaa'
   item_selector: data
   authentication:
     plugin: oauth2
