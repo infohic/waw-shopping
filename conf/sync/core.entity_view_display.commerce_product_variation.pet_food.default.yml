@@ -482,6 +482,13 @@ content:
     third_party_settings: {  }
     weight: 42
     region: content
+  wpfeedingguide:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 55
+    region: content
   wpflavourcontains:
     type: string
     label: hidden
@@ -506,6 +513,13 @@ content:
     third_party_settings: {  }
     weight: 45
     region: content
+  wpguaranteedanalysis:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 56
+    region: content
   wphealthfeature:
     type: string
     label: hidden
@@ -529,6 +543,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 48
+    region: content
+  wpnutritionalinfo:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 57
     region: content
   wppackagingtype:
     type: string
@@ -620,6 +641,3 @@ hidden:
   shippingfrom: true
   suppliersku: true
   timestamp: true
-  wpfeedingguide: true
-  wpguaranteedanalysis: true
-  wpnutritionalinfo: true

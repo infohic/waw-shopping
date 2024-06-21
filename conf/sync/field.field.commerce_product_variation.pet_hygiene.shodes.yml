@@ -1,0 +1,21 @@
+uuid: 0da9bd75-59d2-42c5-a7a3-310cad1ecb6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.pet_hygiene.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,21 @@
+uuid: f8a10a03-7239-4e99-b69f-06c3d9a1a86c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.use
+  module:
+    - text
+id: commerce_product_variation.pet_hygiene.use
+field_name: use
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Product Use'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

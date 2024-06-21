@@ -1,0 +1,23 @@
+uuid: 14c78c74-f19f-4db1-963d-2365c72a1fd3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.pet_hygiene.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

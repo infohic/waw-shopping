@@ -1,0 +1,23 @@
+uuid: d15361db-2069-40f1-bd71-81cb83c1a0f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.pet_hygiene.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

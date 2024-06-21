@@ -1,0 +1,11 @@
+uuid: 4e2ab74d-02f1-49ce-93eb-0f17286a1422
+langcode: en
+status: true
+dependencies: {  }
+id: pet_hygiene
+label: 'Pet Hygiene'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

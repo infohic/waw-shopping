@@ -1,0 +1,19 @@
+uuid: 109558fb-4a75-4549-b227-b11d111b83a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.color
+id: commerce_product_variation.pet_hygiene.color
+field_name: color
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: Color
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

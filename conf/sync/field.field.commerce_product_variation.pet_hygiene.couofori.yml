@@ -1,0 +1,21 @@
+uuid: 385cbc16-42b3-40ee-bf91-24ca11e7b091
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.couofori
+  module:
+    - text
+id: commerce_product_variation.pet_hygiene.couofori
+field_name: couofori
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Country Of Origin'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

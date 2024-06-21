@@ -1,0 +1,19 @@
+uuid: f6120ead-47f6-46f3-b3e4-04b62618c364
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.wpfoodform
+id: commerce_product_variation.pet_hygiene.wpfoodform
+field_name: wpfoodform
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Food Form'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

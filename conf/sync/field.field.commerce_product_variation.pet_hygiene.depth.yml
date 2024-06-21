@@ -1,0 +1,19 @@
+uuid: 3b43a4d1-a5a6-4f58-b7f8-d95854f797b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.depth
+id: commerce_product_variation.pet_hygiene.depth
+field_name: depth
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

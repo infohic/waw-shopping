@@ -1,0 +1,21 @@
+uuid: d5e5b2e6-2e5e-4b0a-8dc5-d8c97d288709
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.couofdis
+  module:
+    - text
+id: commerce_product_variation.pet_hygiene.couofdis
+field_name: couofdis
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Country of Distribution'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

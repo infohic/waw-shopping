@@ -1,0 +1,14 @@
+uuid: 2fd330f3-0f9f-477f-ad12-66703540b9ee
+langcode: en
+status: true
+dependencies: {  }
+id: pet_hygiene
+label: 'Pet Hygiene'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - pet_hygiene
+multipleVariations: true
+injectVariationFields: true

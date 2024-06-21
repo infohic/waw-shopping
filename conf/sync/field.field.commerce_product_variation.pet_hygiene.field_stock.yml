@@ -1,0 +1,23 @@
+uuid: 9b914ccf-126e-4ffd-a946-fd86450d3a8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.field_stock
+  module:
+    - commerce_stock_field
+id: commerce_product_variation.pet_hygiene.field_stock
+field_name: field_stock
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: Stock
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: null
+default_value_callback: ''
+settings: {  }
+field_type: commerce_stock_level

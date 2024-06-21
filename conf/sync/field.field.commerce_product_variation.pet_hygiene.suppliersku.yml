@@ -1,0 +1,19 @@
+uuid: 26afea72-b955-4c07-82c0-17fd7a76e515
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.suppliersku
+id: commerce_product_variation.pet_hygiene.suppliersku
+field_name: suppliersku
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Supplier SKU'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

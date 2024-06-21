@@ -1,0 +1,19 @@
+uuid: 0fb6b435-71d7-4b42-8edf-1da0a54df0c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.wpshape
+id: commerce_product_variation.pet_hygiene.wpshape
+field_name: wpshape
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: Shape
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

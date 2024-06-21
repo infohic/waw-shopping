@@ -1,0 +1,21 @@
+uuid: 1dad823f-53b0-417e-998f-f1f0b0e36423
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.productingredients
+  module:
+    - text
+id: commerce_product_variation.pet_hygiene.productingredients
+field_name: productingredients
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'Product Ingredients'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

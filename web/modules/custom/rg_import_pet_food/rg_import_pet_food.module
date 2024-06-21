@@ -10,8 +10,8 @@ use Drupal\migrate\Plugin\MigrationInterface;
 function rg_import_pet_food_cron()
 {
   $migration_ids = [
-//    'rgp_pet_food_sku',
-//    'rgp_pet_food_page',
+    'rgp_pet_food_sku',
+    'rgp_pet_food_page',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
