@@ -35,7 +35,7 @@
 
     [data-drupal-selector="edit-checkout"] {
       width: 100%;
-      background: #facacb;
+      background: #29abe2;
       font-size: 14px;
       line-height: 24px;
       color: #ffffff;
@@ -54,8 +54,8 @@
       padding: 15px 32px;
 
       &:hover {
-        border: 2px solid #facacb;
-        background: #facacb;
+        border: 2px solid #29abe2;
+        background: #29abe2;
         color: #ffffff;
       }
     }
@@ -212,7 +212,7 @@ td.views-field-edit-quantity {
         display: inline-block;
         padding: 8px;
         color: #ffffff;
-        background-color: #facacb;
+        background-color: #29abe2;
         text-align: center;
         cursor: pointer;
         width: 100%;
@@ -231,8 +231,8 @@ td.views-field-edit-quantity {
     right: 0;
     width: 500px;
     top: 100%;
-    border: #facacb 1px solid;
-    border-top: #facacb 1px solid;
+    border: #29abe2 1px solid;
+    border-top: #29abe2 1px solid;
     .cart-block--contents__inner {
       .cart-block--contents__items {
         max-height: 450px;
@@ -262,16 +262,16 @@ td.views-field-edit-quantity {
             right: 5%;
           }
           tbody tr {
-            border-top: 2px solid #facacb;
-            border-bottom: 2px solid #facacb;
+            border-top: 2px solid #29abe2;
+            border-bottom: 2px solid #29abe2;
           }
         }
       }
       .cart-block--contents__items::-webkit-scrollbar-thumb {
-        background-color: #facacb;
+        background-color: #29abe2;
       }
       .cart-block--contents__links {
-        background-color: #facacb;
+        background-color: #29abe2;
         color: #383739;
         text-align: center;
         font-weight: bold;
