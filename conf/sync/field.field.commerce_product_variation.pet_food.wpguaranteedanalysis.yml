@@ -1,0 +1,21 @@
+uuid: 2f7ffb0d-5c33-4e1a-92a2-659c64c2c1bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.wpguaranteedanalysis
+  module:
+    - text
+id: commerce_product_variation.pet_food.wpguaranteedanalysis
+field_name: wpguaranteedanalysis
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Guaranteed Analysis'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

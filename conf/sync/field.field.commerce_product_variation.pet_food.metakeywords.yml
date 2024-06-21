@@ -1,0 +1,21 @@
+uuid: 823f8b73-fc97-4918-977e-187ffa664fb3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.pet_food.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

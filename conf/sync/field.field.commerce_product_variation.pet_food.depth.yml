@@ -1,0 +1,19 @@
+uuid: 16a78ffe-58ff-4d03-a5e1-a8a7f2bdf813
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.depth
+id: commerce_product_variation.pet_food.depth
+field_name: depth
+entity_type: commerce_product_variation
+bundle: pet_food
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

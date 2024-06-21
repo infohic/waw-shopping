@@ -1,0 +1,19 @@
+uuid: 4babf016-567d-4cb6-91a2-c5ca46e797a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.wpspecialdiet
+id: commerce_product_variation.pet_food.wpspecialdiet
+field_name: wpspecialdiet
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Special Diet'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

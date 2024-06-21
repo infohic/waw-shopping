@@ -1,0 +1,21 @@
+uuid: 8349489a-bc11-4d19-b3a4-64e33a284b63
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.couofdis
+  module:
+    - text
+id: commerce_product_variation.pet_food.couofdis
+field_name: couofdis
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Country of Distribution'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

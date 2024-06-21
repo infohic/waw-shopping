@@ -168,6 +168,7 @@ module:
   rg_import_haircare: 0
   rg_import_makeup: 0
   rg_import_pet_accessories: 0
+  rg_import_pet_food: 0
   rg_import_skincare: 0
   robotstxt: 0
   schema_article: 0

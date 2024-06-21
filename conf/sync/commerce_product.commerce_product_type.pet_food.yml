@@ -1,0 +1,14 @@
+uuid: 69fcb330-ad8c-4cd7-b8b6-d1aa05029ca3
+langcode: en
+status: true
+dependencies: {  }
+id: pet_food
+label: 'Pet Food'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - pet_food
+multipleVariations: true
+injectVariationFields: true

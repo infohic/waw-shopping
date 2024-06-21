@@ -81,6 +81,7 @@ display:
               haircare: details
               makeup: details
               pet_accessories: details
+              pet_food: details
               skincare: details
       pager:
         type: full

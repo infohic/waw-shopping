@@ -1,0 +1,21 @@
+uuid: 18caa8ad-c7b6-48a5-8b2c-9ebfeabd8f63
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.wpnutritionalinfo
+  module:
+    - text
+id: commerce_product_variation.pet_food.wpnutritionalinfo
+field_name: wpnutritionalinfo
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Nutritional Info'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

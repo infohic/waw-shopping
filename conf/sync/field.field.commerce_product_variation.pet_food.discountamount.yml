@@ -1,0 +1,23 @@
+uuid: b13f7ca6-4b3e-496c-98b6-8e0ce8b01bde
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.pet_food.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

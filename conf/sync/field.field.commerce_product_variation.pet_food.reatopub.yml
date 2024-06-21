@@ -1,0 +1,21 @@
+uuid: a1fd8e20-cad7-412c-9b54-d1a070b29464
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.pet_food.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

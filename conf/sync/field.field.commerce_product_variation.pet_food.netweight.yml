@@ -1,0 +1,19 @@
+uuid: 988f0b8b-ad8d-49fe-b72b-602c75e31da6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.netweight
+id: commerce_product_variation.pet_food.netweight
+field_name: netweight
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Net Weight'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

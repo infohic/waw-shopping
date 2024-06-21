@@ -1,0 +1,11 @@
+uuid: e52f4be4-ff45-4e84-bdaf-1c561ee181f9
+langcode: en
+status: true
+dependencies: {  }
+id: pet_food
+label: 'Pet Food'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

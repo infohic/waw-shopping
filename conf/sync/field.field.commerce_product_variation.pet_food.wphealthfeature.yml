@@ -1,0 +1,19 @@
+uuid: f4f4c05f-fa18-4ef7-aa85-71156694046d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.wphealthfeature
+id: commerce_product_variation.pet_food.wphealthfeature
+field_name: wphealthfeature
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Health Feature'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 559a4745-5f78-41d8-b491-3cf42d0c48d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.use
+  module:
+    - text
+id: commerce_product_variation.pet_food.use
+field_name: use
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Product Use'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

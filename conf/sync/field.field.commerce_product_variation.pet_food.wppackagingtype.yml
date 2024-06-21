@@ -1,0 +1,19 @@
+uuid: 419b4663-fd28-4e1d-8406-e176e1b16966
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.wppackagingtype
+id: commerce_product_variation.pet_food.wppackagingtype
+field_name: wppackagingtype
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Packaging Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

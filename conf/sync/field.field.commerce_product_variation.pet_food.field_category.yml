@@ -1,0 +1,29 @@
+uuid: 37464deb-daf6-48fb-a6af-82261ca7db4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.field_category
+    - taxonomy.vocabulary.categories
+id: commerce_product_variation.pet_food.field_category
+field_name: field_category
+entity_type: commerce_product_variation
+bundle: pet_food
+label: Category
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categories: categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

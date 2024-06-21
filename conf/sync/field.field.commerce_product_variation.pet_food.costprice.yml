@@ -1,0 +1,23 @@
+uuid: 9112dc4e-7b39-4ff5-8cbf-e705a90a9ca7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.costprice
+id: commerce_product_variation.pet_food.costprice
+field_name: costprice
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'Cost Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

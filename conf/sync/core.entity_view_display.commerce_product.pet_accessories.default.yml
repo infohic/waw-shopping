@@ -44,7 +44,7 @@ content:
     region: content
   overall_rating:
     type: commerce_product_review_overall_rating_stars
-    label: above
+    label: hidden
     settings:
       show_overview_link: true
       show_review_form_link: false
