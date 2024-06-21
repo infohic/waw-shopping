@@ -1,0 +1,19 @@
+uuid: 2e3b8d4d-8b71-4d77-b4bd-aab8c87fedf9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.onsale
+id: commerce_product_variation.pet_accessories.onsale
+field_name: onsale
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'On Sale'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

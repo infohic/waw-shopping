@@ -1,0 +1,19 @@
+uuid: be7c33b6-88ae-4435-9762-343da73c4c0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.proendhou
+id: commerce_product_variation.pet_accessories.proendhou
+field_name: proendhou
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Promo Ending Hour'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

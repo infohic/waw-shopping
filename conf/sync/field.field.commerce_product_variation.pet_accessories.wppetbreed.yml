@@ -1,0 +1,19 @@
+uuid: 55597fc3-6752-4c18-8340-9ee06a47c5fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.wppetbreed
+id: commerce_product_variation.pet_accessories.wppetbreed
+field_name: wppetbreed
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Pet Breed'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

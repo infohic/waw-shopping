@@ -1,0 +1,90 @@
+uuid: 809e7efc-bb82-4b18-bf6f-1b742930aca9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.pet_accessories
+    - core.entity_view_mode.commerce_product.shop
+    - field.field.commerce_product.pet_accessories.field_brand
+    - field.field.commerce_product.pet_accessories.field_categories
+    - field.field.commerce_product.pet_accessories.field_parent_code
+    - field.field.commerce_product.pet_accessories.field_upsale
+  module:
+    - commerce_pado
+    - commerce_product_review
+    - ds
+    - field_formatter_class
+id: commerce_product.pet_accessories.shop
+targetEntityType: commerce_product
+bundle: pet_accessories
+mode: shop
+content:
+  field_categories:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_parent_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_upsale:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  overall_rating:
+    type: commerce_product_review_overall_rating_stars
+    label: above
+    settings:
+      show_overview_link: true
+      show_review_form_link: false
+      empty_text: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 1
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  variations:
+    type: commerce_pado_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+      add_on_field: field_upsale
+      multiple: true
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 2
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  search_api_excerpt: true
+  stores: true
+  uid: true

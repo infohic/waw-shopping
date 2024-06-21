@@ -79,7 +79,7 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
     $feed_data['g:image_link'] = $host . $image->uri->url;
     $feed_data['g:availability'] = $stock_status;
     $feed_data['g:description'] = $variation_description;
-    $feed_data['g:brand'] = $variation->get('manufacturer')->getString();
+    $feed_data['g:brand'] = $variation->get('field_brand')->getString();
     $feed_data['g:condition'] = 'new';
     $feed_data['g:product_type'] = $category_names;
 

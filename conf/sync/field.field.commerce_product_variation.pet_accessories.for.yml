@@ -1,0 +1,19 @@
+uuid: 84117cd3-cf64-4379-a8a8-5708772db439
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.for
+id: commerce_product_variation.pet_accessories.for
+field_name: for
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: For
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

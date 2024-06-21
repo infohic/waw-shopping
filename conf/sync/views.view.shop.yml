@@ -80,6 +80,7 @@ display:
               fragrances: details
               haircare: details
               makeup: details
+              pet_accessories: details
               skincare: details
       pager:
         type: full

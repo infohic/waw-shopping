@@ -10,7 +10,7 @@ class ProductVariationCustom extends ProductVariation
 
   public function getManufacturer()
   {
-    return $this->get('manufacturer')->value;
+    return $this->get('field_brand')->value;
   }
 
   public function getProductUse()

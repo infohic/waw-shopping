@@ -1,0 +1,38 @@
+uuid: 3e534506-87c8-4ea0-b7b8-2a72afd5d419
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.electronics
+    - commerce_product.commerce_product_type.fragrances
+    - commerce_product.commerce_product_type.haircare
+    - commerce_product.commerce_product_type.makeup
+    - commerce_product.commerce_product_type.pet_accessories
+    - commerce_product.commerce_product_type.skincare
+    - field.storage.commerce_product.field_upsale
+id: commerce_product.pet_accessories.field_upsale
+field_name: field_upsale
+entity_type: commerce_product
+bundle: pet_accessories
+label: Upsale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings:
+    target_bundles:
+      electronics: electronics
+      fragrances: fragrances
+      haircare: haircare
+      makeup: makeup
+      pet_accessories: pet_accessories
+      skincare: skincare
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: electronics
+field_type: entity_reference

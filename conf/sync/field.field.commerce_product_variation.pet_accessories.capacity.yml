@@ -1,0 +1,19 @@
+uuid: 1168c429-ff5f-441c-b67b-c6e1f493fee1
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.capacity
+id: commerce_product_variation.pet_accessories.capacity
+field_name: capacity
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: Capacity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

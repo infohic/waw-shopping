@@ -1,0 +1,19 @@
+uuid: 813a055c-f770-41ad-8448-4c8e17db11b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.wpsize
+id: commerce_product_variation.pet_accessories.wpsize
+field_name: wpsize
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: Size
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

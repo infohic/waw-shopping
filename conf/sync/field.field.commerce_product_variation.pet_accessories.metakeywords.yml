@@ -1,0 +1,21 @@
+uuid: 6a75b7fb-b894-4926-9f3f-3acde582170b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.pet_accessories.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

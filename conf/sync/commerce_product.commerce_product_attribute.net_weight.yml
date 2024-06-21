@@ -1,0 +1,7 @@
+uuid: dbf80675-e2c0-4c02-8d1b-036d72a08548
+langcode: en
+status: true
+dependencies: {  }
+id: net_weight
+label: 'Net Weight'
+elementType: radios

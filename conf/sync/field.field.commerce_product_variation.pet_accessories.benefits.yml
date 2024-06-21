@@ -1,0 +1,21 @@
+uuid: 691ec337-780c-48a8-abed-f97aee8d6e2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.benefits
+  module:
+    - text
+id: commerce_product_variation.pet_accessories.benefits
+field_name: benefits
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: Benefits
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,21 @@
+uuid: ed8b2a6f-0faa-46d8-9234-84014f96e7f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.pet_accessories.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

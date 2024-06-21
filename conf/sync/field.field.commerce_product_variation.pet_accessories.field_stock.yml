@@ -1,0 +1,23 @@
+uuid: dad2de66-27c4-489b-a8e7-4cc18e2c8259
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.field_stock
+  module:
+    - commerce_stock_field
+id: commerce_product_variation.pet_accessories.field_stock
+field_name: field_stock
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: Stock
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: null
+default_value_callback: ''
+settings: {  }
+field_type: commerce_stock_level

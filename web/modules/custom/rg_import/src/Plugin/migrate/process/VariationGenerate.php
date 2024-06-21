@@ -10,8 +10,6 @@ use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_stock\StockTransactionsInterface;
 use Drupal\Component\Transliteration\TransliterationInterface;
-use Drupal\Core\File\Exception\FileException;
-use Drupal\Core\File\Exception\InvalidStreamWrapperException;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\file\Entity\File;
@@ -23,7 +21,6 @@ use Drupal\physical\Weight;
 use Drupal\physical\WeightUnit;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
-use GuzzleHttp\Exception\TransferException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Language\LanguageInterface;
 
@@ -100,7 +97,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     'color' => 'color',
     'capacity' => 'capacity',
     'scent' => 'scent',
-    'size' => 'sizews'
+    'size' => ['sizews', 'wpsize']
   ];
 
   /**
@@ -329,7 +326,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Brand taxonomy
-    if ($value['attr']['Manufacturer']) {
+    if (!empty($value['attr']['Manufacturer']) || !empty($value['attr']['BrandName'])) {
+      $brand_name = $value['attr']['Manufacturer'] ?? $value['attr']['BrandName'];
       $vocabulary = Vocabulary::load('brands');
 
       $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
@@ -338,7 +336,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $value['attr']['Manufacturer'],
+          'name' => $brand_name,
           'vid' => $vocabulary->id(),
           'parent' => $parent_term->id(),
         ]);
@@ -346,7 +344,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       if (empty($term_exists)) {
         $term = Term::create([
           'vid' => $vocabulary->id(),
-          'name' => $value['attr']['Manufacturer'],
+          'name' => $brand_name,
           'parent' => $parent_term->id(),
         ]);
         $term->save();
@@ -385,20 +383,21 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Suppliers taxonomy
-    if ($value['attr']['SupplierName']) {
+    if (!empty($value['attr']['SupplierName']) || !empty($value['attr']['wawpetsuppliername'])) {
+      $supplier_name = $value['attr']['SupplierName'] ?? $value['attr']['wawpetsuppliername'];
       $suppliers_vocabulary = Vocabulary::load('suppliers');
 
       $suppliers_term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $value['attr']['SupplierName'],
+          'name' => $supplier_name,
           'vid' => $suppliers_vocabulary->id()
         ]);
 
       if (empty($suppliers_term_exists)) {
         $supplier_term = Term::create([
           'vid' => $suppliers_vocabulary->id(),
-          'name' => $value['attr']['SupplierName'],
+          'name' => $supplier_name,
           'parent' => 0,
         ]);
         $supplier_term->save();
@@ -481,7 +480,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
 
         //variation attributes
-        $machine_name = array_search($fieldName, $this->existed_attributes);
+        $machine_name = $this->arraySearchRecursive($fieldName, $this->existed_attributes);
+
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
           $atr_values = ProductAttribute::load($machine_name);
 
@@ -676,7 +676,6 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     return $productAttributeId;
   }
 
-
   /**
    * {@inheritdoc}
    */
@@ -687,4 +686,25 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $new_value = preg_replace('/[^a-z0-9_]+/', '_', $new_value);
     return preg_replace('/_+/', '_', $new_value);
   }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function arraySearchRecursive($needle, $haystack) {
+    foreach ($haystack as $key => $value) {
+      if (is_array($value)) {
+        if (in_array($needle, $value)) {
+          return $key;
+        }
+      } else {
+        if ($value === $needle) {
+          return $key;
+        }
+      }
+    }
+    return false;
+  }
 }
+
+
+

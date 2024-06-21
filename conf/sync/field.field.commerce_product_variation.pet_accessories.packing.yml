@@ -1,0 +1,19 @@
+uuid: f0f0c9a9-5ff0-4918-8fd3-7170b67b124e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.packing
+id: commerce_product_variation.pet_accessories.packing
+field_name: packing
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: Packing
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

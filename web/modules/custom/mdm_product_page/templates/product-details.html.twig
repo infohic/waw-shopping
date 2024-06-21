@@ -37,6 +37,24 @@
            aria-selected="false">{{ "Delivery & Returns"|t }}</a>
       </li>
     {% endif %}
+    {% if product_variation.wpfeedingguide is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="guide-tab" data-toggle="tab" href="#guide" role="tab" aria-controls="guide"
+           aria-selected="false">{{ "Feeding Guide"|t }}</a>
+      </li>
+    {% endif %}
+    {% if product_variation.wpguaranteedanalysis is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="analysis-tab" data-toggle="tab" href="#analysis" role="tab" aria-controls="analysis"
+           aria-selected="false">{{ "Guaranteed Analysis	"|t }}</a>
+      </li>
+    {% endif %}
+    {% if product_variation.wpnutritionalinfo is not empty %}
+      <li class="nav-item product-tab waves-effect waves-light">
+        <a class="nav-link" id="nutritional-tab" data-toggle="tab" href="#nutritional" role="tab" aria-controls="nutritional"
+           aria-selected="false">{{ "Nutritional Info"|t }}</a>
+      </li>
+    {% endif %}
     {% if review.display_review %}
       <li class="nav-item product-tab waves-effect waves-light">
         <a class="nav-link" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review"
@@ -59,6 +77,15 @@
     </div>
     <div class="tab-pane fade" id="delivery" role="tabpanel" aria-labelledby="delivery-tab">
       {{ product.field_delivery|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="guide" role="tabpanel" aria-labelledby="guide-tab">
+      {{ product_variation.wpfeedingguide|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="analysis" role="tabpanel" aria-labelledby="analysis-tab">
+      {{ product_variation.wpguaranteedanalysis|view("default") }}
+    </div>
+    <div class="tab-pane fade" id="nutritional" role="tabpanel" aria-labelledby="nutritional-tab">
+      {{ product_variation.wpnutritionalinfo|view("default") }}
     </div>
     <div class="tab-pane fade" id="review" role="tabpanel" aria-labelledby="review-tab">
       {{ review.list }}

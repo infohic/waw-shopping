@@ -1,0 +1,14 @@
+uuid: bc0827cb-7dad-4284-99f5-602285c6dc08
+langcode: en
+status: true
+dependencies: {  }
+id: pet_accessories
+label: 'Pet Accessories'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - pet_accessories
+multipleVariations: true
+injectVariationFields: true

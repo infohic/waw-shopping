@@ -1,0 +1,23 @@
+uuid: 7dffdd9b-4b0a-4322-863d-b456776da61e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.pet_accessories.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

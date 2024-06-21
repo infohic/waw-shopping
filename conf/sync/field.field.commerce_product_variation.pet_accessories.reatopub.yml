@@ -1,0 +1,21 @@
+uuid: 965abc21-9ea5-48b8-8f8a-a54210d43909
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.pet_accessories.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

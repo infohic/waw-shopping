@@ -186,7 +186,9 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
           if (strpos($name, '?_') !== false) {
             $title = explode('?_', $name);
             $title = end($title);
-            $replacements[$original] = $product_variation->get($title)->value;
+            if ($product_variation->hasField($title) && !empty($product_variation->get($title))) {
+              $replacements[$original] = $product_variation->get($title)->value;
+            }
             break;
           }
         }

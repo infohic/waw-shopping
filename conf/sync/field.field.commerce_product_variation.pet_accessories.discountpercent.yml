@@ -1,0 +1,23 @@
+uuid: 74015f96-0181-4c21-bbaf-d511d037df5e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.pet_accessories.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

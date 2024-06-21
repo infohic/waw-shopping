@@ -1,0 +1,21 @@
+uuid: 5e21b0c4-242d-4774-84fb-b7098e7147d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.wppackagingtype
+field_name: wppackagingtype
+entity_type: commerce_product_variation
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

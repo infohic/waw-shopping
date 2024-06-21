@@ -1,0 +1,11 @@
+uuid: 7926db02-4e93-4669-bf5a-58d432f58157
+langcode: en
+status: true
+dependencies: {  }
+id: pet_accessories
+label: 'Pet Accessories'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false
