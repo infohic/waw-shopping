@@ -1,0 +1,21 @@
+uuid: c8c8a645-fd3b-4b64-95a3-8fc73c47b02b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.home_kitchen.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

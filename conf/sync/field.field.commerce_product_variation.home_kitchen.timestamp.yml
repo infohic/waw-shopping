@@ -1,0 +1,23 @@
+uuid: 14c962bb-d35f-4de6-99e2-140b7fda7946
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.home_kitchen.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

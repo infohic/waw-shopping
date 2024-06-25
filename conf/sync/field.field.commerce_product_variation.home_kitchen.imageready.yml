@@ -1,0 +1,19 @@
+uuid: ecdd6c91-9721-4fba-9287-a94dad8922fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.imageready
+id: commerce_product_variation.home_kitchen.imageready
+field_name: imageready
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: 'Image Ready'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,144 @@
+uuid: 7a0a6060-a37e-48c2-82bc-2b5ff65377f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - core.entity_view_mode.commerce_product_variation.wishlist
+    - field.field.commerce_product_variation.home_kitchen.attribute_capacity
+    - field.field.commerce_product_variation.home_kitchen.attribute_color
+    - field.field.commerce_product_variation.home_kitchen.attribute_size
+    - field.field.commerce_product_variation.home_kitchen.capacity
+    - field.field.commerce_product_variation.home_kitchen.color
+    - field.field.commerce_product_variation.home_kitchen.costprice
+    - field.field.commerce_product_variation.home_kitchen.description
+    - field.field.commerce_product_variation.home_kitchen.discountamount
+    - field.field.commerce_product_variation.home_kitchen.discountpercent
+    - field.field.commerce_product_variation.home_kitchen.field_brand
+    - field.field.commerce_product_variation.home_kitchen.field_category
+    - field.field.commerce_product_variation.home_kitchen.field_collection
+    - field.field.commerce_product_variation.home_kitchen.field_cost_price
+    - field.field.commerce_product_variation.home_kitchen.field_discount_amount
+    - field.field.commerce_product_variation.home_kitchen.field_final_price
+    - field.field.commerce_product_variation.home_kitchen.field_gallery
+    - field.field.commerce_product_variation.home_kitchen.field_image
+    - field.field.commerce_product_variation.home_kitchen.field_out_of_stock
+    - field.field.commerce_product_variation.home_kitchen.field_price_original
+    - field.field.commerce_product_variation.home_kitchen.field_promo_end_date
+    - field.field.commerce_product_variation.home_kitchen.field_stock
+    - field.field.commerce_product_variation.home_kitchen.field_supplier
+    - field.field.commerce_product_variation.home_kitchen.field_video
+    - field.field.commerce_product_variation.home_kitchen.imageready
+    - field.field.commerce_product_variation.home_kitchen.manufacturer
+    - field.field.commerce_product_variation.home_kitchen.materialiomi
+    - field.field.commerce_product_variation.home_kitchen.metadescription
+    - field.field.commerce_product_variation.home_kitchen.metakeywords
+    - field.field.commerce_product_variation.home_kitchen.metatitle
+    - field.field.commerce_product_variation.home_kitchen.name
+    - field.field.commerce_product_variation.home_kitchen.onsale
+    - field.field.commerce_product_variation.home_kitchen.pritaxexc
+    - field.field.commerce_product_variation.home_kitchen.proenddat
+    - field.field.commerce_product_variation.home_kitchen.proendhou
+    - field.field.commerce_product_variation.home_kitchen.prostahou
+    - field.field.commerce_product_variation.home_kitchen.pstadat
+    - field.field.commerce_product_variation.home_kitchen.quantity
+    - field.field.commerce_product_variation.home_kitchen.reatopub
+    - field.field.commerce_product_variation.home_kitchen.salemessage
+    - field.field.commerce_product_variation.home_kitchen.shodes
+    - field.field.commerce_product_variation.home_kitchen.size
+    - field.field.commerce_product_variation.home_kitchen.sizews
+    - field.field.commerce_product_variation.home_kitchen.suppliername
+    - field.field.commerce_product_variation.home_kitchen.suppliersku
+    - field.field.commerce_product_variation.home_kitchen.timestamp
+    - field.field.commerce_product_variation.home_kitchen.wawcategory
+    - field.field.commerce_product_variation.home_kitchen.weight
+    - field.field.commerce_product_variation.home_kitchen.weightgeneral
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.home_kitchen.wishlist
+targetEntityType: commerce_product_variation
+bundle: home_kitchen
+mode: wishlist
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

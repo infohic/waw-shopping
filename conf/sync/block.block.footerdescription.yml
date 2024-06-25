@@ -20,7 +20,7 @@ provider: null
 plugin: 'block_content:04dcb509-3edc-4131-bc98-67e8ec5e5241'
 settings:
   id: 'block_content:04dcb509-3edc-4131-bc98-67e8ec5e5241'
-  label: 'WAW BEAUTY'
+  label: 'WAW SHOPPING'
   label_display: visible
   provider: block_content
   status: true

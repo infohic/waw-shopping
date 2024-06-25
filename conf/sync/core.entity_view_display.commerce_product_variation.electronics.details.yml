@@ -214,6 +214,7 @@ dependencies:
     - image.style.webp_product_page_560x850
   module:
     - commerce_order
+    - ds
     - field_formatter_class
     - image
     - price_difference_formatter
@@ -237,8 +238,12 @@ content:
     type: entity_reference_label
     label: hidden
     settings:
-      link: true
-    third_party_settings: {  }
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 6
     region: content
   field_gallery:

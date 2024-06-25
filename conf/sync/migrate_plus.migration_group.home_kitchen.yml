@@ -1,0 +1,10 @@
+uuid: c7cc807d-4e59-431e-a372-3b23ac0656bb
+langcode: en
+status: true
+dependencies: {  }
+id: home_kitchen
+label: home_kitchen
+description: ''
+source_type: null
+module: null
+shared_configuration: null

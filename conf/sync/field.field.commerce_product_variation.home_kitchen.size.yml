@@ -1,0 +1,19 @@
+uuid: 6583eb47-5c59-4175-bfe9-5455156771cc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.size
+id: commerce_product_variation.home_kitchen.size
+field_name: size
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: Size
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

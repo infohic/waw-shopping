@@ -1,0 +1,21 @@
+uuid: 414e6dd4-44f5-4b12-98f1-2b6220487abc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.home_kitchen.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

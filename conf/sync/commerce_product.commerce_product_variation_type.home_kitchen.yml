@@ -1,0 +1,11 @@
+uuid: f247e53b-ca22-4694-90d9-720974aed634
+langcode: en
+status: true
+dependencies: {  }
+id: home_kitchen
+label: 'Home and Kitchen'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

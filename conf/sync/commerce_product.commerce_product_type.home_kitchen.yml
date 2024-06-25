@@ -1,0 +1,14 @@
+uuid: 0b6e0dae-a2e3-4668-b815-3f969154c00c
+langcode: en
+status: true
+dependencies: {  }
+id: home_kitchen
+label: 'Home and Kitchen'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - home_kitchen
+multipleVariations: true
+injectVariationFields: true

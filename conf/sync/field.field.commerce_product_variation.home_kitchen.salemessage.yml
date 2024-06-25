@@ -1,0 +1,21 @@
+uuid: c5f46099-123d-4741-b3fd-cf7ac86593f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.home_kitchen
+    - field.storage.commerce_product_variation.salemessage
+  module:
+    - text
+id: commerce_product_variation.home_kitchen.salemessage
+field_name: salemessage
+entity_type: commerce_product_variation
+bundle: home_kitchen
+label: 'Sale Message'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long
