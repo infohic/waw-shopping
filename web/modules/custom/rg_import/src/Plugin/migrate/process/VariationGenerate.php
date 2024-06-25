@@ -236,7 +236,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $variation->field_image->setValue([
         'target_id' => $file->id(),
-        'alt' => $value['attr']['Name']
+        'alt' => $value['attr']['Name'] ?? 'Title'
       ]);
 
       // Gallery images
@@ -271,7 +271,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
             $gallery[$k] = [
               'target_id' => $gallery_file->id(),
-              'alt' => $value['attr']['Name']
+              'alt' => $value['attr']['Name'] ?? 'Title'
             ];
           }
         }
@@ -543,11 +543,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     //set title
-    $temp_title = $value['attr']['Name'];
+    $temp_title = $value['attr']['Name'] ?? 'Title';
     if ($temp_title) {
       $title = $temp_title;
-    } else {
-      $title = 'Title';
     }
 
     $variation->set('title', trim(strip_tags($title)));
@@ -563,7 +561,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     if ($product) {
       $stock_level = intval($stock_service_manager->getStockLevel($variation));
-      if (!$value['attr']['Quantity']) {
+      if (empty($value['attr']['Quantity'])) {
         $value['attr']['Quantity'] = 0;
       }
       $stock_difference = (int)$value['attr']['Quantity'] - $stock_level;
@@ -573,7 +571,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
     }
 
-    if ((int)$value['attr']['Quantity'] === 0) {
+    if (!empty($value['attr']['Quantity']) && (int)$value['attr']['Quantity'] === 0) {
       $variation->set('field_out_of_stock', 'Out of stock');
     } else {
       $variation->set('field_out_of_stock', NULL);
