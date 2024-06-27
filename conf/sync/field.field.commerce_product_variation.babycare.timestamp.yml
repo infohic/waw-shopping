@@ -1,0 +1,23 @@
+uuid: c5def081-73e7-403e-9bde-8d05f92aa886
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.babycare.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: babycare
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

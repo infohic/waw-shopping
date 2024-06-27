@@ -1,0 +1,26 @@
+uuid: 38033c58-8c10-4a7d-a3ba-de6ec38a9048
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.field_video
+  module:
+    - video
+id: commerce_product_variation.babycare.field_video
+field_name: field_video
+entity_type: commerce_product_variation
+bundle: babycare
+label: Video
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'videos/[date:custom:Y]-[date:custom:m]'
+  file_extensions: ''
+  max_filesize: ''
+field_type: video

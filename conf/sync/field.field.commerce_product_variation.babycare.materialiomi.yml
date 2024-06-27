@@ -1,0 +1,19 @@
+uuid: 14b25939-946d-4a3c-bc79-b5d782a2cb62
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.materialiomi
+id: commerce_product_variation.babycare.materialiomi
+field_name: materialiomi
+entity_type: commerce_product_variation
+bundle: babycare
+label: Material
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

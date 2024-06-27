@@ -1,0 +1,21 @@
+uuid: 9d8bd707-3ac3-4e58-9c52-f1f8a9f66da4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.babycare.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: babycare
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

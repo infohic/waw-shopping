@@ -1,0 +1,10 @@
+uuid: b20dd22b-9ffa-4b13-9a28-91160361e3f2
+langcode: en
+status: true
+dependencies: {  }
+id: babycare
+label: babycare
+description: ''
+source_type: null
+module: null
+shared_configuration: null

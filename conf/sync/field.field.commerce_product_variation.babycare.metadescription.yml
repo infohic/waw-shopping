@@ -1,0 +1,21 @@
+uuid: 85cd5436-1de6-4da6-a0b1-e55cb2dbde1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.babycare.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: babycare
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

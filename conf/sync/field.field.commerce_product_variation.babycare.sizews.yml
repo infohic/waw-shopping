@@ -1,0 +1,19 @@
+uuid: 0f603425-74fe-4f47-b3ce-82bc4e0d043a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.sizews
+id: commerce_product_variation.babycare.sizews
+field_name: sizews
+entity_type: commerce_product_variation
+bundle: babycare
+label: Size
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

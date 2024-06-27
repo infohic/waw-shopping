@@ -1,0 +1,29 @@
+uuid: a142a0b6-55f2-423e-9a6b-08eed36fafb7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.babycare
+    - commerce_product.commerce_product_type.home_kitchen
+    - field.storage.commerce_product.field_upsale
+id: commerce_product.babycare.field_upsale
+field_name: field_upsale
+entity_type: commerce_product
+bundle: babycare
+label: Upsale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings:
+    target_bundles:
+      home_kitchen: home_kitchen
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: pet_food
+field_type: entity_reference

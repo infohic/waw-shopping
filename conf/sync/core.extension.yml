@@ -163,6 +163,7 @@ module:
   rest_export_nested: 0
   restui: 0
   rg_import: 0
+  rg_import_babycare: 0
   rg_import_electronics: 0
   rg_import_fragrances: 0
   rg_import_haircare: 0

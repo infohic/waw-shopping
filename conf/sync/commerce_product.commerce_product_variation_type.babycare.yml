@@ -1,0 +1,11 @@
+uuid: 7798894b-1471-4998-a277-31ba5efe9201
+langcode: en
+status: true
+dependencies: {  }
+id: babycare
+label: Babycare
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

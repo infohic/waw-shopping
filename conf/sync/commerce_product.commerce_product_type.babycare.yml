@@ -1,0 +1,14 @@
+uuid: b7bb2502-4932-46ac-a5d9-ad5c47441a79
+langcode: en
+status: true
+dependencies: {  }
+id: babycare
+label: Babycare
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - babycare
+multipleVariations: true
+injectVariationFields: true

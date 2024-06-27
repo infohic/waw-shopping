@@ -1,0 +1,243 @@
+uuid: 35036384-28d0-4a12-9dd1-7b487fcb7117
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - core.entity_view_mode.commerce_product_variation.details
+    - field.field.commerce_product_variation.babycare.attribute_capacity
+    - field.field.commerce_product_variation.babycare.attribute_color
+    - field.field.commerce_product_variation.babycare.attribute_size
+    - field.field.commerce_product_variation.babycare.capacity
+    - field.field.commerce_product_variation.babycare.color
+    - field.field.commerce_product_variation.babycare.costprice
+    - field.field.commerce_product_variation.babycare.description
+    - field.field.commerce_product_variation.babycare.discountamount
+    - field.field.commerce_product_variation.babycare.discountpercent
+    - field.field.commerce_product_variation.babycare.field_brand
+    - field.field.commerce_product_variation.babycare.field_category
+    - field.field.commerce_product_variation.babycare.field_collection
+    - field.field.commerce_product_variation.babycare.field_cost_price
+    - field.field.commerce_product_variation.babycare.field_discount_amount
+    - field.field.commerce_product_variation.babycare.field_final_price
+    - field.field.commerce_product_variation.babycare.field_gallery
+    - field.field.commerce_product_variation.babycare.field_image
+    - field.field.commerce_product_variation.babycare.field_out_of_stock
+    - field.field.commerce_product_variation.babycare.field_price_original
+    - field.field.commerce_product_variation.babycare.field_promo_end_date
+    - field.field.commerce_product_variation.babycare.field_stock
+    - field.field.commerce_product_variation.babycare.field_supplier
+    - field.field.commerce_product_variation.babycare.field_video
+    - field.field.commerce_product_variation.babycare.imageready
+    - field.field.commerce_product_variation.babycare.manufacturer
+    - field.field.commerce_product_variation.babycare.materialiomi
+    - field.field.commerce_product_variation.babycare.metadescription
+    - field.field.commerce_product_variation.babycare.metakeywords
+    - field.field.commerce_product_variation.babycare.metatitle
+    - field.field.commerce_product_variation.babycare.name
+    - field.field.commerce_product_variation.babycare.onsale
+    - field.field.commerce_product_variation.babycare.pritaxexc
+    - field.field.commerce_product_variation.babycare.proenddat
+    - field.field.commerce_product_variation.babycare.proendhou
+    - field.field.commerce_product_variation.babycare.prostahou
+    - field.field.commerce_product_variation.babycare.pstadat
+    - field.field.commerce_product_variation.babycare.quantity
+    - field.field.commerce_product_variation.babycare.reatopub
+    - field.field.commerce_product_variation.babycare.salemessage
+    - field.field.commerce_product_variation.babycare.shodes
+    - field.field.commerce_product_variation.babycare.size
+    - field.field.commerce_product_variation.babycare.sizews
+    - field.field.commerce_product_variation.babycare.suppliername
+    - field.field.commerce_product_variation.babycare.suppliersku
+    - field.field.commerce_product_variation.babycare.timestamp
+    - field.field.commerce_product_variation.babycare.wawcategory
+    - field.field.commerce_product_variation.babycare.weight
+    - field.field.commerce_product_variation.babycare.weightgeneral
+    - image.style.webp_product_page_560x850
+  module:
+    - commerce_order
+    - ds
+    - field_formatter_class
+    - image
+    - price_difference_formatter
+    - text
+id: commerce_product_variation.babycare.details
+targetEntityType: commerce_product_variation
+bundle: babycare
+mode: details
+content:
+  add_to_cart_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  add_to_wishlist_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 6
+    region: content
+  field_gallery:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 8
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 7
+    region: content
+  field_out_of_stock:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_price_original:
+    type: commerce_price_calculated
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 3
+    region: content
+  onsale:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  price:
+    type: price_difference_formatter
+    label: hidden
+    settings:
+      currency_display: symbol
+      adjustment_types:
+        promotion: promotion
+        tax: tax
+        fee: 0
+        shipping: 0
+        shipping_promotion: 0
+      strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 4
+    region: content
+  salemessage:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  sku:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

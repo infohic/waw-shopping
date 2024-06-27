@@ -1,0 +1,19 @@
+uuid: a5c0e4b1-1f08-4e76-81aa-de8d53796b2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.suppliersku
+id: commerce_product_variation.babycare.suppliersku
+field_name: suppliersku
+entity_type: commerce_product_variation
+bundle: babycare
+label: 'Supplier SKU'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
