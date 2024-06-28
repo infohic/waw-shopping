@@ -1,0 +1,23 @@
+uuid: 3d5236e1-9c65-4b45-abff-4a5ce54176e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.field_discount_amount
+  module:
+    - commerce_price
+id: commerce_product_variation.outdoor.field_discount_amount
+field_name: field_discount_amount
+entity_type: commerce_product_variation
+bundle: outdoor
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

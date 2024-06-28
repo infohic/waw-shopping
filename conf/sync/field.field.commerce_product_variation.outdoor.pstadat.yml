@@ -1,0 +1,21 @@
+uuid: d2402e23-df75-42f7-8771-76cced6a0a44
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.outdoor.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: outdoor
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

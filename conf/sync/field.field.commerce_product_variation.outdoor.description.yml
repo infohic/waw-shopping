@@ -1,0 +1,21 @@
+uuid: 82460f87-21c2-4bf6-8636-1aec65df2ec0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.outdoor.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: outdoor
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

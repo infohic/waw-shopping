@@ -1,0 +1,14 @@
+uuid: d1132b5e-0d47-435f-a845-452e3241f528
+langcode: en
+status: true
+dependencies: {  }
+id: outdoor
+label: Outdoor
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - outdoor
+multipleVariations: true
+injectVariationFields: true

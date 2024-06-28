@@ -1,0 +1,19 @@
+uuid: 4af6c23b-869e-4157-9703-fc4a0277153d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.suppliersku
+id: commerce_product_variation.outdoor.suppliersku
+field_name: suppliersku
+entity_type: commerce_product_variation
+bundle: outdoor
+label: 'Supplier SKU'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

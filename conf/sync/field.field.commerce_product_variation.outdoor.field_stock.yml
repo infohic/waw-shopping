@@ -1,0 +1,23 @@
+uuid: 347bf9c6-7f9c-4cf6-b9c7-b0503d3a5461
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.field_stock
+  module:
+    - commerce_stock_field
+id: commerce_product_variation.outdoor.field_stock
+field_name: field_stock
+entity_type: commerce_product_variation
+bundle: outdoor
+label: Stock
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: null
+default_value_callback: ''
+settings: {  }
+field_type: commerce_stock_level

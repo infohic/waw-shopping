@@ -1,0 +1,21 @@
+uuid: 01ad2674-1772-4815-b172-f17086f5c49e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.outdoor.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: outdoor
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

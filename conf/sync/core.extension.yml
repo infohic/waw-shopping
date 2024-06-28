@@ -169,6 +169,7 @@ module:
   rg_import_haircare: 0
   rg_import_home_kitchen: 0
   rg_import_makeup: 0
+  rg_import_outdoor: 0
   rg_import_pet_accessories: 0
   rg_import_pet_food: 0
   rg_import_pet_hygiene: 0

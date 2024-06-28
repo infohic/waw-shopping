@@ -1,0 +1,11 @@
+uuid: 632cebfc-6612-49dd-868a-9e283dcf1cee
+langcode: en
+status: true
+dependencies: {  }
+id: outdoor
+label: Outdoor
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

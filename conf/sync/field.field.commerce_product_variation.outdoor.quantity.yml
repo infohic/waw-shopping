@@ -1,0 +1,23 @@
+uuid: 31dcbd8e-f9a9-4b2c-a048-e682429e6962
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.outdoor.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: outdoor
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

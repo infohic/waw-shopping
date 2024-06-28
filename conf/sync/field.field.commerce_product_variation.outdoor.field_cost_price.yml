@@ -1,0 +1,23 @@
+uuid: 4db58d8c-6d9c-4f31-b842-fef4796fa74d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - field.storage.commerce_product_variation.field_cost_price
+  module:
+    - commerce_price
+id: commerce_product_variation.outdoor.field_cost_price
+field_name: field_cost_price
+entity_type: commerce_product_variation
+bundle: outdoor
+label: 'Cost Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price
