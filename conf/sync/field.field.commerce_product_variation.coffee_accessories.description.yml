@@ -1,0 +1,21 @@
+uuid: 5ed29146-99e9-4f14-89d7-9f8a9b60f264
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.coffee_accessories.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

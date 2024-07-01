@@ -1,0 +1,21 @@
+uuid: 1cf33085-68c0-4308-b210-9ce2e6676644
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.coffee_accessories.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

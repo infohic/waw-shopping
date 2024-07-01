@@ -1,0 +1,11 @@
+uuid: 3aa2d1a3-864b-4a20-81e5-0b802fa081f9
+langcode: en
+status: true
+dependencies: {  }
+id: coffee_accessories
+label: 'Coffee Accessories'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

@@ -1,0 +1,24 @@
+uuid: 9a3fd801-4a5b-40a1-80de-3a9f48a1830b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.capacity
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.attribute_capacity
+id: commerce_product_variation.coffee_accessories.attribute_capacity
+field_name: attribute_capacity
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: Capacity
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      - capacity
+field_type: entity_reference

@@ -1,0 +1,29 @@
+uuid: 5e55162b-acce-4bf2-b0be-90e2a1d05fc9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.coffee_accessories
+    - commerce_product.commerce_product_type.home_kitchen
+    - field.storage.commerce_product.field_upsale
+id: commerce_product.coffee_accessories.field_upsale
+field_name: field_upsale
+entity_type: commerce_product
+bundle: coffee_accessories
+label: Upsale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings:
+    target_bundles:
+      home_kitchen: home_kitchen
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: pet_food
+field_type: entity_reference

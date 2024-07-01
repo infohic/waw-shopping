@@ -1,0 +1,23 @@
+uuid: 91558299-3150-4da0-b8df-1ceb21afb69c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.coffee_accessories.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,23 @@
+uuid: af058908-c60c-4daf-ac60-9a122e16e6fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.coffee_accessories.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,146 @@
+uuid: 55d7b200-9506-43b4-96e1-cc844c828e2d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - core.entity_view_mode.commerce_product_variation.wishlist
+    - field.field.commerce_product_variation.coffee_accessories.attribute_capacity
+    - field.field.commerce_product_variation.coffee_accessories.attribute_color
+    - field.field.commerce_product_variation.coffee_accessories.attribute_size
+    - field.field.commerce_product_variation.coffee_accessories.capacity
+    - field.field.commerce_product_variation.coffee_accessories.collections
+    - field.field.commerce_product_variation.coffee_accessories.color
+    - field.field.commerce_product_variation.coffee_accessories.costprice
+    - field.field.commerce_product_variation.coffee_accessories.description
+    - field.field.commerce_product_variation.coffee_accessories.discountamount
+    - field.field.commerce_product_variation.coffee_accessories.discountpercent
+    - field.field.commerce_product_variation.coffee_accessories.field_brand
+    - field.field.commerce_product_variation.coffee_accessories.field_category
+    - field.field.commerce_product_variation.coffee_accessories.field_collection
+    - field.field.commerce_product_variation.coffee_accessories.field_cost_price
+    - field.field.commerce_product_variation.coffee_accessories.field_discount_amount
+    - field.field.commerce_product_variation.coffee_accessories.field_final_price
+    - field.field.commerce_product_variation.coffee_accessories.field_gallery
+    - field.field.commerce_product_variation.coffee_accessories.field_image
+    - field.field.commerce_product_variation.coffee_accessories.field_out_of_stock
+    - field.field.commerce_product_variation.coffee_accessories.field_price_original
+    - field.field.commerce_product_variation.coffee_accessories.field_promo_end_date
+    - field.field.commerce_product_variation.coffee_accessories.field_stock
+    - field.field.commerce_product_variation.coffee_accessories.field_supplier
+    - field.field.commerce_product_variation.coffee_accessories.field_video
+    - field.field.commerce_product_variation.coffee_accessories.imageready
+    - field.field.commerce_product_variation.coffee_accessories.manufacturer
+    - field.field.commerce_product_variation.coffee_accessories.materialiomi
+    - field.field.commerce_product_variation.coffee_accessories.metadescription
+    - field.field.commerce_product_variation.coffee_accessories.metakeywords
+    - field.field.commerce_product_variation.coffee_accessories.metatitle
+    - field.field.commerce_product_variation.coffee_accessories.name
+    - field.field.commerce_product_variation.coffee_accessories.onsale
+    - field.field.commerce_product_variation.coffee_accessories.pritaxexc
+    - field.field.commerce_product_variation.coffee_accessories.proenddat
+    - field.field.commerce_product_variation.coffee_accessories.proendhou
+    - field.field.commerce_product_variation.coffee_accessories.prostahou
+    - field.field.commerce_product_variation.coffee_accessories.pstadat
+    - field.field.commerce_product_variation.coffee_accessories.quantity
+    - field.field.commerce_product_variation.coffee_accessories.reatopub
+    - field.field.commerce_product_variation.coffee_accessories.salemessage
+    - field.field.commerce_product_variation.coffee_accessories.shodes
+    - field.field.commerce_product_variation.coffee_accessories.size
+    - field.field.commerce_product_variation.coffee_accessories.sizews
+    - field.field.commerce_product_variation.coffee_accessories.suppliername
+    - field.field.commerce_product_variation.coffee_accessories.suppliersku
+    - field.field.commerce_product_variation.coffee_accessories.timestamp
+    - field.field.commerce_product_variation.coffee_accessories.wawcategory
+    - field.field.commerce_product_variation.coffee_accessories.weight
+    - field.field.commerce_product_variation.coffee_accessories.weightgeneral
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.coffee_accessories.wishlist
+targetEntityType: commerce_product_variation
+bundle: coffee_accessories
+mode: wishlist
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  collections: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

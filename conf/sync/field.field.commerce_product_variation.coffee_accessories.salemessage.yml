@@ -1,0 +1,21 @@
+uuid: 37837fd4-a366-4bed-916d-59d32556a2ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.salemessage
+  module:
+    - text
+id: commerce_product_variation.coffee_accessories.salemessage
+field_name: salemessage
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Sale Message'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

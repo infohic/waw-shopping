@@ -1,0 +1,10 @@
+uuid: 9bcccd90-da92-45de-a782-ce6f0c4daa92
+langcode: en
+status: true
+dependencies: {  }
+id: coffee_accessories
+label: coffee_accessories
+description: ''
+source_type: null
+module: null
+shared_configuration: null

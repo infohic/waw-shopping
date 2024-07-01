@@ -1,0 +1,14 @@
+uuid: 7f1e70df-4b55-45ff-9e51-559a986a32e6
+langcode: en
+status: true
+dependencies: {  }
+id: coffee_accessories
+label: 'Coffee Accessories'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - coffee_accessories
+multipleVariations: true
+injectVariationFields: true

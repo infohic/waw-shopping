@@ -1,0 +1,23 @@
+uuid: b01d76a0-00b2-4247-9984-fec822d4905e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.coffee_accessories.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

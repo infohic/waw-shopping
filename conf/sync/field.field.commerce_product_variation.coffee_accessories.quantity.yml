@@ -1,0 +1,23 @@
+uuid: 79f6b66a-bb63-435a-81ca-3600315a36e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.coffee_accessories.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

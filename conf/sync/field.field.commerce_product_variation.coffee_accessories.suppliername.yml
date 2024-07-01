@@ -1,0 +1,19 @@
+uuid: b2e99e8a-6d94-4db6-9e99-94471f60235a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.coffee_accessories
+    - field.storage.commerce_product_variation.suppliername
+id: commerce_product_variation.coffee_accessories.suppliername
+field_name: suppliername
+entity_type: commerce_product_variation
+bundle: coffee_accessories
+label: 'Supplier Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
