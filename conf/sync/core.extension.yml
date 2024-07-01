@@ -166,6 +166,7 @@ module:
   rg_import_babycare: 0
   rg_import_coffee_accessories: 0
   rg_import_electronics: 0
+  rg_import_fashion: 0
   rg_import_fragrances: 0
   rg_import_haircare: 0
   rg_import_home_kitchen: 0

@@ -1,0 +1,21 @@
+uuid: 56931f94-41c6-4fbe-84d6-fb5586df7cc6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.fashion.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: fashion
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

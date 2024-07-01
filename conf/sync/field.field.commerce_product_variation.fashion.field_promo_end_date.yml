@@ -1,0 +1,19 @@
+uuid: e58e74ce-44e2-4a56-af44-470b7c521eb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.field_promo_end_date
+id: commerce_product_variation.fashion.field_promo_end_date
+field_name: field_promo_end_date
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

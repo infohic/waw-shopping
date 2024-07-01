@@ -1,0 +1,154 @@
+uuid: c44afc23-17eb-4249-901e-104ed7f55983
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - core.entity_view_mode.commerce_product_variation.sku
+    - field.field.commerce_product_variation.fashion.attribute_capacity
+    - field.field.commerce_product_variation.fashion.attribute_color
+    - field.field.commerce_product_variation.fashion.attribute_size
+    - field.field.commerce_product_variation.fashion.capacity
+    - field.field.commerce_product_variation.fashion.color
+    - field.field.commerce_product_variation.fashion.costprice
+    - field.field.commerce_product_variation.fashion.couofdis
+    - field.field.commerce_product_variation.fashion.couofori
+    - field.field.commerce_product_variation.fashion.depth
+    - field.field.commerce_product_variation.fashion.description
+    - field.field.commerce_product_variation.fashion.discountamount
+    - field.field.commerce_product_variation.fashion.discountpercent
+    - field.field.commerce_product_variation.fashion.ean13
+    - field.field.commerce_product_variation.fashion.field_brand
+    - field.field.commerce_product_variation.fashion.field_category
+    - field.field.commerce_product_variation.fashion.field_collection
+    - field.field.commerce_product_variation.fashion.field_cost_price
+    - field.field.commerce_product_variation.fashion.field_discount_amount
+    - field.field.commerce_product_variation.fashion.field_final_price
+    - field.field.commerce_product_variation.fashion.field_gallery
+    - field.field.commerce_product_variation.fashion.field_image
+    - field.field.commerce_product_variation.fashion.field_out_of_stock
+    - field.field.commerce_product_variation.fashion.field_price_original
+    - field.field.commerce_product_variation.fashion.field_promo_end_date
+    - field.field.commerce_product_variation.fashion.field_stock
+    - field.field.commerce_product_variation.fashion.field_supplier
+    - field.field.commerce_product_variation.fashion.field_video
+    - field.field.commerce_product_variation.fashion.height
+    - field.field.commerce_product_variation.fashion.imageready
+    - field.field.commerce_product_variation.fashion.isbn
+    - field.field.commerce_product_variation.fashion.manufacturer
+    - field.field.commerce_product_variation.fashion.materialiomi
+    - field.field.commerce_product_variation.fashion.metadescription
+    - field.field.commerce_product_variation.fashion.metakeywords
+    - field.field.commerce_product_variation.fashion.metatitle
+    - field.field.commerce_product_variation.fashion.mpn
+    - field.field.commerce_product_variation.fashion.name
+    - field.field.commerce_product_variation.fashion.onsale
+    - field.field.commerce_product_variation.fashion.packing
+    - field.field.commerce_product_variation.fashion.pritaxexc
+    - field.field.commerce_product_variation.fashion.producttype
+    - field.field.commerce_product_variation.fashion.proenddat
+    - field.field.commerce_product_variation.fashion.proendhou
+    - field.field.commerce_product_variation.fashion.prostahou
+    - field.field.commerce_product_variation.fashion.pstadat
+    - field.field.commerce_product_variation.fashion.quantity
+    - field.field.commerce_product_variation.fashion.reatopub
+    - field.field.commerce_product_variation.fashion.salemessage
+    - field.field.commerce_product_variation.fashion.shippingfrom
+    - field.field.commerce_product_variation.fashion.shodes
+    - field.field.commerce_product_variation.fashion.size
+    - field.field.commerce_product_variation.fashion.sizews
+    - field.field.commerce_product_variation.fashion.suppliername
+    - field.field.commerce_product_variation.fashion.suppliersku
+    - field.field.commerce_product_variation.fashion.timestamp
+    - field.field.commerce_product_variation.fashion.upc
+    - field.field.commerce_product_variation.fashion.volume
+    - field.field.commerce_product_variation.fashion.wawcategory
+    - field.field.commerce_product_variation.fashion.weight
+    - field.field.commerce_product_variation.fashion.weightgeneral
+    - field.field.commerce_product_variation.fashion.width
+id: commerce_product_variation.fashion.sku
+targetEntityType: commerce_product_variation
+bundle: fashion
+mode: sku
+content:
+  sku:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  couofdis: true
+  couofori: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  ean13: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_image: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  height: true
+  imageready: true
+  isbn: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  mpn: true
+  name: true
+  onsale: true
+  packing: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  producttype: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shippingfrom: true
+  shodes: true
+  size: true
+  sizews: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  title: true
+  upc: true
+  volume: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true
+  width: true

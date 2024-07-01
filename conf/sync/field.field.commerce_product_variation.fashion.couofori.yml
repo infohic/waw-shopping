@@ -1,0 +1,21 @@
+uuid: 035a9cfe-1284-4aac-a780-5b4f62713f81
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.couofori
+  module:
+    - text
+id: commerce_product_variation.fashion.couofori
+field_name: couofori
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Country Of Origin'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

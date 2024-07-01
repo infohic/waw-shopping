@@ -1,0 +1,21 @@
+uuid: 4b373f13-5789-4764-b231-c4b7321dca6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.shippingfrom
+  module:
+    - text
+id: commerce_product_variation.fashion.shippingfrom
+field_name: shippingfrom
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Shipping From'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,23 @@
+uuid: 59c87b5f-9b51-4e84-883b-476445a5298a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.fashion.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

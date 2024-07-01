@@ -1,0 +1,10 @@
+uuid: bd4fc168-16ba-40bb-aafc-220fa81b552d
+langcode: en
+status: true
+dependencies: {  }
+id: fashion
+label: fashion
+description: ''
+source_type: null
+module: null
+shared_configuration: null

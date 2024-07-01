@@ -1,0 +1,19 @@
+uuid: fc7a061f-2c85-4399-9518-d575b1ee56c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.packing
+id: commerce_product_variation.fashion.packing
+field_name: packing
+entity_type: commerce_product_variation
+bundle: fashion
+label: Packing
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 962d81b5-a3d7-4c1f-8230-5468f9f89cc6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.fashion.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

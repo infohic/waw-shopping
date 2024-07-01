@@ -1,0 +1,19 @@
+uuid: fc6a66a5-887f-4af5-9179-209e2bec7361
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.size
+id: commerce_product_variation.fashion.size
+field_name: size
+entity_type: commerce_product_variation
+bundle: fashion
+label: Size
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

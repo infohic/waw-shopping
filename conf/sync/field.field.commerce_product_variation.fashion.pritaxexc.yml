@@ -1,0 +1,23 @@
+uuid: e6cf47e4-2ab9-4672-b1fc-3f186c609306
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.fashion.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,26 @@
+uuid: 9e0e8f33-3290-47b5-b111-1e5ae1eaa73b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.field_video
+  module:
+    - video
+id: commerce_product_variation.fashion.field_video
+field_name: field_video
+entity_type: commerce_product_variation
+bundle: fashion
+label: Video
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'videos/[date:custom:Y]-[date:custom:m]'
+  file_extensions: ''
+  max_filesize: ''
+field_type: video

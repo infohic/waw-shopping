@@ -1,0 +1,21 @@
+uuid: fb61fc78-baa3-4be8-8f6b-023fa205a52d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.salemessage
+  module:
+    - text
+id: commerce_product_variation.fashion.salemessage
+field_name: salemessage
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Sale Message'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

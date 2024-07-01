@@ -1,0 +1,11 @@
+uuid: 247ff4f4-6620-4f54-937c-e3336e4b6ab0
+langcode: en
+status: true
+dependencies: {  }
+id: fashion
+label: Fashion
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

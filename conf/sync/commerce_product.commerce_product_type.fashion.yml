@@ -1,0 +1,14 @@
+uuid: 1e46e3d3-20f8-4311-b737-06dc93e8f1cb
+langcode: en
+status: true
+dependencies: {  }
+id: fashion
+label: Fashion
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - fashion
+multipleVariations: true
+injectVariationFields: true

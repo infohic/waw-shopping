@@ -1,0 +1,19 @@
+uuid: e0d37336-73a0-42b9-840d-c779d5fc1139
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fashion
+    - field.storage.commerce_product_variation.suppliername
+id: commerce_product_variation.fashion.suppliername
+field_name: suppliername
+entity_type: commerce_product_variation
+bundle: fashion
+label: 'Supplier Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
