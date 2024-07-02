@@ -1,0 +1,31 @@
+<?php
+
+use Drupal\migrate\MigrateExecutable;
+use Drupal\migrate\MigrateMessage;
+use Drupal\migrate\Plugin\MigrationInterface;
+
+/**
+ * Implements hook_cron().
+ */
+function rg_import_musical_instruments_cron()
+{
+  $migration_ids = [
+    'rgp_musical_instruments_sku',
+    'rgp_musical_instruments_page',
+  ];
+  foreach ($migration_ids as $migration_id) {
+    $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
+    if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
+      $migration->setStatus(MigrationInterface::STATUS_IDLE);
+    }
+    if ($migration_id == 'rgp_musical_instruments_sku' || $migration_id == 'rgp_musical_instruments_page') {
+      $migration->getIdMap()->prepareUpdate();
+    }
+    $executable = new MigrateExecutable($migration, new MigrateMessage());
+    $executable->import();
+
+    $current_time = \Drupal::time()->getRequestTime();
+    $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
+    $migrate_last_imported_store->set($migration_id, $current_time * 1000);
+  }
+}

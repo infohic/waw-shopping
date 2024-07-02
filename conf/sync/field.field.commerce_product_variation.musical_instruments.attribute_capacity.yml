@@ -1,0 +1,24 @@
+uuid: df88f478-13c6-4b01-89cc-9a5d779e0d17
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.capacity
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.attribute_capacity
+id: commerce_product_variation.musical_instruments.attribute_capacity
+field_name: attribute_capacity
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: Capacity
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      - capacity
+field_type: entity_reference

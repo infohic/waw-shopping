@@ -1,0 +1,23 @@
+uuid: 74698558-3e9f-4590-b80f-c2a853cf91b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.musical_instruments.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

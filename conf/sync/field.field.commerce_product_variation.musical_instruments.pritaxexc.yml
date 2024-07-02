@@ -1,0 +1,23 @@
+uuid: cad09bb7-fb89-46ec-906c-52cced0bf930
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.musical_instruments.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,21 @@
+uuid: 20cc6242-fbe6-4702-a324-bb42e3fe79e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.musical_instruments.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

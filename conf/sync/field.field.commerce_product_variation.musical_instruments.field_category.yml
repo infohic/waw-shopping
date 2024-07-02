@@ -1,0 +1,29 @@
+uuid: 28af11c3-7d1d-4fd9-a55e-a8e9bec1eaf5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.field_category
+    - taxonomy.vocabulary.categories
+id: commerce_product_variation.musical_instruments.field_category
+field_name: field_category
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: Category
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categories: categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

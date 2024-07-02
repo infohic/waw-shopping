@@ -1,0 +1,14 @@
+uuid: b0b472cf-532d-441b-86a7-f5c5d798e5ed
+langcode: en
+status: true
+dependencies: {  }
+id: musical_instruments
+label: 'Musical Instruments'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - musical_instruments
+multipleVariations: true
+injectVariationFields: true

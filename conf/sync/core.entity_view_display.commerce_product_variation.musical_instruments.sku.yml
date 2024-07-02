@@ -1,0 +1,128 @@
+uuid: da344143-8dac-4417-9e48-0040d624cebb
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - core.entity_view_mode.commerce_product_variation.sku
+    - field.field.commerce_product_variation.musical_instruments.attribute_capacity
+    - field.field.commerce_product_variation.musical_instruments.attribute_color
+    - field.field.commerce_product_variation.musical_instruments.attribute_size
+    - field.field.commerce_product_variation.musical_instruments.capacity
+    - field.field.commerce_product_variation.musical_instruments.color
+    - field.field.commerce_product_variation.musical_instruments.costprice
+    - field.field.commerce_product_variation.musical_instruments.description
+    - field.field.commerce_product_variation.musical_instruments.discountamount
+    - field.field.commerce_product_variation.musical_instruments.discountpercent
+    - field.field.commerce_product_variation.musical_instruments.field_brand
+    - field.field.commerce_product_variation.musical_instruments.field_category
+    - field.field.commerce_product_variation.musical_instruments.field_collection
+    - field.field.commerce_product_variation.musical_instruments.field_cost_price
+    - field.field.commerce_product_variation.musical_instruments.field_discount_amount
+    - field.field.commerce_product_variation.musical_instruments.field_final_price
+    - field.field.commerce_product_variation.musical_instruments.field_gallery
+    - field.field.commerce_product_variation.musical_instruments.field_image
+    - field.field.commerce_product_variation.musical_instruments.field_out_of_stock
+    - field.field.commerce_product_variation.musical_instruments.field_price_original
+    - field.field.commerce_product_variation.musical_instruments.field_promo_end_date
+    - field.field.commerce_product_variation.musical_instruments.field_stock
+    - field.field.commerce_product_variation.musical_instruments.field_supplier
+    - field.field.commerce_product_variation.musical_instruments.field_video
+    - field.field.commerce_product_variation.musical_instruments.imageready
+    - field.field.commerce_product_variation.musical_instruments.manufacturer
+    - field.field.commerce_product_variation.musical_instruments.materialiomi
+    - field.field.commerce_product_variation.musical_instruments.metadescription
+    - field.field.commerce_product_variation.musical_instruments.metakeywords
+    - field.field.commerce_product_variation.musical_instruments.metatitle
+    - field.field.commerce_product_variation.musical_instruments.name
+    - field.field.commerce_product_variation.musical_instruments.onsale
+    - field.field.commerce_product_variation.musical_instruments.pritaxexc
+    - field.field.commerce_product_variation.musical_instruments.proenddat
+    - field.field.commerce_product_variation.musical_instruments.proendhou
+    - field.field.commerce_product_variation.musical_instruments.prostahou
+    - field.field.commerce_product_variation.musical_instruments.pstadat
+    - field.field.commerce_product_variation.musical_instruments.quantity
+    - field.field.commerce_product_variation.musical_instruments.reatopub
+    - field.field.commerce_product_variation.musical_instruments.salemessage
+    - field.field.commerce_product_variation.musical_instruments.shodes
+    - field.field.commerce_product_variation.musical_instruments.size
+    - field.field.commerce_product_variation.musical_instruments.sizews
+    - field.field.commerce_product_variation.musical_instruments.suppliername
+    - field.field.commerce_product_variation.musical_instruments.suppliersku
+    - field.field.commerce_product_variation.musical_instruments.timestamp
+    - field.field.commerce_product_variation.musical_instruments.wawcategory
+    - field.field.commerce_product_variation.musical_instruments.weight
+    - field.field.commerce_product_variation.musical_instruments.weightgeneral
+id: commerce_product_variation.musical_instruments.sku
+targetEntityType: commerce_product_variation
+bundle: musical_instruments
+mode: sku
+content:
+  sku:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_image: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  title: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

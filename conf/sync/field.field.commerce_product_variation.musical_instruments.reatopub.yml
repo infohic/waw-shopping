@@ -1,0 +1,21 @@
+uuid: 25d8140d-2fb6-4c96-80e8-d41fe1f33516
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.musical_instruments.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

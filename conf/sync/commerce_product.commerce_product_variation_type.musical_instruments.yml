@@ -1,0 +1,11 @@
+uuid: 0aac23fa-d82b-4746-84f3-b78a26dcfbfd
+langcode: en
+status: true
+dependencies: {  }
+id: musical_instruments
+label: 'Musical Instruments'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

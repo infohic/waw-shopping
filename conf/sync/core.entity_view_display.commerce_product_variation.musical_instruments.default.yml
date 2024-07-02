@@ -1,0 +1,282 @@
+uuid: ad000f0f-0987-426d-9729-70b288a15e10
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.field.commerce_product_variation.musical_instruments.attribute_capacity
+    - field.field.commerce_product_variation.musical_instruments.attribute_color
+    - field.field.commerce_product_variation.musical_instruments.attribute_size
+    - field.field.commerce_product_variation.musical_instruments.capacity
+    - field.field.commerce_product_variation.musical_instruments.color
+    - field.field.commerce_product_variation.musical_instruments.costprice
+    - field.field.commerce_product_variation.musical_instruments.description
+    - field.field.commerce_product_variation.musical_instruments.discountamount
+    - field.field.commerce_product_variation.musical_instruments.discountpercent
+    - field.field.commerce_product_variation.musical_instruments.field_brand
+    - field.field.commerce_product_variation.musical_instruments.field_category
+    - field.field.commerce_product_variation.musical_instruments.field_collection
+    - field.field.commerce_product_variation.musical_instruments.field_cost_price
+    - field.field.commerce_product_variation.musical_instruments.field_discount_amount
+    - field.field.commerce_product_variation.musical_instruments.field_final_price
+    - field.field.commerce_product_variation.musical_instruments.field_gallery
+    - field.field.commerce_product_variation.musical_instruments.field_image
+    - field.field.commerce_product_variation.musical_instruments.field_out_of_stock
+    - field.field.commerce_product_variation.musical_instruments.field_price_original
+    - field.field.commerce_product_variation.musical_instruments.field_promo_end_date
+    - field.field.commerce_product_variation.musical_instruments.field_stock
+    - field.field.commerce_product_variation.musical_instruments.field_supplier
+    - field.field.commerce_product_variation.musical_instruments.field_video
+    - field.field.commerce_product_variation.musical_instruments.imageready
+    - field.field.commerce_product_variation.musical_instruments.manufacturer
+    - field.field.commerce_product_variation.musical_instruments.materialiomi
+    - field.field.commerce_product_variation.musical_instruments.metadescription
+    - field.field.commerce_product_variation.musical_instruments.metakeywords
+    - field.field.commerce_product_variation.musical_instruments.metatitle
+    - field.field.commerce_product_variation.musical_instruments.name
+    - field.field.commerce_product_variation.musical_instruments.onsale
+    - field.field.commerce_product_variation.musical_instruments.pritaxexc
+    - field.field.commerce_product_variation.musical_instruments.proenddat
+    - field.field.commerce_product_variation.musical_instruments.proendhou
+    - field.field.commerce_product_variation.musical_instruments.prostahou
+    - field.field.commerce_product_variation.musical_instruments.pstadat
+    - field.field.commerce_product_variation.musical_instruments.quantity
+    - field.field.commerce_product_variation.musical_instruments.reatopub
+    - field.field.commerce_product_variation.musical_instruments.salemessage
+    - field.field.commerce_product_variation.musical_instruments.shodes
+    - field.field.commerce_product_variation.musical_instruments.size
+    - field.field.commerce_product_variation.musical_instruments.sizews
+    - field.field.commerce_product_variation.musical_instruments.suppliername
+    - field.field.commerce_product_variation.musical_instruments.suppliersku
+    - field.field.commerce_product_variation.musical_instruments.timestamp
+    - field.field.commerce_product_variation.musical_instruments.wawcategory
+    - field.field.commerce_product_variation.musical_instruments.weight
+    - field.field.commerce_product_variation.musical_instruments.weightgeneral
+    - image.style.webp_product_page_560x850
+  module:
+    - colorbox
+    - commerce_order
+    - commerce_stock_field
+    - ds
+    - field_formatter_class
+    - price_difference_formatter
+    - text
+    - video
+id: commerce_product_variation.musical_instruments.default
+targetEntityType: commerce_product_variation
+bundle: musical_instruments
+mode: default
+content:
+  attribute_color:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 10
+    region: content
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_brand:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 5
+    region: content
+  field_gallery:
+    type: colorbox
+    label: hidden
+    settings:
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
+      colorbox_image_style: webp_product_page_560x850
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 7
+    region: content
+  field_image:
+    type: colorbox
+    label: hidden
+    settings:
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
+      colorbox_image_style: webp_product_page_560x850
+      colorbox_gallery: post
+      colorbox_gallery_custom: ''
+      colorbox_caption: auto
+      colorbox_caption_custom: ''
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 6
+    region: content
+  field_price_original:
+    type: commerce_price_calculated
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 3
+    region: content
+  field_promo_end_date:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_stock:
+    type: commerce_stock_level_simple
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_video:
+    type: video_url
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  onsale:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  price:
+    type: price_difference_formatter
+    label: hidden
+    settings:
+      currency_display: symbol
+      adjustment_types:
+        promotion: promotion
+        tax: tax
+        fee: 0
+        shipping: 0
+        shipping_promotion: 0
+      strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 4
+    region: content
+  salemessage:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  shodes:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  sku:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_out_of_stock: true
+  field_supplier: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  search_api_excerpt: true
+  size: true
+  sizews: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

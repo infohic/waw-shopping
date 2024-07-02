@@ -1,0 +1,21 @@
+uuid: f52813ca-0de8-4206-879f-8e2bfd9917b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.weight
+  module:
+    - physical
+id: commerce_product_variation.musical_instruments.weight
+field_name: weight
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: Weight
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: null
+settings: {  }
+field_type: physical_measurement

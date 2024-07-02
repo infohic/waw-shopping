@@ -1,0 +1,23 @@
+uuid: 5ea4b018-e4a0-45b2-b7ac-3778dbfc2d1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.field_cost_price
+  module:
+    - commerce_price
+id: commerce_product_variation.musical_instruments.field_cost_price
+field_name: field_cost_price
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: 'Cost Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

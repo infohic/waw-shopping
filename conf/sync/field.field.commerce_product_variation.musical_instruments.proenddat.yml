@@ -1,0 +1,21 @@
+uuid: 60be2532-47c7-4bc4-bdda-f247eb340df2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.musical_instruments
+    - field.storage.commerce_product_variation.proenddat
+  module:
+    - datetime
+id: commerce_product_variation.musical_instruments.proenddat
+field_name: proenddat
+entity_type: commerce_product_variation
+bundle: musical_instruments
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
