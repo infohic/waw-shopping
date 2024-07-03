@@ -10,8 +10,8 @@ use Drupal\migrate\Plugin\MigrationInterface;
 function rg_import_tech_computer_cron()
 {
   $migration_ids = [
-//    'rgp_tech_computer_sku',
-//    'rgp_tech_computer_page',
+    'rgp_tech_computer_sku',
+    'rgp_tech_computer_page',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
