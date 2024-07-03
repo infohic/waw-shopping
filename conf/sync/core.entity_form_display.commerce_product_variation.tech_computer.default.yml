@@ -1,0 +1,283 @@
+uuid: b48a679e-770d-4dbb-b53c-21df9a793923
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.field.commerce_product_variation.tech_computer.attribute_capacity
+    - field.field.commerce_product_variation.tech_computer.attribute_color
+    - field.field.commerce_product_variation.tech_computer.attribute_size
+    - field.field.commerce_product_variation.tech_computer.capacity
+    - field.field.commerce_product_variation.tech_computer.color
+    - field.field.commerce_product_variation.tech_computer.costprice
+    - field.field.commerce_product_variation.tech_computer.description
+    - field.field.commerce_product_variation.tech_computer.discountamount
+    - field.field.commerce_product_variation.tech_computer.discountpercent
+    - field.field.commerce_product_variation.tech_computer.field_brand
+    - field.field.commerce_product_variation.tech_computer.field_category
+    - field.field.commerce_product_variation.tech_computer.field_collection
+    - field.field.commerce_product_variation.tech_computer.field_cost_price
+    - field.field.commerce_product_variation.tech_computer.field_discount_amount
+    - field.field.commerce_product_variation.tech_computer.field_final_price
+    - field.field.commerce_product_variation.tech_computer.field_gallery
+    - field.field.commerce_product_variation.tech_computer.field_image
+    - field.field.commerce_product_variation.tech_computer.field_out_of_stock
+    - field.field.commerce_product_variation.tech_computer.field_price_original
+    - field.field.commerce_product_variation.tech_computer.field_promo_end_date
+    - field.field.commerce_product_variation.tech_computer.field_stock
+    - field.field.commerce_product_variation.tech_computer.field_supplier
+    - field.field.commerce_product_variation.tech_computer.field_video
+    - field.field.commerce_product_variation.tech_computer.imageready
+    - field.field.commerce_product_variation.tech_computer.manufacturer
+    - field.field.commerce_product_variation.tech_computer.materialiomi
+    - field.field.commerce_product_variation.tech_computer.metadescription
+    - field.field.commerce_product_variation.tech_computer.metakeywords
+    - field.field.commerce_product_variation.tech_computer.metatitle
+    - field.field.commerce_product_variation.tech_computer.name
+    - field.field.commerce_product_variation.tech_computer.onsale
+    - field.field.commerce_product_variation.tech_computer.pritaxexc
+    - field.field.commerce_product_variation.tech_computer.proenddat
+    - field.field.commerce_product_variation.tech_computer.proendhou
+    - field.field.commerce_product_variation.tech_computer.prostahou
+    - field.field.commerce_product_variation.tech_computer.pstadat
+    - field.field.commerce_product_variation.tech_computer.quantity
+    - field.field.commerce_product_variation.tech_computer.reatopub
+    - field.field.commerce_product_variation.tech_computer.salemessage
+    - field.field.commerce_product_variation.tech_computer.shodes
+    - field.field.commerce_product_variation.tech_computer.size
+    - field.field.commerce_product_variation.tech_computer.sizews
+    - field.field.commerce_product_variation.tech_computer.suppliername
+    - field.field.commerce_product_variation.tech_computer.suppliersku
+    - field.field.commerce_product_variation.tech_computer.timestamp
+    - field.field.commerce_product_variation.tech_computer.wawcategory
+    - field.field.commerce_product_variation.tech_computer.weight
+    - field.field.commerce_product_variation.tech_computer.weightgeneral
+    - image.style.thumbnail
+  module:
+    - commerce_price
+    - commerce_stock_field
+    - image
+    - physical
+    - video
+id: commerce_product_variation.tech_computer.default
+targetEntityType: commerce_product_variation
+bundle: tech_computer
+mode: default
+content:
+  attribute_capacity:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_color:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_size:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  commerce_stock_always_in_stock:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_brand:
+    type: entity_reference_autocomplete
+    weight: 92
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_category:
+    type: entity_reference_autocomplete
+    weight: 93
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_collection:
+    type: entity_reference_autocomplete
+    weight: 94
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_cost_price:
+    type: commerce_price_default
+    weight: 98
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_discount_amount:
+    type: commerce_price_default
+    weight: 99
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_final_price:
+    type: commerce_price_default
+    weight: 100
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_gallery:
+    type: image_image
+    weight: 96
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 97
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_out_of_stock:
+    type: string_textfield
+    weight: 103
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_price_original:
+    type: commerce_price_default
+    weight: 101
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_promo_end_date:
+    type: string_textfield
+    weight: 104
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_stock:
+    type: commerce_stock_level_simple_transaction
+    weight: 102
+    region: content
+    settings:
+      step: '1'
+      custom_transaction_note: false
+      default_transaction_note: 'Transaction issued by stock level field.'
+    third_party_settings: {  }
+  field_supplier:
+    type: entity_reference_autocomplete
+    weight: 95
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: video_embed
+    weight: 105
+    region: content
+    settings:
+      allowed_providers:
+        youtube: youtube
+      file_directory: 'video-thumbnails/[date:custom:Y]-[date:custom:m]'
+      uri_scheme: public
+    third_party_settings: {  }
+  list_price:
+    type: commerce_list_price
+    weight: -1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  price:
+    type: commerce_price_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  sku:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 90
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  weight:
+    type: physical_measurement_default
+    weight: 91
+    region: content
+    settings:
+      default_unit: ''
+      allow_unit_change: true
+      available_units: {  }
+    third_party_settings: {  }
+hidden:
+  capacity: true
+  color: true
+  costprice: true
+  created: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  imageready: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  pritaxexc: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  shodes: true
+  size: true
+  sizews: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  uid: true
+  wawcategory: true
+  weightgeneral: true

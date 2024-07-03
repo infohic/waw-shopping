@@ -1,0 +1,23 @@
+uuid: 2707cdf6-7cd7-4bab-962e-93ee646e8773
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.field_price_original
+  module:
+    - commerce_price
+id: commerce_product_variation.tech_computer.field_price_original
+field_name: field_price_original
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Price Original'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

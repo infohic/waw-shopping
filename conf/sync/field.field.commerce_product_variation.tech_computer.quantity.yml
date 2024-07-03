@@ -1,0 +1,23 @@
+uuid: de74973d-0bfa-4f79-aa96-773a78f35217
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.tech_computer.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

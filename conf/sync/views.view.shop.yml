@@ -91,6 +91,7 @@ display:
               pet_food: details
               pet_hygiene: details
               skincare: details
+              tech_computer: details
       pager:
         type: full
         options:

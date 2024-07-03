@@ -1,0 +1,11 @@
+uuid: 0432046f-f407-4609-b115-7e0b6f751d7a
+langcode: en
+status: true
+dependencies: {  }
+id: tech_computer
+label: 'Tech and Computer'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

@@ -1,0 +1,19 @@
+uuid: 6c59cded-59d0-44d6-bf1c-dbbc4cdb425d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.materialiomi
+id: commerce_product_variation.tech_computer.materialiomi
+field_name: materialiomi
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: Material
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

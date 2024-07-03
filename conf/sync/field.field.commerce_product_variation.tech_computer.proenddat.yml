@@ -1,0 +1,21 @@
+uuid: c6c229d7-4923-4e41-ae60-878322e58f29
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.proenddat
+  module:
+    - datetime
+id: commerce_product_variation.tech_computer.proenddat
+field_name: proenddat
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,14 @@
+uuid: 5c3acdfa-126b-468a-82c9-f5df982791a7
+langcode: en
+status: true
+dependencies: {  }
+id: tech_computer
+label: 'Tech and Computer'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - tech_computer
+multipleVariations: true
+injectVariationFields: true

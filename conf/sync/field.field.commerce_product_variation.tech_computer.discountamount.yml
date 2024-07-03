@@ -1,0 +1,23 @@
+uuid: 0d25da94-1558-4c2b-9372-d765f539b15e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.tech_computer.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

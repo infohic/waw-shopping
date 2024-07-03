@@ -1,0 +1,21 @@
+uuid: 7c3c12b7-accd-4a4d-be7a-9e350b8ae9fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.tech_computer.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

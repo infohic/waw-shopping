@@ -1,0 +1,21 @@
+uuid: 0a540db5-8672-4777-b017-160e79348342
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.tech_computer.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

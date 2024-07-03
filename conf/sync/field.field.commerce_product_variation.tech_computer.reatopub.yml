@@ -1,0 +1,21 @@
+uuid: faa156db-c93d-4dec-9078-f79ea1b6a3d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.tech_computer.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

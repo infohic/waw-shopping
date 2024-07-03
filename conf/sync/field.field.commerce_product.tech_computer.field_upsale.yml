@@ -1,0 +1,29 @@
+uuid: 4cbbd335-40f2-46dd-aac6-51f0d5c191be
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.home_kitchen
+    - commerce_product.commerce_product_type.tech_computer
+    - field.storage.commerce_product.field_upsale
+id: commerce_product.tech_computer.field_upsale
+field_name: field_upsale
+entity_type: commerce_product
+bundle: tech_computer
+label: Upsale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings:
+    target_bundles:
+      home_kitchen: home_kitchen
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: pet_food
+field_type: entity_reference

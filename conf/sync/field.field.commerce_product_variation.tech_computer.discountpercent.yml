@@ -1,0 +1,23 @@
+uuid: c3a3f48f-fc4b-4ac5-928c-4e9bb7e0567c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.tech_computer.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

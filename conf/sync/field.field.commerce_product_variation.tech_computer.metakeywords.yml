@@ -1,0 +1,21 @@
+uuid: 5bbe9c25-d6b4-4e9e-b402-7b40c1026bf4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.tech_computer.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

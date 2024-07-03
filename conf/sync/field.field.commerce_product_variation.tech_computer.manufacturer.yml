@@ -1,0 +1,19 @@
+uuid: d2c63b14-e864-4002-81a5-a8ba9d520c05
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.manufacturer
+id: commerce_product_variation.tech_computer.manufacturer
+field_name: manufacturer
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Brand Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

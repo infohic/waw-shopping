@@ -1,0 +1,19 @@
+uuid: 0b79e1c8-cc05-4c65-a4a9-0db3b2d537d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.suppliersku
+id: commerce_product_variation.tech_computer.suppliersku
+field_name: suppliersku
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Supplier SKU'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

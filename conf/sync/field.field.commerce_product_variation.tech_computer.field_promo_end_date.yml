@@ -1,0 +1,19 @@
+uuid: 5d854e35-a1e9-4c64-a3f1-7e623aa568b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.field_promo_end_date
+id: commerce_product_variation.tech_computer.field_promo_end_date
+field_name: field_promo_end_date
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
