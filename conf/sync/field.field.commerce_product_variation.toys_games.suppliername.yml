@@ -1,0 +1,19 @@
+uuid: abc29868-9ac8-4bee-9211-a4d40b0e978f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.toys_games
+    - field.storage.commerce_product_variation.suppliername
+id: commerce_product_variation.toys_games.suppliername
+field_name: suppliername
+entity_type: commerce_product_variation
+bundle: toys_games
+label: 'Supplier Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

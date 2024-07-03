@@ -1,0 +1,11 @@
+uuid: ef033c55-8b89-4986-b071-be4efaa94ef5
+langcode: en
+status: true
+dependencies: {  }
+id: toys_games
+label: 'Toys and Games'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

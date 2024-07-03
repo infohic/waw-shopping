@@ -93,6 +93,7 @@ display:
               skincare: details
               tech_computer: details
               tools_home_improvement: details
+              toys_games: details
       pager:
         type: full
         options:

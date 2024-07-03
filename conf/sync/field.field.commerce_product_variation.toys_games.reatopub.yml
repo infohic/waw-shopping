@@ -1,0 +1,21 @@
+uuid: b6c66fad-5a7c-4c6c-a93f-bc10c78b218d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.toys_games
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.toys_games.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: toys_games
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

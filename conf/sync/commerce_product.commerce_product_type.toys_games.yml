@@ -1,0 +1,14 @@
+uuid: 7a2e2d7f-9568-417f-af27-210d4fa41208
+langcode: en
+status: true
+dependencies: {  }
+id: toys_games
+label: 'Toys and Games'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - toys_games
+multipleVariations: true
+injectVariationFields: true
