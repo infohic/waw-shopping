@@ -1,0 +1,143 @@
+uuid: be65db2f-ad1d-473d-a58e-56c180dc298a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - core.entity_view_mode.commerce_product_variation.summary
+    - field.field.commerce_product_variation.health_nutrition.attribute_capacity
+    - field.field.commerce_product_variation.health_nutrition.attribute_color
+    - field.field.commerce_product_variation.health_nutrition.attribute_size
+    - field.field.commerce_product_variation.health_nutrition.capacity
+    - field.field.commerce_product_variation.health_nutrition.color
+    - field.field.commerce_product_variation.health_nutrition.costprice
+    - field.field.commerce_product_variation.health_nutrition.description
+    - field.field.commerce_product_variation.health_nutrition.discountamount
+    - field.field.commerce_product_variation.health_nutrition.discountpercent
+    - field.field.commerce_product_variation.health_nutrition.field_brand
+    - field.field.commerce_product_variation.health_nutrition.field_category
+    - field.field.commerce_product_variation.health_nutrition.field_collection
+    - field.field.commerce_product_variation.health_nutrition.field_cost_price
+    - field.field.commerce_product_variation.health_nutrition.field_discount_amount
+    - field.field.commerce_product_variation.health_nutrition.field_final_price
+    - field.field.commerce_product_variation.health_nutrition.field_gallery
+    - field.field.commerce_product_variation.health_nutrition.field_image
+    - field.field.commerce_product_variation.health_nutrition.field_out_of_stock
+    - field.field.commerce_product_variation.health_nutrition.field_price_original
+    - field.field.commerce_product_variation.health_nutrition.field_promo_end_date
+    - field.field.commerce_product_variation.health_nutrition.field_stock
+    - field.field.commerce_product_variation.health_nutrition.field_supplier
+    - field.field.commerce_product_variation.health_nutrition.field_video
+    - field.field.commerce_product_variation.health_nutrition.imageready
+    - field.field.commerce_product_variation.health_nutrition.manufacturer
+    - field.field.commerce_product_variation.health_nutrition.materialiomi
+    - field.field.commerce_product_variation.health_nutrition.metadescription
+    - field.field.commerce_product_variation.health_nutrition.metakeywords
+    - field.field.commerce_product_variation.health_nutrition.metatitle
+    - field.field.commerce_product_variation.health_nutrition.name
+    - field.field.commerce_product_variation.health_nutrition.onsale
+    - field.field.commerce_product_variation.health_nutrition.pritaxexc
+    - field.field.commerce_product_variation.health_nutrition.proenddat
+    - field.field.commerce_product_variation.health_nutrition.proendhou
+    - field.field.commerce_product_variation.health_nutrition.prostahou
+    - field.field.commerce_product_variation.health_nutrition.pstadat
+    - field.field.commerce_product_variation.health_nutrition.quantity
+    - field.field.commerce_product_variation.health_nutrition.reatopub
+    - field.field.commerce_product_variation.health_nutrition.salemessage
+    - field.field.commerce_product_variation.health_nutrition.shodes
+    - field.field.commerce_product_variation.health_nutrition.size
+    - field.field.commerce_product_variation.health_nutrition.sizews
+    - field.field.commerce_product_variation.health_nutrition.suppliername
+    - field.field.commerce_product_variation.health_nutrition.suppliersku
+    - field.field.commerce_product_variation.health_nutrition.timestamp
+    - field.field.commerce_product_variation.health_nutrition.wawcategory
+    - field.field.commerce_product_variation.health_nutrition.weight
+    - field.field.commerce_product_variation.health_nutrition.weightgeneral
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.health_nutrition.summary
+targetEntityType: commerce_product_variation
+bundle: health_nutrition
+mode: summary
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

@@ -1,0 +1,23 @@
+uuid: 95794dc6-f6f6-4ecb-948e-8e716ea35538
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.discountpercent
+id: commerce_product_variation.health_nutrition.discountpercent
+field_name: discountpercent
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Discount Percent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

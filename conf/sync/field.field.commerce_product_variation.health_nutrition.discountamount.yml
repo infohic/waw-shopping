@@ -1,0 +1,23 @@
+uuid: 96418e3f-e834-4019-9425-8decc01f806f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.health_nutrition.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

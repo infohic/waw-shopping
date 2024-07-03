@@ -1,0 +1,11 @@
+uuid: 8bb11d11-b6bc-4a8f-8259-d6261cf6d827
+langcode: en
+status: true
+dependencies: {  }
+id: health_nutrition
+label: 'Health and Nutrition'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

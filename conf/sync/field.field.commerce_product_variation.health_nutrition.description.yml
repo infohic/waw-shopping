@@ -1,0 +1,21 @@
+uuid: 98622ad1-c078-435e-87b9-64be88cec751
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.health_nutrition.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

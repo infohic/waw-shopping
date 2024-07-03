@@ -1,0 +1,23 @@
+uuid: 51c616ef-9cbe-4037-92c4-40c700f3e46d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.field_price_original
+  module:
+    - commerce_price
+id: commerce_product_variation.health_nutrition.field_price_original
+field_name: field_price_original
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Price Original'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

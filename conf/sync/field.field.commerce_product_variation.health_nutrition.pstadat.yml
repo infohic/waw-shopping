@@ -1,0 +1,21 @@
+uuid: 49a94f9b-df9d-4a12-ac51-61c6329e860a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.health_nutrition.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

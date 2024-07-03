@@ -1,0 +1,21 @@
+uuid: 9aad455b-2c24-419a-ba30-de6fd65f9a9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.health_nutrition.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

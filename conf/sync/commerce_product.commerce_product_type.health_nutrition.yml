@@ -1,0 +1,14 @@
+uuid: 5f257bc1-6f69-4bae-906c-9eb0268df798
+langcode: en
+status: true
+dependencies: {  }
+id: health_nutrition
+label: 'Health and Nutrition'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - health_nutrition
+multipleVariations: true
+injectVariationFields: true

@@ -1,0 +1,19 @@
+uuid: 65a40adf-948d-48bc-a362-3ca6884edb9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.metatitle
+id: commerce_product_variation.health_nutrition.metatitle
+field_name: metatitle
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Meta Title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

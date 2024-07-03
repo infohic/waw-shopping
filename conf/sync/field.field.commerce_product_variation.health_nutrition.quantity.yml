@@ -1,0 +1,23 @@
+uuid: 27f28e84-b4dd-4f9c-8b0a-88c66983795c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.health_nutrition.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

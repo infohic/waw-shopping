@@ -1,0 +1,24 @@
+uuid: ab982749-e3cc-4c42-95a1-c40b1b7dcbec
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.color
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.attribute_color
+id: commerce_product_variation.health_nutrition.attribute_color
+field_name: attribute_color
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: Color
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      - color
+field_type: entity_reference

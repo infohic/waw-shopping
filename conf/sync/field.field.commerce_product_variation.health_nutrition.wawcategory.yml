@@ -1,0 +1,19 @@
+uuid: e1a6df6f-fa0e-4eb3-9e83-e946589cd07b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.wawcategory
+id: commerce_product_variation.health_nutrition.wawcategory
+field_name: wawcategory
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'WAW Category'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
