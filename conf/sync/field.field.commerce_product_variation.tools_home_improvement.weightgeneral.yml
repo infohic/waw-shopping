@@ -1,0 +1,19 @@
+uuid: d75e2b4a-a9d6-4895-b7bb-5bf561b1ca5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.weightgeneral
+id: commerce_product_variation.tools_home_improvement.weightgeneral
+field_name: weightgeneral
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Weight
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -179,6 +179,7 @@ module:
   rg_import_pet_hygiene: 0
   rg_import_skincare: 0
   rg_import_tech_computer: 0
+  rg_import_tools_home_improvement: 0
   robotstxt: 0
   schema_article: 0
   schema_item_list: 0

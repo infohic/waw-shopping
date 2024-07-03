@@ -1,0 +1,14 @@
+uuid: 2dd876aa-2aaa-454d-b72a-91dd13bda184
+langcode: en
+status: true
+dependencies: {  }
+id: tools_home_improvement
+label: 'Tools and Home Improvement'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - tools_home_improvement
+multipleVariations: true
+injectVariationFields: true

@@ -1,0 +1,21 @@
+uuid: a5579afd-33f0-46a3-a13e-7b7039f09f96
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.tools_home_improvement.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

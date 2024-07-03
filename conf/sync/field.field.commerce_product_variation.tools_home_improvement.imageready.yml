@@ -1,0 +1,19 @@
+uuid: becb94ae-500b-451f-883d-917baac7498a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.imageready
+id: commerce_product_variation.tools_home_improvement.imageready
+field_name: imageready
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: 'Image Ready'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

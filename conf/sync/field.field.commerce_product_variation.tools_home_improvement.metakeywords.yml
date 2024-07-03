@@ -1,0 +1,21 @@
+uuid: f5684a2f-2d18-4c60-b351-1a6784fd1790
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.tools_home_improvement.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -92,6 +92,7 @@ display:
               pet_hygiene: details
               skincare: details
               tech_computer: details
+              tools_home_improvement: details
       pager:
         type: full
         options:

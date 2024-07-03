@@ -1,0 +1,19 @@
+uuid: f5735e36-56b0-4d01-81dd-947965400ca4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.capacity
+id: commerce_product_variation.tools_home_improvement.capacity
+field_name: capacity
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Capacity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,24 @@
+uuid: 5e30b994-e97d-4897-baa6-344d2c5d5a94
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.size
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.attribute_size
+id: commerce_product_variation.tools_home_improvement.attribute_size
+field_name: attribute_size
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Size
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      - size
+field_type: entity_reference

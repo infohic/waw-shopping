@@ -1,0 +1,19 @@
+uuid: 799d1bbc-ed2a-4ae9-a08f-53b6d22c1672
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tools_home_improvement
+    - field.storage.commerce_product.field_parent_code
+id: commerce_product.tools_home_improvement.field_parent_code
+field_name: field_parent_code
+entity_type: commerce_product
+bundle: tools_home_improvement
+label: 'Parent Code'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

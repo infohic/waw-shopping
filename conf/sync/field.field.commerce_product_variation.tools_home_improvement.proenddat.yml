@@ -1,0 +1,21 @@
+uuid: 92fd592f-6c9f-4edc-a837-fa8768b54b5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.proenddat
+  module:
+    - datetime
+id: commerce_product_variation.tools_home_improvement.proenddat
+field_name: proenddat
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

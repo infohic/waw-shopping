@@ -1,0 +1,19 @@
+uuid: f6bb923e-f1ae-4f27-9494-cf9beb2f88cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.color
+id: commerce_product_variation.tools_home_improvement.color
+field_name: color
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Color
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

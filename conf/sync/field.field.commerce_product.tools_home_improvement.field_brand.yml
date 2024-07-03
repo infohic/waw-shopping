@@ -1,0 +1,29 @@
+uuid: 6b1ad46c-4607-47a2-bb08-950e31cc221a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tools_home_improvement
+    - field.storage.commerce_product.field_brand
+    - taxonomy.vocabulary.brands
+id: commerce_product.tools_home_improvement.field_brand
+field_name: field_brand
+entity_type: commerce_product
+bundle: tools_home_improvement
+label: Brand
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      brands: brands
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

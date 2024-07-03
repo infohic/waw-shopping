@@ -1,0 +1,10 @@
+uuid: 0c3508a5-bd54-4d28-ac51-e7adc70030a4
+langcode: en
+status: true
+dependencies: {  }
+id: tools_home_improvement
+label: tools_home_improvement
+description: ''
+source_type: null
+module: null
+shared_configuration: null

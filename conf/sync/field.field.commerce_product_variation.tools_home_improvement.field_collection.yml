@@ -1,0 +1,29 @@
+uuid: 43b17049-0a50-4178-a286-accfb3c5419b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tools_home_improvement
+    - field.storage.commerce_product_variation.field_collection
+    - taxonomy.vocabulary.product_collections
+id: commerce_product_variation.tools_home_improvement.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
+bundle: tools_home_improvement
+label: Collection
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_collections: product_collections
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

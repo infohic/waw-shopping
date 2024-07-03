@@ -1,0 +1,11 @@
+uuid: 14ef9cce-377e-4f6a-a20c-dece2c5068a8
+langcode: en
+status: true
+dependencies: {  }
+id: tools_home_improvement
+label: 'Tools and Home Improvement'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false
