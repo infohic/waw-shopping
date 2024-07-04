@@ -1,0 +1,23 @@
+uuid: c16b48a1-2cec-42cb-ba76-5e7c7160fa08
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.discountamount
+id: commerce_product_variation.beauty_personal_care.discountamount
+field_name: discountamount
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

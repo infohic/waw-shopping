@@ -1,0 +1,21 @@
+uuid: 8c2d7414-8d09-4c79-8771-0f684e7acbc6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.weight
+  module:
+    - physical
+id: commerce_product_variation.beauty_personal_care.weight
+field_name: weight
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: Weight
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: null
+settings: {  }
+field_type: physical_measurement

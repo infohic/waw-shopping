@@ -1,0 +1,21 @@
+uuid: 4d6acd85-88bd-4f86-b6b8-7462f9c7a73c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.beauty_personal_care.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

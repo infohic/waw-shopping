@@ -1,0 +1,11 @@
+uuid: 55cc67d3-d72b-443b-a726-e5897bda6403
+langcode: en
+status: true
+dependencies: {  }
+id: beauty_personal_care
+label: 'Beauty and Personal Care'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

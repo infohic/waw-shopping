@@ -1,0 +1,21 @@
+uuid: 0400fe91-8c97-45b3-8627-a65bb04f2f44
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.beauty_personal_care.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

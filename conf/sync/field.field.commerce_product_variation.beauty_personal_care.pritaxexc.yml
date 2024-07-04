@@ -1,0 +1,23 @@
+uuid: a9ab3afd-3bb5-48bd-9c55-f348aeb83449
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.beauty_personal_care.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

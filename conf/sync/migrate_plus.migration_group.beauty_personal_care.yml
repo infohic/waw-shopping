@@ -1,0 +1,10 @@
+uuid: 8943b805-53c4-4def-ab2b-12042ce3b6e3
+langcode: en
+status: true
+dependencies: {  }
+id: beauty_personal_care
+label: beauty_personal_care
+description: ''
+source_type: null
+module: null
+shared_configuration: null

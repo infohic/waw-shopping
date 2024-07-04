@@ -1,0 +1,21 @@
+uuid: efa1906f-fcd0-438d-bc30-4eeb16aa48f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.beauty_personal_care.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

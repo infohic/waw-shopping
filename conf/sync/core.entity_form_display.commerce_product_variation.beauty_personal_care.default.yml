@@ -1,0 +1,578 @@
+uuid: c7652365-1c7f-4089-bddb-d44bf58a6b88
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_capacity
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_color
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_scent
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_size
+    - field.field.commerce_product_variation.beauty_personal_care.capacity
+    - field.field.commerce_product_variation.beauty_personal_care.collections
+    - field.field.commerce_product_variation.beauty_personal_care.concern
+    - field.field.commerce_product_variation.beauty_personal_care.costprice
+    - field.field.commerce_product_variation.beauty_personal_care.couofdis
+    - field.field.commerce_product_variation.beauty_personal_care.couofori
+    - field.field.commerce_product_variation.beauty_personal_care.depth
+    - field.field.commerce_product_variation.beauty_personal_care.description
+    - field.field.commerce_product_variation.beauty_personal_care.discountamount
+    - field.field.commerce_product_variation.beauty_personal_care.discountpercent
+    - field.field.commerce_product_variation.beauty_personal_care.ean13
+    - field.field.commerce_product_variation.beauty_personal_care.features
+    - field.field.commerce_product_variation.beauty_personal_care.field_brand
+    - field.field.commerce_product_variation.beauty_personal_care.field_category
+    - field.field.commerce_product_variation.beauty_personal_care.field_collection
+    - field.field.commerce_product_variation.beauty_personal_care.field_cost_price
+    - field.field.commerce_product_variation.beauty_personal_care.field_discount_amount
+    - field.field.commerce_product_variation.beauty_personal_care.field_final_price
+    - field.field.commerce_product_variation.beauty_personal_care.field_gallery
+    - field.field.commerce_product_variation.beauty_personal_care.field_image
+    - field.field.commerce_product_variation.beauty_personal_care.field_out_of_stock
+    - field.field.commerce_product_variation.beauty_personal_care.field_price_original
+    - field.field.commerce_product_variation.beauty_personal_care.field_promo_end_date
+    - field.field.commerce_product_variation.beauty_personal_care.field_stock
+    - field.field.commerce_product_variation.beauty_personal_care.field_supplier
+    - field.field.commerce_product_variation.beauty_personal_care.field_video
+    - field.field.commerce_product_variation.beauty_personal_care.for
+    - field.field.commerce_product_variation.beauty_personal_care.height
+    - field.field.commerce_product_variation.beauty_personal_care.imageready
+    - field.field.commerce_product_variation.beauty_personal_care.isbn
+    - field.field.commerce_product_variation.beauty_personal_care.manufacturer
+    - field.field.commerce_product_variation.beauty_personal_care.metadescription
+    - field.field.commerce_product_variation.beauty_personal_care.metakeywords
+    - field.field.commerce_product_variation.beauty_personal_care.metatitle
+    - field.field.commerce_product_variation.beauty_personal_care.mpn
+    - field.field.commerce_product_variation.beauty_personal_care.name
+    - field.field.commerce_product_variation.beauty_personal_care.onsale
+    - field.field.commerce_product_variation.beauty_personal_care.packing
+    - field.field.commerce_product_variation.beauty_personal_care.pritaxexc
+    - field.field.commerce_product_variation.beauty_personal_care.productingredients
+    - field.field.commerce_product_variation.beauty_personal_care.producttype
+    - field.field.commerce_product_variation.beauty_personal_care.proenddat
+    - field.field.commerce_product_variation.beauty_personal_care.proendhou
+    - field.field.commerce_product_variation.beauty_personal_care.prostahou
+    - field.field.commerce_product_variation.beauty_personal_care.pstadat
+    - field.field.commerce_product_variation.beauty_personal_care.quantity
+    - field.field.commerce_product_variation.beauty_personal_care.reatopub
+    - field.field.commerce_product_variation.beauty_personal_care.salemessage
+    - field.field.commerce_product_variation.beauty_personal_care.scent
+    - field.field.commerce_product_variation.beauty_personal_care.shippingfrom
+    - field.field.commerce_product_variation.beauty_personal_care.shodes
+    - field.field.commerce_product_variation.beauty_personal_care.size
+    - field.field.commerce_product_variation.beauty_personal_care.sizews
+    - field.field.commerce_product_variation.beauty_personal_care.supplierid
+    - field.field.commerce_product_variation.beauty_personal_care.suppliername
+    - field.field.commerce_product_variation.beauty_personal_care.suppliersku
+    - field.field.commerce_product_variation.beauty_personal_care.texture
+    - field.field.commerce_product_variation.beauty_personal_care.timestamp
+    - field.field.commerce_product_variation.beauty_personal_care.typofpro
+    - field.field.commerce_product_variation.beauty_personal_care.upc
+    - field.field.commerce_product_variation.beauty_personal_care.use
+    - field.field.commerce_product_variation.beauty_personal_care.volume
+    - field.field.commerce_product_variation.beauty_personal_care.weight
+    - field.field.commerce_product_variation.beauty_personal_care.width
+    - image.style.thumbnail
+  module:
+    - commerce_price
+    - commerce_stock_field
+    - image
+    - physical
+    - term_reference_fancytree
+    - text
+    - video
+id: commerce_product_variation.beauty_personal_care.default
+targetEntityType: commerce_product_variation
+bundle: beauty_personal_care
+mode: default
+content:
+  'Loyalty points offered':
+    type: number_decimal
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_capacity:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_color:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_scent:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  attribute_size:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  capacity:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  commerce_stock_always_in_stock:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  concern:
+    type: text_textarea
+    weight: 12
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  couofdis:
+    type: text_textarea
+    weight: 13
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  couofori:
+    type: text_textarea
+    weight: 14
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  depth:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  description:
+    type: text_textarea
+    weight: 16
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  discountpercent:
+    type: number
+    weight: 17
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  ean13:
+    type: string_textfield
+    weight: 18
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_brand:
+    type: entity_reference_autocomplete
+    weight: 46
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_category:
+    type: term_reference_fancytree
+    weight: 8
+    region: content
+    settings:
+      select_all: false
+      select_children: false
+      select_parents: false
+      selection_mode: '2'
+    third_party_settings: {  }
+  field_collection:
+    type: term_reference_fancytree
+    weight: 48
+    region: content
+    settings:
+      select_all: false
+      select_children: false
+      select_parents: false
+      selection_mode: '2'
+    third_party_settings: {  }
+  field_cost_price:
+    type: commerce_price_default
+    weight: 57
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_discount_amount:
+    type: commerce_price_default
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_final_price:
+    type: commerce_price_default
+    weight: 55
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_gallery:
+    type: image_image
+    weight: 10
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 9
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_out_of_stock:
+    type: string_textfield
+    weight: 54
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_price_original:
+    type: commerce_price_default
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_promo_end_date:
+    type: string_textfield
+    weight: 51
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_stock:
+    type: commerce_stock_level_simple_transaction
+    weight: 47
+    region: content
+    settings:
+      step: '1'
+      custom_transaction_note: false
+      default_transaction_note: 'Transaction issued by stock level field.'
+    third_party_settings: {  }
+  field_supplier:
+    type: entity_reference_autocomplete
+    weight: 56
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: video_upload
+    weight: 58
+    region: content
+    settings:
+      progress_indicator: throbber
+      file_directory: 'videos/[date:custom:Y]-[date:custom:m]'
+      file_extensions: 'mp4 ogv webm'
+      max_filesize: ''
+      uri_scheme: public
+    third_party_settings: {  }
+  height:
+    type: string_textfield
+    weight: 19
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  isbn:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  list_price:
+    type: commerce_list_price
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  manufacturer:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  metadescription:
+    type: text_textarea
+    weight: 22
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  metakeywords:
+    type: text_textarea
+    weight: 23
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  metatitle:
+    type: string_textfield
+    weight: 24
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  mpn:
+    type: string_textfield
+    weight: 25
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 26
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  onsale:
+    type: string_textfield
+    weight: 27
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  packing:
+    type: string_textfield
+    weight: 28
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  price:
+    type: commerce_price_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pritaxexc:
+    type: number
+    weight: 49
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  productingredients:
+    type: text_textarea
+    weight: 29
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  producttype:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  quantity:
+    type: number
+    weight: 31
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  reatopub:
+    type: boolean_checkbox
+    weight: 32
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  salemessage:
+    type: text_textarea
+    weight: 50
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  shippingfrom:
+    type: text_textarea
+    weight: 33
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  shodes:
+    type: text_textarea
+    weight: 34
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  size:
+    type: string_textfield
+    weight: 35
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  sku:
+    type: string_textfield
+    weight: 36
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  supplierid:
+    type: string_textfield
+    weight: 37
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  suppliername:
+    type: string_textfield
+    weight: 38
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  texture:
+    type: text_textarea
+    weight: 39
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  typofpro:
+    type: string_textfield
+    weight: 40
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  upc:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  use:
+    type: text_textarea
+    weight: 42
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  volume:
+    type: string_textfield
+    weight: 43
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  weight:
+    type: physical_measurement_default
+    weight: 44
+    region: content
+    settings:
+      default_unit: ''
+      allow_unit_change: true
+      available_units: {  }
+    third_party_settings: {  }
+  width:
+    type: string_textfield
+    weight: 45
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  collections: true
+  costprice: true
+  created: true
+  discountamount: true
+  features: true
+  for: true
+  imageready: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  scent: true
+  sizews: true
+  suppliersku: true
+  timestamp: true
+  uid: true

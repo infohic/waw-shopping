@@ -1,0 +1,21 @@
+uuid: 9571a156-4f09-4b78-8b64-00c6527f4001
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.couofori
+  module:
+    - text
+id: commerce_product_variation.beauty_personal_care.couofori
+field_name: couofori
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Country Of Origin'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,23 @@
+uuid: 40739b15-dec9-4a92-b061-386e5bb99369
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.beauty_personal_care.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

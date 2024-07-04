@@ -1,0 +1,21 @@
+uuid: beb34600-c54c-4a32-b148-e60a92a18f5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.beauty_personal_care.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,21 @@
+uuid: 04f56d4c-b71a-4d2e-8b92-619a051b5156
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.shodes
+  module:
+    - text
+id: commerce_product_variation.beauty_personal_care.shodes
+field_name: shodes
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'Short Description '
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

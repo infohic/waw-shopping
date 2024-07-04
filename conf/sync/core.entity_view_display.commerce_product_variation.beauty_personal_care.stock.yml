@@ -1,0 +1,180 @@
+uuid: 9b3d0e1b-b7ec-400c-9e6e-4ef5e4c00024
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - core.entity_view_mode.commerce_product_variation.stock
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_capacity
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_color
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_scent
+    - field.field.commerce_product_variation.beauty_personal_care.attribute_size
+    - field.field.commerce_product_variation.beauty_personal_care.capacity
+    - field.field.commerce_product_variation.beauty_personal_care.collections
+    - field.field.commerce_product_variation.beauty_personal_care.concern
+    - field.field.commerce_product_variation.beauty_personal_care.costprice
+    - field.field.commerce_product_variation.beauty_personal_care.couofdis
+    - field.field.commerce_product_variation.beauty_personal_care.couofori
+    - field.field.commerce_product_variation.beauty_personal_care.depth
+    - field.field.commerce_product_variation.beauty_personal_care.description
+    - field.field.commerce_product_variation.beauty_personal_care.discountamount
+    - field.field.commerce_product_variation.beauty_personal_care.discountpercent
+    - field.field.commerce_product_variation.beauty_personal_care.ean13
+    - field.field.commerce_product_variation.beauty_personal_care.features
+    - field.field.commerce_product_variation.beauty_personal_care.field_brand
+    - field.field.commerce_product_variation.beauty_personal_care.field_category
+    - field.field.commerce_product_variation.beauty_personal_care.field_collection
+    - field.field.commerce_product_variation.beauty_personal_care.field_cost_price
+    - field.field.commerce_product_variation.beauty_personal_care.field_discount_amount
+    - field.field.commerce_product_variation.beauty_personal_care.field_final_price
+    - field.field.commerce_product_variation.beauty_personal_care.field_gallery
+    - field.field.commerce_product_variation.beauty_personal_care.field_image
+    - field.field.commerce_product_variation.beauty_personal_care.field_out_of_stock
+    - field.field.commerce_product_variation.beauty_personal_care.field_price_original
+    - field.field.commerce_product_variation.beauty_personal_care.field_promo_end_date
+    - field.field.commerce_product_variation.beauty_personal_care.field_stock
+    - field.field.commerce_product_variation.beauty_personal_care.field_supplier
+    - field.field.commerce_product_variation.beauty_personal_care.field_video
+    - field.field.commerce_product_variation.beauty_personal_care.for
+    - field.field.commerce_product_variation.beauty_personal_care.height
+    - field.field.commerce_product_variation.beauty_personal_care.imageready
+    - field.field.commerce_product_variation.beauty_personal_care.isbn
+    - field.field.commerce_product_variation.beauty_personal_care.manufacturer
+    - field.field.commerce_product_variation.beauty_personal_care.metadescription
+    - field.field.commerce_product_variation.beauty_personal_care.metakeywords
+    - field.field.commerce_product_variation.beauty_personal_care.metatitle
+    - field.field.commerce_product_variation.beauty_personal_care.mpn
+    - field.field.commerce_product_variation.beauty_personal_care.name
+    - field.field.commerce_product_variation.beauty_personal_care.onsale
+    - field.field.commerce_product_variation.beauty_personal_care.packing
+    - field.field.commerce_product_variation.beauty_personal_care.pritaxexc
+    - field.field.commerce_product_variation.beauty_personal_care.productingredients
+    - field.field.commerce_product_variation.beauty_personal_care.producttype
+    - field.field.commerce_product_variation.beauty_personal_care.proenddat
+    - field.field.commerce_product_variation.beauty_personal_care.proendhou
+    - field.field.commerce_product_variation.beauty_personal_care.prostahou
+    - field.field.commerce_product_variation.beauty_personal_care.pstadat
+    - field.field.commerce_product_variation.beauty_personal_care.quantity
+    - field.field.commerce_product_variation.beauty_personal_care.reatopub
+    - field.field.commerce_product_variation.beauty_personal_care.salemessage
+    - field.field.commerce_product_variation.beauty_personal_care.scent
+    - field.field.commerce_product_variation.beauty_personal_care.shippingfrom
+    - field.field.commerce_product_variation.beauty_personal_care.shodes
+    - field.field.commerce_product_variation.beauty_personal_care.size
+    - field.field.commerce_product_variation.beauty_personal_care.sizews
+    - field.field.commerce_product_variation.beauty_personal_care.supplierid
+    - field.field.commerce_product_variation.beauty_personal_care.suppliername
+    - field.field.commerce_product_variation.beauty_personal_care.suppliersku
+    - field.field.commerce_product_variation.beauty_personal_care.texture
+    - field.field.commerce_product_variation.beauty_personal_care.timestamp
+    - field.field.commerce_product_variation.beauty_personal_care.typofpro
+    - field.field.commerce_product_variation.beauty_personal_care.upc
+    - field.field.commerce_product_variation.beauty_personal_care.use
+    - field.field.commerce_product_variation.beauty_personal_care.volume
+    - field.field.commerce_product_variation.beauty_personal_care.weight
+    - field.field.commerce_product_variation.beauty_personal_care.width
+  module:
+    - commerce_order
+    - field_formatter_class
+id: commerce_product_variation.beauty_personal_care.stock
+targetEntityType: commerce_product_variation
+bundle: beauty_personal_care
+mode: stock
+content:
+  field_price_original:
+    type: commerce_price_calculated
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_scent: true
+  attribute_size: true
+  capacity: true
+  collections: true
+  commerce_variation_cart_form: true
+  concern: true
+  costprice: true
+  couofdis: true
+  couofori: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  ean13: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  features: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_image: true
+  field_out_of_stock: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  for: true
+  height: true
+  imageready: true
+  isbn: true
+  list_price: true
+  manufacturer: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  mpn: true
+  name: true
+  onsale: true
+  packing: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  productingredients: true
+  producttype: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  scent: true
+  search_api_excerpt: true
+  shippingfrom: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  supplierid: true
+  suppliername: true
+  suppliersku: true
+  texture: true
+  timestamp: true
+  title: true
+  typofpro: true
+  upc: true
+  use: true
+  volume: true
+  weight: true
+  width: true

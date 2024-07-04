@@ -1,0 +1,29 @@
+uuid: 95941d34-e1d2-44da-b5e4-2bd62fbbaac5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.field_category
+    - taxonomy.vocabulary.categories
+id: commerce_product_variation.beauty_personal_care.field_category
+field_name: field_category
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: Category
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categories: categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

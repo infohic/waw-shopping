@@ -1,0 +1,14 @@
+uuid: cae3a009-9094-4eac-a70d-41c241a9a10a
+langcode: en
+status: true
+dependencies: {  }
+id: beauty_personal_care
+label: 'Beauty and Personal Care'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - beauty_personal_care
+multipleVariations: true
+injectVariationFields: true

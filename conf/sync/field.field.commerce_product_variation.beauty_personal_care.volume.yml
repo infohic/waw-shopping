@@ -1,0 +1,19 @@
+uuid: 96520b2f-5747-4fbf-84c9-cbc101c4917f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.volume
+id: commerce_product_variation.beauty_personal_care.volume
+field_name: volume
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: Volume
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

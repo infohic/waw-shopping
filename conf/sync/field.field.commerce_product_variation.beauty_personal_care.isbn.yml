@@ -1,0 +1,19 @@
+uuid: 18cc17ca-3225-435a-9335-2006d3db7bc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.isbn
+id: commerce_product_variation.beauty_personal_care.isbn
+field_name: isbn
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: isbn
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

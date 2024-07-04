@@ -1,0 +1,19 @@
+uuid: d611b49c-2e93-4c51-a789-07191b8f637c
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.capacity
+id: commerce_product_variation.beauty_personal_care.capacity
+field_name: capacity
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: Capacity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

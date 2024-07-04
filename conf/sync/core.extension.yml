@@ -164,6 +164,7 @@ module:
   restui: 0
   rg_import: 0
   rg_import_babycare: 0
+  rg_import_beauty_personal_care: 0
   rg_import_coffee_accessories: 0
   rg_import_electronics: 0
   rg_import_fashion: 0

@@ -1,0 +1,19 @@
+uuid: 192c9db2-821c-482c-bc3c-b95e2589bc7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.beauty_personal_care
+    - field.storage.commerce_product_variation.onsale
+id: commerce_product_variation.beauty_personal_care.onsale
+field_name: onsale
+entity_type: commerce_product_variation
+bundle: beauty_personal_care
+label: 'On Sale'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
