@@ -10,8 +10,8 @@ use Drupal\migrate\Plugin\MigrationInterface;
 function rg_import_smart_entry_cron()
 {
   $migration_ids = [
-//    'rgp_smart_entry_sku',
-//    'rgp_smart_entry_page',
+    'rgp_smart_entry_sku',
+    'rgp_smart_entry_page',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
