@@ -1,0 +1,10 @@
+uuid: 3772e139-4223-4166-b724-88e0db20b451
+langcode: en
+status: true
+dependencies: {  }
+id: smart_entry
+label: smart_entry
+description: ''
+source_type: null
+module: null
+shared_configuration: null

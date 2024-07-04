@@ -1,0 +1,14 @@
+uuid: ccedc236-431d-43ae-9d3b-49326da062ca
+langcode: en
+status: true
+dependencies: {  }
+id: smart_entry
+label: 'Smart Entry'
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - smart_entry
+multipleVariations: true
+injectVariationFields: true

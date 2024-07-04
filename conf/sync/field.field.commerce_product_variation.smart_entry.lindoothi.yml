@@ -1,0 +1,19 @@
+uuid: d11ce574-f208-4d39-8170-b4fb679be54d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.lindoothi
+id: commerce_product_variation.smart_entry.lindoothi
+field_name: lindoothi
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Door Thickness'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

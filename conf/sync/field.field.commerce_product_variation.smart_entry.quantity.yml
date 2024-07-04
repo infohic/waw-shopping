@@ -1,0 +1,23 @@
+uuid: d39b87a5-0f4f-40f4-bf21-66d0251ea773
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.quantity
+id: commerce_product_variation.smart_entry.quantity
+field_name: quantity
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: Quantity
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

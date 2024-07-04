@@ -1,0 +1,21 @@
+uuid: 25dfd3c5-b6a0-483b-8a79-b4050db74691
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.weight
+  module:
+    - physical
+id: commerce_product_variation.smart_entry.weight
+field_name: weight
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: Weight
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: null
+settings: {  }
+field_type: physical_measurement

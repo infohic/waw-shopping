@@ -1,0 +1,28 @@
+uuid: 75dbdfe9-3e2c-4b3c-bf15-98956795bb65
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.smart_entry
+    - field.storage.commerce_product.field_upsale
+id: commerce_product.smart_entry.field_upsale
+field_name: field_upsale
+entity_type: commerce_product
+bundle: smart_entry
+label: Upsale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings:
+    target_bundles:
+      smart_entry: smart_entry
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: babycare
+field_type: entity_reference

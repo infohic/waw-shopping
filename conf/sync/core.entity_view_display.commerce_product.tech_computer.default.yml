@@ -9,8 +9,10 @@ dependencies:
     - field.field.commerce_product.tech_computer.field_parent_code
     - field.field.commerce_product.tech_computer.field_upsale
   module:
+    - commerce_ajax_atc
     - commerce_product
     - commerce_product_review
+    - commerce_wishlist
     - ds
     - field_formatter_class
 id: commerce_product.tech_computer.default
@@ -72,7 +74,17 @@ content:
     label: hidden
     settings:
       combine: true
-    third_party_settings: {  }
+    third_party_settings:
+      commerce_ajax_atc:
+        enable_ajax: true
+      commerce_wishlist:
+        show_wishlist: true
+        weight_wishlist: 99
+        label_wishlist: ''
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
     weight: 2
     region: content
 hidden:

@@ -1,0 +1,21 @@
+uuid: be3b824d-95ba-44f1-a7ac-d51f9a8f82e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.smart_entry.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

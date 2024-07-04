@@ -1,0 +1,19 @@
+uuid: d63c58d4-1fe9-432f-b009-4625375cde66
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.lindyncur
+id: commerce_product_variation.smart_entry.lindyncur
+field_name: lindyncur
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Dynamic Current'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

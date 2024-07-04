@@ -1,0 +1,21 @@
+uuid: e56df2c2-5ace-488e-9fec-3e8aac23132b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.proenddat
+  module:
+    - datetime
+id: commerce_product_variation.smart_entry.proenddat
+field_name: proenddat
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Promo End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

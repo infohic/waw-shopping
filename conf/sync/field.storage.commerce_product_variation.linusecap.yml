@@ -1,0 +1,19 @@
+uuid: ceaf6afa-f4d3-42fb-91b8-25b94aa48e83
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.linusecap
+field_name: linusecap
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

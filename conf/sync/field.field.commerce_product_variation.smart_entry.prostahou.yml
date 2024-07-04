@@ -1,0 +1,19 @@
+uuid: 23e71ac5-2c22-4e32-95d3-541d83ae9d88
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.prostahou
+id: commerce_product_variation.smart_entry.prostahou
+field_name: prostahou
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'promo starting hour'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

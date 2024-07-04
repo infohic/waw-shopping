@@ -1,0 +1,19 @@
+uuid: cc07a02c-0f29-4cd1-a2db-90c98c0bce8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linkovideo
+id: commerce_product_variation.smart_entry.linkovideo
+field_name: linkovideo
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Linko Video'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: 5713951f-6da4-48e3-a939-d5d5bb314f7f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.smart_entry.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

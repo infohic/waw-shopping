@@ -1,0 +1,21 @@
+uuid: cf88cd4b-51ba-4385-8dd0-9b97c93d0242
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linemeope
+  module:
+    - text
+id: commerce_product_variation.smart_entry.linemeope
+field_name: linemeope
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Emergency open'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,19 @@
+uuid: e238c8eb-ff3e-4805-a78f-7592270fb395
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linsupnam
+id: commerce_product_variation.smart_entry.linsupnam
+field_name: linsupnam
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Supplier Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

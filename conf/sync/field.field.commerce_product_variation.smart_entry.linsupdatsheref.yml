@@ -1,0 +1,19 @@
+uuid: 094089cd-e8ad-4f4f-8f6e-35f1dc85b934
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linsupdatsheref
+id: commerce_product_variation.smart_entry.linsupdatsheref
+field_name: linsupdatsheref
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Supplier data sheet ref'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

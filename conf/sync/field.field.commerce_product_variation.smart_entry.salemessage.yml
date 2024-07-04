@@ -1,0 +1,21 @@
+uuid: f387c65f-ae37-462f-b45e-7fffdb90215f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.salemessage
+  module:
+    - text
+id: commerce_product_variation.smart_entry.salemessage
+field_name: salemessage
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Sale Message'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

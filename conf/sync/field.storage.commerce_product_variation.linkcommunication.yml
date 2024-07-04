@@ -1,0 +1,19 @@
+uuid: c162f1c6-8ba4-4ef9-bfa4-4ca5d8af9899
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product_variation.linkcommunication
+field_name: linkcommunication
+entity_type: commerce_product_variation
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

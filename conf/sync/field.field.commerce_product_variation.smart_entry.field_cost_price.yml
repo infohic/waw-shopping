@@ -1,0 +1,23 @@
+uuid: fb3357f9-cf48-44fb-b855-31009dfe1814
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.field_cost_price
+  module:
+    - commerce_price
+id: commerce_product_variation.smart_entry.field_cost_price
+field_name: field_cost_price
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Cost Price'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

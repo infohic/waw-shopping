@@ -1,0 +1,19 @@
+uuid: 8563130a-0ee1-4042-ae38-19e30381fd87
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.netporrat
+id: commerce_product_variation.smart_entry.netporrat
+field_name: netporrat
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Network Port Rate'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

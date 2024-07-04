@@ -1,0 +1,19 @@
+uuid: 303ab665-6a00-4544-819d-98d1e64a53e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linsupos
+id: commerce_product_variation.smart_entry.linsupos
+field_name: linsupos
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Support OS'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,29 @@
+uuid: c0fadf7a-295c-4407-885c-add103a92790
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.field_collection
+    - taxonomy.vocabulary.product_collections
+id: commerce_product_variation.smart_entry.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: Collection
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_collections: product_collections
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

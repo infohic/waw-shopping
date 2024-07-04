@@ -1,0 +1,19 @@
+uuid: 4cacf728-25a9-4071-8ff6-76171c67de17
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.ean13
+id: commerce_product_variation.smart_entry.ean13
+field_name: ean13
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: Ean13
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

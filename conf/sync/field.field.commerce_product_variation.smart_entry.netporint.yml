@@ -1,0 +1,19 @@
+uuid: 42694ca0-3038-4c24-8c77-ea15664b51d0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.netporint
+id: commerce_product_variation.smart_entry.netporint
+field_name: netporint
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Network Port Interface'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

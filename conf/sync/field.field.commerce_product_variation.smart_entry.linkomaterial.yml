@@ -1,0 +1,21 @@
+uuid: 975d02c5-7174-4a5f-942a-523a2c48e5c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linkomaterial
+  module:
+    - text
+id: commerce_product_variation.smart_entry.linkomaterial
+field_name: linkomaterial
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: Material
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

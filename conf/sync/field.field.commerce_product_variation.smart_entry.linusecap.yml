@@ -1,0 +1,21 @@
+uuid: e4cac0a6-5130-4773-b839-239faa3bb8a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linusecap
+  module:
+    - text
+id: commerce_product_variation.smart_entry.linusecap
+field_name: linusecap
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'User Capacity'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

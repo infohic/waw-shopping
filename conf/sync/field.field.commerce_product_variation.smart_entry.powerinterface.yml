@@ -1,0 +1,19 @@
+uuid: 8912ec9d-45e8-4011-a15d-39b6d8184149
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.powerinterface
+id: commerce_product_variation.smart_entry.powerinterface
+field_name: powerinterface
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Power Interface'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -216,10 +216,28 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $file = File::load($file_id);
       } else {
         $uri = system_retrieve_file($main_image_uri, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
-        $file = File::create([
-          'uri' => $uri,
-        ]);
-        $file->save();
+        if ($uri !== FALSE) {
+          $file = File::create([
+            'uri' => $uri,
+          ]);
+          $file->save();
+        } else {
+          $file_ids = \Drupal::entityQuery('file')
+            ->condition('uri', $this->default_image_url)
+            ->execute();
+
+          if (!empty($file_ids)) {
+            // Load the existing file
+            $file_id = reset($file_ids);
+            $file = File::load($file_id);
+          } else {
+            $uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+            $file = File::create([
+              'uri' => $uri,
+            ]);
+            $file->save();
+          }
+        }
       }
 
       $image_style_product_page = ImageStyle::load('webp_product_page_560x850');
@@ -258,10 +276,28 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
               $gallery_file = File::load($gallery_file_id);
             } else {
               $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
-              $gallery_file = File::create([
-                'uri' => $gallery_uri,
-              ]);
-              $gallery_file->save();
+              if ($gallery_uri !== FALSE) {
+                $gallery_file = File::create([
+                  'uri' => $gallery_uri,
+                ]);
+                $gallery_file->save();
+              } else {
+                $gallery_file_ids = \Drupal::entityQuery('file')
+                  ->condition('uri', $this->default_image_url)
+                  ->execute();
+
+                if (!empty($gallery_file_ids)) {
+                  // Load the existing file
+                  $gallery_file_id = reset($gallery_file_ids);
+                  $gallery_file = File::load($gallery_file_id);
+                } else {
+                  $gallery_uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+                  $gallery_file = File::create([
+                    'uri' => $gallery_uri,
+                  ]);
+                  $gallery_file->save();
+                }
+              }
             }
 
             $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);

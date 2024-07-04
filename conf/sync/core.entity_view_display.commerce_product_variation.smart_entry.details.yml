@@ -1,0 +1,294 @@
+uuid: 5844648b-1c7e-4e8b-b75c-ffe5b1cb9881
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - core.entity_view_mode.commerce_product_variation.details
+    - field.field.commerce_product_variation.smart_entry.attribute_capacity
+    - field.field.commerce_product_variation.smart_entry.attribute_color
+    - field.field.commerce_product_variation.smart_entry.color
+    - field.field.commerce_product_variation.smart_entry.costprice
+    - field.field.commerce_product_variation.smart_entry.couofdis
+    - field.field.commerce_product_variation.smart_entry.couofori
+    - field.field.commerce_product_variation.smart_entry.depth
+    - field.field.commerce_product_variation.smart_entry.description
+    - field.field.commerce_product_variation.smart_entry.discountamount
+    - field.field.commerce_product_variation.smart_entry.discountpercent
+    - field.field.commerce_product_variation.smart_entry.ean13
+    - field.field.commerce_product_variation.smart_entry.field_brand
+    - field.field.commerce_product_variation.smart_entry.field_category
+    - field.field.commerce_product_variation.smart_entry.field_collection
+    - field.field.commerce_product_variation.smart_entry.field_cost_price
+    - field.field.commerce_product_variation.smart_entry.field_discount_amount
+    - field.field.commerce_product_variation.smart_entry.field_final_price
+    - field.field.commerce_product_variation.smart_entry.field_gallery
+    - field.field.commerce_product_variation.smart_entry.field_image
+    - field.field.commerce_product_variation.smart_entry.field_out_of_stock
+    - field.field.commerce_product_variation.smart_entry.field_price_original
+    - field.field.commerce_product_variation.smart_entry.field_promo_end_date
+    - field.field.commerce_product_variation.smart_entry.field_stock
+    - field.field.commerce_product_variation.smart_entry.field_supplier
+    - field.field.commerce_product_variation.smart_entry.field_video
+    - field.field.commerce_product_variation.smart_entry.grossweight
+    - field.field.commerce_product_variation.smart_entry.height
+    - field.field.commerce_product_variation.smart_entry.imageready
+    - field.field.commerce_product_variation.smart_entry.isbn
+    - field.field.commerce_product_variation.smart_entry.linavacol
+    - field.field.commerce_product_variation.smart_entry.linavamor
+    - field.field.commerce_product_variation.smart_entry.linbatlif
+    - field.field.commerce_product_variation.smart_entry.lindoothi
+    - field.field.commerce_product_variation.smart_entry.lindyncur
+    - field.field.commerce_product_variation.smart_entry.linemeope
+    - field.field.commerce_product_variation.smart_entry.linipcla
+    - field.field.commerce_product_variation.smart_entry.linkcommunication
+    - field.field.commerce_product_variation.smart_entry.linkomaterial
+    - field.field.commerce_product_variation.smart_entry.linkopacking
+    - field.field.commerce_product_variation.smart_entry.linkovideo
+    - field.field.commerce_product_variation.smart_entry.linpowsup
+    - field.field.commerce_product_variation.smart_entry.linstacur
+    - field.field.commerce_product_variation.smart_entry.linsupdatsheref
+    - field.field.commerce_product_variation.smart_entry.linsupnam
+    - field.field.commerce_product_variation.smart_entry.linsupos
+    - field.field.commerce_product_variation.smart_entry.linunltim
+    - field.field.commerce_product_variation.smart_entry.linunlway
+    - field.field.commerce_product_variation.smart_entry.linusecap
+    - field.field.commerce_product_variation.smart_entry.linwortem
+    - field.field.commerce_product_variation.smart_entry.lnkieesta
+    - field.field.commerce_product_variation.smart_entry.lotuseman
+    - field.field.commerce_product_variation.smart_entry.manufacturer
+    - field.field.commerce_product_variation.smart_entry.manufacturerl
+    - field.field.commerce_product_variation.smart_entry.metadescription
+    - field.field.commerce_product_variation.smart_entry.metakeywords
+    - field.field.commerce_product_variation.smart_entry.metatitle
+    - field.field.commerce_product_variation.smart_entry.mpn
+    - field.field.commerce_product_variation.smart_entry.name
+    - field.field.commerce_product_variation.smart_entry.netporint
+    - field.field.commerce_product_variation.smart_entry.netporrat
+    - field.field.commerce_product_variation.smart_entry.netweight
+    - field.field.commerce_product_variation.smart_entry.network
+    - field.field.commerce_product_variation.smart_entry.onsale
+    - field.field.commerce_product_variation.smart_entry.packing
+    - field.field.commerce_product_variation.smart_entry.powerinput
+    - field.field.commerce_product_variation.smart_entry.powerinterface
+    - field.field.commerce_product_variation.smart_entry.pritaxexc
+    - field.field.commerce_product_variation.smart_entry.proenddat
+    - field.field.commerce_product_variation.smart_entry.proendhou
+    - field.field.commerce_product_variation.smart_entry.prostahou
+    - field.field.commerce_product_variation.smart_entry.pstadat
+    - field.field.commerce_product_variation.smart_entry.quantity
+    - field.field.commerce_product_variation.smart_entry.reatopub
+    - field.field.commerce_product_variation.smart_entry.salemessage
+    - field.field.commerce_product_variation.smart_entry.shippingfrom
+    - field.field.commerce_product_variation.smart_entry.shodes
+    - field.field.commerce_product_variation.smart_entry.size
+    - field.field.commerce_product_variation.smart_entry.suppliersku
+    - field.field.commerce_product_variation.smart_entry.timestamp
+    - field.field.commerce_product_variation.smart_entry.upc
+    - field.field.commerce_product_variation.smart_entry.weight
+    - field.field.commerce_product_variation.smart_entry.width
+    - field.field.commerce_product_variation.smart_entry.workinghumidity
+    - image.style.webp_product_page_560x850
+  module:
+    - commerce_order
+    - field_formatter_class
+    - image
+    - price_difference_formatter
+    - text
+id: commerce_product_variation.smart_entry.details
+targetEntityType: commerce_product_variation
+bundle: smart_entry
+mode: details
+content:
+  add_to_cart_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  add_to_wishlist_link:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_gallery:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+      ds:
+        ds_limit: ''
+    weight: 4
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 3
+    region: content
+  field_out_of_stock:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_price_original:
+    type: commerce_price_calculated
+    label: hidden
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 1
+    region: content
+  onsale:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  price:
+    type: price_difference_formatter
+    label: hidden
+    settings:
+      currency_display: symbol
+      adjustment_types:
+        promotion: promotion
+        tax: tax
+        fee: 0
+        shipping: 0
+        shipping_promotion: 0
+      strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 2
+    region: content
+  salemessage:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  attribute_capacity: true
+  attribute_color: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  couofdis: true
+  couofori: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  ean13: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  grossweight: true
+  height: true
+  imageready: true
+  isbn: true
+  linavacol: true
+  linavamor: true
+  linbatlif: true
+  lindoothi: true
+  lindyncur: true
+  linemeope: true
+  linipcla: true
+  linkcommunication: true
+  linkomaterial: true
+  linkopacking: true
+  linkovideo: true
+  linpowsup: true
+  linstacur: true
+  linsupdatsheref: true
+  linsupnam: true
+  linsupos: true
+  linunltim: true
+  linunlway: true
+  linusecap: true
+  linwortem: true
+  list_price: true
+  lnkieesta: true
+  lotuseman: true
+  manufacturer: true
+  manufacturerl: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  mpn: true
+  name: true
+  netporint: true
+  netporrat: true
+  netweight: true
+  network: true
+  packing: true
+  powerinput: true
+  powerinterface: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  search_api_excerpt: true
+  shippingfrom: true
+  shodes: true
+  size: true
+  sku: true
+  suppliersku: true
+  timestamp: true
+  upc: true
+  weight: true
+  width: true
+  workinghumidity: true

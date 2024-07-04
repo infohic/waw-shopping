@@ -1,0 +1,19 @@
+uuid: 1132ca0d-369d-4bb6-9a07-0ae0dd736727
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.field_out_of_stock
+id: commerce_product_variation.smart_entry.field_out_of_stock
+field_name: field_out_of_stock
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Out of stock'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

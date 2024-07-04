@@ -1,0 +1,21 @@
+uuid: a816a3cd-acf6-49d2-be96-d90e2b21dcfc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.linavacol
+  module:
+    - text
+id: commerce_product_variation.smart_entry.linavacol
+field_name: linavacol
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Available Color'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long
