@@ -3,13 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.taxonomy_term.categories.field_blocks
     - field.field.taxonomy_term.categories.field_color
     - field.field.taxonomy_term.categories.field_display_on_homepage
     - field.field.taxonomy_term.categories.field_image
     - field.field.taxonomy_term.categories.field_metatags
     - taxonomy.vocabulary.categories
   module:
-    - color_field
+    - entity_reference_revisions
     - text
 id: taxonomy_term.categories.default
 targetEntityType: taxonomy_term
@@ -23,12 +24,12 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_color:
-    type: color_field_formatter_text
-    label: above
+  field_blocks:
+    type: entity_reference_revisions_entity_view
+    label: hidden
     settings:
-      format: hex
-      opacity: true
+      view_mode: default
+      link: ''
     third_party_settings: {  }
     weight: 1
     region: content
@@ -36,6 +37,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_color: true
   field_display_on_homepage: true
   field_image: true
   field_metatags: true
