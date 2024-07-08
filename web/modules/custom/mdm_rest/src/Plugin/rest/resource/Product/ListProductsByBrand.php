@@ -26,50 +26,40 @@ class ListProductsByBrand extends ResourceBase
    * Responds to GET requests.
    */
   public function get() {
-    $vid = 'brands';
-    $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
-    $parent_term = reset($parent_term);
+    // Get the stream wrapper manager service.
+    $stream_wrapper_manager = \Drupal::service('stream_wrapper_manager');
 
-    $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid, $parent_term->id(), 1);
-    $productsData = [];
-    /**
-     * @var Term $term
-     */
-    foreach ($terms as $key => $term) {
-      $term = Term::load($term->tid);
-      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
+    // Define the file path using the public scheme.
+    $file_path = 'public://brands.json';
 
-        foreach ($productsVariations as $variation) {
-          if ($variation->status->value !== "0") {
-            $products[] = (int)$variation->getProductId();
-            $products = array_unique($products);
-          }
-        }
-        if (!empty($products)) {
-          $productData = [
-            'id' => $term->id(),
-            'name' => $term->getName(),
-            'product_ids' => $products
-          ];
-          $productsData[] = $productData;
-          unset($products);
-          unset($productData);
-        }
-      }
+    // Convert the stream wrapper URI to a real file path.
+    $real_path = $stream_wrapper_manager->getViaUri($file_path)->realpath();
 
+    // Check if the file exists.
+    if (file_exists($real_path)) {
+      // Read the file contents.
+      $file_contents = file_get_contents($real_path);
 
-    $response = [
-      'status' => 200,
-      'type' => 'Products by Brands',
-      'message' => t('Success'),
-      'data' => $productsData,
-    ];
+      // Decode the JSON data.
+      $response = json_decode($file_contents, TRUE);
+    }
+    else {
+      // Handle the error when the file does not exist.
+      \Drupal::logger('rg_product')->error('File not found: @file', ['@file' => $real_path]);
+      $response = [
+        'status' => 200,
+        'type' => 'Products by Brands',
+        'message' => t('Success'),
+        'data' => [],
+      ];
+    }
 
     $build = [
       '#cache' => [
         'max-age' => 0,
       ],
     ];
+
     return (new ResourceResponse($response, 200))->addCacheableDependency($build);
   }
 }
