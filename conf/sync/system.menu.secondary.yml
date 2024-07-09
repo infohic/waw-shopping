@@ -1,0 +1,8 @@
+uuid: 5642d5ed-5fab-421e-89a8-13ea91d635e3
+langcode: en
+status: true
+dependencies: {  }
+id: secondary
+label: 'Secondary navigation'
+description: ''
+locked: false

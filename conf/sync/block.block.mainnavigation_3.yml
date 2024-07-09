@@ -11,7 +11,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: menu--main
+    block_class: menu--main-2
 id: mainnavigation_3
 theme: maison
 region: slideout
@@ -41,7 +41,7 @@ settings:
   touchua: 0
   touchual: ''
   touchuam: 0
-  small: 2
+  small: 1
   smallbp: 768
   smallua: 0
   smallual: ''

@@ -46,8 +46,7 @@
   position: relative;
 
   .region-header {
-    flex-direction: column;
-    flex-wrap: nowrap;
+    display: block;
     margin-right: 0;
     margin-left: 0;
   }

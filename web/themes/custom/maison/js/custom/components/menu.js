@@ -4,7 +4,6 @@
 
   Drupal.behaviors.menuBurger = {
     attach: function(context, settings) {
-      if (screen.width < 992) {
         // Burger menu
         const burgerIcon = $(".burger-icon");
         burgerIcon.once().click(function (e) {
@@ -13,12 +12,11 @@
         });
         // Move menu blocks to mobile menu
         const logo = $("#block-maison-branding").clone();
-        const user = $("#block-useraccountmenu");
-        const currency = $("#block-currencyblock");
-        const social = $("#block-footersocialbookmarks");
+        const user = $("#block-useraccountmenu").clone();
+        const currency = $("#block-currencyblock").clone();
+        const social = $("#block-footersocialbookmarks").clone();
 
         $('.region-slideout').once().prepend(logo).append(social);
-      }
 
       // Replacing account link title
       $('.menu-item--expanded > a[data-drupal-link-system-path="user"]').once().text('');

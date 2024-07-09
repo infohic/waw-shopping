@@ -78,7 +78,20 @@
     max-width: none;
   }
 }
+.secondary-menu {
+  .sf-accordion-toggle {
+    display: none;
+  }
+  #superfish-secondary {
+    display: flex !important;
+    .sf-depth-1 {
+      border: none;
+      font-weight: 700;
+    }
+  }
+}
 .menu--main {
+  display: none;
   width: 100%;
   ul.menu {
     li:first-child {
@@ -327,7 +340,7 @@ ul.sf-menu .sf-with-ul {
     position: absolute;
     right: 3rem;
     top: 100%;
-    z-index: 2;
+    z-index: 1;
 
     .form-type-select {
       display: none;
@@ -532,8 +545,11 @@ ul.sf-menu .sf-with-ul {
     padding: 10px 0;
     background: #ffffff;
     img {
-      width: 30vw;
+      width: 24vw;
     }
+  }
+  .secondary-menu {
+    width: 85%;
   }
   .menu--main {
     padding: 0;

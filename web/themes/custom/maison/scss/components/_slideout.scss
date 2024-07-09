@@ -34,14 +34,16 @@
   -moz-appearance: none;
   appearance: none;
   cursor: pointer;
-  padding: 25px 40px;
+  padding: 30px 25px;
   line-height: 1;
   color: #000000;
   border-width: 0;
   outline: none;
-  display: none !important;
+  display: inline-block !important;
+  background-color: #ffffff;
   left: auto;
   right: 0;
+  bottom: 0;
   .burger-icon {
     width: 45px;
     height: 30px;
@@ -49,9 +51,8 @@
     position: absolute;
     transition: 0.5s ease-in-out;
     cursor: pointer;
-    top: 60%;
     transform: translate(-16%, -50%);
-    margin-top: -3%;
+    z-index: 500;
     span {
       display: block;
       position: absolute;
@@ -115,17 +116,24 @@
 .slideout-toggle--fixed {
   backface-visibility: hidden;
   position: absolute;
-  z-index:2;
+  z-index: 500;
   transition: transform 300ms ease,padding 200ms ease;
 }
 
+.slideout-open .slideout-menu {
+  display: block !important;
+  z-index: 4;
+}
+
+.js-slideout-toggle--fixed-open {
+  right: 18.5rem;
+  bottom: 130px;
+}
+
 @media (max-width: 992px) {
-  .slideout-toggle {
-    display: inline-block !important;
-    background-color: transparent;
-  }
   .js-slideout-toggle--fixed-open {
     right: 19rem;
+    bottom: 70px;
   }
   .slideout-menu {
     .sf-depth-1 {
@@ -162,9 +170,5 @@
       background-image: url("/themes/custom/maison/images/lbp.png");
       background-position-x: calc(100% - 12px);
     }
-  }
-  .slideout-open .slideout-menu {
-    display: block !important;
-    z-index: 4;
   }
 }
