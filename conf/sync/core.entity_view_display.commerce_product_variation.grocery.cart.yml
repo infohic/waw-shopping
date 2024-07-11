@@ -1,0 +1,144 @@
+uuid: d063290e-fb83-4643-a469-3c9d7c05dc8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - core.entity_view_mode.commerce_product_variation.cart
+    - field.field.commerce_product_variation.grocery.attribute_capacity
+    - field.field.commerce_product_variation.grocery.attribute_color
+    - field.field.commerce_product_variation.grocery.attribute_size
+    - field.field.commerce_product_variation.grocery.capacity
+    - field.field.commerce_product_variation.grocery.color
+    - field.field.commerce_product_variation.grocery.costprice
+    - field.field.commerce_product_variation.grocery.description
+    - field.field.commerce_product_variation.grocery.discountamount
+    - field.field.commerce_product_variation.grocery.discountpercent
+    - field.field.commerce_product_variation.grocery.field_brand
+    - field.field.commerce_product_variation.grocery.field_category
+    - field.field.commerce_product_variation.grocery.field_collection
+    - field.field.commerce_product_variation.grocery.field_cost_price
+    - field.field.commerce_product_variation.grocery.field_discount_amount
+    - field.field.commerce_product_variation.grocery.field_final_price
+    - field.field.commerce_product_variation.grocery.field_gallery
+    - field.field.commerce_product_variation.grocery.field_image
+    - field.field.commerce_product_variation.grocery.field_out_of_stock
+    - field.field.commerce_product_variation.grocery.field_price_original
+    - field.field.commerce_product_variation.grocery.field_promo_end_date
+    - field.field.commerce_product_variation.grocery.field_stock
+    - field.field.commerce_product_variation.grocery.field_supplier
+    - field.field.commerce_product_variation.grocery.field_video
+    - field.field.commerce_product_variation.grocery.imageready
+    - field.field.commerce_product_variation.grocery.manufacturer
+    - field.field.commerce_product_variation.grocery.materialiomi
+    - field.field.commerce_product_variation.grocery.metadescription
+    - field.field.commerce_product_variation.grocery.metakeywords
+    - field.field.commerce_product_variation.grocery.metatitle
+    - field.field.commerce_product_variation.grocery.name
+    - field.field.commerce_product_variation.grocery.onsale
+    - field.field.commerce_product_variation.grocery.pritaxexc
+    - field.field.commerce_product_variation.grocery.proenddat
+    - field.field.commerce_product_variation.grocery.proendhou
+    - field.field.commerce_product_variation.grocery.prostahou
+    - field.field.commerce_product_variation.grocery.pstadat
+    - field.field.commerce_product_variation.grocery.quantity
+    - field.field.commerce_product_variation.grocery.reatopub
+    - field.field.commerce_product_variation.grocery.salemessage
+    - field.field.commerce_product_variation.grocery.shodes
+    - field.field.commerce_product_variation.grocery.size
+    - field.field.commerce_product_variation.grocery.sizews
+    - field.field.commerce_product_variation.grocery.suppliername
+    - field.field.commerce_product_variation.grocery.suppliersku
+    - field.field.commerce_product_variation.grocery.timestamp
+    - field.field.commerce_product_variation.grocery.wawcategory
+    - field.field.commerce_product_variation.grocery.weight
+    - field.field.commerce_product_variation.grocery.weightgeneral
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.grocery.cart
+targetEntityType: commerce_product_variation
+bundle: grocery
+mode: cart
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true

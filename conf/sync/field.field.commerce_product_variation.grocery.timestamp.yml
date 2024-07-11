@@ -1,0 +1,23 @@
+uuid: 1965db4e-0b1a-4fce-aa6d-9f2872c7f520
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.timestamp
+id: commerce_product_variation.grocery.timestamp
+field_name: timestamp
+entity_type: commerce_product_variation
+bundle: grocery
+label: TimeStamp
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

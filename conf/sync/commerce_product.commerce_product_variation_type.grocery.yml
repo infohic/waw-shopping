@@ -1,0 +1,11 @@
+uuid: 8b5bbed9-44d5-4bbc-bf1e-f25ad074bbcc
+langcode: en
+status: true
+dependencies: {  }
+id: grocery
+label: Grocery
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

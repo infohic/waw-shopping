@@ -1,0 +1,21 @@
+uuid: 7b74d594-a652-45b9-a3a4-ddb43ceb0964
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.description
+  module:
+    - text
+id: commerce_product_variation.grocery.description
+field_name: description
+entity_type: commerce_product_variation
+bundle: grocery
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

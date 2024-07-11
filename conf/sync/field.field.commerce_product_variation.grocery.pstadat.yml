@@ -1,0 +1,21 @@
+uuid: faedccb4-d0f6-488b-b4bb-dc725e49dba5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.grocery.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: grocery
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

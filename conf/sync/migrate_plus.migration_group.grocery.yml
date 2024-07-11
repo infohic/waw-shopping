@@ -1,0 +1,10 @@
+uuid: 7ef474f9-3e14-4bcb-9320-a2f85c9a218f
+langcode: en
+status: true
+dependencies: {  }
+id: grocery
+label: grocery
+description: ''
+source_type: null
+module: null
+shared_configuration: null

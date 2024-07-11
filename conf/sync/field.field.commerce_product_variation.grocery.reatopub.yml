@@ -1,0 +1,21 @@
+uuid: 9f35783d-336b-4017-b13f-f1b7ac8f7f48
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.reatopub
+id: commerce_product_variation.grocery.reatopub
+field_name: reatopub
+entity_type: commerce_product_variation
+bundle: grocery
+label: 'Ready To Publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

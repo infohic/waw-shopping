@@ -1,0 +1,14 @@
+uuid: 79a3c396-8baa-4bd9-ab3e-a0d7dec5c02c
+langcode: en
+status: true
+dependencies: {  }
+id: grocery
+label: Grocery
+traits: {  }
+locked: false
+description: ''
+variationType: null
+variationTypes:
+  - grocery
+multipleVariations: true
+injectVariationFields: true

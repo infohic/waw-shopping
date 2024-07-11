@@ -1,0 +1,23 @@
+uuid: 189fc47a-69b8-455f-9f9b-55720bde392f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.pritaxexc
+id: commerce_product_variation.grocery.pritaxexc
+field_name: pritaxexc
+entity_type: commerce_product_variation
+bundle: grocery
+label: 'Price Tax Excluded'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal
