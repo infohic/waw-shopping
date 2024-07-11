@@ -20,7 +20,7 @@
         if (discount_price.length > 0) {
           $(this).find('.gallery-section').once().append('<div class="discount-label">Sale</div>');
           $(this).find('.discount-label').show();
-          final_price.css('color', '#ed557f');
+          final_price.css('color', '#29abe2');
           final_price.css('font-weight', '700');
           final_price.css('margin-right', '55px');
         } else {
