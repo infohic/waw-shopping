@@ -104,6 +104,7 @@ class OrderEventSubscriber implements EventSubscriberInterface
         'form_params' => [
           'sku' => $sku,
           'quantity' => $quantity,
+          'channel' => 'wawshop'
         ],
       ]);
 
