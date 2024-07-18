@@ -13,11 +13,13 @@ abstract class DataBuilder {
     $this->data = null;
   }
 
-  public function getData(){
+  public function getData(): ?array
+  {
     return $this->data;
   }
 
-  public static function create(...$arguments){
+  public static function create(...$arguments): static
+  {
     return new static(...$arguments);
   }
 
