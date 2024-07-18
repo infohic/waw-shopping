@@ -37,7 +37,6 @@ class ListProductsByIds extends ResourceBase
       $response = $cache_data->data;
     } else {
       // If data is not in the cache, fetch and generate the response.
-      $data = [];
       $ids = \Drupal::request()->get('ids');
       $values = explode(',', $ids);
       $productIds = array_combine($values, $values);

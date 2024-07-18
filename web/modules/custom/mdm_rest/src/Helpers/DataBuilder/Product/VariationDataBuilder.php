@@ -21,7 +21,10 @@ class VariationDataBuilder extends DataBuilder
     $categories = $variation->field_category->getValue();
     $categoryData = [];
     foreach ($categories as $category_info) {
-      $categoryData[] = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
+      $category_data = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
+      if (!empty($category_data)) {
+        $categoryData[] = $category_data;
+      }
     }
 
     $rates = Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();

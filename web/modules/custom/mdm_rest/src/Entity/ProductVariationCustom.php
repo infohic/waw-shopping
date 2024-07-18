@@ -4,13 +4,15 @@ namespace Drupal\mdm_rest\Entity;
 
 use Drupal\commerce\Entity\CommerceContentEntityBase;
 use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\taxonomy\Entity\Term;
 
 class ProductVariationCustom extends ProductVariation
 {
 
   public function getManufacturer()
   {
-    return $this->get('field_brand')->value;
+    $brand_id = $this->get('field_brand')->getString();
+    return Term::load($brand_id)->getName();
   }
 
   public function getProductUse()
@@ -38,61 +40,6 @@ class ProductVariationCustom extends ProductVariation
       return trim(preg_replace('/\s+/', ' ', strip_tags($concern[0]['value'])));
     }
     return null;
-  }
-
-  public function getDepth()
-  {
-    return $this->get('depth')->value;
-  }
-
-  public function getHeight()
-  {
-    return $this->get('height')->getString();
-  }
-
-  public function getIsbn()
-  {
-    return $this->get('isbn')->getString();
-  }
-
-  public function getProductType()
-  {
-    return $this->get('producttype')->getString();
-  }
-
-  public function getEan13()
-  {
-    return $this->get('ean13')->getString();
-  }
-
-  public function getQuantity()
-  {
-    return $this->get('quantity')->getString();
-  }
-
-  public function getSize()
-  {
-    return $this->get('size')->getString();
-  }
-
-  public function getSupplierName()
-  {
-    return $this->get('suppliername')->getString();
-  }
-
-  public function getTypeOfProduct()
-  {
-    return $this->get('typofpro')->getString();
-  }
-
-  public function getVolume()
-  {
-    return $this->get('volume')->getString();
-  }
-
-  public function getWidth()
-  {
-    return $this->get('width')->getString();
   }
 
   public function getShortDescription()
@@ -136,6 +83,94 @@ class ProductVariationCustom extends ProductVariation
     if ($this->hasField('couofori') && $this->get('couofori')->getValue()) {
       $variation_country_of_or = $this->get('couofori')->getValue();
       return trim(preg_replace('/\s+/', ' ', strip_tags($variation_country_of_or[0]['value'])));
+    }
+    return null;
+  }
+
+  public function getDepth()
+  {
+    if ($this->hasField('depth') && $this->get('depth')->getString()) {
+      return $this->get('depth')->getString();
+    }
+    return null;
+  }
+
+  public function getHeight()
+  {
+    if ($this->hasField('height') && $this->get('height')->getString()) {
+      return $this->get('height')->getString();
+    }
+    return null;
+  }
+
+  public function getIsbn()
+  {
+    if ($this->hasField('isbn') && $this->get('isbn')->getString()) {
+      return $this->get('isbn')->getString();
+    }
+    return null;
+  }
+
+  public function getProductType()
+  {
+    if ($this->hasField('producttype') && $this->get('producttype')->getString()) {
+      return $this->get('producttype')->getString();
+    }
+    return null;
+  }
+
+  public function getEan13()
+  {
+    if ($this->hasField('ean13') && $this->get('ean13')->getString()) {
+      return $this->get('ean13')->getString();
+    }
+    return null;
+  }
+
+  public function getQuantity()
+  {
+    if ($this->hasField('quantity') && $this->get('quantity')->getString()) {
+      return $this->get('quantity')->getString();
+    }
+    return null;
+  }
+
+  public function getSize()
+  {
+    if ($this->hasField('size') && $this->get('size')->getString()) {
+      return $this->get('size')->getString();
+    }
+    return null;
+  }
+
+  public function getSupplierName()
+  {
+    if ($this->hasField('suppliername') && $this->get('suppliername')->getString()) {
+      return $this->get('suppliername')->getString();
+    }
+    return null;
+  }
+
+  public function getTypeOfProduct()
+  {
+    if ($this->hasField('typofpro') && $this->get('typofpro')->getString()) {
+      return $this->get('typofpro')->getString();
+    }
+    return null;
+  }
+
+  public function getVolume()
+  {
+    if ($this->hasField('volume') && $this->get('volume')->getString()) {
+      return $this->get('volume')->getString();
+    }
+    return null;
+  }
+
+  public function getWidth()
+  {
+    if ($this->hasField('width') && $this->get('width')->getString()) {
+      return $this->get('width')->getString();
     }
     return null;
   }
@@ -218,12 +253,22 @@ class ProductVariationCustom extends ProductVariation
     }
     return null;
   }
-  public function getDiscountedPrice() {
-    return $this->get('pritaxexc')->getString();
+
+  public function getDiscountedPrice()
+  {
+    if ($this->hasField('pritaxexc') && $this->get('pritaxexc')->getString()) {
+      return $this->get('pritaxexc')->getString();
+    }
+    return null;
   }
 
-  public function getPromoEndDate() {
-    return $this->get('field_promo_end_date')->getString();
+  public function getPromoEndDate()
+  {
+    if ($this->hasField('field_promo_end_date') && $this->get('field_promo_end_date')->getString()) {
+      return $this->get('field_promo_end_date')->getString();
+    }
+    return null;
   }
+
 }
 

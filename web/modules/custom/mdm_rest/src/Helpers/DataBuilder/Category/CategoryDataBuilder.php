@@ -2,22 +2,24 @@
 
 namespace Drupal\mdm_rest\Helpers\DataBuilder\Category;
 
-
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\taxonomy\Entity\Term;
 
 class CategoryDataBuilder extends DataBuilder {
 
-  public function __construct(Term $category)
+  public function __construct(?Term $category)
   {
     parent::__construct();
 
-    $this->data = [
-      'id' => $category->id(),
-      'name' => $category->getName(),
-      'image' => DataHelper::getImageAbsoluteSrc($category->field_image),
-    ];
-  }
+    if ($category !== null) {
+      $this->data = [
+        'id' => $category->id(),
+        'name' => $category->getName(),
+        'image' => DataHelper::getImageAbsoluteSrc($category->field_image),
+      ];
+    } else {
 
+    }
+  }
 }
