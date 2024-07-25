@@ -28,7 +28,7 @@ class ListCategoriesResource extends ResourceBase {
     $stream_wrapper_manager = \Drupal::service('stream_wrapper_manager');
 
     // Define the file path using the public scheme.
-    $file_path = 'public://categories.json';
+    $file_path = 'public://json/categories.json';
 
     // Convert the stream wrapper URI to a real file path.
     $real_path = $stream_wrapper_manager->getViaUri($file_path)->realpath();

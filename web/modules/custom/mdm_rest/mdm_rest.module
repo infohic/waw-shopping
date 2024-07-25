@@ -1,7 +1,9 @@
 <?php
 
+use Drupal\commerce_product\Entity\Product;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\mdm_rest\Helpers\DataBuilder\Product\ProductDataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\taxonomy\Entity\Term;
 
@@ -65,7 +67,8 @@ function mdm_rest_cron() {
     // Load all variations related to the current term.
     $query = $entity_storage->getQuery()
       ->condition('field_category', $term->tid)
-      ->condition('status', 1);
+      ->condition('status', 1)
+      ->accessCheck(false);
     $vids = $query->execute();
 
     if (!empty($vids)) {
@@ -86,6 +89,21 @@ function mdm_rest_cron() {
       }
 
       $termDataAll[$key]["product_ids"] = array_values(array_unique($termDataAll[$key]["product_ids"]));
+      $products = Product::loadMultiple($termDataAll[$key]["product_ids"]);
+      foreach ($products as $product) {
+        $product_data[] = ProductDataBuilder::create($product)->getData();
+      }
+
+      $category_product_data = [
+        'status' => 200,
+        'type' => 'Products by ' . $term->name . ' category',
+        'message' => t('Success'),
+        'data' => $product_data,
+      ];
+
+      $category_product_file = $term->name . '.json';
+      save_response_as_json_file($category_product_data, $category_product_file);
+      unset($product_data);
 
       // Load subcategories.
       $terms_2 = $term_storage->loadTree($vid, $term->tid, 1);
@@ -93,7 +111,8 @@ function mdm_rest_cron() {
         // Load all variations for subcategories in a single query.
         $query_2 = $entity_storage->getQuery()
           ->condition('field_category', $term_2->tid)
-          ->condition('status', 1);
+          ->condition('status', 1)
+          ->accessCheck(false);
         $vids_2 = $query_2->execute();
 
         if (!empty($vids_2)) {
@@ -114,13 +133,30 @@ function mdm_rest_cron() {
 
           $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]));
 
+          $products_2 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
+          foreach ($products_2 as $product_2) {
+            $product_data_2[] = ProductDataBuilder::create($product_2)->getData();
+          }
+
+          $category_product_data_2 = [
+            'status' => 200,
+            'type' => 'Products by ' . $term_2->name . ' category',
+            'message' => t('Success'),
+            'data' => $product_data_2,
+          ];
+
+          $category_product_file_2 = $term_2->name . '.json';
+          save_response_as_json_file($category_product_data_2, $category_product_file_2);
+          unset($product_data_2);
+
           // Load sub-subcategories.
           $terms_3 = $term_storage->loadTree($vid, $term_2->tid, 1);
           foreach ($terms_3 as $key_3 => $term_3) {
             // Load all variations for sub-subcategories in a single query.
             $query_3 = $entity_storage->getQuery()
               ->condition('field_category', $term_3->tid)
-              ->condition('status', 1);
+              ->condition('status', 1)
+              ->accessCheck(false);
             $vids_3 = $query_3->execute();
 
             if (!empty($vids_3)) {
@@ -139,14 +175,29 @@ function mdm_rest_cron() {
               }
 
               $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]));
+
+              $products_3 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
+              foreach ($products_3 as $product_3) {
+                $product_data_3[] = ProductDataBuilder::create($product_3)->getData();
+              }
+
+              $category_product_data_3 = [
+                'status' => 200,
+                'type' => 'Products by ' . $term_3->name . ' category',
+                'message' => t('Success'),
+                'data' => $product_data_3,
+              ];
+
+              $category_product_file_3 = $term_3->name . '.json';
+              save_response_as_json_file($category_product_data_3, $category_product_file_3);
+              unset($product_data_3);
             }
           }
-          $termDataAll[$key]['subcategories'][$key_2]['subcategories'] = array_values($termDataAll[$key]['subcategories'][$key_2]['subcategories']);
         }
       }
-      $termDataAll[$key]['subcategories'] = array_values($termDataAll[$key]['subcategories']);
     }
   }
+
   $data = array_values($termDataAll);
 
   $category_data = [
@@ -226,7 +277,7 @@ function mdm_rest_module_implements_alter(&$implementations, $hook) {
 function save_response_as_json_file($response, $file) {
   $json_data = json_encode($response, JSON_PRETTY_PRINT);
 
-  $file_path = 'public://' . $file;
+  $file_path = 'public://json/' . $file;
 
   $file_system = \Drupal::service('file_system');
 
