@@ -150,15 +150,20 @@ function process_subcategory($term_2, $entity_storage, $term_storage, $vid, $key
     ->accessCheck(false);
   $vids_2 = $query_2->execute();
 
-  if (!empty($vids_2)) {
-    $variations_2 = $entity_storage->loadMultiple($vids_2);
-    $termDataAll[$key]['subcategories'][$key_2] = [
-      "id" => $term_2->tid,
-      "name" => $term_2->name,
-      "product_ids" => [],
-      "subcategories" => []
-    ];
+  // we moved this block (array announcement) above the if condition,
+  // to fix issue with broken array structure.
+  // If we don't have 0 array key and array start from 1 ,for example,
+  // json structure will change.
+  $termDataAll[$key]['subcategories'][$key_2] = [
+    "id" => $term_2->tid,
+    "name" => $term_2->name,
+    "product_ids" => [],
+    "subcategories" => []
+  ];
 
+  if (!empty($vids_2)) {
+
+    $variations_2 = $entity_storage->loadMultiple($vids_2);
     foreach ($variations_2 as $variation_2) {
       $variation_2 = ProductVariation::load($variation_2->id());
       $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
@@ -198,13 +203,18 @@ function process_sub_subcategory($term_3, $entity_storage, $term_storage, $vid, 
     ->accessCheck(false);
   $vids_3 = $query_3->execute();
 
+  // we moved this block (array announcement) above the if condition,
+  // to fix issue with broken array structure.
+  // If we don't have 0 array key and array start from 1 ,for example,
+  // json structure will change.
+  $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3] = [
+    "id" => $term_3->tid,
+    "name" => $term_3->name,
+    "product_ids" => []
+  ];
+
   if (!empty($vids_3)) {
     $variations_3 = $entity_storage->loadMultiple($vids_3);
-    $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3] = [
-      "id" => $term_3->tid,
-      "name" => $term_3->name,
-      "product_ids" => []
-    ];
 
     foreach ($variations_3 as $variation_3) {
       $variation_3 = ProductVariation::load($variation_3->id());
