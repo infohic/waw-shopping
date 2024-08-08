@@ -58,181 +58,170 @@ function mdm_rest_cron() {
 
   // Load all top-level terms.
   $terms = $term_storage->loadTree($vid, 0, 1);
-  process_terms($terms, $entity_storage, $term_storage, $vid);
+
+  $termDataAll = [];
+  foreach ($terms as $key => $term) {
+    $term_obj = $term_storage->load($term->tid);
+    $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image);
+
+    // Load all variations related to the current term.
+    $query = $entity_storage->getQuery()
+      ->condition('field_category', $term->tid)
+      ->condition('status', 1)
+      ->accessCheck(false);
+    $vids = $query->execute();
+
+    if (!empty($vids)) {
+      // Use load method for each entity with specific fields.
+      $variations = $entity_storage->loadMultiple($vids);
+
+      $termDataAll[$key] = [
+        "id" => $term->tid,
+        "name" => $term->name,
+        "image" => $image,
+        "product_ids" => [],
+        "subcategories" => []
+      ];
+
+      foreach ($variations as $variation) {
+        $variation = ProductVariation::load($variation->id());
+        $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
+      }
+
+      $termDataAll[$key]["product_ids"] = array_values(array_unique($termDataAll[$key]["product_ids"]));
+      $products = Product::loadMultiple($termDataAll[$key]["product_ids"]);
+      foreach ($products as $product) {
+        $product_data[] = ProductDataBuilder::create($product)->getData();
+      }
+
+      $category_product_data = [
+        'status' => 200,
+        'type' => 'Products by ' . $term->name . ' category',
+        'message' => t('Success'),
+        'data' => $product_data,
+      ];
+
+      $category_product_file = $term->name . '.json';
+      save_response_as_json_file($category_product_data, $category_product_file);
+      unset($product_data);
+
+      // Load subcategories.
+      $terms_2 = $term_storage->loadTree($vid, $term->tid, 1);
+      foreach ($terms_2 as $key_2 => $term_2) {
+        // Load all variations for subcategories in a single query.
+        $query_2 = $entity_storage->getQuery()
+          ->condition('field_category', $term_2->tid)
+          ->condition('status', 1)
+          ->accessCheck(false);
+        $vids_2 = $query_2->execute();
+
+        if (!empty($vids_2)) {
+          // Use load method for each entity with specific fields.
+          $variations_2 = $entity_storage->loadMultiple($vids_2);
+
+          $termDataAll[$key]['subcategories'][$key_2] = [
+            "id" => $term_2->tid,
+            "name" => $term_2->name,
+            "product_ids" => [],
+            "subcategories" => []
+          ];
+
+          foreach ($variations_2 as $variation_2) {
+            $variation_2 = ProductVariation::load($variation_2->id());
+            $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
+          }
+
+          $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]));
+
+          $products_2 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
+          foreach ($products_2 as $product_2) {
+            $product_data_2[] = ProductDataBuilder::create($product_2)->getData();
+          }
+
+          $category_product_data_2 = [
+            'status' => 200,
+            'type' => 'Products by ' . $term_2->name . ' category',
+            'message' => t('Success'),
+            'data' => $product_data_2,
+          ];
+
+          $category_product_file_2 = $term_2->name . '.json';
+          save_response_as_json_file($category_product_data_2, $category_product_file_2);
+          unset($product_data_2);
+
+          // Load sub-subcategories.
+          $terms_3 = $term_storage->loadTree($vid, $term_2->tid, 1);
+          foreach ($terms_3 as $key_3 => $term_3) {
+            // Load all variations for sub-subcategories in a single query.
+            $query_3 = $entity_storage->getQuery()
+              ->condition('field_category', $term_3->tid)
+              ->condition('status', 1)
+              ->accessCheck(false);
+            $vids_3 = $query_3->execute();
+
+            if (!empty($vids_3)) {
+              // Use load method for each entity with specific fields.
+              $variations_3 = $entity_storage->loadMultiple($vids_3);
+
+              $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3] = [
+                "id" => $term_3->tid,
+                "name" => $term_3->name,
+                "product_ids" => []
+              ];
+
+              foreach ($variations_3 as $variation_3) {
+                $variation_3 = ProductVariation::load($variation_3->id());
+                $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
+              }
+
+              $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]));
+
+              $products_3 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
+              foreach ($products_3 as $product_3) {
+                $product_data_3[] = ProductDataBuilder::create($product_3)->getData();
+              }
+
+              $category_product_data_3 = [
+                'status' => 200,
+                'type' => 'Products by ' . $term_3->name . ' category',
+                'message' => t('Success'),
+                'data' => $product_data_3,
+              ];
+
+              $category_product_file_3 = $term_3->name . '.json';
+              save_response_as_json_file($category_product_data_3, $category_product_file_3);
+              unset($product_data_3);
+            }
+          }
+          $termDataAll[$key]['subcategories'][$key_2]['subcategories'] = array_values( $termDataAll[$key]['subcategories'][$key_2]['subcategories']);
+        }
+      }
+      $termDataAll[$key]['subcategories'] = array_values($termDataAll[$key]['subcategories']);
+    }
+  }
+
+  $data = array_values($termDataAll);
+
+  $category_data = [
+    'status' => 200,
+    'type' => 'Categories',
+    'message' => t('Success'),
+    'data' => $data,
+  ];
+
+  $category_file = 'categories.json';
+  save_response_as_json_file($category_data, $category_file);
 
   // Preparing brands json file
   $brands_vid = 'brands';
   $brands_parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
   $brands_parent_term = reset($brands_parent_term);
-  $brands_terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($brands_vid, $brands_parent_term->id(), 1);
-  process_brands($brands_terms);
-}
 
-function process_terms($terms, $entity_storage, $term_storage, $vid) {
-  $termDataAll = []; // Initialize the array
-  foreach ($terms as $key => $term) {
-    // Same logic for processing each term
-    process_term($term, $entity_storage, $term_storage, $vid, $key, $termDataAll);
-  }
-
-  $termDataAll = array_values($termDataAll);
-  $category_data = [
-    'status' => 200,
-    'type' => 'Categories',
-    'message' => t('Success'),
-    'data' => $termDataAll,
-  ];
-
-  $category_file = 'categories.json';
-  save_response_as_json_file($category_data, $category_file);
-}
-
-function process_term($term, $entity_storage, $term_storage, $vid, $key, &$termDataAll) {
-  // Process a single term
-  $term_obj = $term_storage->load($term->tid);
-  $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image);
-
-  // Load all variations related to the current term.
-  $query = $entity_storage->getQuery()
-    ->condition('field_category', $term->tid)
-    ->condition('status', 1)
-    ->accessCheck(false);
-  $vids = $query->execute();
-
-  if (!empty($vids)) {
-    // Use load method for each entity with specific fields.
-    $variations = $entity_storage->loadMultiple($vids);
-
-    $termDataAll[$key] = [
-      "id" => $term->tid,
-      "name" => $term->name,
-      "image" => $image,
-      "product_ids" => [],
-      "subcategories" => []
-    ];
-
-    foreach ($variations as $variation) {
-      $variation = ProductVariation::load($variation->id());
-      $termDataAll[$key]["product_ids"][] = $variation->get('product_id')->getString();
-    }
-
-    $termDataAll[$key]["product_ids"] = array_values(array_unique($termDataAll[$key]["product_ids"]));
-    $products = Product::loadMultiple($termDataAll[$key]["product_ids"]);
-    foreach ($products as $product) {
-      $product_data[] = ProductDataBuilder::create($product)->getData();
-    }
-
-    $category_product_data = [
-      'status' => 200,
-      'type' => 'Products by ' . $term->name . ' category',
-      'message' => t('Success'),
-      'data' => $product_data,
-    ];
-
-    $category_product_file = $term->name . '.json';
-    save_response_as_json_file($category_product_data, $category_product_file);
-    unset($product_data);
-
-    // Load subcategories.
-    $terms_2 = $term_storage->loadTree($vid, $term->tid, 1);
-    foreach ($terms_2 as $key_2 => $term_2) {
-      // Process subcategories
-      process_subcategory($term_2, $entity_storage, $term_storage, $vid, $key, $key_2, $termDataAll);
-    }
-  }
-}
-
-function process_subcategory($term_2, $entity_storage, $term_storage, $vid, $key, $key_2, &$termDataAll) {
-  // Process a single subcategory
-  $query_2 = $entity_storage->getQuery()
-    ->condition('field_category', $term_2->tid)
-    ->condition('status', 1)
-    ->accessCheck(false);
-  $vids_2 = $query_2->execute();
-
-  if (!empty($vids_2)) {
-    $variations_2 = $entity_storage->loadMultiple($vids_2);
-    $termDataAll[$key]['subcategories'][$key_2] = [
-      "id" => $term_2->tid,
-      "name" => $term_2->name,
-      "product_ids" => [],
-      "subcategories" => []
-    ];
-
-    foreach ($variations_2 as $variation_2) {
-      $variation_2 = ProductVariation::load($variation_2->id());
-      $termDataAll[$key]['subcategories'][$key_2]["product_ids"][] = $variation_2->get('product_id')->getString();
-    }
-
-    $termDataAll[$key]['subcategories'][$key_2]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]["product_ids"]));
-
-    $products_2 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]["product_ids"]);
-    foreach ($products_2 as $product_2) {
-      $product_data_2[] = ProductDataBuilder::create($product_2)->getData();
-    }
-
-    $category_product_data_2 = [
-      'status' => 200,
-      'type' => 'Products by ' . $term_2->name . ' category',
-      'message' => t('Success'),
-      'data' => $product_data_2,
-    ];
-
-    $category_product_file_2 = $term_2->name . '.json';
-    save_response_as_json_file($category_product_data_2, $category_product_file_2);
-    unset($product_data_2);
-
-    // Process sub-subcategories.
-    $terms_3 = $term_storage->loadTree($vid, $term_2->tid, 1);
-    foreach ($terms_3 as $key_3 => $term_3) {
-      process_sub_subcategory($term_3, $entity_storage, $term_storage, $vid, $key, $key_2, $key_3, $termDataAll);
-    }
-  }
-}
-
-function process_sub_subcategory($term_3, $entity_storage, $term_storage, $vid, $key, $key_2, $key_3, &$termDataAll) {
-  // Process a single sub-subcategory
-  $query_3 = $entity_storage->getQuery()
-    ->condition('field_category', $term_3->tid)
-    ->condition('status', 1)
-    ->accessCheck(false);
-  $vids_3 = $query_3->execute();
-
-  if (!empty($vids_3)) {
-    $variations_3 = $entity_storage->loadMultiple($vids_3);
-    $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3] = [
-      "id" => $term_3->tid,
-      "name" => $term_3->name,
-      "product_ids" => []
-    ];
-
-    foreach ($variations_3 as $variation_3) {
-      $variation_3 = ProductVariation::load($variation_3->id());
-      $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"][] = $variation_3->get('product_id')->getString();
-    }
-
-    $termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"] = array_values(array_unique($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]));
-
-    $products_3 = Product::loadMultiple($termDataAll[$key]['subcategories'][$key_2]['subcategories'][$key_3]["product_ids"]);
-    foreach ($products_3 as $product_3) {
-      $product_data_3[] = ProductDataBuilder::create($product_3)->getData();
-    }
-
-    $category_product_data_3 = [
-      'status' => 200,
-      'type' => 'Products by ' . $term_3->name . ' category',
-      'message' => t('Success'),
-      'data' => $product_data_3,
-    ];
-
-    $category_product_file_3 = $term_3->name . '.json';
-    save_response_as_json_file($category_product_data_3, $category_product_file_3);
-    unset($product_data_3);
-  }
-}
-
-function process_brands($brands_terms) {
+  $brands_terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($brands_vid, $brands_parent_term->id(), 1);
   $brands_productsData = [];
+  /**
+   * @var Term $brands_term
+   */
   foreach ($brands_terms as $key => $brands_term) {
     $brands_term = Term::load($brands_term->tid);
     $brands_productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $brands_term->id()]);
@@ -266,48 +255,6 @@ function process_brands($brands_terms) {
   save_response_as_json_file($brands_data, $brands_file);
 }
 
-function save_response_as_json_file($response, $file) {
-  $json_data = json_encode($response, JSON_PRETTY_PRINT);
-  $file_path = 'public://json/' . $file;
-
-  /** @var \Drupal\Core\File\FileSystemInterface $file_system */
-  $file_system = \Drupal::service('file_system');
-
-  $directory = dirname($file_path);
-  if (!$file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
-    \Drupal::logger('mdm_rest')->error('Failed to create directory: @directory', ['@directory' => $directory]);
-    return FALSE;
-  }
-
-  try {
-    $real_path = $file_system->realpath($file_path);
-    $handle = fopen($real_path, 'c');
-    if ($handle === FALSE) {
-      throw new \Exception('Failed to open file for writing.');
-    }
-
-    if (!flock($handle, LOCK_EX)) {
-      throw new \Exception('Failed to lock file for writing.');
-    }
-
-    if (fwrite($handle, $json_data) === FALSE) {
-      throw new \Exception('Failed to write data to file.');
-    }
-
-    fflush($handle);
-    flock($handle, LOCK_UN);
-    fclose($handle);
-
-    \Drupal::logger('mdm_rest')->info('JSON file saved successfully: @file', ['@file' => $file_path]);
-    return TRUE;
-  }
-  catch (\Exception $e) {
-    \Drupal::logger('mdm_rest')->error('Failed to save JSON file: @message', ['@message' => $e->getMessage()]);
-    return FALSE;
-  }
-}
-
-
 /**
  * Implements hook_module_implements_alter().
  */
@@ -323,5 +270,32 @@ function mdm_rest_module_implements_alter(&$implementations, $hook) {
       // Add the current module to the end of the list with its original weight.
       $implementations[$module_name] = $weight;
     }
+  }
+}
+
+/**
+ * Save the response data as a JSON file in the public directory.
+ */
+function save_response_as_json_file($response, $file) {
+  $json_data = json_encode($response, JSON_PRETTY_PRINT);
+
+  $file_path = 'public://json/' . $file;
+
+  $file_system = \Drupal::service('file_system');
+
+  $directory = dirname($file_path);
+  if (!$file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
+    \Drupal::logger('mdm_rest')->error('Failed to create directory: @directory', ['@directory' => $directory]);
+    return FALSE;
+  }
+
+  try {
+    $file_system->saveData($json_data, $file_path, FileSystemInterface::EXISTS_REPLACE);
+    \Drupal::logger('mdm_rest')->info('JSON file saved successfully: @file', ['@file' => $file_path]);
+    return TRUE;
+  }
+  catch (Exception $e) {
+    \Drupal::logger('mdm_rest')->error('Failed to save JSON file: @message', ['@message' => $e->getMessage()]);
+    return FALSE;
   }
 }
