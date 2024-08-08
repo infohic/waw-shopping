@@ -193,10 +193,8 @@ function mdm_rest_cron() {
               unset($product_data_3);
             }
           }
-          $termDataAll[$key]['subcategories'][$key_2]['subcategories'] = array_values( $termDataAll[$key]['subcategories'][$key_2]['subcategories']);
         }
       }
-      $termDataAll[$key]['subcategories'] = array_values($termDataAll[$key]['subcategories']);
     }
   }
 
