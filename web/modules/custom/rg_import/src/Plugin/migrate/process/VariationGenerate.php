@@ -519,30 +519,29 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $machine_name = $this->arraySearchRecursive($fieldName, $this->existed_attributes);
 
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
-          $atr_values = ProductAttribute::load($machine_name);
+          if ($machine_name === 'netweight') {
+            $attribute = (float) $attribute;
+            if ($attribute < 1) {
+              $attribute = $attribute * 1000;
+              $attribute = $attribute . ' g';
+            } else {
+              $attribute = $attribute . ' kg';
+            }
+          }
 
-          foreach ($atr_values->getValues() as $atr_value) {
-            if ($machine_name === 'capacity') {
-              $attribute = (float) $attribute;
+          if ($machine_name === 'capacity') {
+            $attribute = (float) $attribute;
+            if ($attribute < 1) {
+              $attribute = $attribute * 1000;
               $attribute = $attribute . ' ml';
+            } else {
+              $attribute = $attribute . ' l';
             }
+          }
 
-            if ($atr_value->getName() === trim($attribute)) {
-              $exists = $value;
-              break;
-            }
-          }
-          if (!$exists) {
-            $attr = ProductAttributeValue::create([
-              'attribute' => $machine_name,
-              'name' => trim($attribute)
-            ]);
-            $attr->save();
-            $variation->set("attribute_$machine_name", $attr->id());
-          } else {
-            $id = $this->getAttributeId($machine_name, $attribute);
-            $variation->set("attribute_$machine_name", $id);
-          }
+          // Retrieve or create attribute value
+          $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute));
+          $variation->set("attribute_$machine_name", $attribute_value->id());
           continue;
         } elseif ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute == null) {
           $variation->set("attribute_$machine_name", null);
@@ -681,33 +680,29 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   }
 
   /**
-   * @param $name
-   * @param $value
-   * @return int|string|null
-   * @throws \Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException
-   * @throws \Drupal\Component\Plugin\Exception\PluginNotFoundException
-   * @throws \Drupal\Core\Entity\EntityStorageException
+   * {@inheritdoc}
    */
-  protected function getAttributeId($name, $value)
-  {
-    // Look up while filtering by Attribute
-    $result = \Drupal::entityTypeManager()
-      ->getStorage('commerce_product_attribute_value')
-      ->loadByProperties(['attribute' => $name, 'name' => $value]);
-    reset($result);
-    $productAttributeId = key($result);
+  protected function createOrRetrieveAttributeValue($attribute_name, $value) {
+    $attribute = ProductAttribute::load($attribute_name);
 
-    //Create new attribute if not exist
-    if (!is_int($productAttributeId)) {
-      $attribute = ProductAttributeValue::create([
-        'attribute' => $name,
-        'name' => $value,
-      ]);
-      $attribute->save();
-      $productAttributeId = $attribute->id();
+    // Check existing attribute values
+    $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
+      'attribute' => $attribute->id(),
+      'name' => $value,
+    ]);
+
+    if (!empty($attribute_value)) {
+      return reset($attribute_value);
     }
 
-    return $productAttributeId;
+    // Create new attribute value if it does not exist
+    $new_attribute_value = ProductAttributeValue::create([
+      'attribute' => $attribute->id(),
+      'name' => $value,
+    ]);
+    $new_attribute_value->save();
+
+    return $new_attribute_value;
   }
 
   /**
