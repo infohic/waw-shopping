@@ -235,11 +235,7 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
 function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant)
 {
   if ($sitemap_variant == 'products') {
-    foreach ($links as $key => $link) {
-      if (stripos($link['url'], '%2A') !== false) {
-        unset($links[$key]);
-      }
-    }
+    $links = [];
 
     $variations = Drupal::entityTypeManager()
       ->getStorage('commerce_product_variation')
@@ -259,7 +255,7 @@ function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant
           'changefreq' => 'always',
           'url' => $url,
         ];
-        array_push($links, $sitemap_variation);
+        $links[] = $sitemap_variation;
       }
     }
   }
