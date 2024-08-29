@@ -530,11 +530,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           }
 
           if ($machine_name === 'capacity') {
-            $attribute = (float) $attribute;
-            if ($attribute < 1) {
-              $attribute = $attribute * 1000;
+            $attribute = (int) $attribute;
+            if ($attribute < 1000) {
               $attribute = $attribute . ' ml';
             } else {
+              $attribute = $attribute / 1000;
               $attribute = $attribute . ' l';
             }
           }
