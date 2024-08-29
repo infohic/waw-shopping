@@ -153,6 +153,8 @@ function maison_theme_suggestions_taxonomy_term_alter(&$suggestions, $vars, $hoo
  * Implements hook_preprocess_HOOK() for paragraph templates.
  */
 function maison_preprocess_paragraph(array &$variables) {
+  static $first_slider_processed = FALSE;
+
   // Check if the paragraph bundle is 'product_block'.
   if ($variables['paragraph']->bundle() === 'product_block') {
     $product_variation = $variables['paragraph']->get('field_related')->entity;
@@ -184,5 +186,51 @@ function maison_preprocess_paragraph(array &$variables) {
     // You can also set other fields if needed.
     $variables['original_price'] = $product_variation->get('field_price_original')->value;
     $variables['discount_amount'] = $product_variation->get('field_discount_amount')->value;
+  }
+
+  if ($variables['paragraph']->bundle() === 'fullwidth_slider') {
+    $slides = $variables['paragraph']->get('field_slide')->referencedEntities();
+
+    foreach ($slides as $index => $slide) {
+      if ($slide->hasField('field_image') && !$slide->get('field_image')->isEmpty()) {
+        $image_item = $slide->get('field_image')->first();
+        $file = $image_item->entity;
+
+        if ($file) {
+          $image_render_array = [
+            '#theme' => 'responsive_image',
+            '#responsive_image_style_id' => 'mobile_slide',
+            '#uri' => $file->getFileUri(),
+          ];
+
+          $image_factory = \Drupal::service('image.factory');
+          $image_obj = $image_factory->get($file->getFileUri());
+
+          if ($image_obj->isValid()) {
+            $image_render_array['#width'] = $image_obj->getWidth();
+            $image_render_array['#height'] = $image_obj->getHeight();
+          } else {
+            $image_render_array['#width'] = $image_render_array['#height'] = NULL;
+          }
+
+          $image_render_array['#attributes']['alt'] = $image_item->getValue()['alt'];
+
+          // For the first slider.
+          if (!$first_slider_processed) {
+            // Set loading and fetchpriority attributes based on the slide index.
+            $image_render_array['#attributes']['loading'] = ($index === 0) ? 'eager' : 'lazy';
+            $image_render_array['#attributes']['fetchpriority'] = ($index === 0) ? 'high' : 'low';
+          } else {
+            // For other sliders, only set fetchpriority to 'low'.
+            $image_render_array['#attributes']['fetchpriority'] = 'low';
+          }
+
+          $variables['content']['field_slide'][$index]['field_image'] = $image_render_array;
+        }
+      }
+    }
+
+    // Mark the first slider as processed after the first iteration.
+    $first_slider_processed = TRUE;
   }
 }
