@@ -206,13 +206,6 @@
           text-align: center;
         }
 
-        .field--name-field-out-of-stock {
-          background-color: #383739;
-          color: white;
-          cursor: not-allowed;
-          opacity: 1;
-        }
-
         .overlay-images {
           .gallery-image {
             opacity: 0;
@@ -264,6 +257,8 @@
       background-color: #383739;
       color: white;
       cursor: not-allowed;
+      position: relative;
+      bottom: 33px;
     }
   }
 
@@ -469,7 +464,7 @@
           border: none;
         }
 
-        input:checked + label[for*="capacity"] {
+        input:checked + label[for*="capacity"], input:checked + label[for*="size"] {
           background-color: #000000;
           color: #ffffff;
           width: 38px;
@@ -477,7 +472,7 @@
           font-size: 9px;
           display: block;
         }
-        input + label[for*="capacity"] {
+        input + label[for*="capacity"], input + label[for*="size"] {
           background-color: #e0e0e0;
           color: #000;
           width: 38px;
@@ -795,12 +790,6 @@
           margin: 5px 0 0 0;
           padding: 0.5em 1px;
         }
-      }
-    }
-    .product-wrapper {
-      .add-to-cart-link, .field--name-field-out-of-stock{
-        width: 90%;
-        left: 5%;
       }
     }
   }

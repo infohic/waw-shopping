@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_view_display.comment.comment.default
     - field.field.node.article.body
     - field.field.node.article.field_comment
     - field.field.node.article.field_gallery_images
@@ -14,7 +13,6 @@ dependencies:
     - node.type.article
   module:
     - colorbox
-    - comment
     - ds
     - field_formatter_class
     - image
@@ -32,16 +30,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 0
-    region: content
-  field_comment:
-    type: comment_default
-    label: above
-    settings:
-      view_mode: default
-      pager_id: 0
-    third_party_settings: {  }
-    weight: 101
+    weight: 1
     region: content
   field_gallery_images:
     type: colorbox
@@ -59,7 +48,7 @@ content:
         class: blog-gallery
       ds:
         ds_limit: ''
-    weight: 102
+    weight: 3
     region: content
   field_image:
     type: image
@@ -72,7 +61,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: -1
+    weight: 0
     region: content
   field_tags:
     type: entity_reference_label
@@ -84,15 +73,16 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 103
+    weight: 4
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 100
+    weight: 2
     region: content
 hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_comment: true
   search_api_excerpt: true

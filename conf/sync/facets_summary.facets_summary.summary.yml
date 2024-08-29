@@ -35,18 +35,6 @@ facets:
     separator: ', '
     show_count: false
     weight: 0
-  price:
-    checked: true
-    label: Price
-    separator: ', '
-    show_count: false
-    weight: 0
-  capacity:
-    checked: true
-    label: Capacity
-    separator: ', '
-    show_count: false
-    weight: 0
   concern:
     checked: true
     label: Concern
