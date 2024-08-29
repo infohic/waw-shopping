@@ -37,7 +37,6 @@ module:
   commerce_currency_resolver: 0
   commerce_currency_resolver_shipping: 0
   commerce_exchanger: 0
-  commerce_google_tag_manager: 0
   commerce_invoice: 0
   commerce_log: 0
   commerce_number_pattern: 0
