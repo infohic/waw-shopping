@@ -337,7 +337,7 @@
         },
         "patches": {
             "drupal/migrate_plus": {
-                "Migrate Plus pager and token": "https://www.drupal.org/files/issues/2023-01-26/migrate_plus-pager_selector_error-2640516-118.patch",
+                "Migrate Plus pager and token": "https://www.drupal.org/files/issues/2024-01-19/migrate_plus-support_paging-2640516-137.diff",
                 "Migrate Plus pager custom adjust for contrib patch": "web/modules/patches/migrate-plus-custom-pager-selector-fix-2640516.patch"
             },
             "drupal/entity_reference_revisions": {
@@ -348,18 +348,12 @@
                 "Facete range widget patch": "web/modules/patches/facet-slider.patch",
                 "Facets summary range slider fix": "https://www.drupal.org/files/issues/2023-01-09/3008561-7.patch"
             },
-            "drupal/address": {
-                "Fix for postal code validation": "https://www.drupal.org/files/issues/2023-06-12/3091072-18.patch"
-            },
             "drupal/commerce": {
                 "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch",
                 "Hiding payment methods until address is filled": "web/modules/patches/payment_methods_hide.patch"
             },
             "drupal/commerce_product_feeds": {
                 "Fix for object host address": "web/modules/patches/host_fix.patch"
-            },
-            "drupal/easy_breadcrumb": {
-                "Fix warning when the canonical page for an entity is using another entity type": "https://www.drupal.org/files/issues/2023-05-12/3359891-2.patch"
             },
             "drupal/commerce_invoice": {
                 "Markup for footer text on invoice": "https://www.drupal.org/files/issues/2020-07-21/3160462-2.patch",
@@ -370,9 +364,6 @@
             },
             "drupal/commerce_cart_api": {
                 "Adding device reference": "web/modules/patches/cartDevice.patch"
-            },
-            "drupal/spammaster": {
-                "Fix for type conversion": "web/modules/patches/conversionFix.patch"
             },
             "drupal/mailchimp_ecommerce": {
                 "Fix for type conversion": "https://www.drupal.org/files/issues/2022-05-13/mailchimp_ecommerce-FILTER_SANITIZE_STRING-3278404-2.patch",
