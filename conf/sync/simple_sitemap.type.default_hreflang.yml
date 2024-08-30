@@ -1,0 +1,13 @@
+uuid: 23b5fa27-ce57-45ee-b148-b4b9b96bbafa
+langcode: en
+status: true
+dependencies: {  }
+id: default_hreflang
+label: 'Default hreflang'
+description: 'The default hreflang sitemap type.'
+sitemap_generator: default
+url_generators:
+  - custom
+  - entity
+  - entity_menu_link_content
+  - arbitrary

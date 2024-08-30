@@ -1,0 +1,11 @@
+uuid: 1c9040d2-f070-46bc-899f-a0753978c8fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - simple_sitemap.type.default_hreflang
+id: products
+label: Products
+description: null
+type: default_hreflang
+weight: 1
