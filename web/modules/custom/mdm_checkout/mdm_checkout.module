@@ -26,3 +26,22 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
     $form['actions']['checkout']['#value'] = t('Proceed to checkout');
   }
 }
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function mdm_checkout_form_commerce_checkout_flow_alter(&$form, \Drupal\Core\form\FormStateInterface $form_state, $form_id) {
+  // Attach the Stripe javascript only in checkout.
+  $form['#attached']['library'][] = 'commerce_stripe/stripe';
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function mdm_checkout_page_attachments_alter(array &$attachments) {
+  // Remove the global Stripe javascript.
+  $libraries = &$attachments['#attached']['library'];
+  if (($key = array_search('commerce_stripe/stripe', $libraries)) !== false) {
+    unset($libraries[$key]);
+  }
+}

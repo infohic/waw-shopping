@@ -343,7 +343,7 @@ ul.sf-menu .sf-with-ul {
     position: absolute;
     right: 3rem;
     top: 100%;
-    z-index: 1;
+    z-index: 3;
 
     .form-type-select {
       display: none;
@@ -481,9 +481,9 @@ ul.sf-menu .sf-with-ul {
     form.active {
       .form-item-search-api-fulltext {
         float: none;
+        margin: 0;
       }
       .form-actions {
-        top: 66%;
         right: 0;
         .button {
           filter: invert(100%);
