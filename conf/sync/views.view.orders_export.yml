@@ -1313,7 +1313,9 @@ display:
           tokenize: false
         simple_sitemap_display_extender:
           variants: {  }
-        views_dynamic_fields_and_filters: {  }
+        views_dynamic_fields_and_filters:
+          settings:
+            add_query_cache_tags: 1
       path: admin/commerce/dashboard
       displays:
         page_1: page_1
@@ -1743,7 +1745,10 @@ display:
         simple_sitemap_display_extender:
           variants: {  }
         views_dynamic_fields_and_filters:
-          views_dynamic_fields_and_filters:
+          settings:
+            case_insensitive: 0
+            add_query_cache_tags: 1
+          parameters:
             help_text: ''
             dff1: ''
             dff2: ''
@@ -1754,8 +1759,6 @@ display:
             dff7: ''
             dff8: ''
             dff9: ''
-          settings:
-            case_insensitive: 0
       path: admin/commerce/dashboard
       menu:
         type: normal

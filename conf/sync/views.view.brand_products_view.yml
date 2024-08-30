@@ -332,7 +332,9 @@ display:
           metatags: {  }
           tokenize: false
         simple_sitemap_display_extender: {  }
-        views_dynamic_fields_and_filters: {  }
+        views_dynamic_fields_and_filters:
+          settings:
+            add_query_cache_tags: 1
     cache_metadata:
       max-age: -1
       contexts:
