@@ -2,9 +2,8 @@
  * @file
  * Global utilities.
  *
- *
  */
-(function($, Drupal) {
+(function($, Drupal, once) {
 
   'use strict';
 
@@ -29,32 +28,33 @@
       $('.block-system-breadcrumb-block').addClass('container');
       $('.block--type-image-link .field--name-field-item').addClass('view-content row');
       $('.block--type-image-link .field--name-field-item .field__item').addClass('col-md-3 views-row');
+      $('.views-row').css('padding-top', '15px');
 
-      var $searchToggle = $('.search-toggle');
+      var $searchToggle = $(once('global', '.search-toggle'));
       var $searchForm = $('.search form');
 
-      $searchToggle.once('global').click(function () {
+      $searchToggle.click(function (event) {
         $searchToggle.toggleClass('active');
         $searchForm.toggleClass('active');
+        event.stopPropagation(); // Prevent the event from bubbling up to the document
       });
 
-      $('#edit-search-api-fulltext').attr('minlength', 3);
-      $('#edit-search-api-fulltext--2').attr('minlength', 3);
-
-      $(document).once('global').click(function (event) {
-        if (!$(event.target).closest('.search-toggle, .search .form-text, .search-api-autocomplete-search').length) {
+      $(document).click(function (event) {
+        if (!$(event.target).closest('.search-toggle, .search form').length) {
           $searchToggle.removeClass('active');
           $searchForm.removeClass('active');
         }
       });
 
-      //Added open class to facet-checkbox for displaying item-list-checkbox
-      document.addEventListener('DOMContentLoaded', function() {
-        $(document).off('click', '.facet-checkbox').on('click', '.facet-checkbox', function(event) {
-          if ($(this).hasClass('open')) {
-            $(this).removeClass('open');
-          } else {
-            $(this).addClass('open');
+      $('#edit-search-api-fulltext').attr('minlength', 3);
+      $('#edit-search-api-fulltext--2').attr('minlength', 3);
+
+      var documentOnce = once('global', document);
+      documentOnce.forEach(function (element) {
+        $(element).click(function (event) {
+          if (!$(event.target).closest('.search-toggle, .search .form-text, .search-api-autocomplete-search').length) {
+            $searchToggle.removeClass('active');
+            $searchForm.removeClass('active');
           }
         });
       });
@@ -85,7 +85,7 @@
         }
       );
 
-      //Animation for arrows in mobile view in Four pillars section
+      // Animation for arrows in mobile view in Four pillars section
       $('.paragraph--type--four-pillars-item').hover(
         function () {
           $(this).find('.field--name-field-title').addClass('open');
@@ -95,7 +95,7 @@
         }
       );
 
-      //Added open class to mobile-filter for changing styles when it open
+      // Added open class to mobile-filter for changing styles when it open
       $('.mobile-filters').on('click', function() {
         $('.mobile-filters').each(function() {
           $(this).removeClass('open');
@@ -103,9 +103,37 @@
         $(this).addClass('open');
       });
 
+      // Open cart on click
+      $(document).on('click', '.block-commerce-cart', function() {
+        $(this).addClass('open');
+        $('body').addClass('no-scroll cart-open');
+        $('.overlay').show();
+        $('.cart-block--contents').css('transform', 'translateX(0)');
+        $('.close-button').removeClass('hidden');
+      });
+
+      // Close cart on overlay click
+      $(document).on('click', '.overlay', function() {
+        $('.block-commerce-cart').removeClass('open');
+        $('body').removeClass('no-scroll cart-open');
+        $(this).hide();
+        $('.cart-block--contents').css('transform', 'translateX(100%)');
+        $('.close-button').addClass('hidden');
+      });
+
+      // Close cart on close button click
+      $(document).on('click', '.close-button', function(event) {
+        event.stopPropagation();
+        $('.block-commerce-cart').removeClass('open');
+        $('body').removeClass('no-scroll cart-open');
+        $('.overlay').hide();
+        $('.cart-block--contents').css('transform', 'translateX(100%)');
+        $('.close-button').addClass('hidden');
+      });
+
       // Product variations colors hide
-      var products = $('.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios').once('global');
-      products.each(function (key, product) {
+      var products = once('global', '.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios');
+      products.forEach(function (product) {
         if ($(product).children().length > 5) {
           $(product).css('justify-content', 'left');
 
@@ -113,17 +141,42 @@
           var more = '<a class="link-more">+' + colors + ' more</a>';
           $(product).after(more);
         }
-        $('.link-more').once().click(
-          function () {
+        once('global', '.link-more').forEach(function (element) {
+          $(element).click(function () {
             $(this).addClass('hidden');
             $(product).css('flex-wrap', 'wrap');
-          }
-        );
+          });
+        });
       });
 
       // Main menu additional classes
+      once('global', $("a.menuparent:contains('Brand')")).forEach(function (element) {
+        $(element).addClass("shop-by-brand-link");
+      });
 
-      $("a.menuparent:contains('Brand')").addClass("shop-by-brand-link").once('global');
+      // Fixed Menu in top
+      let lastScrollTop = 0;
+      const header = document.querySelector('.top-header');
+      const pageContainer = document.querySelector('.page-container');
+
+      window.addEventListener('scroll', function() {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (scrollTop > lastScrollTop) {
+          // Scroll down
+          header.style.transform = 'translateY(-100%)';
+        } else {
+          // Scroll up
+          header.style.transform = 'translateY(0)';
+        }
+        lastScrollTop = scrollTop;
+
+        // Check if cart is open
+        if ($('body').hasClass('cart-open')) {
+          header.style.transform = 'translateY(0)';
+        }
+      });
     }
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);
+

@@ -58,7 +58,7 @@ img {
 }
 
 .pink-background {
-  background: #29abe2;
+  background: #facacb;
   color: #383739;
   a {
     color: #383739;
@@ -68,8 +68,27 @@ img {
   }
 }
 
-.chatwith-mainbutton {
-  background-color: #29abe2 !important;
+.chat-block {
+  position: fixed;
+  right: 2%;
+  bottom: 2%;
+  border: none;
+  z-index: 1;
+  transform: scale(0);
+  animation: zoomInOut 1s forwards;
+  .chat-button {
+    border: 1px solid #fff;
+    border-radius: 30px;
+    background-color: #facacb;
+    color: #fff;
+    font-size: 18px;
+    padding: 10px 25px;
+    i {
+      font-size: 25px;
+      padding-left: 5px;
+      padding-bottom: 3px;
+    }
+  }
 }
 
 .fa:before {
@@ -85,11 +104,24 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #29abe2;
+  background: #facacb;
 }
+
 
 @media (max-width: 769px) {
   h1 {
     font-size: 16px;
+  }
+}
+
+@keyframes zoomInOut {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2); /* Slightly larger than original size */
+  }
+  100% {
+    transform: scale(1); /* Original size */
   }
 }
