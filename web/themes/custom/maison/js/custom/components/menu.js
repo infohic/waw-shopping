@@ -1,26 +1,30 @@
-(function($, Drupal) {
+(function($, Drupal, once) {
 
   'use strict';
 
   Drupal.behaviors.menuBurger = {
     attach: function(context, settings) {
         // Burger menu
-        const burgerIcon = $(".burger-icon");
-        burgerIcon.once().click(function (e) {
+        const burgerIcon = once('menuBurger', '.burger-icon', context);
+        $(burgerIcon).click(function (e) {
           $(this).toggleClass('open');
           $('.menu--main').toggleClass('open');
         });
+
         // Move menu blocks to mobile menu
         const logo = $("#block-maison-branding").clone();
-        const user = $("#block-useraccountmenu").clone();
-        const currency = $("#block-currencyblock").clone();
-        const social = $("#block-footersocialbookmarks").clone();
+        const user = $("#block-useraccountmenu");
+        const currency = $("#block-currencyblock");
+        const social = $("#block-footersocialbookmarks");
 
-        $('.region-slideout').once().prepend(logo).append(social);
+        const regionSlideout = once('menuBurger', '.region-slideout', context);
+        $(regionSlideout).prepend(logo).append(social);
 
       // Replacing account link title
-      $('.menu-item--expanded > a[data-drupal-link-system-path="user"]').once().text('');
-      $('.menu-item--expanded > a[data-drupal-link-system-path="user/login"]').once().text('');
+      const userLinks = once('menuBurger', '.menu-item--expanded > a[data-drupal-link-system-path="user"]', context);
+      $(userLinks).text('');
+      const loginLinks = once('menuBurger', '.menu-item--expanded > a[data-drupal-link-system-path="user/login"]', context);
+      $(loginLinks).text('');
     }
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);

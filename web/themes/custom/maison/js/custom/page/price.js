@@ -1,10 +1,10 @@
-(function($, Drupal) {
+(function($, Drupal, once) {
 
   'use strict';
 
   Drupal.behaviors.price = {
     attach: function(context, settings) {
-      let product_cards = $('.products .product-wrapper.row');
+      let product_cards = $('.products .product-wrapper.row', context);
 
       product_cards.each(function() {
         let original_price = $(this).find('.original-price');
@@ -13,23 +13,27 @@
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
-          $(this).find('.gallery-section').once().append('<div class="sale-label">S A L E</div>');
+          $(once('price', this)).find('.gallery-section').append('<div class="sale-label">S A L E</div>');
           original_price.css('text-decoration', 'line-through');
           final_price.css('background', '#ff4747');
         }
         if (discount_price.length > 0) {
-          $(this).find('.gallery-section').once().append('<div class="discount-label">Sale</div>');
+          $(once('price', this)).find('.gallery-section').append('<div class="discount-block"><div class="discount-label">Sale</div></div>');
           $(this).find('.discount-label').show();
           final_price.css('color', '#29abe2');
           final_price.css('font-weight', '700');
-          final_price.css('margin-right', '55px');
+          $(this).find('.field--name-price').css({
+            'position': 'absolute',
+            'left': '50%',
+            'transform': 'translateX(-50%)'
+          });
         } else {
           $(this).find('.discount-label').hide();
         }
       });
 
       //Discount price for product block
-      let product_block = $('.paragraph--type--product-block');
+      let product_block = $('.paragraph--type--product-block', context);
 
       product_block.each(function() {
         let original_price = $(this).find('.original-price');
@@ -38,28 +42,29 @@
 
         if (original_price.length > 0) {
           // If original price is present, apply additional styling
-          $(this).find('.image a').once().append('<div class="sale-label">S A L E</div>');
+          $(once('price', this)).find('.image a').append('<div class="sale-label">S A L E</div>');
           original_price.css('text-decoration', 'line-through');
           final_price.css('background', '#ff4747');
         }
         if (discount_price.length > 0) {
-          $(this).find('.image a').once().append('<img alt="discount" src="/themes/custom/maison/images/discount.png" class="discount-label"/>');
+          $(once('price', this)).find('.image a').append('<div class="discount-label">Sale</div>');
           $(this).find('.discount-label').show();
           discount_price.css('text-decoration', 'line-through');
-          final_price.css('background', '#ff4747');
+          final_price.css('color', '#29abe2');
+          final_price.css('font-weight', '700');
         } else {
           $(this).find('.discount-label').hide();
         }
       });
 
-      let full_default_price = $('.product-full .price .original-price');
-      let full_sale_price = $('.product-full .price .final-price');
-      let full_discount_price = $('.product-full .field--name-field-price-original');
-      let timer = $('.product-full .timer');
-      let endDate = $(".field--name-field-promo-end-date");
+      let full_default_price = $('.product-full .price .original-price', context);
+      let full_sale_price = $('.product-full .price .final-price', context);
+      let full_discount_price = $('.product-full .field--name-field-price-original', context);
+      let timer = $('.product-full .timer', context);
+      let endDate = $(".field--name-field-promo-end-date", context);
       endDate.css('display', 'none');
 
-      for(let i = 0; i < full_default_price.length; i++){
+      for (let i = 0; i < full_default_price.length; i++) {
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {
           $(full_sale_price.get([i])).show().css('color', '#ff4747');
         }
@@ -110,4 +115,4 @@
       }
     }
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);

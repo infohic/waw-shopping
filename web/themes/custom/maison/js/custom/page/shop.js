@@ -1,35 +1,46 @@
-(function($, Drupal) {
+(function($, Drupal, once) {
 
   'use strict';
 
   Drupal.behaviors.shop = {
     attach: function(context, settings) {
+
+      $(once('shop', '.brand-facet h2', context)).click(function () {
+        $('.brand-facet').toggleClass('open');
+      });
+      $(once('shop', '.type-facet h2', context)).click(function () {
+        $('.type-facet').toggleClass('open');
+      });
+      $(once('shop', '.concern-facet h2', context)).click(function () {
+        $('.concern-facet').toggleClass('open');
+      });
+
       if (screen.width < 992) {
         // Filters for Shop page in mobile version
         $('.search-facet').hide();
 
-        $('#block-filterby').once('shop').click(function () {
+        $(once('shop', '#block-filterby', context)).click(function () {
           $('#filterBreadcrumb').modal('show');
         });
-        $('.categories-facet h2').once('shop').click(function () {
+        $(once('shop', '.categories-facet h2', context)).click(function () {
           $('.categories-facet h2').toggleClass('closed');
         });
-        $('.collections-facet h2').once('shop').click(function () {
+        $(once('shop', '.collections-facet h2', context)).click(function () {
           $('.collections-facet h2').toggleClass('closed');
         });
-        $('.price-facet h2').once('shop').click(function () {
+        $(once('shop', '.price-facet h2', context)).click(function () {
           $('.price-facet h2').toggleClass('closed');
         });
-        $('.brand-facet h2').once('shop').click(function () {
+        $(once('shop', '.brand-facet h2', context)).click(function () {
           $('.brand-facet h2').toggleClass('closed');
         });
-        $('.concern-facet h2').once('shop').click(function () {
+        $(once('shop', '.concern-facet h2', context)).click(function () {
           $('.concern-facet h2').toggleClass('closed');
         });
-        $('.type-facet h2').once('shop').click(function () {
+        $(once('shop', '.type-facet h2', context)).click(function () {
           $('.type-facet h2').toggleClass('closed');
         });
-        $('.color-facet h2').once('shop').click(function () {
+        $(once('shop', '.color-facet h2', context)).click(function () {
           $('.color-facet h2').toggleClass('closed');
         });
 
@@ -37,4 +48,4 @@
       }
     }
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);
