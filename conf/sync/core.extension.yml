@@ -202,7 +202,6 @@ module:
   social_auth_google: 0
   state_machine: 0
   superfish: 0
-  swiftmailer: 0
   system: 0
   taxonomy: 0
   taxonomy_menu: 0
@@ -214,7 +213,6 @@ module:
   toolbar: 0
   twig_tweak: 0
   update: 0
-  upgrade_status: 0
   user: 0
   video: 0
   video_embed_field: 0
