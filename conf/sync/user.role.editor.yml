@@ -1,9 +1,12 @@
 uuid: d1acacd7-df18-4b00-a85b-f3ae2f2a5078
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - file
 id: editor
 label: 'Editorial board'
 weight: 3
 is_admin: null
-permissions: {  }
+permissions:
+  - 'delete own files'

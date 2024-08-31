@@ -8,12 +8,14 @@ dependencies:
     - rest.resource.Driver-orders
     - rest.resource.change-order-status
   module:
+    - file
     - rest
 id: driver
 label: Driver
 weight: 4
 is_admin: null
 permissions:
+  - 'delete own files'
   - 'restful get Driver-order'
   - 'restful get Driver-order-states'
   - 'restful get Driver-orders'
