@@ -3,8 +3,8 @@
 namespace Drupal\locker\EventSubscriber;
 
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
-use Symfony\Component\HttpKernel\Event\GetResponseEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
@@ -15,7 +15,7 @@ class LockerSubscriber implements EventSubscriberInterface {
   /**
    * {@inheritdoc}
    */
-  public function checkForRedirection(GetResponseEvent $event) {
+  public function checkForRedirection(RequestEvent $event) {
 
     global $base_url;
     $current_page = \Drupal::service('path.current')->getPath();
