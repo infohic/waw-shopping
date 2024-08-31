@@ -10,7 +10,7 @@ use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\node\Entity\Node;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\taxonomy\Entity\Term;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a frontpage featured products block.

@@ -42,7 +42,7 @@ class SetShippingMethodResource extends ResourceBase
     $firstShipment = $order->shipments->first();
 
     $profiles = UserHelper::findProfilesByShipping($firstShipment->entity);
-    if($profiles) {
+    if ($profiles) {
       $profileId = reset($profiles)->id();
     }
 
@@ -51,18 +51,6 @@ class SetShippingMethodResource extends ResourceBase
     OrderHelper::recalculateShipping($shipment, $shippingMethodId);
     $order->save();
     $firstShipment->entity->save();
-
-    /** @var Profile $billing_profile */
-    if (!$order->getBillingProfile()) {
-      $billing_profile = \Drupal::entityTypeManager()->getStorage('profile')->create([
-        'type' => 'customer',
-        'uid' => 0,
-      ]);
-    }
-    $profs = $order->collectProfiles();
-    $billing_profile->populateFromProfile($profs['shipping']);
-    $billing_profile->save();
-    $order->setBillingProfile($billing_profile);
     $order->save();
 
     $response = [

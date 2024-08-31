@@ -21,13 +21,8 @@ class VariationDataBuilder extends DataBuilder
     $categories = $variation->field_category->getValue();
     $categoryData = [];
     foreach ($categories as $category_info) {
-      $category_data = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
-      if (!empty($category_data)) {
-        $categoryData[] = $category_data;
-      }
+      $categoryData[] = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
     }
-
-    $rates = Drupal::configFactory()->getEditable('commerce_exchanger.latest_exchange_rates.default')->getRawData();
 
     $adjustment_types = array("promotion" => "promotion");
 
@@ -49,12 +44,12 @@ class VariationDataBuilder extends DataBuilder
         'originalPrice' => (float)$originalPrice,
         'currency' => $variation->getPrice()->getCurrencyCode(),
       ];
-      $prices[] = [
-        'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
-        'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber() * $rates['rates']['USD']['LBP']['value'],
-        'originalPrice' => (float)$originalPrice * $rates['rates']['USD']['LBP']['value'],
-        'currency' => key($rates['rates']['USD']),
-      ];
+//      $prices[] = [
+//        'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
+//        'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber() * $rates['rates']['USD']['LBP']['value'],
+//        'originalPrice' => (float)$originalPrice * $rates['rates']['USD']['LBP']['value'],
+//        'currency' => 'LBP',
+//      ];
     }
 
     $this->data = [

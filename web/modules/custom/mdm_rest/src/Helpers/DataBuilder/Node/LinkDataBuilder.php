@@ -61,5 +61,7 @@ class LinkDataBuilder extends DataBuilder
       'linkId' => $linkId ?? null,
       'brandName' => $name ?? null
     ];
+
   }
+
 }

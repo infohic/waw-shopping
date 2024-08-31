@@ -3,15 +3,10 @@
 namespace Drupal\mdm_rest\Plugin\rest\resource\Social;
 
 use Drupal;
-use Drupal\commerce_order\Entity\Order;
-use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\Core\Password\DefaultPasswordGenerator;
 use Drupal\mdm_rest\Helpers\DataBuilder\User\UserDataBuilder;
-use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 use Drupal\user\Entity\User;
-use Laminas\Diactoros\Response\JsonResponse;
 
 /**
  * Provides a country resource.
@@ -30,7 +25,7 @@ class UpdateSocials extends ResourceBase
   /**
    * Responds to POST requests.
    */
-  public function post($data)
+  public function post($data): ResourceResponse
   {
     $user = User::load(Drupal::currentUser()->id());
 
@@ -43,7 +38,7 @@ class UpdateSocials extends ResourceBase
         if($data[$socialName]) {
           $query = \Drupal::entityQuery('user');
           $query->condition("{$socialName}_social_id", $data[$socialName], '=');
-          $result = $query->execute();
+          $result = $query->accessCheck()->execute();
         }
 
         if (!$result) {

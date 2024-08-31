@@ -48,7 +48,7 @@ class MobileAppVersionResource extends ResourceBase
       'iosVersion' => Settings::get('mobile_app_version_ios'),
       'androidVersion' => Settings::get('mobile_app_version_android'),
       'timestamp' => $changedDate
-    ];
+  ];
 
     $response = [
       'status' => 200,

@@ -4,4 +4,4 @@ description: 'Push notification'
 package: Custom
 
 version: '8.x-1.0'
-core_version_requirement: ^8 || ^9
+core_version_requirement: ^8 || ^9 || ^10

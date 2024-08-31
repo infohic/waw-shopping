@@ -4,8 +4,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\Node;
 
 use Drupal\mdm_rest\Helpers\DataBuilder\Node\HomepageGalleryDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
-use Drupal\rest\ResourceResponse;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a frontpage featured products block.

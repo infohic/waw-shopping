@@ -2,12 +2,10 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\User;
 
-use Drupal\Core\Entity\EntityFieldManager;
-use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Password\DefaultPasswordGenerator;
 use Drupal\Core\Render\Markup;
 use Drupal\rest\Plugin\ResourceBase;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a resource for profile information

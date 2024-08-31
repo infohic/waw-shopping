@@ -20,8 +20,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class PaymentMethodsResource extends ResourceBase
-{
+class PaymentMethodsResource extends ResourceBase {
 
   /**
    * Responds to GET requests.
@@ -31,8 +30,7 @@ class PaymentMethodsResource extends ResourceBase
    * @return JsonResponse Throws exception expected.
    * Throws exception expected.
    */
-  public function get(): JsonResponse
-  {
+  public function get(): JsonResponse {
     $paymentGateways = PaymentGateway::loadMultiple();
     unset($paymentGateways['stripe']);
 
@@ -51,8 +49,6 @@ class PaymentMethodsResource extends ResourceBase
         $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
       }
     }
-
-
 
     $response = [
       'message' => t('Success'),
