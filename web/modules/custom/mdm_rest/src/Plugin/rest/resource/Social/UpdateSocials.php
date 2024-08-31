@@ -38,7 +38,7 @@ class UpdateSocials extends ResourceBase
         if($data[$socialName]) {
           $query = \Drupal::entityQuery('user');
           $query->condition("{$socialName}_social_id", $data[$socialName], '=');
-          $result = $query->accessCheck()->execute();
+          $result = $query->accessCheck(false)->execute();
         }
 
         if (!$result) {

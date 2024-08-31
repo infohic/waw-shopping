@@ -34,7 +34,7 @@ class SocialRegister extends ResourceBase
 
     $findUser = \Drupal::entityQuery('user')
       ->condition('mail', $email)
-      ->accessCheck()
+      ->accessCheck(false)
       ->execute();
 
     if (!empty($findUser)) {
@@ -67,7 +67,7 @@ class SocialRegister extends ResourceBase
           if($data['socials'][$socialName]) {
             $query = \Drupal::entityQuery('user');
             $query->condition("{$socialName}_social_id", $data['socials'][$socialName], '=');
-            $result = $query->accessCheck()->execute();
+            $result = $query->accessCheck(false)->execute();
           }
 
           if (!$result) {

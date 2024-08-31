@@ -40,7 +40,7 @@ function mdm_order_cron() {
       if (!$line_item->getPurchasedEntity()) {
         $title = $line_item->getTitle();
         $query = \Drupal::entityQuery('commerce_product_variation')
-          ->condition('title', $title);
+          ->condition('title', $title)->accessCheck(false);
 
         $result = $query->execute();
         $result = reset($result);

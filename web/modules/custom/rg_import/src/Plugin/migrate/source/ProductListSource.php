@@ -51,7 +51,7 @@ class ProductListSource extends Url
     $bundle = $migration->pluginDefinition["process"]["type"]["default_value"];
     $query = \Drupal::entityQuery('commerce_product_variation');
     $query->condition('type', $bundle);
-    $entity_ids = $query->execute();
+    $entity_ids = $query->accessCheck(false)->execute();
     return !empty($entity_ids);
   }
 
