@@ -1,5 +1,0 @@
-name: 'Custom shipment system'
-type: module
-description: 'Shipment from Excel - LibanPost'
-core_version_requirement: ^8.8 || ^9
-package: 'Custom'
