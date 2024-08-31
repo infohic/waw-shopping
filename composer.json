@@ -336,11 +336,16 @@
             ]
         },
         "patches": {
+            "drupal/migrate_plus": {
+                "Migrate Plus pager custom adjust for contrib patch": "web/modules/patches/migrate-plus-custom-pager-selector-fix-2640516.patch"
+            },
             "drupal/entity_reference_revisions": {
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
             },
             "drupal/facets": {
-                "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch"
+                "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch",
+                "Facets range widget patch": "web/modules/patches/facets-range-slider-issues-3187163-22.patch",
+                "Facets summary range slider fix": "https://www.drupal.org/files/issues/2023-01-09/3008561-7.patch"
             },
             "drupal/commerce": {
                 "Fix mismatched currencies on order item load total price": "web/modules/patches/327-mismatched-currencies-total-price.patch",

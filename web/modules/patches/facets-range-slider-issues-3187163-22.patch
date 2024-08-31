@@ -1,0 +1,337 @@
+diff --git a/modules/facets_range_widget/facets_range_widget.libraries.yml b/modules/facets_range_widget/facets_range_widget.libraries.yml
+index d994ac8..a835773 100644
+--- a/modules/facets_range_widget/facets_range_widget.libraries.yml
++++ b/modules/facets_range_widget/facets_range_widget.libraries.yml
+@@ -23,6 +23,6 @@ slider:
+   dependencies:
+     - core/drupal
+     - core/drupalSettings
+-    - core/jquery.once
++    - core/jquery
+     - facets_range_widget/jquery.ui.slider.pips
+     - jquery_ui_touch_punch/touch-punch
+diff --git a/modules/facets_range_widget/js/slider.js b/modules/facets_range_widget/js/slider.js
+index d13e08d..f5bfc07 100644
+--- a/modules/facets_range_widget/js/slider.js
++++ b/modules/facets_range_widget/js/slider.js
+@@ -22,7 +22,7 @@
+   Drupal.facets.addSlider = function (facet, settings) {
+     var defaults = {
+       stop: function (event, ui) {
+-        if (settings.range) {
++        if (settings.range && settings.range !== 'min' && settings.range !== 'max') {
+           window.location.href = settings.url.replace('__range_slider_min__', ui.values[0]).replace('__range_slider_max__', ui.values[1]);
+         }
+         else {
+@@ -33,16 +33,52 @@
+ 
+     $.extend(defaults, settings);
+ 
+-    $('[id^="' + facet + '"][id$="' + facet + '"]').slider(defaults)
+-    .slider('pips', {
+-      prefix: settings.prefix,
+-      suffix: settings.suffix
+-    })
+-    .slider('float', {
+-      prefix: settings.prefix,
+-      suffix: settings.suffix,
+-      labels: settings.labels
++    // Make sure that max value covered by range.
++    defaults.includeMax = true;
++
++    $(once('facet-slider', '[id^="' + facet +'"][id$="' + facet +'"]')).each(function () {
++      $(this).slider(defaults)
++        .slider('pips', {
++          prefix: settings.prefix,
++          suffix: settings.suffix
++        })
++        .slider('float', {
++          prefix: settings.prefix,
++          suffix: settings.suffix,
++          labels: settings.labels
++        });
+     });
+   };
+ 
++  Drupal.behaviors.sliderOverride = {
++    attach: function (context, settings) {
++      $.ui.slider.prototype._calculateNewMax = function () {
++        var max = this.options.max,
++            min = this._valueMin(),
++            step = this.options.step,
++            aboveMin = Math.round( ( max - min ) / step ) * step;
++        max = aboveMin + min;
++
++        // Round the max before compare with max from option.
++        max = parseFloat( max.toFixed( this._precision() ) );
++        var optionMax = parseFloat( this.options.max.toFixed( this._precision() ) );
++
++        if ( this.options.includeMax && this.options.includeMax === true) {
++          if ( max < optionMax ) {
++
++            // If max is not divisible by step and max from options
++            // should be covered, add one more step.
++            max += step;
++          }
++        } else if ( max > optionMax ) {
++
++          // If max is not divisible by step, rounding off may increase its value
++          max -= step;
++        }
++
++        this.max = max;
++      };
++    }
++  }
++
+ })(jQuery);
+diff --git a/modules/facets_range_widget/src/Plugin/facets/processor/RangeSliderProcessor.php b/modules/facets_range_widget/src/Plugin/facets/processor/RangeSliderProcessor.php
+index b166fd8..d30292b 100644
+--- a/modules/facets_range_widget/src/Plugin/facets/processor/RangeSliderProcessor.php
++++ b/modules/facets_range_widget/src/Plugin/facets/processor/RangeSliderProcessor.php
+@@ -22,6 +22,13 @@ use Drupal\facets\Processor\PreQueryProcessorInterface;
+  */
+ class RangeSliderProcessor extends SliderProcessor implements PreQueryProcessorInterface, BuildProcessorInterface {
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function postQuery(FacetInterface $facet, $range = NULL) {
++    parent::postQuery($facet, TRUE);
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+diff --git a/modules/facets_range_widget/src/Plugin/facets/processor/SliderProcessor.php b/modules/facets_range_widget/src/Plugin/facets/processor/SliderProcessor.php
+index 2d71213..c1ac532 100644
+--- a/modules/facets_range_widget/src/Plugin/facets/processor/SliderProcessor.php
++++ b/modules/facets_range_widget/src/Plugin/facets/processor/SliderProcessor.php
+@@ -6,6 +6,7 @@ use Drupal\facets\FacetInterface;
+ use Drupal\facets\Processor\PostQueryProcessorInterface;
+ use Drupal\facets\Processor\ProcessorPluginBase;
+ use Drupal\facets\Result\Result;
++use Drupal\views\Views;
+ 
+ /**
+  * Provides a processor that adds all values between an min and max range.
+@@ -24,23 +25,21 @@ class SliderProcessor extends ProcessorPluginBase implements PostQueryProcessorI
+   /**
+    * {@inheritdoc}
+    */
+-  public function postQuery(FacetInterface $facet) {
++  public function postQuery(FacetInterface $facet, $range = FALSE) {
+     $widget = $facet->getWidgetInstance();
+     $config = $widget->getConfiguration();
+-    $simple_results = [];
++    $simple_results = $this->getFacetResults($facet);
+ 
+-    // Generate all the "results" between min and max, with the configured step.
+-    foreach ($facet->getResults() as $result) {
+-      $simple_results['f_' . (float) $result->getRawValue()] = [
+-        'value' => (float) $result->getRawValue(),
+-        'count' => (int) $result->getCount(),
+-      ];
++    $step = $config['step'];
++    // Round displayed values to defined precision.
++    if (!empty($config['round'])) {
++      $precision = $config['precision'] ?? 0;
++    }
++    else {
++      // Round displayed values to step's precision.
++      $precision = strlen(substr(strrchr($step, "."), 1));
+     }
+-    uasort($simple_results, function ($a, $b) {
+-      return (int) $a['value'] - $b['value'];
+-    });
+ 
+-    $step = $config['step'];
+     if ($config['min_type'] == 'fixed') {
+       $min = $config['min_value'];
+       $max = $config['max_value'];
+@@ -50,21 +49,97 @@ class SliderProcessor extends ProcessorPluginBase implements PostQueryProcessorI
+       $max = end($simple_results)['value'] ?? 0;
+       // If max is not divisible by step, we should add the remainder to max to
+       // make sure that we don't lose any possible values.
+-      if ($max % $step !== 0) {
+-        $max = $max + ($step - $max % $step);
++      $delta = round(($max - $min) / $step) * $step;
++      $new_max = $min + $delta;
++      // Calculated new_max can be different from max for very small decimal number,
++      // round values before compare to avoid increase max extra time.
++      if (round($new_max, $precision) < $max) {
++        $new_max += $step;
+       }
++      $max = round($new_max, $precision + 1);
+     }
+ 
+     // Creates an array of all results between min and max by the step from the
+     // configuration.
+     $new_results = [];
++
+     for ($i = $min; $i <= $max; $i += $step) {
+       $count = isset($simple_results['f_' . $i]) ? $simple_results['f_' . $i]['count'] : 0;
+-      $new_results[] = new Result($facet, (float) $i, (float) $i, $count);
++      $value = number_format($i, $precision, '.', '');
++      $new_results[] = new Result($facet, $value, $value, $count);
++      // Make sure that max in results.
++      if ($i + $step > $max && $i < $max) {
++        $step = $max - $i;
++      }
+     }
+ 
+     // Overwrite the current facet values with the generated results.
+     $facet->setResults($new_results);
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function getFacetResults(FacetInterface $facet) {
++    $simple_results = [];
++
++    if ($facet->getMinCount()) {
++      // Generate all the "results" between min and max.
++      foreach ($facet->getResults() as $result) {
++        $simple_results['f_' . (float) $result->getRawValue()] = [
++          'value' => (float) $result->getRawValue(),
++          'count' => (int) $result->getCount(),
++        ];
++      }
++    }
++    // If min count is 0, skip active facets in the view query.
++    else {
++      $facet_source = $facet->getFacetSource();
++      $search_id = $facet_source->getDisplay()->getPluginId();
++      $display_definition = $facet_source->getDisplay()->getPluginDefinition();
++      if (isset($display_definition['view_id'])) {
++        $view = Views::getView($display_definition['view_id']);
++        $view->setDisplay($display_definition['view_display']);
++        // Let modules alter this view (for example set arguments).
++        \Drupal::moduleHandler()
++          ->invokeAll('facets_search_api_results_view_preprocess', [$view]);
++        // Add special tag to the search api query to avoid apply active facets.
++        $query = $view->getQuery();
++        /** @var \Drupal\search_api\Query\QueryInterface $search_api_query */
++        $search_api_query = $query->getSearchApiQuery();
++        $search_api_query->addTag('skip_active_facets');
++        $query->setSearchApiQuery($search_api_query);
++        // Limit count of results for view to avoid performance issues.
++        $view->setItemsPerPage(1);
++        $view->preExecute();
++        $view->execute();
++        $results = \Drupal::service('search_api.query_helper')->getResults($search_id);
++
++        // Get our facet data.
++        $facet_results = $results->getExtraData('search_api_facets');
++      }
++
++      if ($facet_results[$facet->getFieldIdentifier()]) {
++        // Generate all "results" between min and max, with the configured step.
++        foreach ($facet_results[$facet->getFieldIdentifier()] as $result) {
++          $value = (float) str_replace('"', '', $result['filter']);
++          $count = $simple_results['f_' . $value] ?? 0;
++          $simple_results['f_' . $value] = [
++            'value' => $value,
++            'count' => ++$count,
++          ];
++        }
++      }
++    }
++
++    uasort($simple_results, function ($a, $b) {
++      if ($a['value'] === $b['value']) {
++        return 0;
++      }
++      return $a['value'] < $b['value'] ? -1 : 1;
++    });
++
++    return $simple_results;
++  }
++
+ }
+diff --git a/modules/facets_range_widget/src/Plugin/facets/widget/SliderWidget.php b/modules/facets_range_widget/src/Plugin/facets/widget/SliderWidget.php
+index 216311f..874b48c 100644
+--- a/modules/facets_range_widget/src/Plugin/facets/widget/SliderWidget.php
++++ b/modules/facets_range_widget/src/Plugin/facets/widget/SliderWidget.php
+@@ -29,6 +29,8 @@ class SliderWidget extends WidgetPluginBase {
+       'max_type' => 'search_result',
+       'max_value' => 10,
+       'step' => 1,
++      'round' => FALSE,
++      'precision' => 0,
+     ] + parent::defaultConfiguration();
+   }
+ 
+@@ -50,7 +52,7 @@ class SliderWidget extends WidgetPluginBase {
+ 
+     foreach ($results as $result) {
+       $urls['f_' . $result->getRawValue()] = $result->getUrl()->toString();
+-      $labels[] = $result->getDisplayValue() . ($show_numbers ? ' (' . $result->getCount() . ')' : '');
++      $labels['f_' . $result->getRawValue()] = $result->getDisplayValue() . ($show_numbers ? ' (' . $result->getCount() . ')' : '');
+     }
+     // The results set on the facet are sorted where the minimum is the first
+     // item and the last one is the one with the highest results, so it's safe
+@@ -159,6 +161,28 @@ class SliderWidget extends WidgetPluginBase {
+       '#size' => 2,
+     ];
+ 
++    $form['round'] = [
++      '#type' => 'checkbox',
++      '#title' => $this->t('Round value'),
++      '#default_value' => $config['round'],
++    ];
++
++    $form['precision'] = [
++      '#type' => 'number',
++      '#step' => 1,
++      '#title' => $this->t('Precision'),
++      '#default_value' => $config['precision'],
++      '#size' => 2,
++      '#states' => [
++        'visible' => [
++          ':input[name="widget_config[round]"]' => ['checked' => TRUE],
++        ],
++        'required' => [
++          ':input[name="widget_config[round]"]' => ['checked' => TRUE],
++        ],
++      ],
++    ];
++
+     return $form;
+   }
+ 
+diff --git a/src/Plugin/facets/query_type/SearchApiRange.php b/src/Plugin/facets/query_type/SearchApiRange.php
+index da17bd0..b64abec 100644
+--- a/src/Plugin/facets/query_type/SearchApiRange.php
++++ b/src/Plugin/facets/query_type/SearchApiRange.php
+@@ -36,6 +36,12 @@ class SearchApiRange extends QueryTypePluginBase {
+         $options['search_api_facets'][$field_identifier] = $this->getFacetOptions();
+       }
+ 
++      // Let modules to set query tags to skip active facets apply.
++      $tags = $query->getTags();
++      if (!empty($tags['skip_active_facets'])) {
++        return;
++      }
++
+       // Add the filter to the query if there are active values.
+       $active_items = $this->facet->getActiveItems();
+ 
+diff --git a/src/Plugin/facets/query_type/SearchApiString.php b/src/Plugin/facets/query_type/SearchApiString.php
+index e9f6931..15ce74c 100644
+--- a/src/Plugin/facets/query_type/SearchApiString.php
++++ b/src/Plugin/facets/query_type/SearchApiString.php
+@@ -41,6 +41,12 @@ class SearchApiString extends QueryTypePluginBase {
+         $options['search_api_facets'][$field_identifier] = $this->getFacetOptions();
+       }
+ 
++      // Let modules to set query tags to skip active facets apply.
++      $tags = $query->getTags();
++      if (!empty($tags['skip_active_facets'])) {
++        return;
++      }
++
+       // Add the filter to the query if there are active values.
+       $active_items = $this->facet->getActiveItems();
+ 
