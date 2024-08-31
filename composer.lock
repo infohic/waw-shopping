@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "af76b3364a531bdf2d7ec280fc0bcf8b",
+    "content-hash": "2065520d30398481d969a261eb32cd90",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -2462,17 +2462,17 @@
         },
         {
             "name": "drupal/autologout",
-            "version": "1.5.0",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/autologout.git",
-                "reference": "8.x-1.5"
+                "reference": "2.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/autologout-8.x-1.5.zip",
-                "reference": "8.x-1.5",
-                "shasum": "1beb693f56eb119624dd270ee789db00eb1ce288"
+                "url": "https://ftp.drupal.org/files/projects/autologout-2.0.0.zip",
+                "reference": "2.0.0",
+                "shasum": "e9a1d4846cc323eef2eb54a0276023b1f0ff8bd2"
             },
             "require": {
                 "drupal/core": "^9.2 || ^10 || ^11",
@@ -2481,8 +2481,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.5",
-                    "datestamp": "1716413630",
+                    "version": "2.0.0",
+                    "datestamp": "1716413762",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6617,39 +6617,42 @@
         },
         {
             "name": "drupal/facets",
-            "version": "1.8.0",
+            "version": "2.0.7",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/facets.git",
-                "reference": "8.x-1.8"
+                "reference": "2.0.7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/facets-8.x-1.8.zip",
-                "reference": "8.x-1.8",
-                "shasum": "f621b84b59c5315db14a0529df5dfc74ca5bc9de"
+                "url": "https://ftp.drupal.org/files/projects/facets-2.0.7.zip",
+                "reference": "2.0.7",
+                "shasum": "a58ad0c4c3fc2750bf095232a54218ae906852e3"
             },
             "require": {
-                "drupal/core": "^8.8 || ^9"
+                "drupal/core": "^9.3 || ^10.0"
             },
             "conflict": {
                 "drupal/search_api": "<1.14"
             },
             "require-dev": {
-                "drupal/search_api": "~1.14"
+                "drupal/jquery_ui_slider": "~2.0",
+                "drupal/jquery_ui_touch_punch": "~1.1",
+                "drupal/search_api": "^1.28||1.x-dev"
+            },
+            "suggest": {
+                "drupal/jquery_ui_slider": "Required for the 'Facets Range Widget' module to work",
+                "drupal/jquery_ui_touch_punch": "Required for the 'Facets Range Widget' module to work"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.8",
-                    "datestamp": "1620838256",
+                    "version": "2.0.7",
+                    "datestamp": "1709900263",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
                     }
-                },
-                "branch-alias": {
-                    "dev-8.x-1.x": "1.x-dev"
                 }
             },
             "notification-url": "https://packages.drupal.org/8/downloads",
@@ -6688,17 +6691,17 @@
         },
         {
             "name": "drupal/facets_pretty_paths",
-            "version": "1.7.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/facets_pretty_paths.git",
-                "reference": "8.x-1.7"
+                "reference": "2.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/facets_pretty_paths-8.x-1.7.zip",
-                "reference": "8.x-1.7",
-                "shasum": "3e08802b82efe55edeab00c4488f302877af6470"
+                "url": "https://ftp.drupal.org/files/projects/facets_pretty_paths-2.0.1.zip",
+                "reference": "2.0.1",
+                "shasum": "09472a9fe71e454a4198fcdefd84d538f45e2b68"
             },
             "require": {
                 "drupal/core": "^9.1 || ^10",
@@ -6706,13 +6709,13 @@
                 "drupal/pathauto": "^1"
             },
             "require-dev": {
-                "drupal/search_api": "^1.5"
+                "drupal/search_api": "^1.29"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.7",
-                    "datestamp": "1709248637",
+                    "version": "2.0.1",
+                    "datestamp": "1709249046",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6762,27 +6765,27 @@
         },
         {
             "name": "drupal/facets_view_mode_processor",
-            "version": "1.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/facets_view_mode_processor.git",
-                "reference": "8.x-1.0"
+                "reference": "2.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/facets_view_mode_processor-8.x-1.0.zip",
-                "reference": "8.x-1.0",
-                "shasum": "2f6353c04ed73d229c884502f507391ffa19ee5a"
+                "url": "https://ftp.drupal.org/files/projects/facets_view_mode_processor-2.0.1.zip",
+                "reference": "2.0.1",
+                "shasum": "9bf234afbefbdd3f2f6dc05bc5840e32bb2f0ad6"
             },
             "require": {
-                "drupal/core": "^8 || ^9",
-                "drupal/facets": "*"
+                "drupal/core": "^9.3 || ^10 || ^11",
+                "drupal/facets": "^2.0 || ^3.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.0",
-                    "datestamp": "1591778969",
+                    "version": "2.0.1",
+                    "datestamp": "1719401221",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6804,9 +6807,10 @@
                 }
             ],
             "description": "Provides a facets processor to render items as view modes.",
-            "homepage": "https://www.drupal.org/project/facets_view_mode_processor",
+            "homepage": "http://drupal.org/project/facets_view_mode_processor",
             "support": {
-                "source": "https://git.drupalcode.org/project/facets_view_mode_processor"
+                "source": "https://git.drupalcode.org/project/facets_view_mode_processor",
+                "issues": "https://www.drupal.org/project/issues/facets_view_mode_processor"
             }
         },
         {
