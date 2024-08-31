@@ -24,7 +24,7 @@
       </tr>
     </thead>
     <tbody>
-    {% for key, item in form.items if key|first != '#' %}
+    {% for key, item in form.items|filter((value, key) => key|first != '#') %}
       <tr class="">
         <td class="wishlist-item__action_remove">
           {{ item.actions.remove }}

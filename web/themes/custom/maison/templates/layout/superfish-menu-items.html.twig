@@ -20,7 +20,7 @@
 #}
 
 {% set classes = [] %}
-{% spaceless %}
+{% apply spaceless %}
 {% for item in menu_items %}
 
   {% if item.children is not empty %}
@@ -39,7 +39,7 @@
       {% if item.link['#image'] %}
       <div class="mobile-category-image">
         <a href="{{ item.link['#url'] }}">
-          <img alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
+          <img loading="lazy" alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
         </a>
       </div>
         {% endif %}
@@ -50,7 +50,7 @@
         {% if item.link['#image'] %}
         <div class="category-image">
           <a href="{{ item.link['#url'] }}">
-            <img alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
+            <img loading="lazy" alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
           </a>
           <div class="namings">
             <span class="category-name">{{ item.link['#title'] }}</span><br/>
@@ -70,4 +70,4 @@
   </li>
 
 {% endfor %}
-{% endspaceless %}
+{% endapply %}

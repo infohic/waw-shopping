@@ -3,6 +3,10 @@
 namespace Drupal\maison_user\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Plugin\Context\ContextDefinition;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Url;
 
 /**
@@ -11,18 +15,54 @@ use Drupal\Core\Url;
  * @Block(
  *  id = "account_nav",
  *  admin_label = @Translation("Account Navigation"),
- *  context = {
- *    "user"
+ *  context_definitions = {
+ *    "user" = @ContextDefinition("entity:user", label = @Translation("User"))
  *  }
  * )
  */
-class AccountNavigation extends BlockBase {
+class AccountNavigation extends BlockBase implements ContainerFactoryPluginInterface {
+
+  /**
+   * The current user.
+   *
+   * @var AccountProxyInterface
+   */
+  protected $currentUser;
+
+  /**
+   * Constructs a new AccountNavigation.
+   *
+   * @param array $configuration
+   *   A configuration array containing information about the plugin instance.
+   * @param string $plugin_id
+   *   The plugin ID for the plugin instance.
+   * @param mixed $plugin_definition
+   *   The plugin implementation definition.
+   * @param AccountProxyInterface $current_user
+   *   The current user.
+   */
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, AccountProxyInterface $current_user) {
+    parent::__construct($configuration, $plugin_id, $plugin_definition);
+    $this->currentUser = $current_user;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+    return new static(
+      $configuration,
+      $plugin_id,
+      $plugin_definition,
+      $container->get('current_user')
+    );
+  }
 
   /**
    * {@inheritdoc}
    */
   public function build() {
-    $user_id = \Drupal::currentUser()->id();
+    $user_id = $this->currentUser->id();
     $items = [
       [
         '#type' => 'link',
@@ -59,9 +99,6 @@ class AccountNavigation extends BlockBase {
     return [
       '#theme' => 'account_nav',
       '#items' => $items,
-      '#cache' => [
-        'contexts' => ['user'],
-      ],
     ];
   }
 

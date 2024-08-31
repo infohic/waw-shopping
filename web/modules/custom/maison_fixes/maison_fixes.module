@@ -186,9 +186,7 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
           if (strpos($name, '?_') !== false) {
             $title = explode('?_', $name);
             $title = end($title);
-            if ($product_variation->hasField($title) && !empty($product_variation->get($title))) {
-              $replacements[$original] = $product_variation->get($title)->value;
-            }
+            $replacements[$original] = $product_variation->get($title)->value;
             break;
           }
         }
@@ -234,7 +232,7 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
  */
 function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant)
 {
-  if ($sitemap_variant == 'products') {
+  if ($sitemap_variant->label() == 'Products') {
     $links = [];
 
     $variations = Drupal::entityTypeManager()
