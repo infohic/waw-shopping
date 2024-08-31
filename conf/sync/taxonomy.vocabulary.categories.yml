@@ -6,3 +6,4 @@ name: Categories
 vid: categories
 description: 'Product categories'
 weight: 0
+new_revision: false
