@@ -227,7 +227,7 @@
         "drupal/memcache": "^2.5",
         "drupal/metatag": "^1.15",
         "drupal/migrate_file": "^2.1",
-        "drupal/migrate_plus": "^6.0",
+        "drupal/migrate_plus": "6.0.2",
         "drupal/migrate_tools": "^6.0",
         "drupal/paragraphs": "^1.12",
         "drupal/pathauto": "^1.8",
@@ -337,6 +337,7 @@
         },
         "patches": {
             "drupal/migrate_plus": {
+                "Migrate Plus pager and token": "https://www.drupal.org/files/issues/2024-01-19/migrate_plus-support_paging-2640516-137.diff",
                 "Migrate Plus pager custom adjust for contrib patch": "web/modules/patches/migrate-plus-custom-pager-selector-fix-2640516.patch"
             },
             "drupal/entity_reference_revisions": {
