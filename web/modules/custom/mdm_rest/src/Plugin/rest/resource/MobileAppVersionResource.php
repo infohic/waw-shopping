@@ -2,10 +2,7 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource;
 
-use CommerceGuys\Addressing\Country\Country;
-use CommerceGuys\Addressing\Country\CountryRepository;
-use CommerceGuys\Addressing\Subdivision\SubdivisionRepository;
-use Drupal\address\LabelHelper;
+use Drupal\Core\Site\Settings;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 
@@ -48,8 +45,8 @@ class MobileAppVersionResource extends ResourceBase
     }
 
     $data = [
-      'iosVersion' => '4.3',
-      'androidVersion' => '1.0.35',
+      'iosVersion' => Settings::get('mobile_app_version_ios'),
+      'androidVersion' => Settings::get('mobile_app_version_android'),
       'timestamp' => $changedDate
     ];
 
