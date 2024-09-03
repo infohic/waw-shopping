@@ -71,7 +71,7 @@ class ListProductsResource extends ResourceBase
         $data[$k]['variations'][$key]['categories'] = $category_data;
         unset($category_data);
 
-//        $data[$k]['variations'][$key]['brand_name'] = $variation->manufacturer->getString();
+        $data[$k]['variations'][$key]['brand_name'] = $variation->manufacturer->getString();
 
         $data[$k]['variations'][$key]['depth'] = $variation->depth->getString();
 

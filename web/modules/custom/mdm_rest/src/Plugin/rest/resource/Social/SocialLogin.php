@@ -2,16 +2,10 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Social;
 
-use CommerceGuys\Addressing\Country\Country;
-use CommerceGuys\Addressing\Country\CountryRepository;
-use CommerceGuys\Addressing\Subdivision\SubdivisionRepository;
-use Drupal\address\LabelHelper;
-use Drupal\Core\Password\DefaultPasswordGenerator;
 use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\rest\Plugin\ResourceBase;
-use Drupal\rest\ResourceResponse;
 use Drupal\user\Entity\User;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a country resource.
@@ -45,7 +39,7 @@ class SocialLogin extends ResourceBase
 
     $query->condition($orGroup);
 
-    $result = $query->execute();
+    $result = $query->accessCheck()->execute();
 
     if($result) {
       $findUser = User::load(reset($result));

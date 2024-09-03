@@ -26,6 +26,14 @@ class ProductDataBuilder extends DataBuilder
       ->sort('created', 'DESC')
       ->accessCheck(false);
 
+//    $relatedProductsQuery = \Drupal::entityQuery('commerce_product')
+//      ->condition('field_categories', $categoryIds)
+//      ->condition('status', 1)
+//      ->condition('product_id', $product->id(), '!=')
+//      ->range(0, 10)
+//      ->sort('created', 'DESC')
+//      ->accessCheck(false);
+
     $variations = $product->getVariations();
     $variationsData = [];
 

@@ -36,7 +36,7 @@ class WalkthroughResource extends ResourceBase
       //image
       if ($uri = $node->get('field_background_image')->entity) {
         $uri = $uri->uri->value;
-        $image = file_create_url($uri);
+        $image = \Drupal::service('file_url_generator')->generateAbsoluteString($uri);
       } else {
         $image = null;
       }

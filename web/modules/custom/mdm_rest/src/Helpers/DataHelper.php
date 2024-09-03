@@ -2,6 +2,7 @@
 
 namespace Drupal\mdm_rest\Helpers;
 
+use Drupal\Core\Site\Settings;
 use Drupal\views\Views;
 
 class DataHelper
@@ -86,10 +87,12 @@ class DataHelper
     $fileGenerator = \Drupal::service('file_url_generator');
     $imageEntity = $fieldImage->entity;
     if ($fieldImage->entity) {
-      $imageSrc = $fileGenerator->generateAbsoluteString($imageEntity->uri->value);
+      $host = Settings::get('host');
+      $imageSrc = $fileGenerator->generateString($imageEntity->uri->value);
+      $src = $host . $imageSrc;
     }
 
-    return $imageSrc ?? null;
+    return $src ?? null;
   }
 
   public static function getAbsoluteUriByFile($file)

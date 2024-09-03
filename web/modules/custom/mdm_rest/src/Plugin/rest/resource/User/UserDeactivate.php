@@ -5,8 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\User;
 use Drupal\mdm_rest\Helpers\DataBuilder\User\UserDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\user\Entity\User;
-use GuzzleHttp\Client;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a country resource.

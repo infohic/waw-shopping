@@ -37,7 +37,7 @@ class SliderResource extends ResourceBase
       //image
       if ($uri = $node->get('field_mt_slideshow_image')->entity) {
         $uri = $uri->uri->value;
-        $image = file_create_url($uri);
+        $image = \Drupal::service('file_url_generator')->generateAbsoluteString($uri);
       } else {
         continue;
       }

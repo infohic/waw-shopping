@@ -2,10 +2,13 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource;
 
+use Drupal\Core\Entity\EntityRepositoryInterface;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Url;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
 use Drupal\block\Entity\Block;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a resource to get explore nodes.
@@ -21,6 +24,19 @@ use Drupal\block\Entity\Block;
 class ExploreResource extends ResourceBase
 {
 
+  public FileUrlGeneratorInterface $fileUrlGenerator;
+
+  public EntityRepositoryInterface $entityRepository;
+
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+
+    $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
+    $instance->fileUrlGenerator = $container->get('file_url_generator');
+    $instance->entityRepository = $container->get('entity.repository');
+
+    return $instance;
+  }
+
   /**
    * Responds to GET requests.
    */
@@ -30,14 +46,14 @@ class ExploreResource extends ResourceBase
     $block = Block::load('mobilenavigation');
     $uuid = $block->getPluginId();
     $uuid = str_replace('block_content:', '', $uuid);
-    $block_content = \Drupal::service('entity.repository')->loadEntityByUuid('block_content', $uuid);
+    $block_content = $this->entityRepository->loadEntityByUuid('block_content', $uuid);
     if ($block_content) {
       $items = $block_content->field_image_link->referencedEntities();
       foreach ($items as $item) {
         //image
         if ($uri = $item->get('field_mt_if_image')->entity) {
           $uri = $uri->uri->value;
-          $image = file_create_url($uri);
+          $image = $this->fileUrlGenerator->generateAbsoluteString($uri);
         } else {
           $image = null;
         }

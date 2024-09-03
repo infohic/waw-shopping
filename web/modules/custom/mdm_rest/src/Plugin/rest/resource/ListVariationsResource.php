@@ -139,7 +139,7 @@ class ListVariationsResource extends ResourceBase {
           $data[$key]['fuel'] = [
             'id' => $fuel->id(),
             'name' => $fuel->name->value,
-            'icon' => $uri ? file_create_url($uri) : null,
+            'icon' => $uri ? \Drupal::service('file_url_generator')->generateAbsoluteString($uri) : null,
           ];
         }
         //size

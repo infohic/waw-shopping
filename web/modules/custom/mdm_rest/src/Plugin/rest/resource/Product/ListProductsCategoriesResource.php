@@ -26,6 +26,8 @@ class ListProductsCategoriesResource extends ResourceBase
    * Responds to GET requests.
    */
   public function get($category_id = null) {
+    $data = [];
+
     $category = Term::load($category_id);
 
     $stream_wrapper_manager = \Drupal::service('stream_wrapper_manager');
@@ -46,10 +48,10 @@ class ListProductsCategoriesResource extends ResourceBase
     }
     else {
       // Handle the error when the file does not exist.
-      \Drupal::logger('mdm_rest')->error('File not found: @file', ['@file' => $real_path]);
+      \Drupal::logger('rg_product')->error('File not found: @file', ['@file' => $real_path]);
       $response = [
         'status' => 200,
-        'type' => 'Products by categories',
+        'type' => 'Products by Brands',
         'message' => t('Success'),
         'data' => [],
       ];

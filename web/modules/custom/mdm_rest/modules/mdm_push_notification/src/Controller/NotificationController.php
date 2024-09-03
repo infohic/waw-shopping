@@ -6,12 +6,8 @@ use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\mdm_device\Services\DeviceService;
-use Drupal\mdm_push_notification\DataObject\Payload\CategoryPayload;
 use Drupal\mdm_push_notification\DataObject\Payload\GeneralPayload;
-use Drupal\mdm_push_notification\DataObject\Payload\ProductVariationPayload;
-use Drupal\mdm_rest\Entity\ProductVariationCustom;
-use Drupal\taxonomy\Entity\Term;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 class NotificationController extends ControllerBase

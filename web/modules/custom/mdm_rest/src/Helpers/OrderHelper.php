@@ -116,7 +116,7 @@ class OrderHelper
         }
       }
       $shippingProfile = $firstProfile;
-    }else {
+    } else {
       $shippingProfile = $customerProfile;
     }
 

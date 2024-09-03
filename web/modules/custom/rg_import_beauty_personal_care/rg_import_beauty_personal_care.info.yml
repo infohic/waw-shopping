@@ -2,7 +2,7 @@ name: Migration for beauty and personal care products
 description: Custom module for migrating beauty and personal care products
 package: Custom
 type: module
-core_version_requirement: ^8 || ^9
+core_version_requirement: ^8 || ^9 || ^10
 dependencies:
   - drupal:migrate
   - commerce_product:commerce_product

@@ -5,7 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\User;
 use Drupal\mdm_rest\Helpers\DataBuilder\User\UserDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\user\Entity\User;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a country resource.
@@ -36,7 +36,7 @@ class UserDelete extends ResourceBase
       $order->set('uid', 0);
       $order->save();
     }
-    
+
     $user->block();
     $user->delete();
 

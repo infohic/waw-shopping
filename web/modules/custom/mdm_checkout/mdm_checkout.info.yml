@@ -1,6 +1,6 @@
 name: 'Maison custom cart and checkout process'
 type: module
 description: 'Custom for cart and checkout process.'
-core_version_requirement: ^8.8 || ^9
+core_version_requirement: ^8.8 || ^9 || ^10
 package: Custom
 version: '9.x-1.0'

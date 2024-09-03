@@ -2,13 +2,11 @@
 
 namespace Drupal\mdm_rest\Plugin\rest\resource\Social;
 
-use Drupal\commerce_order\Entity\Order;
-use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Password\DefaultPasswordGenerator;
 use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\user\Entity\User;
-use Laminas\Diactoros\Response\JsonResponse;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides a country resource.
@@ -36,6 +34,7 @@ class SocialRegister extends ResourceBase
 
     $findUser = \Drupal::entityQuery('user')
       ->condition('mail', $email)
+      ->accessCheck()
       ->execute();
 
     if (!empty($findUser)) {
@@ -68,7 +67,7 @@ class SocialRegister extends ResourceBase
           if($data['socials'][$socialName]) {
             $query = \Drupal::entityQuery('user');
             $query->condition("{$socialName}_social_id", $data['socials'][$socialName], '=');
-            $result = $query->execute();
+            $result = $query->accessCheck()->execute();
           }
 
           if (!$result) {
