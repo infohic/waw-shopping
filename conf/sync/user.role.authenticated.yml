@@ -111,7 +111,6 @@ permissions:
   - 'restful get frontpage_splashbacks'
   - 'restful get fuels_resource'
   - 'restful get get_device'
-  - 'restful get google_auth_uri'
   - 'restful get mobile_app_version'
   - 'restful get new_products_resource'
   - 'restful get no_of_bowls_resource'

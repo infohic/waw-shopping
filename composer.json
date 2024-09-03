@@ -264,6 +264,7 @@
         "drupal/term_reference_fancytree": "^3.0",
         "drupal/token_or": "^2.1",
         "drupal/twig_tweak": "^3.0",
+        "drupal/upgrade_status": "^4.3",
         "drupal/video": "^3.0",
         "drupal/video_embed_field": "^2.4",
         "drupal/video_embed_html5": "^2.0",
