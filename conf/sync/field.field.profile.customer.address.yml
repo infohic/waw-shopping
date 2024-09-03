@@ -25,6 +25,8 @@ settings:
   field_overrides:
     addressLine3:
       override: hidden
+    postalCode:
+      override: optional
   fields: {  }
-  disable_postal_code_validation: true
+  disable_postal_code_validation: 0
 field_type: address
