@@ -202,6 +202,7 @@ module:
   social_auth_google: 0
   state_machine: 0
   superfish: 0
+  symfony_mailer: 0
   system: 0
   taxonomy: 0
   taxonomy_menu: 0
