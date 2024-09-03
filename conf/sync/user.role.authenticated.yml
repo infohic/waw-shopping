@@ -59,6 +59,7 @@ dependencies:
     - rest.resource.user_profile_resource
     - rest.resource.variations_resource
     - rest.resource.walkthrough_resource
+    - search_api_autocomplete.search.shop
   module:
     - comment
     - commerce_checkout

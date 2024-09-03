@@ -18,9 +18,6 @@ settings:
           name: Font
           items:
             - Format
-            - Font
-            - TextColor
-            - BGColor
             - FontSize
         -
           name: Formatting
@@ -37,11 +34,6 @@ settings:
             - Subscript
             - '-'
             - RemoveFormat
-        -
-          name: Linking
-          items:
-            - DrupalLink
-            - DrupalUnlink
         -
           name: Lists
           items:
@@ -66,8 +58,6 @@ settings:
     font:
       font_names: ''
       font_sizes: ''
-    colorbutton:
-      colors: ''
 image_upload:
   status: true
   scheme: public
