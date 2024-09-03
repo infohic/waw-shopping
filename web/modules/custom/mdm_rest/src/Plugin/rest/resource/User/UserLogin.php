@@ -39,7 +39,7 @@ class UserLogin extends ResourceBase
 
     $query->condition($orGroup);
 
-    $result = $query->accessCheck()->execute();
+    $result = $query->accessCheck(false)->execute();
 
     if($result) {
       $findUser = User::load(reset($result));

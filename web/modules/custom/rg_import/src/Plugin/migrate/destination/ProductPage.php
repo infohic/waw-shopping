@@ -130,8 +130,7 @@ class ProductPage extends EntityContentBase
     //get all products with such variation
     $query = \Drupal::entityQuery('commerce_product')
       ->condition('variations', $vid);
-//      ->condition('field_range_cooker_collection', $variationCollection, '!=');
-    $pids = $query->execute();
+    $pids = $query->accessCheck(false)->execute();
 
     foreach ($pids as $value) {
       $product = Product::load($value);

@@ -209,7 +209,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $existing_file_ids = \Drupal::entityQuery('file')
         ->condition('uri', $public_uri)
-        ->accessCheck()
+        ->accessCheck(false)
         ->execute();
 
       if (!empty($existing_file_ids)) {
@@ -225,7 +225,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         } else {
           $file_ids = \Drupal::entityQuery('file')
             ->condition('uri', $this->default_image_url)
-            ->accessCheck()
+            ->accessCheck(false)
             ->execute();
 
           if (!empty($file_ids)) {
@@ -271,7 +271,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
             $existing_gallery_file_ids = \Drupal::entityQuery('file')
               ->condition('uri', $gallery_public_uri)
-              ->accessCheck()
+              ->accessCheck(false)
               ->execute();
 
             if (!empty($existing_gallery_file_ids)) {
@@ -287,7 +287,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
               } else {
                 $gallery_file_ids = \Drupal::entityQuery('file')
                   ->condition('uri', $this->default_image_url)
-                  ->accessCheck()
+                  ->accessCheck(false)
                   ->execute();
 
                 if (!empty($gallery_file_ids)) {
@@ -322,7 +322,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       // Check if the file exists in the file_managed table
       $file_ids = \Drupal::entityQuery('file')
         ->condition('uri', $this->default_image_url)
-        ->accessCheck()
+        ->accessCheck(false)
         ->execute();
 
       if (!empty($file_ids)) {
@@ -669,7 +669,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $vid = null;
     $query = \Drupal::entityQuery('commerce_product_variation')
       ->condition('sku', $sku, '=');
-    $vids = $query->accessCheck()->execute();
+    $vids = $query->accessCheck(false)->execute();
 
     if (is_array($vids)) {
       $vid = array_pop($vids);
