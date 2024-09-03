@@ -70,6 +70,7 @@ dependencies:
     - commerce_promotion
     - commerce_wishlist
     - contact
+    - file
     - filter
     - profile
     - rest
@@ -92,6 +93,7 @@ permissions:
   - 'create customer profile'
   - 'create default commerce_product_review'
   - 'delete own customer profile'
+  - 'delete own files'
   - 'manage own commerce_payment_method'
   - 'post comments'
   - 'restful delete clear_cart_resource'
