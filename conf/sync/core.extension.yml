@@ -22,7 +22,6 @@ module:
   ckeditor_font: 0
   color_field: 0
   colorbox: 0
-  colorbutton: 0
   comment: 0
   commerce: 0
   commerce_abandoned_carts: 0
@@ -145,7 +144,6 @@ module:
   node: 0
   options: 0
   page_cache: 0
-  panelbutton: 0
   path: 0
   path_alias: 0
   physical: 0
