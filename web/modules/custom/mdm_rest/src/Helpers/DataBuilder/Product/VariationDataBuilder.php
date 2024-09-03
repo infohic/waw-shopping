@@ -10,6 +10,7 @@ use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataBuilder\Category\CategoryDataBuilder;
 use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\Entity\Vocabulary;
 
 class VariationDataBuilder extends DataBuilder
 {
@@ -17,11 +18,21 @@ class VariationDataBuilder extends DataBuilder
   public function __construct(ProductVariationCustom $variation)
   {
     parent::__construct();
-
+    
+    $vocabulary = Vocabulary::load('categories');
     $categories = $variation->field_category->getValue();
     $categoryData = [];
     foreach ($categories as $category_info) {
-      $categoryData[] = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
+
+      $category_exists = \Drupal::entityTypeManager()
+        ->getStorage('taxonomy_term')
+        ->loadByProperties([
+          'tid' => $category_info['target_id'],
+          'vid' => $vocabulary->id()
+        ]);
+      if ($category_exists) {
+        $categoryData[] = CategoryDataBuilder::create(Term::load($category_info['target_id']))->getData();
+      }
     }
 
     $adjustment_types = array("promotion" => "promotion");
