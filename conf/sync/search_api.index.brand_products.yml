@@ -150,7 +150,7 @@ processor_settings:
     fields:
       - sku
       - title_1
-    ignorable: '[''¿¡!?,.:;]'
+    ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
       - Pd
@@ -246,7 +246,7 @@ processor_settings:
       preprocess_index: 0
     boosts:
       'entity:commerce_product':
-        datasource_boost: !!float 1
+        datasource_boost: 1.0
 tracker_settings:
   default:
     indexing_order: fifo
