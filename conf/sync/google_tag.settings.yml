@@ -1,5 +1,6 @@
 _core:
   default_config_hash: 65d5DfK5p2hQDpBskbvCIj2hSEqw_Odm2e_d46BH1Lk
+default_google_tag_entity: GTM-M3SF4MJ.66d30c47a9d946.21036081
 uri: 'public:/'
 compact_snippet: true
 include_file: true

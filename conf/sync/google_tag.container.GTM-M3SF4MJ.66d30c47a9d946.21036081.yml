@@ -1,0 +1,48 @@
+uuid: 221b3c6e-3ffb-45e3-9036-963cb0e4d6fd
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: GTM-M3SF4MJ.66d30c47a9d946.21036081
+label: GTM-M3SF4MJ
+weight: 0
+tag_container_ids:
+  - GTM-M3SF4MJ
+advanced_settings:
+  consent_mode: false
+  gtm:
+    GTM-M3SF4MJ:
+      data_layer: dataLayer
+      include_classes: false
+      allowlist_classes: ''
+      blocklist_classes: ''
+      include_environment: false
+      environment_id: ''
+      environment_token: ''
+dimensions_metrics: {  }
+conditions:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/admin*\r\n/batch*\r\n/node/add*\r\n/node/*/edit\r\n/node/*/delete\r\n/user/*/edit*\r\n/user/*/cancel*"
+events:
+  search: {  }
+  custom: {  }
+  login:
+    method: CMS
+  sign_up:
+    method: CMS
+  commerce_begin_checkout: {  }
+  commerce_refund: {  }
+  commerce_remove_from_cart: {  }
+  commerce_purchase: {  }
+  commerce_view_item: {  }
+  commerce_add_to_wishlist: {  }
+  commerce_add_shipping_info: {  }
+  commerce_add_to_cart: {  }
+  commerce_view_item_list: {  }
+  commerce_add_payment_info: {  }
+  generate_lead:
+    value: ''
+    currency: ''
