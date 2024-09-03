@@ -9,7 +9,7 @@ class CreatePaymentIntentPayload {
 
   protected $payload;
 
-  public function __construct($givenPayload, OrderRepository $orderRepo = null){
+  public function __construct($givenPayload, ?OrderRepository $orderRepo = null){
 
     $givenPayload['capture_method'] = 'manual';
     $givenPayload['payment_method_options'] = [

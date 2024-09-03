@@ -23,7 +23,7 @@ settings:
   available_countries: {  }
   langcode_override: ''
   field_overrides:
-    organization:
+    addressLine3:
       override: hidden
   fields: {  }
   disable_postal_code_validation: true

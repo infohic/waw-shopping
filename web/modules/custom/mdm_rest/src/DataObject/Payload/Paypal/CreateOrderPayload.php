@@ -10,7 +10,7 @@ class CreateOrderPayload {
 
   protected $payload;
 
-  public function __construct($givenPayload, OrderRepository $orderRepo = null){
+  public function __construct($givenPayload, ?OrderRepository $orderRepo = null){
     $payload['intent'] = "CAPTURE";
     $payload['purchase_units'][] = [
       'reference_id' => $orderRepo->getId(),

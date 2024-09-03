@@ -28,7 +28,7 @@ class UnlockForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state, EntityInterface $node = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, ?EntityInterface $node = NULL) {
     $config = $this->config('locker.settings');
     $locker_access_options = $config->get('locker_access_options');
 

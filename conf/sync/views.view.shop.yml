@@ -467,7 +467,9 @@ display:
               changefreq: hourly
               arguments: {  }
               max_links: 100
-        views_dynamic_fields_and_filters: {  }
+        views_dynamic_fields_and_filters:
+          settings:
+            add_query_cache_tags: 1
       path: shop
     cache_metadata:
       max-age: -1
