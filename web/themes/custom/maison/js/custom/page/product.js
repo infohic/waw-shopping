@@ -1,9 +1,9 @@
-(function($, Drupal) {
+(function($, Drupal, once) {
   'use strict';
 
   Drupal.behaviors.product = {
     attach: function(context, settings) {
-      $(context).find('.add-to-cart-link').once('productBehavior').each(function() {
+      $(once('productBehavior', '.add-to-cart-link', context)).each(function() {
         $(this).on('click', function(e) {
           e.preventDefault();
 
@@ -39,6 +39,7 @@
 
               // Add a message after overlay-links div
               $button.closest('.product-wrapper').find('.overlay-links').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
+              $button.closest('.mirror-paragraph').find('.container-buttons').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
             } else {
               alert('An error occurred while adding the product to the cart 1.');
             }
@@ -51,4 +52,4 @@
       }
     }
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);
