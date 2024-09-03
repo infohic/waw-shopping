@@ -245,7 +245,7 @@
         "drupal/search_api": "^1.18",
         "drupal/search_api_autocomplete": "^1.4",
         "drupal/security_review": "^2.0",
-        "drupal/seo_checklist": "^4.1",
+        "drupal/seo_checklist": "^5.2",
         "drupal/simple_instagram_feed": "^3.9",
         "drupal/simple_sitemap": "^4.1",
         "drupal/simplenews": "^3.0@beta",
@@ -351,11 +351,12 @@
                 "Hiding payment methods until address is filled": "web/modules/patches/payment_methods_hide.patch"
             },
             "drupal/commerce_product_feeds": {
-                "Fix for object host address": "web/modules/patches/host_fix.patch"
+                "Fix for object host address": "web/modules/patches/host_fix.patch",
+                "Drupal 10 Release": "https://git.drupalcode.org/project/commerce_product_feeds/-/merge_requests/13.diff"
             },
             "drupal/commerce_invoice": {
                 "Markup for footer text on invoice": "https://www.drupal.org/files/issues/2020-07-21/3160462-2.patch",
-                "Allow canceled order invoice creation" : "web/modules/patches/canceled_order_access.patch"
+                "Allow canceled order invoice creation": "web/modules/patches/canceled_order_access.patch"
             },
             "drupal/commerce_abandoned_carts": {
                 "Fix for email twig template": "web/modules/patches/carts_email.patch"
@@ -366,6 +367,9 @@
             "drupal/mailchimp_ecommerce": {
                 "Fix for type conversion": "https://www.drupal.org/files/issues/2022-05-13/mailchimp_ecommerce-FILTER_SANITIZE_STRING-3278404-2.patch",
                 "Fix for product build process": "web/modules/patches/mailchimp_fix_product_build.patch"
+            },
+            "drupal/simple_instagram_feed": {
+                "D10 compatible": "https://www.drupal.org/files/issues/2023-12-29/simple_instagram_feed_D10-compatibility.patch"
             }
         },
         "drupal-core-project-message": {
