@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: slider
 label: 'Fullwidth Slider'
-revision: 0
+revision: false
 description: 'Block with slides'

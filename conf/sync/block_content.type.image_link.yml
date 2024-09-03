@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: image_link
 label: 'Image link'
-revision: 0
+revision: false
 description: 'Just image linked to somewhere'

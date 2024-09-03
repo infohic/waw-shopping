@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: cards_slider
 label: 'Cards slider'
-revision: 0
+revision: false
 description: 'This is 3 cards inline slider'

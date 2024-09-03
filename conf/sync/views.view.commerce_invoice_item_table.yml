@@ -305,6 +305,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
+          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -344,7 +345,7 @@ display:
           admin_label: ''
           entity_type: commerce_invoice_item
           entity_field: invoice_id
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: 'not found'
           exception:
             value: all
@@ -371,6 +372,7 @@ display:
           validate_options: {  }
           break_phrase: false
           not: false
+          target_entity_type_id: commerce_invoice
         langcode:
           id: langcode
           table: commerce_invoice_item_field_data

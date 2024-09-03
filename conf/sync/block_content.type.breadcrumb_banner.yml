@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: breadcrumb_banner
 label: 'Breadcrumb banner'
-revision: 0
+revision: false
 description: ''
