@@ -180,7 +180,7 @@
         "drupal/colorbox": "^2.0",
         "drupal/colorbutton": "^1.2",
         "drupal/commerce": "^2.21",
-        "drupal/commerce_abandoned_carts": "^2.0",
+        "drupal/commerce_abandoned_carts": "2.0.x-dev@dev",
         "drupal/commerce_add_to_cart_link": "^2.0",
         "drupal/commerce_ajax_atc": "^1.0@RC",
         "drupal/commerce_cart_api": "^1.6",
