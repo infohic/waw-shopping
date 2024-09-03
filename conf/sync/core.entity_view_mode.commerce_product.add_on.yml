@@ -11,5 +11,6 @@ _core:
   default_config_hash: aiFvTzey3QCljDKcYRjf5p-J75l4uWnR-KiVN2x3RRM
 id: commerce_product.add_on
 label: 'Add On'
+description: ''
 targetEntityType: commerce_product
 cache: true

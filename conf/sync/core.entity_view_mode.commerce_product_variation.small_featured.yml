@@ -6,5 +6,6 @@ dependencies:
     - commerce_product
 id: commerce_product_variation.small_featured
 label: 'Small Featured'
+description: ''
 targetEntityType: commerce_product_variation
 cache: true
