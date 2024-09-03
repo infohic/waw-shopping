@@ -1,68 +1,85 @@
-uuid: 8931f16a-657d-425e-a5f5-3b578a1f9ef6
+uuid: 93097736-f7cd-403f-bfbf-1381d7137edc
 langcode: en
 status: true
 dependencies:
   config:
     - filter.format.full_html
   module:
-    - ckeditor
-_core:
-  default_config_hash: 967ijj7p6i7rwrYl7r08WQFeCY_c23YAh0h8u-w_CXM
+    - ckeditor5
 format: full_html
-editor: ckeditor
+editor: ckeditor5
 settings:
   toolbar:
-    rows:
-      -
-        -
-          name: Font
-          items:
-            - Format
-            - FontSize
-        -
-          name: Formatting
-          items:
-            - Bold
-            - Italic
-            - Underline
-            - JustifyLeft
-            - JustifyCenter
-            - JustifyRight
-            - JustifyBlock
-            - Strike
-            - Superscript
-            - Subscript
-            - '-'
-            - RemoveFormat
-        -
-          name: Lists
-          items:
-            - BulletedList
-            - NumberedList
-        -
-          name: Media
-          items:
-            - Blockquote
-            - DrupalImage
-            - Table
-            - HorizontalRule
-        -
-          name: Tools
-          items:
-            - ShowBlocks
-            - Source
-            - Maximize
-            - Undo
-            - Redo
+    items:
+      - heading
+      - codeBlock
+      - fontColor
+      - fontBackgroundColor
+      - '|'
+      - bold
+      - italic
+      - underline
+      - alignment
+      - strikethrough
+      - superscript
+      - subscript
+      - removeFormat
+      - '|'
+      - bulletedList
+      - numberedList
+      - '|'
+      - blockQuote
+      - link
+      - drupalInsertImage
+      - insertTable
+      - horizontalLine
+      - '|'
+      - sourceEditing
+      - undo
+      - redo
+      - code
   plugins:
-    font:
-      font_names: ''
-      font_sizes: ''
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+        - heading5
+        - heading6
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
+    ckeditor5_list:
+      reversed: true
+      startIndex: true
+    ckeditor5_alignment:
+      enabled_alignments:
+        - left
+        - center
+        - right
+        - justify
+    ckeditor5_imageResize:
+      allow_resize: true
+    ckeditor_font_font_color:
+      font_colors: "#000|Black\r\n#FFF|White\r\n#1ABC9C|Strong Cyan\r\n#2ECC71|Emerald\r\n#3498DB|Bright Blue\r\n#9B59B6|Amethyst\r\n#4E5F70|Grayish Blue\r\n#F1C40F|Vivid Yellow\r\n#16A085|Dark Cyan\r\n#27AE60|Dark Emerald\r\n#2980B9|Strong Blue\r\n#8E44AD|Dark Violet\r\n#2C3E50|Desaturated Blue\r\n#F39C12|Orange\r\n#E67E22|Carrot\r\n#E74C3C|Pale Red\r\n#ECF0F1|Bright Silver\r\n#95A5A6|Light Grayish Cyan\r\n#DDD|Light Gray\r\n#D35400|Pumpkin\r\n#C0392B|Strong Red\r\n#BDC3C7|Silver\r\n#7F8C8D|Grayish Cyan\r\n#999|Dark Gray"
+      columns: 5
+      documentColors: 0
+    ckeditor_font_font_background_color:
+      font_backgroundcolors: "#000|Black\r\n#FFF|White\r\n#1ABC9C|Strong Cyan\r\n#2ECC71|Emerald\r\n#3498DB|Bright Blue\r\n#9B59B6|Amethyst\r\n#4E5F70|Grayish Blue\r\n#F1C40F|Vivid Yellow\r\n#16A085|Dark Cyan\r\n#27AE60|Dark Emerald\r\n#2980B9|Strong Blue\r\n#8E44AD|Dark Violet\r\n#2C3E50|Desaturated Blue\r\n#F39C12|Orange\r\n#E67E22|Carrot\r\n#E74C3C|Pale Red\r\n#ECF0F1|Bright Silver\r\n#95A5A6|Light Grayish Cyan\r\n#DDD|Light Gray\r\n#D35400|Pumpkin\r\n#C0392B|Strong Red\r\n#BDC3C7|Silver\r\n#7F8C8D|Grayish Cyan\r\n#999|Dark Gray"
+      columns: 5
+      documentColors: 0
+    editor_advanced_link_link:
+      enabled_attributes:
+        - aria-label
+        - class
+        - id
+        - rel
+        - target
+        - title
 image_upload:
   status: true
   scheme: public
   directory: inline-images
   max_size: ''
   max_dimensions:
-    width: null
-    height: null
+    width: 0
+    height: 0
