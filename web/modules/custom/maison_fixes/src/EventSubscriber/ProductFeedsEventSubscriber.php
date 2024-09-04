@@ -67,8 +67,11 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
     });
     $category_names = [];
     foreach ($categories as $key => $category) {
-      $category_name = Term::load($category['target_id'])->getName();
-      $category_names[$key] = $category_name;
+      $category_exists = Term::load($category['target_id']);
+      if ($category_exists) {
+        $category_name = $category_exists->getName();
+        $category_names[$key] = $category_name;
+      }
     }
     $category_names = implode(' > ', $category_names);
 
