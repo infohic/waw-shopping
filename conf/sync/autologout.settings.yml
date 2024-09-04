@@ -5,6 +5,7 @@ enabled: true
 timeout: 864000
 max_timeout: 864000
 padding: 20
+logout_regardless_of_activity: false
 no_individual_logout_threshold: true
 role_logout: true
 role_logout_max: false
