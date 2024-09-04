@@ -486,28 +486,28 @@
 
 .products-slider {
   margin: 0;
-    .product-info-section {
-      padding: 0 15px;
+  .product-info-section {
+    padding: 0 15px;
 
-      .field--name-quantity, .form-actions {
-        display: none;
-      }
-      fieldset {
-        margin: 5px 0;
-      }
-      fieldset:has(.form-type-radio:only-child) {
-        display: none;
-      }
-      p {
-        gap: 5px;
-        display: inline-flex;
-        font-size: 12px;
-        font-weight: 500;
-        color: #ff4747;
-        text-transform: uppercase;
-        text-align: center;
-      }
+    .field--name-quantity, .form-actions {
+      display: none;
     }
+    fieldset {
+      margin: 5px 0;
+    }
+    fieldset:has(.form-type-radio:only-child) {
+      display: none;
+    }
+    p {
+      gap: 5px;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ff4747;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  }
   .slick-slide {
     padding: 0 15px;
   }

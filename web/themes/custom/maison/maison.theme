@@ -105,6 +105,15 @@ function maison_preprocess_page(&$variables) {
       $variables['sidebar_first_grid_class'] = '';
       $variables['sidebar_second_grid_class'] = '';
     }
+  //Enable js code only on Cart page
+  if (\Drupal::service('path.matcher')->matchPath(\Drupal::service('path.current')->getPath(), '/cart')) {
+    $variables['#attached']['library'][] = 'maison/cart_js';
+  }
+  //Enable js code only on Shop page
+  if (\Drupal::service('path.matcher')->matchPath(\Drupal::service('path.current')->getPath(), '/shop*')) {
+    $variables['#attached']['library'][] = 'maison/shop_js';
+  }
+
 }
 
 /**

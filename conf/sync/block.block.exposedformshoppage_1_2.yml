@@ -14,8 +14,8 @@ third_party_settings:
     block_class: search
 id: exposedformshoppage_1_2
 theme: maison
-region: top_header_second
-weight: -34
+region: top_header_first
+weight: -38
 provider: null
 plugin: 'views_exposed_filter_block:shop-page_1'
 settings:

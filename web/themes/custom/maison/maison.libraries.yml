@@ -29,17 +29,29 @@ global-styling:
     js/global.js: { }
     js/custom/sliders.js: { }
     js/custom/page/price.js: { }
-    js/custom/page/shop.js: { }
     js/custom/page/product.js: { }
     js/custom/components/form.js: { }
     js/custom/components/menu.js: { }
     js/custom/components/breadcrumbs.js: { }
-    js/custom/components/pop_up.js: { }
     js/custom/components/video.js: { }
     js/custom/components/components.js: { }
   css:
     component:
       css/style.css: { }
+
+cart_js:
+  js:
+    js/custom/components/pop_up.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+shop_js:
+  js:
+    js/custom/page/shop.js: { }
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 slick:
   remote: http://kenwheeler.github.io/slick/

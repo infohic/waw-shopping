@@ -97,7 +97,7 @@
   }
 
   .product-wrapper {
-    padding: 0 15px;
+    padding: 0 5px;
     .gallery-section {
       padding: 0;
 
@@ -263,11 +263,11 @@
   }
 
   h3 {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
     color: #383739;
     text-transform: uppercase;
-    margin: 5px 12px 10px;
+    margin: 5px 0px 10px;
     text-align: start;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -316,18 +316,16 @@
   }
   .field--name-field-price-original {
     text-decoration: line-through;
-    // background: #383739;
-    padding: 0 10px;
     max-height: 25px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 24px;
     color: #383739;
-    // font-weight: bold;
+    padding-right: 25%;
   }
   .price {
     display: inline-flex;
     gap: 10px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 24px;
     color: #ffffff;
     font-weight: bold;
@@ -338,17 +336,17 @@
 
     .final-price {
       max-height: 25px;
-      color: #383739;
-      font-weight: normal;
+      font-weight: 700;
+      color: #29abe2;
     }
   }
   .field--name-salemessage {
-    color: #ff4747;
+    color: #29abe2;
   }
 
   .price-section {
     display: flex;
-    justify-content: center;
+    justify-content: start;
     .field--name-field-original-price {
       text-decoration: line-through;
       max-height: 25px;
@@ -362,7 +360,7 @@
     .main-price {
       .price {
         .final-price {
-          background: #ff4747;
+          background: #29abe2;
           padding: 0 10px;
           max-height: 25px;
         }
@@ -389,22 +387,29 @@
   }
 
   .sale-label {
-    background: #ff4747;
+    background: #29abe2;
     letter-spacing: 3px;
     padding: 5px;
   }
-  .discount-label {
+  .discount-block {
     position: absolute;
     top: 0;
     left: 0;
     right: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .discount-label {
     background: #29abe2;
     color: white;
-    padding: 2px 15px
+    padding: 2px 15px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    font-weight: 900;
   }
-
-  .pager {
-
+  img {
+    border-radius: 15px;
   }
 
   .pager__item--first,
@@ -414,6 +419,7 @@
 
   .product-info-section {
     text-align: center;
+    padding: 0;
     .field--name-quantity {
       display: none;
     }
@@ -433,12 +439,10 @@
           background:none;
         }
 
-        .form-item.form-item-purchased-entity-0-attributes-attribute-capacity {
-          flex: 0 0 22%;
-          margin: 4px 2px 2px 2px;
-          // background: #ed557f;
-          // color: #fff;
-          // padding: 3px;
+        .form-item:has(.product--rendered-attribute__selected) {
+          order: -1;
+          background:none;
+          // margin-right: 15px;
         }
 
         .form-item:has(.product--rendered-attribute__selected) {
@@ -464,7 +468,7 @@
           border: none;
         }
 
-        input:checked + label[for*="capacity"], input:checked + label[for*="size"] {
+        input:checked + label[for*="capacity"] {
           background-color: #000000;
           color: #ffffff;
           width: 38px;
@@ -472,7 +476,7 @@
           font-size: 9px;
           display: block;
         }
-        input + label[for*="capacity"], input + label[for*="size"] {
+        input + label[for*="capacity"] {
           background-color: #e0e0e0;
           color: #000;
           width: 38px;
@@ -484,6 +488,7 @@
         label.option {
           cursor: pointer;
           margin: 0 2px;
+          border: none;
 
           .color_field__swatch {
             border: 1px solid;
@@ -504,8 +509,14 @@
           position: absolute;
           border: none;
           background: none;
-          padding: 3px 42px 3px 3px;
           border-radius: unset;
+          padding: 14px;
+        }
+
+        input:checked + label[for*="scent"]{
+          border: #949494 1px solid;
+          margin: -3px;
+          padding: 1px;
         }
 
         .product--rendered-attribute__selected.form-radio:checked {
@@ -514,6 +525,7 @@
 
         .product--rendered-attribute__selected.form-radio:checked:after {
           content: '';
+          background-color: transparent;
         }
 
         .form-item-purchased-entity-0-attributes-attribute-scent {
@@ -572,7 +584,7 @@
       top: 10%;
       left: 8%;
       padding: 10px;
-      background: #ff4747;
+      background: #29abe2;
       font-size: 24px;
       letter-spacing: 0px;
       color: #ffffff;

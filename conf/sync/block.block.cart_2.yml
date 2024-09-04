@@ -9,7 +9,7 @@ dependencies:
 id: cart_2
 theme: maison
 region: top_header_second
-weight: -35
+weight: -36
 provider: null
 plugin: commerce_cart
 settings:
@@ -18,4 +18,5 @@ settings:
   label_display: '0'
   provider: commerce_cart
   dropdown: true
+  show_if_empty: true
 visibility: {  }
