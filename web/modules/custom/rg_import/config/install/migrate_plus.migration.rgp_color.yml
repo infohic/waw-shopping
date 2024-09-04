@@ -45,11 +45,26 @@ source:
 process:
   attribute: constants/type
   name: label
+  field_code:
+    - plugin: machine_name
+      source: code
+    - plugin: substr
+      start: 0
+      length: 32
+  attribute_value_id:
+    - plugin: skip_on_value
+      source: lang
+      method: process
+      value: '@default_language'
+    - plugin: migration_lookup
+      source: '@field_code'
+      migration: rgp_color
+      no_stub: true
 
 destination:
-  plugin: update_existing_entities
+  plugin: entity:commerce_product_attribute_value
   destination_module: commerce_product
-  entity_type: commerce_product_attribute_value
   attribute: color
   overwrite_properties:
     - name
+    - field_code
