@@ -169,7 +169,7 @@
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.0",
         "drupal/advagg": "^6.0@alpha",
-        "drupal/autologout": "^1.5",
+        "drupal/autologout": "^2.0",
         "drupal/better_exposed_filters": "^6.0",
         "drupal/block_classes": "^1.0",
         "drupal/block_exclude_pages": "^2.1",
