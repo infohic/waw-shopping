@@ -95,7 +95,7 @@ content:
         class: ''
     weight: 0
     region: content
-  name:
+  title:
     type: string
     label: hidden
     settings:
@@ -149,6 +149,7 @@ hidden:
   metakeywords: true
   metatitle: true
   mpn: true
+  name: true
   onsale: true
   packing: true
   price: true
@@ -175,7 +176,6 @@ hidden:
   suppliersku: true
   texture: true
   timestamp: true
-  title: true
   typofpro: true
   upc: true
   use: true

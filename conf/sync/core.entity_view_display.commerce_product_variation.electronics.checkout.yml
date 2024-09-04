@@ -233,7 +233,7 @@ content:
         class: ''
     weight: 0
     region: content
-  name:
+  title:
     type: string
     label: hidden
     settings:
@@ -383,6 +383,7 @@ hidden:
   movementtype: true
   mpn: true
   multilineoperation: true
+  name: true
   numofbat: true
   numofcha: true
   numofkey: true
@@ -448,7 +449,6 @@ hidden:
   targetaudience: true
   telmoudes: true
   timestamp: true
-  title: true
   tvsize: true
   vidcapres: true
   wattage: true

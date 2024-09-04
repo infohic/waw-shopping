@@ -83,7 +83,7 @@ content:
         class: ''
     weight: 0
     region: content
-  name:
+  title:
     type: string
     label: hidden
     settings:
@@ -132,6 +132,7 @@ hidden:
   metadescription: true
   metakeywords: true
   metatitle: true
+  name: true
   onsale: true
   packing: true
   price: true
@@ -152,7 +153,6 @@ hidden:
   sku: true
   suppliername: true
   timestamp: true
-  title: true
   typofpro: true
   use: true
   volume: true

@@ -106,7 +106,7 @@ content:
         class: ''
     weight: 0
     region: content
-  name:
+  title:
     type: string
     label: hidden
     settings:
@@ -159,6 +159,7 @@ hidden:
   metakeywords: true
   metatitle: true
   mpn: true
+  name: true
   netweight: true
   onsale: true
   packing: true
@@ -180,7 +181,6 @@ hidden:
   sku: true
   suppliersku: true
   timestamp: true
-  title: true
   use: true
   volume: true
   wawpetsuppliername: true
