@@ -29,21 +29,22 @@
   }
 }
 .slideout-toggle {
+  display: inline-block !important;
   font-size: 22px;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   cursor: pointer;
-  padding: 30px 25px;
+  padding: 25px 40px;
   line-height: 1;
   color: #000000;
   border-width: 0;
   outline: none;
-  display: inline-block !important;
-  background-color: #ffffff;
-  left: auto;
-  right: 0;
-  bottom: 0;
+  left: 0;
+  top: 60px;
+  right: auto;
+  z-index: 99;
+  background: none;
   .burger-icon {
     width: 45px;
     height: 30px;
@@ -51,8 +52,9 @@
     position: absolute;
     transition: 0.5s ease-in-out;
     cursor: pointer;
+    top: 60%;
     transform: translate(-16%, -50%);
-    z-index: 500;
+    margin-top: -3%;
     span {
       display: block;
       position: absolute;
@@ -94,6 +96,7 @@
   }
   .burger-icon.open {
     span {
+      background: #ffffff;
       &:nth-child(1) {
         display: none;
       }
@@ -116,24 +119,16 @@
 .slideout-toggle--fixed {
   backface-visibility: hidden;
   position: absolute;
-  z-index: 500;
+  z-index:99;
   transition: transform 300ms ease,padding 200ms ease;
 }
 
-.slideout-open .slideout-menu {
-  display: block !important;
-  z-index: 4;
-}
-
-.js-slideout-toggle--fixed-open {
-  right: 18.5rem;
-  bottom: 130px;
-}
-
 @media (max-width: 992px) {
-  .js-slideout-toggle--fixed-open {
-    right: 19rem;
-    bottom: 70px;
+  .slideout-toggle {
+    background-color: transparent;
+  }
+  .slideout-open .slideout-menu {
+    width: 100% !important;
   }
   .slideout-menu {
     .sf-depth-1 {
@@ -141,6 +136,13 @@
         display: block !important;
         width: 35%;
         height: 105px;
+        a {
+          text-align: right;
+        }
+        img {
+          height: 105px;
+          width: auto;
+        }
         a:after {
           content: '';
         }
@@ -157,7 +159,7 @@
       color: #000000;
       padding-left: 10px;
       font-weight: bold;
-      }
+    }
     select:has(option[value="AED"][selected="selected"]) {
       background-image: url("/themes/custom/maison/images/dihram.png");
       background-position-x: calc(100% - 12px);
@@ -170,5 +172,17 @@
       background-image: url("/themes/custom/maison/images/lbp.png");
       background-position-x: calc(100% - 12px);
     }
+  }
+}
+
+@media (max-width: 576px) {
+  .slideout-toggle {
+    top: 60px;
+  }
+}
+
+@media (max-width: 320px) {
+  .slideout-toggle {
+    top: 60px;
   }
 }

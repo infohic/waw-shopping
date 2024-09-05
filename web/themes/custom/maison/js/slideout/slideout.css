@@ -39,6 +39,9 @@ body {
   opacity: 1;
   transition: opacity 0.25s linear;
   visibility: visible;
-  left: auto;
+  left: 0;
   background: #29abe2;
+  display: block !important;
+  z-index: 4;
+  width: 25%;
 }
