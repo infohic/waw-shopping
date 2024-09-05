@@ -90,9 +90,11 @@ dependencies:
     - image.style.webp_product_page_560x850
   module:
     - colorbox
+    - commerce_order
     - commerce_price
     - commerce_stock_field
     - field_formatter_class
+    - price_difference_formatter
     - text
     - video
 id: commerce_product_variation.smart_entry.default
@@ -159,13 +161,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -177,13 +179,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -198,12 +200,20 @@ content:
     weight: 10
     region: content
   field_price_original:
-    type: commerce_price_default
+    type: commerce_price_calculated
     label: hidden
     settings:
       strip_trailing_zeroes: false
       currency_display: symbol
-    third_party_settings: {  }
+      adjustment_types:
+        tax: tax
+        fee: '0'
+        promotion: '0'
+        shipping: '0'
+        shipping_promotion: '0'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 8
     region: content
   field_promo_end_date:
@@ -243,12 +253,23 @@ content:
     weight: 12
     region: content
   price:
-    type: commerce_price_default
+    type: price_difference_formatter
     label: hidden
     settings:
-      strip_trailing_zeroes: false
       currency_display: symbol
-    third_party_settings: {  }
+      adjustment_types:
+        promotion: promotion
+        tax: tax
+        fee: 0
+        shipping: 0
+        shipping_promotion: 0
+      strip_trailing_zeroes: 0
+      display_elements:
+        discount_percentage: 0
+        discount_currency: 0
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
     region: content
   product_id:

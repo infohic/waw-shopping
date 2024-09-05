@@ -15,9 +15,9 @@ source:
   domain: 'akeneo.hicmedia.com'
   apiname: 'customapi/api'
   version: 'V1'
-  inside_page: 'GetShoppingProductDetails'
+  inside_page: 'GetSmartEntryProductDetails'
 
-  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetShoppingProductDetails?sku=aaa'
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/GetSmartEntryProductDetails?sku=aaa'
   item_selector: data
   authentication:
     plugin: oauth2

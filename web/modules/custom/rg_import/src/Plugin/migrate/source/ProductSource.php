@@ -117,6 +117,10 @@ class ProductSource extends SourcePluginExtension
           $url .= '/' . $version;
           $url .= '/' . $inside_page;
           $url .= '?sku=' . $item->sku;
+          // Checking for smart entry type of product
+          if ($type === 'smart_entry') {
+            $url .= '&cur=USD';
+          }
           $urls[] = $url;
         }
       }
