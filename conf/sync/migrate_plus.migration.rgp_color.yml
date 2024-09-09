@@ -19,10 +19,9 @@ source:
   domain: akeneo.hicmedia.com
   apiname: customapi/api
   version: V1
-  inside_page: GetList
-  query: '?code=color'
+  inside_page: GetColors
   track_changes: true
-  urls: 'http://akeneo.hicmedia.com/customapi/api/en_US/V1/GetList'
+  urls: 'http://akeneo.hicmedia.com/customapi/api/en_US/V1/GetColors'
   item_selector: data
   authentication:
     plugin: oauth2
@@ -40,6 +39,10 @@ source:
       name: label
       label: Name
       selector: label
+    -
+      name: hex
+      label: 'Hex Code'
+      selector: hex
   ids:
     code:
       type: string
@@ -56,6 +59,15 @@ process:
       plugin: substr
       start: 0
       length: 32
+  field_color:
+    -
+      plugin: skip_on_empty
+      source: hex
+      method: process
+    -
+      plugin: callback
+      callable: strtoupper
+      source: hex
   attribute_value_id:
     -
       plugin: skip_on_value
@@ -74,4 +86,5 @@ destination:
   overwrite_properties:
     - name
     - field_code
+    - field_color
 migration_dependencies: null
