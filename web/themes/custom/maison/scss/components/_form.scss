@@ -90,11 +90,29 @@ input[type="radio"] {
 }
 input[type='checkbox']:checked:after,
 input[type='radio']:checked:after {
-  content: '✔';
+  // content: '✔';
+  // color: #383739;
+  // font-size: 20px;
+  // position: absolute;
+  // margin: 4px 0 0 -7px;
+  content: " ";
   color: #383739;
   font-size: 20px;
   position: absolute;
-  margin: 4px 0 0 -7px;
+  margin: 5px 0 0 -4px;
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  border-radius: 50%;
+//   content: "⚪";
+//   font-size: 7px;
+//   position: absolute;
+//   margin: 4px 0 0 -4px;
+//   color: white;
+}
+input[type='checkbox']:checked:after,
+input[type='radio']:checked{
+  background-color: black;
 }
 input[type='submit'] {
   background: #29abe2;
