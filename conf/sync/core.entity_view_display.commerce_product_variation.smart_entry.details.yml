@@ -88,12 +88,12 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.weight
     - field.field.commerce_product_variation.smart_entry.width
     - field.field.commerce_product_variation.smart_entry.workinghumidity
-    - image.style.webp_product_page_560x850
+    - responsive_image.styles.mobile_product
   module:
     - commerce_order
     - field_formatter_class
-    - image
     - price_difference_formatter
+    - responsive_image
     - text
 id: commerce_product_variation.smart_entry.details
 targetEntityType: commerce_product_variation
@@ -111,26 +111,24 @@ content:
     weight: 9
     region: content
   field_gallery:
-    type: image
+    type: responsive_image
     label: hidden
     settings:
+      responsive_image_style: mobile_product
       image_link: content
-      image_style: webp_product_page_560x850
       image_loading:
         attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 4
     region: content
   field_image:
-    type: image
+    type: responsive_image
     label: hidden
     settings:
+      responsive_image_style: mobile_product
       image_link: content
-      image_style: webp_product_page_560x850
       image_loading:
         attribute: lazy
     third_party_settings:

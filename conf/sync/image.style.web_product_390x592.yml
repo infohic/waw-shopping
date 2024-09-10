@@ -1,0 +1,21 @@
+uuid: 56dd7860-b8bf-4ed1-a604-a53f26ce904f
+langcode: en
+status: true
+dependencies: {  }
+name: web_product_390x592
+label: 'Web Product 390x592'
+effects:
+  1e8fedcb-8ed4-4ab9-8e97-ec7a35f61421:
+    uuid: 1e8fedcb-8ed4-4ab9-8e97-ec7a35f61421
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 390
+      height: 592
+      anchor: center-center
+  b8f5cb4b-5682-45bf-9cdc-8600e3203689:
+    uuid: b8f5cb4b-5682-45bf-9cdc-8600e3203689
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

@@ -1,0 +1,29 @@
+uuid: 5853a778-8d89-450b-8cde-840a2b6bc20b
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.add_block_mobile
+    - image.style.add_block_small_web
+  theme:
+    - maison
+id: mobile_add_block
+label: 'Mobile add block'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: add_block_small_web
+    breakpoint_id: maison.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: add_block_small_web
+    breakpoint_id: maison.tablet
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: add_block_mobile
+    breakpoint_id: maison.mobile
+    multiplier: 1x
+breakpoint_group: maison
+fallback_image_style: '_original image_'
