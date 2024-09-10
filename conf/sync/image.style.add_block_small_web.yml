@@ -1,0 +1,21 @@
+uuid: b22674d5-a1b6-42bc-aefd-f60391fe244d
+langcode: en
+status: true
+dependencies: {  }
+name: add_block_small_web
+label: 'Add block small WEB'
+effects:
+  cd4209d7-e5d7-4358-ad98-577650678780:
+    uuid: cd4209d7-e5d7-4358-ad98-577650678780
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 245
+      height: 245
+      anchor: center-center
+  5bf8da51-6973-4c72-be5c-10cfd82ff927:
+    uuid: 5bf8da51-6973-4c72-be5c-10cfd82ff927
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

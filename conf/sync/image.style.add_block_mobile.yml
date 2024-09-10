@@ -1,0 +1,21 @@
+uuid: 283fd4cf-deea-42b5-99f9-f8b330d42e79
+langcode: en
+status: true
+dependencies: {  }
+name: add_block_mobile
+label: 'Add block mobile'
+effects:
+  3531186f-debc-4fab-b22b-e6436529bd1d:
+    uuid: 3531186f-debc-4fab-b22b-e6436529bd1d
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 284
+      height: 284
+      anchor: center-center
+  5f29cddc-48f7-4141-b573-4925cd364660:
+    uuid: 5f29cddc-48f7-4141-b573-4925cd364660
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp
