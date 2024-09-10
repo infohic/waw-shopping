@@ -14,14 +14,6 @@ targetEntityType: commerce_product_attribute_value
 bundle: color
 mode: default
 content:
-  field_code:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_color:
     type: color_field_formatter_swatch
     label: hidden
@@ -48,4 +40,5 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_code: true
   search_api_excerpt: true
