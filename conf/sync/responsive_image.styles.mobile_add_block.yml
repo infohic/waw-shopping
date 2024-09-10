@@ -12,7 +12,12 @@ label: 'Mobile add block'
 image_style_mappings:
   -
     image_mapping_type: image_style
-    image_mapping: add_block_small_web
+    image_mapping: '_original image_'
+    breakpoint_id: maison.wide
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: '_original image_'
     breakpoint_id: maison.desktop
     multiplier: 1x
   -
