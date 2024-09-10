@@ -2,53 +2,65 @@
 
 namespace Drupal\mdm_device\Services;
 
+use Drupal\Core\Site\Settings;
 use Drupal\mdm_device\Repository\DeviceRepository;
+use Google\Auth\Credentials\ServiceAccountCredentials;
+use Google\Auth\Middleware\AuthTokenMiddleware;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\HandlerStack;
 
 class DeviceService
 {
-
   protected Client $googleApiClient;
   protected DeviceRepository $deviceRepository;
 
-  public function __construct()
-  {
+  public function __construct(DeviceRepository $deviceRepository) {
+    // Get the firebase json from settings
+    $firebase_json = Settings::get('firebase_json');
+    $json = json_decode($firebase_json, true);
+
+    // Load credentials from the JSON array
+    $credentials = new ServiceAccountCredentials(
+      ['https://www.googleapis.com/auth/firebase.messaging'],
+      $json
+    );
+
+    // Create a Guzzle handler stack and push the AuthTokenMiddleware
+    $this->authToken = $credentials->fetchAuthToken()['access_token'] ?? '';
+
+    // Initialize the Google API client with the base URI and handler stack
     $this->googleApiClient = new Client([
-      'base_uri' => 'https://fcm.googleapis.com/',
+      'base_uri' => 'https://fcm.googleapis.com/v1/',
       'headers' => [
-        'Authorization' => 'key=' .
-          'AAAAnbkKFYY:APA91bH8YFRPKxLBuCdoqwFWh3mr6aZP430cEMDjEGQXLyQAuwdSf7CC_x0IjxsUmDdzokqQUdwIfUdX03O-bOoSXkUrBgJJFJW49HBv1PR24A0__0hJaGxO-mzB1NQtk-0uwZcScSxJ',
         'Content-Type' => 'application/json',
+        'Authorization' => 'Bearer ' . $this->authToken,
       ],
     ]);
 
-    $this->deviceRepository = new DeviceRepository();
+    $this->deviceRepository = $deviceRepository;
   }
 
-  public function pushNotificationByCurrentUser($message, $additionalData = null){
+  public function pushNotificationByCurrentUser($message, $additionalData = null)
+  {
     $userId = \Drupal::currentUser()->id();
     $ids = $this->deviceRepository->getTokensOfAllSubscribedDevicesByUser($userId);
 
-    if($ids) {
-      return $this->googleApiClient->post('fcm/send', [
-        'json' => [
-          'registration_ids' => $ids,
-          'notification' => $message,
-          'data' => $additionalData,
-        ]
-      ])->getBody()->getContents();
+    if ($ids) {
+      return $this->sendNotification($ids, $message, $additionalData);
     }
+
     return [];
   }
 
-  public function pushNotification($message, $additionalData = null){
+  public function pushNotification($message, $additionalData = null)
+  {
     $ids = $this->deviceRepository->getTokensOfAllSubscribedDevices();
 
     if ($ids) {
-      $idChunks = array_chunk($ids, 500);
       $responses = [];
-      foreach ($idChunks as $chunk) {
-        $response = $this->sendNotificationChunk($chunk, $message, $additionalData);
+      foreach ($ids as $id) {
+        $response = $this->sendNotification($id, $message, $additionalData);
         $responses[] = $response;
       }
 
@@ -58,15 +70,26 @@ class DeviceService
     return [];
   }
 
-  private function sendNotificationChunk($registrationIds, $message, $additionalData = null) {
-    return $this->googleApiClient->post('fcm/send', [
-      'json' => [
-        'registration_ids' => $registrationIds,
+  private function sendNotification($token, $message, $additionalData = null)
+  {
+    // Prepare the message payload according to the HTTP v1 API format
+    $payload = [
+      'message' => [
+        'token' => $token,
         'notification' => $message,
         'data' => $additionalData,
       ]
-    ])->getBody()->getContents();
+    ];
+
+    try {
+      $response = $this->googleApiClient->post('https://fcm.googleapis.com/v1/projects/waw-beauty/messages:send', [
+        'json' => $payload,
+      ]);
+
+      return $response->getBody()->getContents();
+    } catch (GuzzleException $e) {
+      \Drupal::logger('mdm_device')->error('Notification send failed: @message', ['@message' => $e->getMessage()]);
+      return [];
+    }
   }
-
-
 }

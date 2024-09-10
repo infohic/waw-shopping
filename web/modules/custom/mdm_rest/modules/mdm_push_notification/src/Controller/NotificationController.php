@@ -7,17 +7,36 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\mdm_device\Services\DeviceService;
 use Drupal\mdm_push_notification\DataObject\Payload\GeneralPayload;
+use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
-class NotificationController extends ControllerBase
-{
+class NotificationController extends ControllerBase {
 
+  /**
+   * The device service.
+   *
+   * @var \Drupal\mdm_device\Services\DeviceService
+   */
   protected DeviceService $deviceService;
 
-  public function __construct()
-  {
-    $this->deviceService = new DeviceService();
+  /**
+   * Constructs a NotificationController object.
+   *
+   * @param \Drupal\mdm_device\Services\DeviceService $deviceService
+   *   The device service.
+   */
+  public function __construct(DeviceService $deviceService) {
+    $this->deviceService = $deviceService;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+      $container->get('mdm_device.device_service')
+    );
   }
 
   public function pushNotification(Request $request, $type)
@@ -34,7 +53,6 @@ class NotificationController extends ControllerBase
       if ($categoryId !== "") {
         $additionalData['type'] = 'category';
         $additionalData['categoryId'] = $categoryId;
-//        $additionalData['categoryName'] = Term::load($categoryId)->label();
 
         $query = \Drupal::entityQuery('commerce_product_variation')
           ->condition('field_category', $categoryId)
@@ -47,12 +65,12 @@ class NotificationController extends ControllerBase
           $productIds[] = $variation->get('product_id')->getString();
           $productIds = array_unique($productIds);
         }
+        $productIds = implode(',', $productIds);
         $additionalData['products'] = $productIds;
       }
       if ($brandId !== "") {
         $additionalData['type'] = 'brand';
         $additionalData['brandId'] = $brandId;
-//        $additionalData['brandName'] = Term::load($brandId)->label();
 
         $query = \Drupal::entityQuery('commerce_product_variation')
           ->condition('field_brand', $brandId)
@@ -65,6 +83,7 @@ class NotificationController extends ControllerBase
           $productIds[] = $variation->get('product_id')->getString();
           $productIds = array_unique($productIds);
         }
+        $productIds = implode(',', $productIds);
         $additionalData['products'] = $productIds;
       }
       if ($productId !== "") {
@@ -75,44 +94,12 @@ class NotificationController extends ControllerBase
       $response = $this->deviceService->pushNotification($message, $additionalData);
     }
 
-//    if ($type === 'category') {
-//      $category = Term::load($data['id']);
-//      $message = (new CategoryPayload($category))->getPayload();
-//      $additionalData = $message;
-//      $additionalData['type'] = $type;
-//      $additionalData['categoryId'] = $category->id();
-//
-//      $query = \Drupal::entityQuery('commerce_product_variation')
-//        ->condition('field_category', $category->id())
-//        ->condition('status', 1)
-//        ->accessCheck(false);
-//      $variationIds = $query->execute();
-//      $variations = ProductVariation::loadMultiple($variationIds);
-//      $productIds = [];
-//      foreach ($variations as $variation) {
-//        $productIds[] = $variation->get('product_id')->getString();
-//        $productIds = array_unique($productIds);
-//      }
-//      $additionalData['products'] = $productIds;
-//
-//      $response = $this->deviceService->pushNotification($message, $additionalData);
-//    }
-//
-//    if ($type === 'productVariation') {
-//      $productVariation = ProductVariationCustom::load($data['id']);
-//      $message = (new ProductVariationPayload($productVariation))->getPayload();
-//      $additionalData = $message;
-//      $additionalData['type'] = $type;
-//      $additionalData['productId'] = $productVariation->getProductId();
-//      $response = $this->deviceService->pushNotification($message, $additionalData);
-//    }
 
     return new JsonResponse($response, 200);
   }
 
   public function notificationsPage()
   {
-    $database = \Drupal::database();
     $notifications = [];
 
     //TODO General notification builder
@@ -120,59 +107,6 @@ class NotificationController extends ControllerBase
       'title' => 'General notification',
       'notifyUrl' => Url::fromRoute('mdm_push_notification.push_product_variation_notification', ['type' => 'general'])->toString()
     ];
-
-
-//    //TODO Product variations notification builder
-//    $results = $database->select('commerce_product_variation_field_data', 'pv')
-//      ->fields('pv', ['variation_id'])
-//      ->condition('status', '1')
-//      ->orderBy('changed', 'DESC')
-//      ->execute()
-//      ->fetchAll();
-//    $variations = [];
-//    foreach ($results as $result) {
-//      $variation = ProductVariation::load($result->variation_id);
-//      if ($variation !== NULL) {
-//
-//        $variations[] = [
-//          'name' => $variation->getTitle(),
-//          'id' => $variation->id(),
-//          'changed' => $variation->getChangedTime(),
-//          'link' =>
-//            Url::fromRoute('entity.commerce_product.canonical', ['commerce_product' => $variation->getProductId()])->toString() . "?v=" . $variation->id(),
-//        ];
-//      }
-//    }
-//    $notifications['productVariations'] = [
-//      'title' => 'Product Variations Notification',
-//      'items' => $variations,
-//      'notifyUrl' => Url::fromRoute('mdm_push_notification.push_product_variation_notification', ['type' => 'productVariation'])->toString()
-//    ];
-//
-//
-//    //TODO Categories notification builder
-//    $results = $database->select('taxonomy_term_field_data', 'tfd')
-//      ->fields('tfd', ['tid'])
-//      ->condition('status', '1')
-//      ->condition('vid', 'categories')
-//      ->orderBy('changed', 'DESC')
-//      ->execute()
-//      ->fetchAll();
-//    $productTerms = [];
-//    foreach ($results as $result) {
-//      $term = Term::load($result->tid);
-//      $productTerms[] = [
-//        'name' => $term->getName(),
-//        'id' => $term->id(),
-//        'changed' => $term->getChangedTime()
-//      ];
-//    }
-//
-//    $notifications['categories'] = [
-//      'title' => 'Categories Notification',
-//      'items' => $productTerms,
-//      'notifyUrl' => Url::fromRoute('mdm_push_notification.push_product_variation_notification', ['type' => 'category'])->toString()
-//    ];
 
     return [
       '#theme' => 'push_notifications',
