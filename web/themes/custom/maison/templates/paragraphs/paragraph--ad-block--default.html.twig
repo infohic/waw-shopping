@@ -38,18 +38,16 @@
  * @ingroup themeable
  */
 #}
-{%
-  set classes = [
+{% set classes = [
   'paragraph',
   'paragraph--type--' ~ paragraph.bundle|clean_class,
   view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
   not paragraph.isPublished() ? 'paragraph--unpublished'
-]
-%}
+] %}
 {% block paragraph %}
   <div{{ attributes.addClass(classes) }}>
     {% block content %}
-      <a href="{{ content.field_slide_link[0]['#url_title'] }}">
+      <a href="{{ content.field_slide_link[0]['#url'].toString() }}">
         {{ content.field_image }}
         <h2>{{ content.field_title }}</h2>
       </a>
