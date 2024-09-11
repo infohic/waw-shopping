@@ -6,10 +6,11 @@ mdm_push_notification.push_product_variation_notification:
   requirements:
     _permission: 'access content'
 
-mdm_push_notification.push_notifications_page:
+mdm_push_notification.notifications_page:
   path: '/admin/push-notifications'
   defaults:
     _controller: '\Drupal\mdm_push_notification\Controller\NotificationController::notificationsPage'
-    _title: ''
+    _title: 'Push Notifications'
   requirements:
-    _permission: 'access content'
+    _permission: 'administer site configuration'
+
