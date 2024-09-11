@@ -40,8 +40,8 @@ body {
   transition: opacity 0.25s linear;
   visibility: visible;
   left: 0;
-  background: #29abe2;
+  background: #fff;
   display: block !important;
-  z-index: 4;
+  z-index: 102;
   width: 25%;
 }
