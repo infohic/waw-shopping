@@ -95,14 +95,17 @@
 
     {% if page.slideout %}
       {# slideout #}
-      <div class="clearfix slideout">
-        {# slideout__container #}
-        <div class="clearfix slideout__container">
-          <div class="slideout__section">
-            {{ page.slideout }}
+      <div class="slideout-outside-block">
+        <div class="clearfix slideout">
+          {# slideout__container #}
+          <div class="clearfix slideout__container">
+            <div class="slideout__section">
+              {{ page.slideout }}
+            </div>
           </div>
+          {# EOF:slideout__container #}
         </div>
-        {# EOF:slideout__container #}
+        <div class="overlay"></div>
       </div>
       {# EOF: slideout #}
 
