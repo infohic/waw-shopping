@@ -209,3 +209,30 @@ function mdm_shop_preprocess_breadcrumb(array &$variables) {
     $variables['breadcrumb'] = array_merge($variables['breadcrumb'], $breadcrumb);
   }
 }
+
+/**
+ * Implements hook_preprocess_views_view().
+ */
+function mdm_shop_preprocess_views_view(array &$variables) {
+  if ($variables['view']->id() === 'shop') {
+    $request = \Drupal::service('request_stack')->getCurrentRequest();
+    $current_path = $request->getPathInfo();
+
+    $path_parts = explode('/', trim($current_path, '/'));
+
+    $category_key = array_search('category', $path_parts);
+    $category_id = NULL;
+    $category = NULL;
+
+    if ($category_key !== FALSE && isset($path_parts[$category_key + 1])) {
+      $category_part = $path_parts[$category_key + 1];
+
+      if (preg_match('/-(\d+)$/', $category_part, $matches)) {
+        $category_id = $matches[1];
+      }
+      $category = Term::load($category_id);
+    }
+
+    $variables['category'] = $category ? $category->getName() : 'MY SHOP';
+  }
+}
