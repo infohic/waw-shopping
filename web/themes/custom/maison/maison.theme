@@ -77,6 +77,9 @@ function maison_preprocess_page(&$variables) {
     if (isset($content['price_2'])) {
       $variables['price_filter'] = $content['price_2'];
     }
+    if (isset($content['maison_onsale'])) {
+      $variables['onsale_filter'] = $content['maison_onsale'];
+    }
   }
 
   $slideout = $variables['page']['slideout'];
