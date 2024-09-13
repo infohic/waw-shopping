@@ -1,8 +1,94 @@
 .slideout {
   padding: 34px 0;
   display: none;
+  .footer-social-bookmarks {
+    margin: 0;
+    padding: 20px;
+  }
 }
+
+.slideout-outside-block {
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, .7);
+    z-index: 100;
+  }
+}
+.slideout-outside-block.slideout-open {
+  .overlay {
+    display: block !important;
+  }
+}
+
 .slideout-menu {
+  .sf-menu {
+    li.sf-depth-1 {
+      float: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #29abe2;
+      border-top: 1px solid #29abe2;
+      height: auto;
+      column-gap: 30px;
+      flex-wrap: wrap;
+
+      .sf-sub-indicator {
+        height: 16px;
+        top: 50%;
+        right: 0;
+        &::after {
+          content: url("/themes/custom/maison/images/arr.png");
+          filter: brightness(0);
+        }
+      }
+
+      a.sf-depth-1 {
+        height: 105px;
+        display: flex;
+        align-items: center;
+      }
+
+      ul {
+        border-top: 1px solid #ebebeb;
+        background-color: #29abe2;
+        padding-left: 15px;
+        li {
+          background-color: #fff;
+        }
+        .sf-clone-parent {
+          a {
+            display: block;
+            height: auto;
+          }
+        }
+      }
+    }
+    li.sf-depth-2 {
+      .sf-sub-indicator {
+        right: 10px;
+      }
+    }
+    .mobile-category-image {
+      display: block !important;
+      width: 35%;
+      height: auto;
+      a {
+        padding: 0;
+        margin: 0;
+        text-align: right;
+      }
+      img {
+        height: 104px;
+        width: auto;
+      }
+    }
+  }
 
   .sf-accordion-toggle {
     display: none;
@@ -96,7 +182,6 @@
   }
   .burger-icon.open {
     span {
-      background: #ffffff;
       &:nth-child(1) {
         display: none;
       }
@@ -119,8 +204,22 @@
 .slideout-toggle--fixed {
   backface-visibility: hidden;
   position: absolute;
-  z-index:99;
+  z-index: 102;
   transition: transform 300ms ease,padding 200ms ease;
+}
+
+@media (min-width: 992px) {
+  .region-slideout {
+    .logo-img {
+      display: none;
+    }
+  }
+  .slideout-toggle.js-slideout-toggle--fixed-open {
+    left: 24%;
+  }
+  .slideout-toggle--fixed {
+    z-index: 101;
+  }
 }
 
 @media (max-width: 992px) {

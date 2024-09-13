@@ -7,24 +7,27 @@ dependencies:
     - field.field.paragraph.ad_block.field_slide_link
     - field.field.paragraph.ad_block.field_title
     - paragraphs.paragraphs_type.ad_block
+    - responsive_image.styles.mobile_add_block
   module:
     - field_formatter_class
-    - image
     - link
+    - responsive_image
 id: paragraph.ad_block.default
 targetEntityType: paragraph
 bundle: ad_block
 mode: default
 content:
   field_image:
-    type: image
+    type: responsive_image
     label: hidden
     settings:
+      responsive_image_style: mobile_add_block
       image_link: ''
-      image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
     region: content
   field_slide_link:

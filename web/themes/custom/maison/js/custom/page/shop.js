@@ -43,6 +43,9 @@
         $(once('shop', '.color-facet h2', context)).click(function () {
           $('.color-facet h2').toggleClass('closed');
         });
+        $(once('shop', '.onsale-facet h2', context)).click(function () {
+          $('.onsale-facet h2').toggleClass('closed');
+        });
 
         $('.facet, .search-facet .form-search').attr('placeholder', 'Search');
       }

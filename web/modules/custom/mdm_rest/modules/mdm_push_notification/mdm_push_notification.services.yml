@@ -3,3 +3,10 @@ services:
     class: Drupal\mdm_push_notification\EventSubscriber\CommerceSubscriber
     tags:
       - { name: event_subscriber }
+
+  mdm_push_notification.controller.notification:
+    class: Drupal\mdm_push_notification\Controller\NotificationController
+    arguments: [ '@mdm_device.device_service' ]
+    tags:
+      - { name: controller.service_arguments }
+

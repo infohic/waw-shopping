@@ -277,6 +277,7 @@
         "facets/jquery-ui-touch-punch": "^1.11",
         "fortawesome/font-awesome": "^5.15",
         "gjunge/jquery.rateit": "^1.1",
+        "google/auth": "^1.42",
         "harvesthq/chosen": "^1.8",
         "jackmoore/colorbox": "^1.6",
         "jsanahuja/jqueryinstagramfeed": "^1.4",

@@ -1,0 +1,34 @@
+uuid: e0498201-f6b3-492b-bb3f-f5de0e62fd3b
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.mobile_product
+    - image.style.web_product_390x592
+  theme:
+    - maison
+id: mobile_product
+label: 'Mobile product'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: web_product_390x592
+    breakpoint_id: maison.wide
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: web_product_390x592
+    breakpoint_id: maison.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: web_product_390x592
+    breakpoint_id: maison.tablet
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: mobile_product
+    breakpoint_id: maison.mobile
+    multiplier: 1x
+breakpoint_group: maison
+fallback_image_style: web_product_390x592

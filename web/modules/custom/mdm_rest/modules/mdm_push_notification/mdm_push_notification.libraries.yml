@@ -1,7 +1,11 @@
 push-notification:
-  version: VERSION
+  version: 1.x
   css:
     theme:
       css/notifications.css: {}
   js:
     js/notifications.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings

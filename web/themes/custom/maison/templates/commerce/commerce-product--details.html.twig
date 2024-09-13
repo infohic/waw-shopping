@@ -25,7 +25,9 @@
     <section class="gallery-section col-md-12">
       <div class="overlay-wrapper">
         <div class="overlay-links">
-          {{ product.variation_add_to_wishlist_link }}
+          {% if user.isAuthenticated %}
+            {{ product.variation_add_to_wishlist_link }}
+          {% endif %}
         </div>
         <div class="overlay-images">
           {% if product.variation_field_gallery.0 %}

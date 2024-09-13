@@ -11,6 +11,7 @@ dependencies:
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
     - field.storage.commerce_product_variation.field_final_price
+    - field.storage.commerce_product_variation.onsale
     - field.storage.commerce_product_variation.typofpro
     - search_api.server.shop
   module:
@@ -123,6 +124,16 @@ field_settings:
     property_path: 'variations:entity:price:number'
     type: integer
     dependencies:
+      module:
+        - commerce_product
+  onsale:
+    label: 'Variations » Product variation » On Sale'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:onsale'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.onsale
       module:
         - commerce_product
   product_id:

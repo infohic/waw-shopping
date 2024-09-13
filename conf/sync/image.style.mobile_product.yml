@@ -1,0 +1,21 @@
+uuid: 92a6359a-bc18-4a06-9975-382bf8d0a811
+langcode: en
+status: true
+dependencies: {  }
+name: mobile_product
+label: 'Mobile product'
+effects:
+  f59d84f9-0050-4641-89a3-4e0596ff733f:
+    uuid: f59d84f9-0050-4641-89a3-4e0596ff733f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 263
+      height: 399
+      anchor: center-center
+  2ad3f75c-6e2e-4f00-8009-996546c2182d:
+    uuid: 2ad3f75c-6e2e-4f00-8009-996546c2182d
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

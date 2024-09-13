@@ -1,0 +1,5 @@
+disable_continue_button:
+  js:
+    js/disable_continue_button.js: {}
+  dependencies:
+    - core/jquery

@@ -33,6 +33,7 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
 function mdm_checkout_form_commerce_checkout_flow_alter(&$form, \Drupal\Core\form\FormStateInterface $form_state, $form_id) {
   // Attach the Stripe javascript only in checkout.
   $form['#attached']['library'][] = 'commerce_stripe/stripe';
+  $form['#attached']['library'][] = 'mdm_checkout/disable_continue_button';
 }
 
 /**

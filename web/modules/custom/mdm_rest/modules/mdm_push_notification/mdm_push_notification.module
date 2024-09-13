@@ -14,7 +14,7 @@ function mdm_push_notification_theme() {
 }
 
 function mdm_push_notification_page_attachments(array &$attachments) {
-  if(\Drupal::routeMatch()->getRouteName() == 'mdm_push_notification.push_notifications_page'){
+  if(\Drupal::routeMatch()->getRouteName() == 'mdm_push_notification.notifications_page'){
     $attachments['#attached']['library'][] = 'mdm_push_notification/push-notification';
     $attachments['#attached']['library'][] = 'maison/axios';
   }

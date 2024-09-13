@@ -1,0 +1,21 @@
+uuid: 74069003-797d-477f-a655-9e15e26d5785
+langcode: en
+status: true
+dependencies: {  }
+name: fullwidth_slider_mobile
+label: 'Fullwidth Slider mobile'
+effects:
+  1f59c698-f71f-4411-a806-0df67c1af2d2:
+    uuid: 1f59c698-f71f-4411-a806-0df67c1af2d2
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 618
+      height: 231
+      anchor: center-center
+  8068bb19-ea10-411b-9754-68c10724bf9d:
+    uuid: 8068bb19-ea10-411b-9754-68c10724bf9d
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

@@ -52,6 +52,11 @@ processor_configs:
     weights:
       build: 100
     settings: {  }
+  show_selected_parent_only_processor:
+    processor_id: show_selected_parent_only_processor
+    weights:
+      build: 10
+    settings: {  }
   term_weight_widget_order:
     processor_id: term_weight_widget_order
     weights:

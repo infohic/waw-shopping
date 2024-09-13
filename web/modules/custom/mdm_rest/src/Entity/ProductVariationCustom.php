@@ -13,7 +13,8 @@ class ProductVariationCustom extends ProductVariation
   {
     if($this->hasField('field_brand') && $this->get('field_brand')->getString()) {
       $brand_id = $this->get('field_brand')->getString();
-      return Term::load($brand_id)->getName();
+      $brand = Term::load($brand_id);
+      return $brand ? Term::load($brand_id)->getName() : null;
     }
     return null;
   }

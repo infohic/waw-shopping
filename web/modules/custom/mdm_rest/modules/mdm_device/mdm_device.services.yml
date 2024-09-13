@@ -1,0 +1,8 @@
+services:
+  mdm_device.device_service:
+    class: Drupal\mdm_device\Services\DeviceService
+    arguments: ['@mdm_device.device_repository']
+
+  mdm_device.device_repository:
+    class: Drupal\mdm_device\Repository\DeviceRepository
+    arguments: []

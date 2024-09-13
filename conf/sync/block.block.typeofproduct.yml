@@ -16,7 +16,7 @@ third_party_settings:
 id: typeofproduct
 theme: maison
 region: sitebar_first
-weight: -38
+weight: -35
 provider: null
 plugin: 'facet_block:type_of_product'
 settings:

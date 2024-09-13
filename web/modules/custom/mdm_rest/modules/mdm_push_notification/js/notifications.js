@@ -1,5 +1,3 @@
-/*jshint esversion: 6 */
-
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
@@ -23,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const type = item.getAttribute('data-type');
       const notifyUrl = item.getAttribute('data-notify-url');
 
+      let data = {};
 
       if (type === 'general') {
         const title = document.querySelector(".generalNotification input[name='title']").value;
@@ -36,25 +35,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const productAutofill = document.querySelector(".generalNotification input[name='product_select']");
         const selectedProduct = productAutofill.value;
 
-
-        console.log(title, description, selectedBrand, selectedCategory, selectedProduct);
-        pushNotify({
+        data = {
           title: title,
           description: description,
           selectedCategory: selectedCategory,
           selectedBrand: selectedBrand,
           selectedProduct: selectedProduct
-        }, notifyUrl);
+        };
+      } else if (type === 'productVariations' || type === 'categories') {
+        data = { id: id };
       }
 
-      if (type === 'productVariations' || type === 'categories') {
-        pushNotify({
-          id: id
-        }, notifyUrl);
-      }
-
+      pushNotify(data, notifyUrl);
       item.remove();
-
     });
   });
 });
