@@ -283,7 +283,7 @@
 
       if (screen.width < 1025) {
         $(context).find('#superfish-secondary').slick({
-          slidesToShow: 7,
+          slidesToShow: 8,
           slidesToScroll: 1,
           arrows: false,
           fade: false,
@@ -297,36 +297,36 @@
             {
               breakpoint: 1025,
               settings: {
-                slidesToShow: 7,
-                slidesToScroll: 1,
+                slidesToShow: 8,
+                slidesToScroll: 8,
               }
             },
             {
               breakpoint: 992,
               settings: {
-                slidesToShow: 6,
-                slidesToScroll: 1,
+                slidesToShow: 7,
+                slidesToScroll: 7,
               }
             },
             {
               breakpoint: 768,
               settings: {
-                slidesToShow: 5,
-                slidesToScroll: 1,
+                slidesToShow: 6,
+                slidesToScroll: 6,
               }
             },
             {
               breakpoint: 650,
               settings: {
-                slidesToShow: 4,
-                slidesToScroll: 1,
+                slidesToShow: 5,
+                slidesToScroll: 5,
               },
             },
             {
               breakpoint: 480,
               settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
+                slidesToShow: 4,
+                slidesToScroll: 4,
               }
             },]
         });
