@@ -10,6 +10,7 @@ use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_stock\StockTransactionsInterface;
 use Drupal\Component\Transliteration\TransliterationInterface;
+use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\file\Entity\File;
@@ -545,7 +546,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           }
 
           // Retrieve or create attribute value
-          $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute));
+          if ($machine_name === 'color') {
+            $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute), $value['attr']['color_hex']);
+          } else {
+            $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute));
+          }
           $variation->set("attribute_$machine_name", $attribute_value->id());
           continue;
         } elseif ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute == null) {
@@ -686,25 +691,43 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
   /**
    * {@inheritdoc}
+   * @throws EntityStorageException
    */
-  protected function createOrRetrieveAttributeValue($attribute_name, $value) {
+  protected function createOrRetrieveAttributeValue($attribute_name, $value, $hexcode = null) {
     $attribute = ProductAttribute::load($attribute_name);
 
     // Check existing attribute values
-    $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
-      'attribute' => $attribute->id(),
-      'name' => $value,
-    ]);
+    if ($attribute_name === 'color' && $hexcode !== null) {
+      $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
+        'attribute' => $attribute->id(),
+        'name' => $value,
+        'field_color' => $hexcode
+      ]);
+    } else {
+      $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
+        'attribute' => $attribute->id(),
+        'name' => $value
+      ]);
+    }
 
     if (!empty($attribute_value)) {
       return reset($attribute_value);
     }
 
     // Create new attribute value if it does not exist
-    $new_attribute_value = ProductAttributeValue::create([
-      'attribute' => $attribute->id(),
-      'name' => $value,
-    ]);
+    if ($attribute_name === 'color' && $hexcode !== null) {
+      $new_attribute_value = ProductAttributeValue::create([
+        'attribute' => $attribute->id(),
+        'name' => $value,
+        'field_color' => $hexcode
+      ]);
+    } else {
+      $new_attribute_value = ProductAttributeValue::create([
+        'attribute' => $attribute->id(),
+        'name' => $value
+      ]);
+    }
+
     $new_attribute_value->save();
 
     return $new_attribute_value;
