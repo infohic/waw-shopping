@@ -302,11 +302,11 @@ input:focus {
   .checkout-progress--step__current {
     opacity: 1;
   }
-  .checkout-progress__Login:before {
+  .checkout-progress__Log:before {
     // content: "\f007";
     // font-size: 1.5rem;
   }
-  .checkout-progress__Login:after {
+  .checkout-progress__Log:after {
     content: "›";
     font-weight: normal;
     font-size: 1.5rem;
