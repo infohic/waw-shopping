@@ -29,7 +29,7 @@
       <tbody>
       {% for order_item in order_entity.getItems %}
         <tr>
-          <td>{{ order_item.getQuantity|number_format }}&nbsp;x</td>
+          <td{{ attributes.addClass('checkout-item-quantity') }}>{{ order_item.getQuantity|number_format }}&nbsp;x</td>
           {% if order_item.hasPurchasedEntity %}
             <td>{{ order_item.getPurchasedEntity|commerce_entity_render('checkout') }}</td>
           {% else %}
