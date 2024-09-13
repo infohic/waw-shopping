@@ -16,7 +16,7 @@ third_party_settings:
 id: exposedformshoppage_1_4
 theme: maison
 region: breadcrumbs
-weight: -32
+weight: -31
 provider: null
 plugin: 'views_exposed_filter_block:shop-page_1'
 settings:
