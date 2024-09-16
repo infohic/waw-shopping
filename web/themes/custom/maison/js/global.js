@@ -104,16 +104,19 @@
       });
 
       // Open cart on click
+      let cartEmpty = $('.cart-block--contents');
       $(document).on('click', '.block-commerce-cart', function() {
-        $(this).addClass('open');
-        $('body').addClass('no-scroll cart-open');
-        $('.overlay').show();
-        $('.cart-block--contents').css('transform', 'translateX(0)');
-        $('.close-button').removeClass('hidden');
+        if (cartEmpty.length > 0) {
+          $(this).addClass('open');
+          $('body').addClass('no-scroll cart-open');
+          $('.overlay-cart').show();
+          $('.cart-block--contents').css('transform', 'translateX(0)');
+          $('.close-button').removeClass('hidden');
+        }
       });
 
       // Close cart on overlay click
-      $(document).on('click', '.overlay', function() {
+      $(document).on('click', '.overlay-cart', function() {
         $('.block-commerce-cart').removeClass('open');
         $('body').removeClass('no-scroll cart-open');
         $(this).hide();
@@ -126,7 +129,7 @@
         event.stopPropagation();
         $('.block-commerce-cart').removeClass('open');
         $('body').removeClass('no-scroll cart-open');
-        $('.overlay').hide();
+        $('.overlay-cart').hide();
         $('.cart-block--contents').css('transform', 'translateX(100%)');
         $('.close-button').addClass('hidden');
       });

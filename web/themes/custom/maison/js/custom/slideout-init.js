@@ -27,7 +27,7 @@ jQuery(document).ready(function($) {
   });
 
   // Close cart on overlay click
-  $(document).on('click', '.overlay', function() {
+  $(document).on('click', '.overlay-slideout', function() {
     document.querySelectorAll('.js-slideout-toggle--fixed-open').forEach(function(element) {
       element.classList.remove('js-slideout-toggle--fixed-open');
     });

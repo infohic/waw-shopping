@@ -8,7 +8,7 @@
 }
 
 .slideout-outside-block {
-  .overlay {
+  .overlay-slideout {
     display: none;
     position: fixed;
     top: 0;
@@ -20,7 +20,7 @@
   }
 }
 .slideout-outside-block.slideout-open {
-  .overlay {
+  .overlay-slideout {
     display: block !important;
   }
 }
