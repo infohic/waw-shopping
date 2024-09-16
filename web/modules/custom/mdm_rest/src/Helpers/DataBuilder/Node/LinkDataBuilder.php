@@ -43,7 +43,6 @@ class LinkDataBuilder extends DataBuilder
       if ($term) {
         $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_categories' => $term->getName()]));
         $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_category' => $term->id()]);
-        $name = $term->getName();
       }
     } elseif ($linkType === 'product') {
       $products[] = $linkId;
