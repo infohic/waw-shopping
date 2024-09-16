@@ -23,9 +23,8 @@
   }
   h2::after {
     content: "˅";
-    right: 0;
-    position: absolute;
-    font-size: 26px;
+    font-size: 18px;
+    padding: 0 3px;
   }
   .facet-item {
     padding: 0;
