@@ -131,6 +131,15 @@
         $('.close-button').addClass('hidden');
       });
 
+      //Don't display empty facets
+      var mobileFilters = document.querySelectorAll('#filterBreadcrumb .mobile-filters');
+      mobileFilters.forEach(function (filter) {
+        var facetsLinks = filter.querySelector('.facet-empty');
+        if (facetsLinks) {
+          filter.style.display = 'none';
+        }
+      });
+
       // Product variations colors hide
       var products = once('global', '.slick-slide .product-info-section .product--rendered-attribute .form-radios, .views-row .product-info-section .product--rendered-attribute .form-radios');
       products.forEach(function (product) {
