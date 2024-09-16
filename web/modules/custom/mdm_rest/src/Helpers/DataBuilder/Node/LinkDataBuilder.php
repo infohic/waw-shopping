@@ -31,17 +31,21 @@ class LinkDataBuilder extends DataBuilder
       'brands' => 'brand'
     ]);
 
-    if ($linkType == 'brand') {
+    if ($linkType === 'brand') {
       $term = Term::load($linkId);
-      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
-      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
-      $name = $term->getName();
-    } elseif ($linkType == 'category') {
+      if ($term) {
+        $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_brand' => $term->getName()]));
+        $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_brand' => $term->id()]);
+        $name = $term->getName();
+      }
+    } elseif ($linkType === 'category') {
       $term = Term::load($linkId);
-      $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_categories' => $term->getName()]));
-      $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_category' => $term->id()]);
-      $name = $term->getName();
-    } elseif ($linkType == 'product') {
+      if ($term) {
+        $products = array_keys(\Drupal::entityTypeManager()->getStorage('commerce_product')->loadByProperties(['field_categories' => $term->getName()]));
+        $productsVariations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadByProperties(['field_category' => $term->id()]);
+        $name = $term->getName();
+      }
+    } elseif ($linkType === 'product') {
       $products[] = $linkId;
       $productsVariations[] = ProductVariation::load($linkId);
     }
