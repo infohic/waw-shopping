@@ -104,15 +104,12 @@
       });
 
       // Open cart on click
-      let cartEmpty = $('.cart-block--contents');
       $(document).on('click', '.block-commerce-cart', function() {
-        if (cartEmpty.length > 0) {
-          $(this).addClass('open');
-          $('body').addClass('no-scroll cart-open');
-          $('.overlay-cart').show();
-          $('.cart-block--contents').css('transform', 'translateX(0)');
-          $('.close-button').removeClass('hidden');
-        }
+        $(this).addClass('open');
+        $('body').addClass('no-scroll cart-open');
+        $('.overlay-cart').show();
+        $('.cart-block--contents').css('transform', 'translateX(0)');
+        $('.close-button').removeClass('hidden');
       });
 
       // Close cart on overlay click
