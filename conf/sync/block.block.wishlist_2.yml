@@ -3,7 +3,9 @@ langcode: en
 status: true
 dependencies:
   module:
+    - block_classes
     - commerce_wishlist
+    - user
   theme:
     - maison
 id: wishlist_2
@@ -17,4 +19,11 @@ settings:
   label: Wishlist
   label_display: '0'
   provider: commerce_wishlist
-visibility: {  }
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
