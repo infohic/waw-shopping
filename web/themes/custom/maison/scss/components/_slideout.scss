@@ -132,6 +132,13 @@
     }
   }
 }
+.toolbar-icon-10 {
+  .slideout-toggle {
+    .burger-icon {
+      top: 100px;
+    }
+  }
+}
 .slideout-toggle {
   display: inline-block !important;
   font-size: 22px;
@@ -241,6 +248,13 @@
 }
 
 @media (max-width: 992px) {
+  .toolbar-icon-10 {
+    .slideout-toggle {
+      .burger-icon {
+        top: 60px;
+      }
+    }
+  }
   .slideout-toggle {
     background-color: transparent;
   }
