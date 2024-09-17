@@ -12,7 +12,7 @@ dependencies:
 id: emptyblock
 theme: maison
 region: footer
-weight: 0
+weight: -36
 provider: null
 plugin: 'block_content:872d0d19-7b65-4ce0-b7ee-2bb91a7bdd66'
 settings:

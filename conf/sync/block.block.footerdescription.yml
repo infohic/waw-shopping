@@ -14,8 +14,8 @@ third_party_settings:
     block_class: footer-description
 id: footerdescription
 theme: maison
-region: footer_first
-weight: -39
+region: footer_second
+weight: -38
 provider: null
 plugin: 'block_content:04dcb509-3edc-4131-bc98-67e8ec5e5241'
 settings:

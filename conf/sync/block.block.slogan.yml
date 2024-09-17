@@ -7,7 +7,6 @@ dependencies:
   module:
     - block_classes
     - block_content
-    - system
   theme:
     - maison
 third_party_settings:
@@ -16,8 +15,8 @@ third_party_settings:
     block_class: mt-5
 id: slogan
 theme: maison
-region: content_bottom
-weight: -34
+region: footer
+weight: -38
 provider: null
 plugin: 'block_content:3e0a68a9-9e1a-4d1a-a17a-5744623fc1e8'
 settings:
@@ -28,8 +27,4 @@ settings:
   status: true
   info: ''
   view_mode: full
-visibility:
-  request_path:
-    id: request_path
-    negate: false
-    pages: '<front>'
+visibility: {  }

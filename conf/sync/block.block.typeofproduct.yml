@@ -21,9 +21,10 @@ provider: null
 plugin: 'facet_block:type_of_product'
 settings:
   id: 'facet_block:type_of_product'
-  label: 'Type of product'
+  label: 'Product Type'
   label_display: visible
   provider: facets
+  context_mapping: {  }
   block_id: typeofproduct
 visibility:
   request_path:

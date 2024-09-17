@@ -172,7 +172,7 @@
                 <div class="col-md-12">
                   {# breadcrumbs #}
                   <div class="clearfix breadcrumbs__section breadcrumbs-block">
-                    {{ page.breadcrumbs |without('category_2', 'variationsproductvariationbrand', 'typeofproduct_2', 'concern_2', 'price_2', 'maison_onsale') }}
+                    {{ page.breadcrumbs |without('wawshop_category', 'variationsproductvariationbrand', 'typeofproduct_2', 'concern_2', 'price_2', 'maison_onsale') }}
                   </div>
                   {# EOF:header #}
                 </div>
@@ -399,7 +399,7 @@
         </div>
         <div class="filter-category">
           {{ onsale_filter }}
-          {{ category_filter }}
+          {{ wawshop_category }}
           {{ brand_filter }}
           {{ typeofproduct_filter }}
           {{ concern_filter }}

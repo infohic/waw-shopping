@@ -15,7 +15,7 @@ third_party_settings:
 id: copyright
 theme: maison
 region: footer_second
-weight: 0
+weight: -35
 provider: null
 plugin: 'block_content:31b1aff7-4cfb-4acd-9d89-32b0bdffa551'
 settings:

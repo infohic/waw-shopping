@@ -21,9 +21,10 @@ provider: null
 plugin: 'facet_block:category'
 settings:
   id: 'facet_block:category'
-  label: Categories
+  label: 'WAW Shop'
   label_display: visible
   provider: facets
+  context_mapping: {  }
   block_id: category
 visibility:
   request_path:

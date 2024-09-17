@@ -12,7 +12,7 @@ dependencies:
 id: ourteam
 theme: maison
 region: footer
-weight: 0
+weight: -37
 provider: null
 plugin: 'block_content:ef420ad3-9d1f-41db-961c-ad6de4a24dfa'
 settings:

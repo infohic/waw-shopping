@@ -16,12 +16,12 @@ third_party_settings:
 id: latestfromnew
 theme: maison
 region: content_bottom
-weight: -40
+weight: -38
 provider: null
 plugin: 'block_content:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
 settings:
   id: 'block_content:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
-  label: '# Latest Blog Posts'
+  label: '# Our Tips & Advice'
   label_display: visible
   provider: block_content
   status: true

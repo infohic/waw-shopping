@@ -1,4 +1,4 @@
-uuid: 7615cad2-04d1-41d6-a014-e50376c029ce
+uuid: 5a521ecf-e818-44e9-9990-06975013da08
 langcode: en
 status: true
 dependencies:
@@ -13,7 +13,7 @@ dependencies:
 third_party_settings:
   block_classes:
     block_class: 'mobile-filters facet categories-facet'
-id: category_2
+id: wawshop_category
 theme: maison
 region: breadcrumbs
 weight: -35
@@ -21,10 +21,11 @@ provider: null
 plugin: 'facet_block:category'
 settings:
   id: 'facet_block:category'
-  label: Categories
+  label: 'WAW Shop'
   label_display: visible
   provider: facets
-  block_id: category_2
+  context_mapping: {  }
+  block_id: wawshop_category
 visibility:
   request_path:
     id: request_path

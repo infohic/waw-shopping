@@ -62,8 +62,8 @@ function maison_preprocess_page(&$variables) {
   if (isset($variables['page']['breadcrumbs'])) {
     $content = $variables['page']['breadcrumbs'];
 
-    if (isset($content['category_2'])) {
-      $variables['category_filter'] = $content['category_2'];
+    if (isset($content['wawshop_category'])) {
+      $variables['wawshop_category'] = $content['wawshop_category'];
     }
     if (isset($content['variationsproductvariationbrand'])) {
       $variables['brand_filter'] = $content['variationsproductvariationbrand'];

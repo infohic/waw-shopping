@@ -15,7 +15,7 @@ third_party_settings:
 id: footerlogo
 theme: maison
 region: footer_second
-weight: -38
+weight: -37
 provider: null
 plugin: 'block_content:dfbd2dd5-b526-47a7-a263-d24da096938c'
 settings:
