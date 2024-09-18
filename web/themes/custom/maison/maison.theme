@@ -59,26 +59,28 @@ function maison_preprocess_commerce_wishlist_block(&$variables)
 }
 
 function maison_preprocess_page(&$variables) {
-  if (isset($variables['page']['breadcrumbs'])) {
-    $content = $variables['page']['breadcrumbs'];
+  $md = \Drupal::service('mobile_detect');
 
-    if (isset($content['wawshop_category'])) {
-      $variables['wawshop_category'] = $content['wawshop_category'];
+  // Add information to variables available in Twig.
+  $variables['is_mobile'] = $md->isMobile();
+  $variables['is_tablet'] = $md->isTablet();
+
+  if (isset($variables['page']['sitebar_first'])) {
+    $content = $variables['page']['sitebar_first'];
+    if (isset($content['category'])) {
+      $variables['category_filter'] = $content['category'];
     }
-    if (isset($content['variationsproductvariationbrand'])) {
-      $variables['brand_filter'] = $content['variationsproductvariationbrand'];
+    if (isset($content['maison_onsale_2'])) {
+      $variables['maison_onsale_filter'] = $content['maison_onsale_2'];
     }
-    if (isset($content['typeofproduct_2'])) {
-      $variables['typeofproduct_filter'] = $content['typeofproduct_2'];
+    if (isset($content['variationsproductvariationbrand_2'])) {
+      $variables['variationsproductvariationbrand_filter'] = $content['variationsproductvariationbrand_2'];
     }
-    if (isset($content['concern_2'])) {
-      $variables['concern_filter'] = $content['concern_2'];
+    if (isset($content['typeofproduct'])) {
+      $variables['typeofproduct_filter'] = $content['typeofproduct'];
     }
-    if (isset($content['price_2'])) {
-      $variables['price_filter'] = $content['price_2'];
-    }
-    if (isset($content['maison_onsale'])) {
-      $variables['onsale_filter'] = $content['maison_onsale'];
+    if (isset($content['concern'])) {
+      $variables['concern_filter'] = $content['concern'];
     }
   }
 

@@ -212,7 +212,16 @@
               <div class="col-lg-2 col-lg-p-0 fix-sidebar-first">
               {# sitebar-first #}
                 <div class="clearfix sitebar-first__section sitebar-first">
-                  {{ page.sitebar_first }}
+                  {{ page.sitebar_first |without('category', 'maison_onsale_2', 'variationsproductvariationbrand_2', 'typeofproduct', 'concern') }}
+                  {% if not is_mobile and not is_tablet %}
+                    <div class="filter-category">
+                      {{ maison_onsale_filter }}
+                      {{ category_filter }}
+                      {{ variationsproductvariationbrand_filter }}
+                      {{ typeofproduct_filter }}
+                      {{ concern_filter }}
+                    </div>
+                  {% endif %}
                 </div>
                 {# EOF:sitebar-first #}
               </div>
@@ -397,14 +406,25 @@
         <div class="active-filter-list">
 
         </div>
-        <div class="filter-category">
-          {{ onsale_filter }}
-          {{ wawshop_category }}
-          {{ brand_filter }}
-          {{ typeofproduct_filter }}
-          {{ concern_filter }}
-          {{ price_filter }}
-        </div>
+        {% if is_mobile or is_tablet %}
+          <div class="filter-category">
+            <div class="mobile-filters facet onsale-facet">
+              {{ maison_onsale_filter }}
+            </div>
+            <div class="mobile-filters facet categories-facet">
+              {{ category_filter }}
+            </div>
+            <div class="mobile-filters facet brand-facet">
+              {{ variationsproductvariationbrand_filter }}
+            </div>
+            <div class="mobile-filters facet type-facet">
+              {{ typeofproduct_filter }}
+            </div>
+            <div class="mobile-filters facet concern-facet">
+              {{ concern_filter }}
+            </div>
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>

@@ -16,6 +16,13 @@
   span {
     margin-bottom: 0;
   }
+  .js-facets-links {
+    list-style: none;
+    padding-left: 0;
+    .facet-item {
+      margin-bottom: 10px;
+    }
+  }
 }
 .facet-checkbox {
   h2 {
@@ -78,7 +85,7 @@
   }
 }
 .categories-facet {
-  padding-bottom: 20px;
+  padding-bottom: 1px;
 }
 .item-list__checkbox {
   display: none;
@@ -330,6 +337,9 @@
       flex-direction: column;
       justify-content: center;
     }
+    .categories-facet {
+      padding: 0;
+    }
   }
   .mobile-filters.open {
     background: #fff;
@@ -353,8 +363,19 @@
     background: #29abe2;
     border-bottom: 1px solid #ffffff;
     padding-bottom: 0;
+    .facet-checkbox .facet-item {
+      padding: 5px 20px;
+    }
     h2 {
       width: 50%;
+    }
+    h2::after {
+      content: none;
+    }
+    .facet-checkbox.open {
+      h2::after {
+        content: none;
+      }
     }
     .item-list__checkbox {
       display: none;
