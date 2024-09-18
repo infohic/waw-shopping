@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
+    - block_classes
     - maison_user
     - system
     - user
@@ -19,6 +20,8 @@ settings:
   label: 'Account Navigation'
   label_display: '0'
   provider: maison_user
+  context_mapping:
+    user: '@user.current_user_context:current_user'
 visibility:
   request_path:
     id: request_path
