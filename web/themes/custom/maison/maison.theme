@@ -82,6 +82,12 @@ function maison_preprocess_page(&$variables) {
     if (isset($content['concern'])) {
       $variables['concern_filter'] = $content['concern'];
     }
+    if (isset($content['maison_color'])) {
+      $variables['color_filter'] = $content['maison_color'];
+    }
+    if (isset($content['maison_capacity'])) {
+      $variables['capacity_filter'] = $content['maison_capacity'];
+    }
   }
 
   $slideout = $variables['page']['slideout'];

@@ -141,8 +141,7 @@
     display: none;
   }
 }
-.color-facet {
-  margin-top: 50px;
+.facet-checkbox.color-facet.open {
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -182,6 +181,8 @@
   label {
     position: relative;
     z-index: 1;
+    display: flex;
+    gap: 5px;
   }
 }
 .size-facet {
@@ -489,9 +490,10 @@
   }
   .color-facet {
     ul {
+      padding: 0;
       li {
         .facet-item__value div {
-          color: #ffffff;
+          color: #000;
         }
       }
     }
