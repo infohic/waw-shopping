@@ -28,7 +28,7 @@ class ProductListSource extends Url
       else {
         $last_imported = '1000000000';
       }
-      $configuration['urls'] = [$configuration['urls'] . '/' . $last_imported];
+      $configuration['urls'] = [$configuration['urls'] . '/' . $last_imported . '?site=shopping'];
     }
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
 
