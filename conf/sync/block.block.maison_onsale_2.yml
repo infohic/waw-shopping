@@ -16,7 +16,7 @@ third_party_settings:
 id: maison_onsale_2
 theme: maison
 region: sitebar_first
-weight: -38
+weight: -36
 provider: null
 plugin: 'facet_block:on_sale'
 settings:

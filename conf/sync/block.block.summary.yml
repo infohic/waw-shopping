@@ -16,7 +16,7 @@ third_party_settings:
 id: summary
 theme: maison
 region: sitebar_first
-weight: -33
+weight: -29
 provider: null
 plugin: 'facets_summary_block:summary'
 settings:

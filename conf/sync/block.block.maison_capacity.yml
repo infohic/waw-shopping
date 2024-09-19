@@ -1,0 +1,33 @@
+uuid: deedd634-fb9b-48cb-9652-44b03915d4fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.capacity
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'facet capacity-facet facet-checkbox '
+id: maison_capacity
+theme: maison
+region: sitebar_first
+weight: -32
+provider: null
+plugin: 'facet_block:capacity'
+settings:
+  id: 'facet_block:capacity'
+  label: Capacity
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: maison_capacity
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop/*\r\n!/product/*"

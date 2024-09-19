@@ -1,6 +1,6 @@
 uuid: bd838927-71fd-4d38-90cd-f5fd7a487a5f
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - block_classes

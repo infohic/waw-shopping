@@ -15,7 +15,7 @@ third_party_settings:
 id: youraccount
 theme: maison
 region: sitebar_first
-weight: -31
+weight: -27
 provider: null
 plugin: your_account
 settings:
