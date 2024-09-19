@@ -14,6 +14,12 @@
       $(once('shop', '.concern-facet h2', context)).click(function () {
         $('.concern-facet').toggleClass('open');
       });
+      $(once('shop', '.color-facet h2', context)).click(function () {
+        $('.color-facet').toggleClass('open');
+      });
+      $(once('shop', '.capacity-facet h2', context)).click(function () {
+        $('.capacity-facet').toggleClass('open');
+      });
 
       if (screen.width < 992) {
         // Filters for Shop page in mobile version

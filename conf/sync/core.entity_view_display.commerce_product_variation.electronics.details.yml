@@ -211,6 +211,7 @@ dependencies:
     - field.field.commerce_product_variation.electronics.wircomtec
     - field.field.commerce_product_variation.electronics.wirnettec
     - field.field.commerce_product_variation.electronics.worwitws
+    - responsive_image.styles.mobile_product
   module:
     - commerce_order
     - ds
@@ -249,22 +250,20 @@ content:
     type: responsive_image
     label: hidden
     settings:
-      responsive_image_style: ''
+      responsive_image_style: mobile_product
       image_link: content
       image_loading:
         attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 8
     region: content
   field_image:
     type: responsive_image
     label: hidden
     settings:
-      responsive_image_style: ''
+      responsive_image_style: mobile_product
       image_link: content
       image_loading:
         attribute: lazy
