@@ -24,9 +24,10 @@ settings:
   label: Concern
   label_display: visible
   provider: facets
+  context_mapping: {  }
   block_id: concern
 visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "/shop\r\n/shop/*\r\n!/product/*"
+    pages: "/shop/*\r\n!/product/*"
