@@ -23,6 +23,8 @@ settings:
   label: 'Your account'
   label_display: visible
   provider: maison_user
+  context_mapping:
+    user: '@user.current_user_context:current_user'
 visibility:
   request_path:
     id: request_path

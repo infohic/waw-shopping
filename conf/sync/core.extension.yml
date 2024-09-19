@@ -111,6 +111,7 @@ module:
   layout_discovery: 0
   link: 0
   locker: 0
+  mail_login: 0
   mailchimp: 0
   mailchimp_campaign: 0
   mailchimp_lists: 0
