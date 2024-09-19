@@ -5,7 +5,7 @@ features:
   favicon: 1
 logo:
   use_default: 0
-  path: 'public://waw-shopping-logo.jpg'
+  path: 'public://wawshopping logo (1)_0.svg'
 favicon:
   use_default: 0
   path: themes/custom/maison/images/m_icon.ico
