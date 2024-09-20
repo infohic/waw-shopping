@@ -95,6 +95,11 @@ function maison_user_link_alter(&$variables) {
 function maison_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   if ($form_id == 'commerce_checkout_flow_multistep_default') {
     $form['#validate'][] = 'custom_email_validation';
+
+    $config = \Drupal::configFactory()->get('mail_login.settings');
+    if (!empty($login_title = $config->get('mail_login_username_title'))) {
+      $form["login"]["returning_customer"]["name"]["#title"] = $login_title;
+    }
   }
 }
 
