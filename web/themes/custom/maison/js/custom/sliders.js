@@ -161,6 +161,47 @@
         cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
       });
 
+      $(context).find('.categories-view .view-content').slick({
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        arrows: true,
+        fade: false,
+        adaptiveHeight: false,
+        infinite: true,
+        prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+        nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+        dots: false,
+        useTransform: true,
+        speed: 400,
+        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+        responsive: [
+          {
+            breakpoint: 1200,
+            settings: {
+              slidesToShow: 5,
+              arrows: true,
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 4,
+            }
+          },
+          {
+            breakpoint: 676,
+            settings: {
+              slidesToShow: 3,
+            }
+          },
+          {
+            breakpoint: 576,
+            settings: {
+              slidesToShow: 2,
+            }
+          }]
+      });
+
       $(context).find('.products-slider .view-content').slick({
         slidesToShow: 6,
         slidesToScroll: 1,
