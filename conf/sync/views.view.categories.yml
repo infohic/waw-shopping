@@ -247,7 +247,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
-      css_class: container-fluid
+      css_class: 'container-fluid categories-view'
       header: {  }
       footer: {  }
       display_extenders: {  }
@@ -668,8 +668,8 @@ display:
         type: default
         options:
           grouping: {  }
-          row_class: ''
-          default_row_class: true
+          row_class: view-item
+          default_row_class: false
       row:
         type: fields
         options:
@@ -685,7 +685,12 @@ display:
         fields: false
         arguments: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
+        simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
       block_description: 'Subcategories block'
     cache_metadata:
       max-age: -1
