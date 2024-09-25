@@ -431,6 +431,10 @@ td.views-field-edit-quantity {
     .variation-checkout {
       gap: 20px;
     }
+    .views-field-quantity {
+      left: 50%;
+      margin-left: 44px;
+    }
   }
 }
 @media (max-width: 576px) {
@@ -443,6 +447,10 @@ td.views-field-edit-quantity {
           width: 100%;
         }
       }
+    }
+    tbody tr td {
+      display: block;
+      padding: 25px 0;
     }
   }
   td.views-field-remove-button {
@@ -459,9 +467,6 @@ td.views-field-edit-quantity {
   td.views-field-total-price__number {
     float: right;
     padding: 30px;
-  }
-  td.views-field-purchased-entity {
-    justify-content: center;
   }
   td {
     .field--name-title {
