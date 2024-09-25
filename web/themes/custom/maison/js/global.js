@@ -185,6 +185,15 @@
           header.style.transform = 'translateY(0)';
         }
       });
+
+      //modify mobile look of my cart before checkout
+      if (window.innerWidth <= 576) {
+        var totalPriceElement = $("td.views-field-total-price__number");
+
+        if (totalPriceElement.length && !totalPriceElement.find('span.price-text').length) {
+          totalPriceElement.prepend('<span class="price-text" style="font-size: 1.3rem; padding-right: 15px;">Price: </span>');
+        }
+      }
     }
   };
 })(jQuery, Drupal, once);
