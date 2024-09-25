@@ -50,15 +50,15 @@
       button {
         &:before {
           content: '';
-          border: 2px solid #29abe2;
+          border: 2px solid #000;
         }
       }
     }
     li.slick-active {
       button {
         &:before {
-          background: #29abe2;
-          border: 2px solid #29abe2;
+          background: #000;
+          border: 2px solid #000;
         }
       }
     }

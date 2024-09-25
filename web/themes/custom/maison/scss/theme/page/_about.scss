@@ -30,8 +30,8 @@
       }
       hr {
         border: none;
-        border-top: 3px double #29abe2;
-        color: #29abe2;
+        border-top: 3px double #000;
+        color: #000;
         overflow: visible;
         text-align: center;
         margin: 1rem 4rem;
@@ -39,7 +39,7 @@
       hr:after {
         background: #fff;
         content: url("/themes/custom/maison/images/m_icon.ico");
-        color: #29abe2;
+        color: #000;
         padding: 0 4px;
         position: relative;
         top: -13px;

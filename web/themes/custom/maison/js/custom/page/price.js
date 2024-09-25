@@ -20,7 +20,7 @@
         if (discount_price.length > 0) {
           $(once('price', this)).find('.gallery-section').append('<div class="discount-block"><div class="discount-label">Sale</div></div>');
           $(this).find('.discount-label').show();
-          final_price.css('color', '#29abe2');
+          final_price.css('color', '#000');
           final_price.css('font-weight', '700');
           $(this).find('.field--name-price').css({
             'position': 'absolute',
@@ -50,7 +50,7 @@
           $(once('price', this)).find('.image a').append('<div class="discount-label">Sale</div>');
           $(this).find('.discount-label').show();
           discount_price.css('text-decoration', 'line-through');
-          final_price.css('color', '#29abe2');
+          final_price.css('color', '#000');
           final_price.css('font-weight', '700');
         } else {
           $(this).find('.discount-label').hide();

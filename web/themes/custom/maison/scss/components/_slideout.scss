@@ -39,8 +39,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #29abe2;
-      border-top: 1px solid #29abe2;
+      border-bottom: 1px solid #ebebeb;
+      border-top: 1px solid #ebebeb;
       height: auto;
       column-gap: 30px;
       flex-wrap: wrap;
@@ -56,7 +56,7 @@
       }
 
       a.sf-depth-1 {
-        height: 105px;
+        height: 65px;
         display: flex;
         align-items: center;
         font-weight: 600;
@@ -65,7 +65,7 @@
 
       ul {
         border-top: 1px solid #ebebeb;
-        background-color: #29abe2;
+        background-color: #000;
         padding-left: 15px;
         li {
           background-color: #fff;
@@ -81,7 +81,7 @@
     .sf-has-clone-parent {
       .sf-clone-parent {
         a {
-          padding: 1.5rem;
+          padding: 15px;
           font-weight: 600;
         }
       }
@@ -92,7 +92,7 @@
         right: 15px;
       }
       a {
-        padding: 1.5rem;
+        padding: 15px;
       }
     }
     .mobile-category-image {
@@ -169,9 +169,9 @@
     span {
       display: block;
       position: absolute;
-      height: 4px;
+      height: 2px;
       width: 100%;
-      background: #29abe2;
+      background: #000;
       border-radius: 19px;
       opacity: 1;
       left: 0;

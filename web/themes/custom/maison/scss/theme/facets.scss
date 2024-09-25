@@ -313,7 +313,7 @@
     width: 100vw;
     .modal-body {
       padding: 0;
-      background: #29abe2;
+      background: #000;
     }
     .modal-dialog {
       margin: 0;
@@ -322,7 +322,7 @@
         background: #fff;
         color: #383739;
         border: none;
-        border-bottom: 1px solid #29abe2;
+        border-bottom: 1px solid #000;
         .close {
           color: #383739;
         }
@@ -367,7 +367,7 @@
   .mobile-filters {
     display: block;
     text-align: center;
-    background: #29abe2;
+    background: #000;
     border-bottom: 1px solid #ffffff;
     padding-bottom: 0;
     .facet-checkbox .facet-item {

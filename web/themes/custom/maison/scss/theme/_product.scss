@@ -259,7 +259,7 @@
               left: -5%;
               span {
                 font-size: 20px;
-                color: #29abe2;
+                color: #000;
               }
               &:hover {
                 cursor: pointer;
@@ -269,7 +269,7 @@
               right: -5%;
               span {
                 font-size: 20px;
-                color: #29abe2;
+                color: #000;
               }
               &:hover {
                 cursor: pointer;
@@ -378,7 +378,7 @@
         padding-top: 30px;
 
         a {
-          color: #29abe2;
+          color: #000;
         }
       }
 
@@ -390,7 +390,7 @@
         display: block;
 
         &:before {
-          content: url("/themes/custom/maison/images/wishlist.png");
+          content: url("/themes/custom/maison/images/wishlist_black.png");
           padding-right: 10px;
         }
       }
@@ -514,7 +514,7 @@
 
     span {
       font-size: 20px;
-      color: #29abe2;
+      color: #000;
     }
     &:hover {
       cursor: pointer;
@@ -524,7 +524,7 @@
 
     span {
       font-size: 20px;
-      color: #29abe2;
+      color: #000;
     }
     &:hover {
       cursor: pointer;

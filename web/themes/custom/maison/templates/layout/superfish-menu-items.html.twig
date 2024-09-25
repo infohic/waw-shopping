@@ -36,13 +36,6 @@
     {% endif %}
     {% if item.children is not empty %}
       {{ item.link_menuparent }}
-      {% if item.link['#image'] %}
-      <div class="mobile-category-image">
-        <a href="{{ item.link['#url'] }}">
-          <img loading="lazy" alt="{{ item.link['#title'] }}" src="{{ item.link['#image'] }}">
-        </a>
-      </div>
-        {% endif %}
     {% else %}
       {{ item.link }}
     {% endif %}

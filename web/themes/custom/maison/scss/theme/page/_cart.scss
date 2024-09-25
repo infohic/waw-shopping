@@ -35,7 +35,7 @@
 
     [data-drupal-selector="edit-checkout"] {
       width: 100%;
-      background: #29abe2;
+      background: #000;
       font-size: 14px;
       line-height: 24px;
       color: #ffffff;
@@ -54,8 +54,8 @@
       padding: 15px 32px;
 
       &:hover {
-        border: 2px solid #29abe2;
-        background: #29abe2;
+        border: 2px solid #000;
+        background: #000;
         color: #ffffff;
       }
     }
@@ -212,7 +212,7 @@ td.views-field-edit-quantity {
         display: inline-block;
         padding: 8px;
         color: #ffffff;
-        background-color: #29abe2;
+        background-color: #000;
         text-align: center;
         cursor: pointer;
         width: 100%;
@@ -362,7 +362,7 @@ td.views-field-edit-quantity {
         background: #f4f4f4;
         padding: 16px 10px 20px;
         a {
-          background-color: #29abe2;
+          background-color: #000;
           border-radius: 15px;
           color: #fff;
           text-align: center;

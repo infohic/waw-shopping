@@ -46,7 +46,7 @@
   margin: auto;
   width: 100%;
   img {
-    width: 10vw;
+    width: 9vw;
   }
 }
 .menu--main,
@@ -133,7 +133,7 @@
       > ul {
         margin: 0 -50px 0 0;
         padding: 10px;
-        background-color: #29abe2;
+        background-color: #000;
         top: 65% !important;
         bottom: auto !important;
         display: none;
@@ -270,7 +270,7 @@ ul.sf-menu.sf-accordion .sf-sub-indicator:after{
   ul {
     display: inline-block;
     border-radius: 0;
-    background: #29abe2;
+    background: #000;
     list-style-type: none;
     grid-template-columns: 1fr 1fr;
     position: absolute;
@@ -371,7 +371,6 @@ ul.sf-menu .sf-with-ul {
       background-image: none;
       color: #383739;
       border: none;
-      border-bottom: 1px solid #29abe2;
     }
     .form-text:focus {
       border: none !important;
@@ -468,7 +467,7 @@ ul.sf-menu .sf-with-ul {
       .form-text {
         background-image: none;
         color: #ffffff;
-        background-color: #29abe2;
+        background-color: #000;
         width: 100%;
         margin: 0;
         padding-bottom: 0;
@@ -584,8 +583,8 @@ ul.sf-menu .sf-with-ul {
         column-gap: 30px;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid #29abe2;
-        border-top: 1px solid #29abe2;
+        border-bottom: 1px solid #000;
+        border-top: 1px solid #000;
         padding: 0;
         background-color: #ffffff;
 

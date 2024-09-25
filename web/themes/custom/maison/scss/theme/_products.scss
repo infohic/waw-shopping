@@ -118,7 +118,7 @@
             font-size: 0;
 
             &:hover {
-              background-color: #29abe2;
+              background-color: #000;
             }
 
             &:hover:before {
@@ -130,7 +130,7 @@
             font-size: 0;
 
             &::before {
-              content: url(/themes/custom/maison/images/wishlist.png);
+              content: url(/themes/custom/maison/images/wishlist_black.png);
             }
           }
 
@@ -162,7 +162,7 @@
 
             &:hover {
               animation: pulse 1s infinite;
-              background: #29abe2;
+              background: #000;
             }
           }
           &.nostock {
@@ -327,7 +327,7 @@
   .price {
     display: inline-flex;
     gap: 10px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 24px;
     color: #ffffff;
     font-weight: bold;
@@ -339,11 +339,11 @@
     .final-price {
       max-height: 25px;
       font-weight: 700;
-      color: #29abe2;
+      color: #000;
     }
   }
   .field--name-salemessage {
-    color: #29abe2;
+    color: #000;
   }
 
   .price-section {
@@ -362,7 +362,7 @@
     .main-price {
       .price {
         .final-price {
-          background: #29abe2;
+          background: #000;
           padding: 0 10px;
           max-height: 25px;
         }
@@ -389,7 +389,7 @@
   }
 
   .sale-label {
-    background: #29abe2;
+    background: #000;
     letter-spacing: 3px;
     padding: 5px;
   }
@@ -403,7 +403,7 @@
     justify-content: center;
   }
   .discount-label {
-    background: #29abe2;
+    background: #000;
     color: white;
     padding: 2px 15px;
     border-bottom-right-radius: 10px;
@@ -555,7 +555,7 @@
       }
       .link-more {
         cursor: pointer;
-        color: #29abe2;
+        color: #000;
       }
     }
     .form-actions {
@@ -601,7 +601,7 @@
       top: 10%;
       left: 8%;
       padding: 10px;
-      background: #29abe2;
+      background: #000;
       font-size: 24px;
       letter-spacing: 0px;
       color: #ffffff;
@@ -704,7 +704,7 @@
               font-size: 0;
 
               &::before {
-                content: url(/themes/custom/maison/images/wishlist.png);
+                content: url(/themes/custom/maison/images/wishlist_black.png);
               }
             }
 
