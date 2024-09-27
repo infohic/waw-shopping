@@ -10,6 +10,9 @@ dependencies:
     - views
   theme:
     - maison
+third_party_settings:
+  block_classes:
+    block_class: sort-by-exposedform
 id: exposedformshoppage_1_3
 theme: maison
 region: sitebar_first
