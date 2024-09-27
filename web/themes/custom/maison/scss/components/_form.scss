@@ -173,6 +173,12 @@ select {
   width: 22px !important;
 }
 
+.sort-by-exposedform {
+  .form-actions {
+    display: none;
+  }
+}
+
 @media (max-width: 992px) {
   form.contact-form {
     div {
