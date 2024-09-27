@@ -8,9 +8,9 @@ dependencies:
     - field.field.node.page.field_image
     - field.field.node.page.field_metatags
     - field.field.node.page.field_splashbacks
+    - image.style.fullwidth_slider_1800x450
     - node.type.page
   module:
-    - ds
     - entity_reference_revisions
     - field_formatter_class
     - image
@@ -44,14 +44,12 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: ''
+      image_style: fullwidth_slider_1800x450
       image_loading:
         attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: about-us-image
-      ds:
-        ds_limit: ''
     weight: 0
     region: content
   links:

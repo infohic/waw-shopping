@@ -47,6 +47,14 @@ only_visible_when_facet_source_is_visible: true
 show_only_one_result: true
 show_title: false
 processor_configs:
+  exclude_specified_items:
+    processor_id: exclude_specified_items
+    weights:
+      build: 50
+    settings:
+      exclude: 'No'
+      regex: false
+      invert: false
   hierarchy_processor:
     processor_id: hierarchy_processor
     weights:
