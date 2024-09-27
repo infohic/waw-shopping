@@ -154,12 +154,8 @@ td {
     margin-right: 30px;
   }
   .field--name-title {
-    font-size: 18px;
-    line-height: 24px;
-    color: #383739;
-    font-weight: bold;
-    padding: 43px 0;
     text-align: left;
+    color: #383739;
   }
 }
 td.views-field-unit-price__number,
@@ -435,6 +431,10 @@ td.views-field-edit-quantity {
     .variation-checkout {
       gap: 20px;
     }
+    .views-field-quantity {
+      left: 50%;
+      margin-left: 44px;
+    }
   }
 }
 @media (max-width: 576px) {
@@ -447,6 +447,10 @@ td.views-field-edit-quantity {
           width: 100%;
         }
       }
+    }
+    tbody tr td {
+      display: block;
+      padding: 25px 0;
     }
   }
   td.views-field-remove-button {
@@ -464,14 +468,15 @@ td.views-field-edit-quantity {
     float: right;
     padding: 30px;
   }
-  td.views-field-purchased-entity {
-    justify-content: center;
-  }
   td {
     .field--name-title {
       margin-left: 0;
     }
   }
+  td.views-field-unit-price__number,td.views-field-purchased-entity-2{
+    display: none;
+  }
+
   .view-commerce-cart-form {
     .paypal-buttons-container {
       width: 100%;
@@ -506,3 +511,4 @@ td.views-field-edit-quantity {
     }
   }
 }
+

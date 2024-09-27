@@ -235,6 +235,12 @@
           }
         }
       }
+      .add-to-cart {
+        position: absolute;
+        width: 100%;
+        bottom: 0;
+        background: #fff;
+      }
     }
     .add-to-cart-link, .field--name-field-out-of-stock {
       display: block;

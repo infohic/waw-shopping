@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\commerce\PurchasableEntityInterface;
 use Drupal\Core\Theme\ThemeSettings;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Template\Attribute;
@@ -179,33 +180,39 @@ function maison_preprocess_paragraph(array &$variables) {
   if ($variables['paragraph']->bundle() === 'product_block') {
     $product_variation = $variables['paragraph']->get('field_related')->entity;
 
-    // Define adjustment types.
-    $adjustment_types = array("promotion" => "promotion", "tax" => "tax");
+    if ($product_variation instanceof PurchasableEntityInterface) {
+      // Define adjustment types.
+      $adjustment_types = array("promotion" => "promotion", "tax" => "tax");
 
-    // Get the current user and store.
-    $currentUser = \Drupal::currentUser();
-    $customerAccount = $currentUser->getAccount();
-    $storeId = 1;  // Assuming the store ID is 1. Adjust as necessary.
-    $store = Store::load($storeId);
+      // Get the current user and store.
+      $currentUser = \Drupal::currentUser();
+      $customerAccount = $currentUser->getAccount();
+      $storeId = 1;  // Assuming the store ID is 1. Adjust as necessary.
+      $store = Store::load($storeId);
 
-    // Create a commerce context.
-    $context = new Drupal\commerce\Context($customerAccount, $store);
+      // Create a commerce context.
+      $context = new Drupal\commerce\Context($customerAccount, $store);
 
-    // Get the price calculator service.
-    $priceCalculator = \Drupal::service('commerce_order.price_calculator');
+      // Get the price calculator service.
+      $priceCalculator = \Drupal::service('commerce_order.price_calculator');
 
-    // Calculate the price.
-    $price = $priceCalculator->calculate($product_variation, 1, $context, $adjustment_types);
+      // Calculate the price.
+      $price = $priceCalculator->calculate($product_variation, 1, $context, $adjustment_types);
 
-    // Get the calculated price.
-    $calculated_price = $price->getCalculatedPrice();
+      // Get the calculated price.
+      $calculated_price = $price->getCalculatedPrice();
 
-    // Set the calculated price to the variables for Twig template.
-    $variables['calculated_price'] = $calculated_price;
+      // Set the calculated price to the variables for Twig template.
+      $variables['calculated_price'] = $calculated_price;
 
-    // You can also set other fields if needed.
-    $variables['original_price'] = $product_variation->get('field_price_original')->value;
-    $variables['discount_amount'] = $product_variation->get('field_discount_amount')->value;
+      // You can also set other fields if needed.
+      if ($product_variation->hasField('field_price_original') && !$product_variation->get('field_price_original')->isEmpty()) {
+        $variables['original_price'] = $product_variation->get('field_price_original')->value;
+      }
+      if ($product_variation->hasField('field_discount_amount') && !$product_variation->get('field_discount_amount')->isEmpty()) {
+        $variables['discount_amount'] = $product_variation->get('field_discount_amount')->value;
+      }
+    }
   }
 
   if ($variables['paragraph']->bundle() === 'fullwidth_slider') {
