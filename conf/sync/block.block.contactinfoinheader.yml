@@ -7,14 +7,12 @@ dependencies:
   module:
     - block_classes
     - block_content
+    - system
   theme:
     - maison
-third_party_settings:
-  block_classes:
-    block_class: left-header-menu
 id: contactinfoinheader
 theme: maison
-region: top_header_first
+region: content_top
 weight: -37
 provider: null
 plugin: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
@@ -26,4 +24,8 @@ settings:
   status: true
   info: ''
   view_mode: full
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

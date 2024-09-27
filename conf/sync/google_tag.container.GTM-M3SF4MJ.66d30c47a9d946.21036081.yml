@@ -10,7 +10,7 @@ weight: 0
 tag_container_ids:
   - GTM-M3SF4MJ
 advanced_settings:
-  consent_mode: false
+  consent_mode: true
   gtm:
     GTM-M3SF4MJ:
       data_layer: dataLayer
@@ -27,22 +27,22 @@ conditions:
     negate: false
     pages: "/admin*\r\n/batch*\r\n/node/add*\r\n/node/*/edit\r\n/node/*/delete\r\n/user/*/edit*\r\n/user/*/cancel*"
 events:
-  search: {  }
-  custom: {  }
+  commerce_view_item_list: {  }
+  commerce_add_to_wishlist: {  }
+  commerce_add_to_cart: {  }
+  commerce_view_item: {  }
+  commerce_purchase: {  }
+  commerce_remove_from_cart: {  }
+  commerce_add_shipping_info: {  }
+  commerce_add_payment_info: {  }
+  commerce_refund: {  }
+  commerce_begin_checkout: {  }
   login:
     method: CMS
-  sign_up:
-    method: CMS
-  commerce_begin_checkout: {  }
-  commerce_refund: {  }
-  commerce_remove_from_cart: {  }
-  commerce_purchase: {  }
-  commerce_view_item: {  }
-  commerce_add_to_wishlist: {  }
-  commerce_add_shipping_info: {  }
-  commerce_add_to_cart: {  }
-  commerce_view_item_list: {  }
-  commerce_add_payment_info: {  }
+  custom: {  }
   generate_lead:
     value: ''
     currency: ''
+  sign_up:
+    method: CMS
+  search: {  }
