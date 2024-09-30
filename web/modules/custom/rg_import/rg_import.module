@@ -114,7 +114,7 @@ function rg_import_cron() {
   // Run main migrations
   $migration_ids = [
     'rgp_category',
-    'rgp_collections',
+//    'rgp_collections',
     'rgp_color',
   ];
   foreach ($migration_ids as $migration_id) {

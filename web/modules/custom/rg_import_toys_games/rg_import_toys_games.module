@@ -10,8 +10,8 @@ use Drupal\migrate\Plugin\MigrationInterface;
 function rg_import_toys_games_cron()
 {
   $migration_ids = [
-//    'rgp_toys_games_sku',
-//    'rgp_toys_games_page',
+    'rgp_toys_games_sku',
+    'rgp_toys_games_page',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
