@@ -10,8 +10,8 @@ use Drupal\migrate\Plugin\MigrationInterface;
 function rg_import_tools_home_improvement_cron()
 {
   $migration_ids = [
-//    'rgp_tools_home_improvement_sku',
-//    'rgp_tools_home_improvement_page',
+    'rgp_tools_home_improvement_sku',
+    'rgp_tools_home_improvement_page',
   ];
   foreach ($migration_ids as $migration_id) {
     $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
