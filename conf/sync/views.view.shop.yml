@@ -101,6 +101,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 30
           total_pages: null
           id: 0
@@ -118,7 +119,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 4
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -161,8 +161,8 @@ display:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  is_secondary: false
       access:
         type: perm
         options:
@@ -452,27 +452,14 @@ display:
         metatag_display_extender:
           metatags:
             title: '[current-page:title] | [site:name]'
-            description: 'WAW BEAUTY is a beauty ecommerce platform offering a selection of  authentic beauty products from global renowned brands as well as local brands. Beauty Lovers: We are deeply passionate about the world of beauty. From skincare and makeup to haircare and fragrance, we live and breathe all things beauty.'
+            description: 'Waw Shopping has you covered. Our diverse selection includes electronics, health and wellness products, home appliances, kitchen gadgets, beauty items, and much more—all from top brands at competitive prices. Discover the Ultimate Online Shopping Experience in Lebanon with WAW Shopping!'
             canonical_url: '[view:url]'
             og_title: '[current-page:title] | [site:name]'
           tokenize: false
-        simple_sitemap_display_extender:
-          variants:
-            default:
-              index: true
-              priority: '0.5'
-              changefreq: hourly
-              arguments: {  }
-              max_links: 100
-            products:
-              index: true
-              priority: '0.5'
-              changefreq: hourly
-              arguments: {  }
-              max_links: 100
+        simple_sitemap_display_extender: {  }
         views_dynamic_fields_and_filters:
           settings:
-            add_query_cache_tags: 1
+            add_query_cache_tags: true
       path: shop
     cache_metadata:
       max-age: -1
