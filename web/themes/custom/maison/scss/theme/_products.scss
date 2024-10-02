@@ -187,7 +187,7 @@
           text-transform: uppercase;
           transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
           border: 1px solid #383739;
-          border-radius: 5px;
+          border-radius: 15px;
           background: #f3f1f1;
           opacity: .7;
           &:hover {
@@ -248,7 +248,7 @@
       text-decoration: none;
       text-transform: uppercase;
       border: 1px solid #383739;
-      border-radius: 5px;
+      border-radius: 15px;
       transition: transform .2s, -webkit-transform .2s, -o-transform .2s;
       &:hover {
         transform: scale(1.1);
