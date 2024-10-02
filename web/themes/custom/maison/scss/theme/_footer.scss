@@ -44,6 +44,12 @@
   color: #383739;
   margin: 0 0 40px 0.9rem;
 }
+
+.footer-description {
+  h2 {
+    color: #fff;
+  }
+}
 .footer-social-bookmarks {
   margin-left: 0.9rem;
   .field--name-body {
@@ -99,9 +105,13 @@
   }
 }
 .mailchimp-signup-subscribe-form {
+  color: #fff;
   .button {
     border: 1px solid #fff;
     border-radius: 5px;
+  }
+  label {
+    color: #fff;
   }
 }
 

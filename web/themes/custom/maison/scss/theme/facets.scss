@@ -351,6 +351,11 @@
   .mobile-filters.open {
     background: #fff;
     border-left: 2px solid;
+    .facet {
+      h2 {
+        color: #000;
+      }
+    }
     .item-list__checkbox {
       display: block;
     }
@@ -370,6 +375,11 @@
     background: #000;
     border-bottom: 1px solid #ffffff;
     padding-bottom: 0;
+    .facet {
+      h2 {
+        color: #fff;
+      }
+    }
     .facet-checkbox .facet-item {
       padding: 5px 20px;
     }
@@ -400,8 +410,7 @@
     }
     ul {
       margin: 0;
-      padding-bottom: 20px;
-      padding-left: 0;
+      padding: 20px 20px 20px 0;
       li {
         display: flex;
         list-style-type: none;
