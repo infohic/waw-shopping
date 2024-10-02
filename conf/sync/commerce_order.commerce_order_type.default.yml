@@ -30,7 +30,7 @@ label: Default
 traits: {  }
 locked: false
 workflow: order_custom
-numberPattern: order_default
+numberPattern: continue_from_waw_shopping
 refresh_mode: customer
 refresh_frequency: 300
 sendReceipt: true
