@@ -7,7 +7,7 @@ label: 'Imported from swiftmailer'
 plugin: smtp
 configuration:
   user: WAW
-  pass: ''
+  pass: md-i3U3ETWpdMoa5suLnktmtw
   host: smtp.mandrillapp.com
   port: 587
   query:
