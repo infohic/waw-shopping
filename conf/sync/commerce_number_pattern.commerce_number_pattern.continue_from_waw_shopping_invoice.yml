@@ -1,0 +1,13 @@
+uuid: 213a65e7-c96e-43fb-93b7-b486f09fd7a4
+langcode: en
+status: true
+dependencies: {  }
+id: continue_from_waw_shopping_invoice
+label: 'Continue from waw shopping invoice'
+targetEntityType: commerce_invoice
+plugin: infinite
+configuration:
+  pattern: 'IN00[pattern:number]'
+  initial_number: 4146
+  padding: 0
+  per_store_sequence: true
