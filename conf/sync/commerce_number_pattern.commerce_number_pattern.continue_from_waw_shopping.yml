@@ -1,0 +1,13 @@
+uuid: de482002-6ced-4d5f-aa1a-efe6b47f9b03
+langcode: en
+status: true
+dependencies: {  }
+id: continue_from_waw_shopping
+label: 'Continue from waw shopping'
+targetEntityType: commerce_order
+plugin: infinite
+configuration:
+  pattern: '[pattern:number]'
+  initial_number: 4146
+  padding: 0
+  per_store_sequence: true
