@@ -8,6 +8,6 @@ targetEntityType: commerce_invoice
 plugin: infinite
 configuration:
   pattern: 'IN00[pattern:number]'
-  initial_number: 4146
+  initial_number: 4145
   padding: 0
   per_store_sequence: true

@@ -13,13 +13,10 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class LockCont extends ControllerBase {
 
-  public function __construct(public ModuleExtensionList $moduleExtensionList) {
-  }
+  public function __construct(public ModuleExtensionList $moduleExtensionList) {}
 
   public static function create(ContainerInterface $container) {
-    return new static([
-      $container->get('extension.list.module'),
-    ]);
+    return new static($container->get('extension.list.module'));
   }
 
   /**
@@ -39,7 +36,7 @@ class LockCont extends ControllerBase {
       . '" media="all" />';
 
     $content['js'] =
-      '<s' . 'cript type="text/javascript" src="' . base_path() . $this->moduleExtensionList->getPath('libraries') . '/assets/vendor/jquery/jquery.min.js' . '"></s' . 'cript>' .
+      '<s' . 'cript type="text/javascript" src="' . base_path() . $this->moduleExtensionList->getPath('locker') . '/assets/vendor/jquery/jquery.min.js' . '"></s' . 'cript>' .
       '<s' . 'cript src="' . base_path() . $this->moduleExtensionList->getPath('locker') . '/js/locker.js' . '"></s' . 'cript>';
 
     $config = \Drupal::config('locker.settings');

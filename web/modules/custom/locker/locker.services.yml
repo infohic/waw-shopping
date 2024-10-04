@@ -5,3 +5,6 @@ services:
       - { name: event_subscriber }
   locker.cli_service:
     class: Drupal\locker\Commands\LockerCliService
+  locker.lockcont:
+    class: Drupal\locker\Controller\LockCont
+    arguments: ['@extension.list.module']

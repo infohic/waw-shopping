@@ -1,0 +1,18 @@
+uuid: 1467cde2-a3ee-48ec-aba6-dec78c52c22f
+langcode: en
+status: true
+dependencies: {  }
+id: swiftmailer
+label: 'Imported from swiftmailer'
+plugin: smtp
+configuration:
+  user: WAW
+  pass: md-i3U3ETWpdMoa5suLnktmtw
+  host: smtp.mandrillapp.com
+  port: 587
+  query:
+    verify_peer: true
+    local_domain: ''
+    restart_threshold: null
+    restart_threshold_sleep: null
+    ping_threshold: null
