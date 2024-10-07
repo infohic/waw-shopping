@@ -98,6 +98,7 @@ display:
         type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 15
           total_pages: null
           id: 0
@@ -112,7 +113,6 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -1311,14 +1311,8 @@ display:
             description: 'Dive into a world of beauty and inspiration with our captivating beauty blog at WAW BEAUTY. Uncover the latest trends, expert tips, and in-depth guides on cosmetics, skincare, and self-care routines. Let our beauty enthusiasts guide you towards unlocking your true radiance. Explore the blog and embark on a journey to enhance your natural glow.'
             canonical_url: '[current-page:url]'
           tokenize: false
-        simple_sitemap_display_extender:
-          variants:
-            default:
-              index: true
-              priority: '0.5'
-              changefreq: hourly
-              arguments: {  }
-              max_links: 100
+        simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
       path: blog
     cache_metadata:
       max-age: -1

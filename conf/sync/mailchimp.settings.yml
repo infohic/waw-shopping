@@ -2,7 +2,7 @@ _core:
   default_config_hash: B-qrrA7oRcyy2W-a4OjHSgOhpMNFBK4dP9yb2KHC6v4
 langcode: en
 api_key: md-i3U3ETWpdMoa5suLnktmtwfff
-domain: new.waw.shopping
+domain: waw.shopping
 use_oauth: true
 api_timeout: 10
 cron: false
