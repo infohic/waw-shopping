@@ -1,0 +1,30 @@
+uuid: e9668a10-0ce4-48d5-b700-5a680ab37609
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_classes
+    - search
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: search-form-redirect
+id: maison_searchform
+theme: maison
+region: content_bottom
+weight: -37
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /404-error

@@ -186,6 +186,7 @@ module:
   schema_item_list: 0
   schema_metatag: 0
   schema_product: 0
+  search: 0
   search404: 0
   search_api: 0
   search_api_autocomplete: 0
