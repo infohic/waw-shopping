@@ -261,3 +261,15 @@ function maison_preprocess_paragraph(array &$variables) {
     $first_slider_processed = TRUE;
   }
 }
+
+function maison_form_alter(&$form, $form_state, $form_id) {
+  if ($form_id === 'search_form') {
+    //Hide Types and Languages options in Search advanced form
+    if (isset($form['advanced']['types-fieldset'])) {
+      unset($form['advanced']['types-fieldset']);
+    }
+    if (isset($form['advanced']['lang-fieldset'])) {
+      unset($form['advanced']['lang-fieldset']);
+    }
+  }
+}
