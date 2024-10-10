@@ -186,6 +186,11 @@
         }
       });
 
+      let contentRegion = $('#block-maison-content');
+      if (contentRegion.find('#search404-page-text').length) {
+        contentRegion.addClass('container');
+      }
+
       //modify mobile look of my cart before checkout
       if (window.innerWidth <= 576) {
         var totalPriceElement = $("td.views-field-total-price__number");
