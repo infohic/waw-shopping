@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_product_variation.field_brand
+    - field.storage.commerce_product_variation.field_category
     - field.storage.node.body
     - search_api.index.global_search
   module:
@@ -324,6 +325,92 @@ display:
                 display_method: label
               tags:
                 display_method: label
+        field_category:
+          id: field_category
+          table: search_api_index_global_search
+          field: field_category
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api_field
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: h4
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: true
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+          field_rendering: true
+          fallback_handler: search_api_entity
+          fallback_options:
+            link_to_item: false
+            use_highlighting: false
+            multi_type: separator
+            multi_separator: ', '
+            display_methods:
+              brands:
+                display_method: label
+                view_mode: default
+              categories:
+                display_method: label
+                view_mode: default
+              product_collections:
+                display_method: label
+                view_mode: default
+              product_tags:
+                display_method: label
+              suppliers:
+                display_method: label
+              tags:
+                display_method: label
         search_api_excerpt:
           id: search_api_excerpt
           table: search_api_index_global_search
@@ -565,6 +652,7 @@ display:
         - 'user.node_grants:view'
       tags:
         - 'config:field.storage.commerce_product_variation.field_brand'
+        - 'config:field.storage.commerce_product_variation.field_category'
         - 'config:field.storage.node.body'
         - 'config:search_api.index.global_search'
         - 'search_api_list:global_search'
@@ -592,6 +680,7 @@ display:
         - 'user.node_grants:view'
       tags:
         - 'config:field.storage.commerce_product_variation.field_brand'
+        - 'config:field.storage.commerce_product_variation.field_category'
         - 'config:field.storage.node.body'
         - 'config:search_api.index.global_search'
         - 'search_api_list:global_search'
