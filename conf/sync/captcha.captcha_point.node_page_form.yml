@@ -1,7 +1,7 @@
 uuid: 32fd9c5c-ab16-4e8a-b2de-cac07fc1bc39
 langcode: en
-status: false
+status: true
 dependencies: {  }
 formId: node_page_form
-captchaType: default
+captchaType: recaptcha_v3/block
 label: node_page_form
