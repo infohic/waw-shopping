@@ -134,12 +134,29 @@ function maison_preprocess_page(&$variables) {
 function maison_preprocess_block(&$variables)
 {
   $variables['attributes']['class'][] = 'clearfix';
-  if ($variables['elements']['#base_plugin_id'] == 'block_content') {
+  if ($variables['elements']['#base_plugin_id'] === 'block_content') {
     $blockType = strtr($variables['content']['#block_content']->bundle(), '_', '-');
     $variables['attributes']['class'][] = 'block--type-' . $blockType;
   }
-}
 
+  if ($variables['elements']['#id'] === 'mainnavigation_3') {
+    $temp_file = 'public://tmp/burger_html.html';
+    $cache_lifetime = 3600;
+    if (file_exists($temp_file) && (time() - filemtime($temp_file)) < $cache_lifetime) {
+      $html_content = file_get_contents($temp_file);
+    } else {
+      $renderer = \Drupal::service('renderer');
+      $html_content = $renderer->render($variables['content']);
+      file_put_contents($temp_file, $html_content);
+    }
+    $variables['content']['#markup'] = $html_content;
+    $variables['elements']['#cache'] = [
+      'max-age' => $cache_lifetime,
+      'contexts' => ['url', 'user.roles'],
+      'tags' => ['taxonomy_term_list'],
+    ];
+  }
+}
 
 function maison_page_attachments_alter(&$page) {
   // Slideout
@@ -259,5 +276,17 @@ function maison_preprocess_paragraph(array &$variables) {
 
     // Mark the first slider as processed after the first iteration.
     $first_slider_processed = TRUE;
+  }
+}
+
+function maison_form_alter(&$form, $form_state, $form_id) {
+  if ($form_id === 'search_form') {
+    //Hide Types and Languages options in Search advanced form
+    if (isset($form['advanced']['types-fieldset'])) {
+      unset($form['advanced']['types-fieldset']);
+    }
+    if (isset($form['advanced']['lang-fieldset'])) {
+      unset($form['advanced']['lang-fieldset']);
+    }
   }
 }

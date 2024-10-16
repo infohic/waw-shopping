@@ -95,7 +95,6 @@ module:
   geolocation: 0
   google_tag: 0
   help: 0
-  honeypot: 0
   hreflang: 0
   image: 0
   inline_entity_form: 0
@@ -186,6 +185,7 @@ module:
   schema_item_list: 0
   schema_metatag: 0
   schema_product: 0
+  search: 0
   search404: 0
   search_api: 0
   search_api_autocomplete: 0

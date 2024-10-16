@@ -1,8 +1,8 @@
 _core:
   default_config_hash: vq9mcj5D7fRgDz1tJi52q1-S6QkQehsBBYPRN8tb85Y
 search404_redirect_301: true
-search404_do_custom_search: false
-search404_custom_search_path: ''
+search404_do_custom_search: true
+search404_custom_search_path: 'shop?search_api_fulltext=@keys'
 search404_jump: true
 search404_skip_auto_search: false
 search404_disable_error_message: true
@@ -14,11 +14,11 @@ search404_ignore_query: 'gif jpg jpeg bmp png'
 search404_first: false
 search404_first_on_paths: ''
 search404_regex: ''
-search404_page_text: ''
+search404_page_text: 'Page not found'
 search404_do_google_cse: false
 search404_do_search_by_page: false
 search404_custom_error_message: ''
-search404_page_redirect: /shop-home-appliances-electronics-kitchenware-products
+search404_page_redirect: /shop
 search404_page_title: 'Page not found'
 search404_ignore: 'and or the'
 search404_ignore_paths: 'admin/*'

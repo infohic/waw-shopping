@@ -61,6 +61,7 @@ dependencies:
     - rest.resource.variations_resource
     - rest.resource.walkthrough_resource
     - search_api_autocomplete.search.shop
+    - search_api_autocomplete.search.site_search
   module:
     - comment
     - commerce_checkout
@@ -71,6 +72,7 @@ dependencies:
     - contact
     - filter
     - rest
+    - search
     - search_api_autocomplete
     - system
 _core:
@@ -142,7 +144,9 @@ permissions:
   - 'restful post update_socails'
   - 'restful post user_login'
   - 'restful post user_registration'
+  - 'search content'
   - 'use search_api_autocomplete for shop'
+  - 'use search_api_autocomplete for site_search'
   - 'use text format restricted_html'
   - 'view commerce_product'
   - 'view commerce_product_review'

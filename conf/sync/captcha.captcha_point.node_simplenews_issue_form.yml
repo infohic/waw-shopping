@@ -1,7 +1,7 @@
 uuid: edda8d3b-ce1c-4585-8eff-2bfd7c95081a
 langcode: en
-status: false
+status: true
 dependencies: {  }
 formId: node_simplenews_issue_form
-captchaType: default
+captchaType: recaptcha_v3/block
 label: node_simplenews_issue_form

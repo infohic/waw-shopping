@@ -1,9 +1,9 @@
 uuid: ab819a75-344e-452b-8703-ed42371b793d
 langcode: en
-status: false
+status: true
 dependencies: {  }
 _core:
   default_config_hash: KV2eyuDk4Ux0da6fu6QsTUf_49rPDXilNurV5nRZqJE
 formId: user_pass
-captchaType: default
+captchaType: recaptcha_v3/block
 label: user_pass
