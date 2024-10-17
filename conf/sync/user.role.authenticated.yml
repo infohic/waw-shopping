@@ -75,7 +75,6 @@ dependencies:
     - filter
     - profile
     - rest
-    - search
     - search_api_autocomplete
     - system
 _core:
@@ -152,7 +151,6 @@ permissions:
   - 'restful post update_device'
   - 'restful post update_shipping_method'
   - 'restful post update_socails'
-  - 'search content'
   - 'skip comment approval'
   - 'update own customer profile'
   - 'use search_api_autocomplete for shop'

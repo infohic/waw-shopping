@@ -1,6 +1,6 @@
 uuid: eba94277-aba5-498a-a70d-816c975454e9
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - simple_sitemap.type.index
