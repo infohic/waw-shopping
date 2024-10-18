@@ -129,9 +129,11 @@ function mdm_shop_metatags_alter(array &$metatags, array &$context) {
     $category = Term::load($category_id);
     // Apply view overrides.
     if ($tags = metatag_views_get_view_tags($view, $display_id, $args)) {
-      $tags['og_title'] = "Buy '" . $category->getName() . "' category products from '" . $brand->getName() . "' brand online at the best price in Lebanon | [site:name]";
-      $tags['title'] = "Buy '" . $category->getName() . "' category products from '" . $brand->getName() . "' brand online at the best price in Lebanon | [site:name]";
-      $tags['description'] = "Discover a whole new way to shop with '" . $brand->getName() . "' brand and exclusive '" . $category->getName() . "' collection. Best prices await online!";
+      $category_name = ($category && method_exists($category, 'getName')) ? $category->getName() : 'Unknown Category';
+      $brand_name = ($brand && method_exists($brand, 'getName')) ? $brand->getName() : 'Unknown Brand';
+      $tags['og_title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
+      $tags['title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
+      $tags['description'] = "Discover a whole new way to shop with '" . $brand_name . "' brand and exclusive '" . $category_name . "' collection. Best prices await online!";
       $metatags = array_merge($metatags, $tags);
     }
   } elseif (preg_match('/category\/([^\d]+)(\d+)/', $facets_query, $matches)) {
