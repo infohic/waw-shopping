@@ -71,6 +71,7 @@ dependencies:
     - commerce_wishlist
     - contact
     - filter
+    - profile
     - rest
     - search_api_autocomplete
     - system
@@ -86,6 +87,7 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access wishlist'
+  - 'create customer profile'
   - 'restful delete clear_cart_resource'
   - 'restful delete remove_coupon_from_cart'
   - 'restful get blocks_on_home_page_resource'
