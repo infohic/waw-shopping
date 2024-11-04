@@ -199,6 +199,14 @@
           totalPriceElement.prepend('<span class="price-text" style="font-size: 1.3rem; padding-right: 15px;">Price: </span>');
         }
       }
+
+      //Added functionality to open chat-button
+      const chatButton = once('chat-button', document.querySelector(".chat-button"));
+      if (chatButton.length > 0) {
+        chatButton[0].addEventListener("click", function() {
+          window.open("https://wa.me/96170416736", "_blank");
+        });
+      }
     }
   };
 })(jQuery, Drupal, once);
