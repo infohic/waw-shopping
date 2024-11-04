@@ -453,7 +453,7 @@ display:
           metatags:
             title: '[current-page:title] | [site:name]'
             description: 'Waw Shopping has you covered. Our diverse selection includes electronics, health and wellness products, home appliances, kitchen gadgets, beauty items, and much more—all from top brands at competitive prices. Discover the Ultimate Online Shopping Experience in Lebanon with WAW Shopping!'
-            canonical_url: '[view:url]'
+            canonical_url: '[current-page:url]'
             og_title: '[current-page:title] | [site:name]'
           tokenize: false
         simple_sitemap_display_extender: {  }

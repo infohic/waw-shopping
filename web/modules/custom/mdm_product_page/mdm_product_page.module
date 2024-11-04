@@ -387,3 +387,53 @@ function mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_val
     $form_state->setError($form, $message);
   }
 }
+
+// The next 3 functions creating custom token with query
+/**
+ * Implements hook_token_info().
+ */
+function mdm_product_page_token_info() {
+  $info = array();
+
+  // Define your custom tokens here.
+  $info['tokens']['custom']['current_url_with_query'] = array(
+    'name' => t('Current URL with query'),
+    'description' => t('Current URL with query'),
+  );
+
+  return $info;
+}
+
+/**
+ * Implements hook_tokens().
+ */
+function mdm_product_page_tokens($type, $tokens, array $data = [], array $options = []) {
+  $replacements = array();
+
+  // Handle replacement logic for each custom token.
+  if ($type === 'custom') {
+    foreach ($tokens as $name => $original) {
+      switch ($name) {
+        case 'current_url_with_query':
+          // Implement logic to generate token value.
+          $replacements[$original] = _mdm_product_page_generate_value();
+          break;
+      }
+    }
+  }
+
+  return $replacements;
+}
+
+/**
+ * Helper function to generate token value.
+ */
+function _mdm_product_page_generate_value() {
+  // Implement logic to generate the token value.
+  $current_url = \Drupal::service('path.current')->getPath();
+  $query_params = \Drupal::request()->query->all();
+  return Url::fromUserInput($current_url, [
+    'query' => $query_params,
+    'absolute' => TRUE,
+  ])->toString();
+}
