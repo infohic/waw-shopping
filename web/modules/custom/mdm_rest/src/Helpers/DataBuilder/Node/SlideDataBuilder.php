@@ -2,8 +2,8 @@
 
 namespace Drupal\mdm_rest\Helpers\DataBuilder\Node;
 
-
 use Drupal\Core\Url;
+use Drupal\file\Entity\File;
 use Drupal\jsonapi\JsonApiResource\Data;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
@@ -18,9 +18,18 @@ class SlideDataBuilder extends DataBuilder
   public function __construct(Paragraph $slide)
   {
     parent::__construct();
+    $fileUrlGenerator = \Drupal::service('file_url_generator');
     $imageSrc = DataHelper::getImageAbsoluteSrc($slide->field_image);
 
     $videoLink = $slide->field_video->getString();
+    $videoFileID = $slide->field_video_file->target_id;
+    if ($videoFileID) {
+      $videoFile = File::load($videoFileID);
+      if ($videoFile) {
+        $uri = $videoFile->getFileUri();
+        $videoFileURL = $fileUrlGenerator->generateAbsoluteString($uri);
+      }
+    }
     $videoProvider = DataHelper::getVideoProviderFromVideoLink($videoLink);
     $showOnMobile = (bool)$slide->field_show_on_mobile->getString();
 
@@ -39,6 +48,7 @@ class SlideDataBuilder extends DataBuilder
     $this->data['image'] = $imageSrc;
     $this->data['provider'] = $videoProvider ?? null;
     $this->data['video'] = $videoLink ?? null;
+    $this->data['videoFile'] = $videoFileURL ?? null;
     $this->data['product_ids'] = $productIds ?? null;
   }
 
