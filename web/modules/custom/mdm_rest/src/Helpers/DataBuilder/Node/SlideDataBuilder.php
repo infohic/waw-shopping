@@ -47,8 +47,7 @@ class SlideDataBuilder extends DataBuilder
     $this->data['linkType'] = $linkType ?? null;
     $this->data['image'] = $imageSrc;
     $this->data['provider'] = $videoProvider ?? null;
-    $this->data['video'] = $videoLink ?? null;
-    $this->data['videoFile'] = $videoFileURL ?? null;
+    $this->data['video'] = !empty($videoLink) ? $videoLink : ($videoFileURL ?? null);
     $this->data['product_ids'] = $productIds ?? null;
   }
 
