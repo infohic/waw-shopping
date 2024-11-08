@@ -98,18 +98,18 @@ function rg_import_cron() {
   // Make an HTTP request to the custom akeneo script using \Drupal::httpClient()
   $environment = Settings::get('environment');
 
-  if ($environment === 'live') {
-    $script_url = 'http://akeneo.hicmedia.com/customapi/scripts/import-lists.php';
-
-    $http_client = \Drupal::httpClient();
-    $response = $http_client->get($script_url);
-
-    if ($response->getStatusCode() == 200) {
-      \Drupal::logger('rg_import')->notice('Akeneo script executed successfully.');
-    } else {
-      \Drupal::logger('rg_import')->error('Failed to execute akeneo script. HTTP code: @code', ['@code' => $response->getStatusCode()]);
-    }
-  }
+//  if ($environment === 'live') {
+//    $script_url = 'http://akeneo.hicmedia.com/customapi/scripts/import-lists.php';
+//
+//    $http_client = \Drupal::httpClient();
+//    $response = $http_client->get($script_url);
+//
+//    if ($response->getStatusCode() == 200) {
+//      \Drupal::logger('rg_import')->notice('Akeneo script executed successfully.');
+//    } else {
+//      \Drupal::logger('rg_import')->error('Failed to execute akeneo script. HTTP code: @code', ['@code' => $response->getStatusCode()]);
+//    }
+//  }
 
   // Run main migrations
   $migration_ids = [

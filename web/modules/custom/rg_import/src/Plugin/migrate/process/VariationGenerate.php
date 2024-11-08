@@ -195,6 +195,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected function setVariationFields(array $value, ProductVariation $variation)
   {
+    $original_price = new Price(0, 'USD');
+    $discount_amount = new Price(0, 'USD');
+
     if ($value['attr']['ReaToPub'] === NULL) {
       $variation->set('status', FALSE);
     } else {
@@ -581,10 +584,6 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {
-      // TODO: This is hotfix. Maybe need to change it in future
-      if (empty($discount_amount)) {
-        $discount_amount = new Price(0, 'USD');
-      }
       $calculated_price = $original_price->subtract($discount_amount);
       $variation->set('price', $calculated_price);
     } else {
