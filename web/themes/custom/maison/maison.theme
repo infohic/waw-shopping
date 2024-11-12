@@ -138,24 +138,6 @@ function maison_preprocess_block(&$variables)
     $blockType = strtr($variables['content']['#block_content']->bundle(), '_', '-');
     $variables['attributes']['class'][] = 'block--type-' . $blockType;
   }
-
-  if ($variables['elements']['#id'] === 'mainnavigation_3') {
-    $temp_file = 'public://tmp/burger_html.html';
-    $cache_lifetime = 3600;
-    if (file_exists($temp_file) && (time() - filemtime($temp_file)) < $cache_lifetime) {
-      $html_content = file_get_contents($temp_file);
-    } else {
-      $renderer = \Drupal::service('renderer');
-      $html_content = $renderer->render($variables['content']);
-      file_put_contents($temp_file, $html_content);
-    }
-    $variables['content']['#markup'] = $html_content;
-    $variables['elements']['#cache'] = [
-      'max-age' => $cache_lifetime,
-      'contexts' => ['url', 'user.roles'],
-      'tags' => ['taxonomy_term_list'],
-    ];
-  }
 }
 
 function maison_page_attachments_alter(&$page) {
