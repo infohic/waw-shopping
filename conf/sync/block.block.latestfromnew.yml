@@ -16,7 +16,7 @@ third_party_settings:
 id: latestfromnew
 theme: maison
 region: content_bottom
-weight: -36
+weight: -37
 provider: null
 plugin: 'block_content:9c83ae94-1c87-4898-ac8b-dde7a55a46a1'
 settings:
