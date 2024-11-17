@@ -9,7 +9,7 @@
   }
 }
 
-.products {
+.products, .view-product-category-latest {
 
   legend {
     display: none;
@@ -577,6 +577,14 @@
         display: none;
       }
     }
+  }
+}
+.view-product-category-latest {
+  .contextual-region {
+    padding: 0 15px;
+  }
+  .view-content {
+    margin: 0 15px;
   }
 }
 .region-content .block-views-exposed-filter-blockshop-page-1 {

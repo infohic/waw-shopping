@@ -12,7 +12,7 @@ dependencies:
 id: aboutbackground
 theme: maison
 region: content_bottom
-weight: -29
+weight: -30
 provider: null
 plugin: 'block_content:016ae064-3c60-401b-b03f-a8c40fcfea24'
 settings:

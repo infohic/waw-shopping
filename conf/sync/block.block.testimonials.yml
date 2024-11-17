@@ -12,7 +12,7 @@ dependencies:
 id: testimonials
 theme: maison
 region: content_bottom
-weight: -30
+weight: -31
 provider: null
 plugin: 'block_content:b0cba863-e040-4f47-871a-9790ba1f8f28'
 settings:

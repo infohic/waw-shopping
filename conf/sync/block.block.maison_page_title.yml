@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   module:
-    - block_classes
     - system
   theme:
     - maison
@@ -12,7 +11,7 @@ _core:
 id: maison_page_title
 theme: maison
 region: content
-weight: -39
+weight: -37
 provider: null
 plugin: page_title_block
 settings:

@@ -9,7 +9,7 @@ _core:
 id: maison_local_tasks
 theme: maison
 region: content
-weight: -37
+weight: -35
 provider: null
 plugin: local_tasks_block
 settings:

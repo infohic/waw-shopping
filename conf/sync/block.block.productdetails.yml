@@ -10,7 +10,7 @@ dependencies:
 id: productdetails
 theme: maison
 region: content
-weight: -33
+weight: -32
 provider: null
 plugin: product_details
 settings:
