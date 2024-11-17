@@ -603,20 +603,24 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
     $variation->save();
 
+    /*
+      TODO: To change import for multistore I see several options:
+        1. Create dummy product, if we create new variation, and temporary set variation to this product
+        2. Create custom patch for commerce store, or upgrade existing patch
+        3. Run import second time for new products
+    */
     // Updating stock
+    /** @var \Drupal\commerce_stock\StockServiceManager $stock_service_manager */
     $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
-    $product = $variation->getProduct();
 
-    if ($product) {
-      $stock_level = intval($stock_service_manager->getStockLevel($variation));
-      if (empty($value['attr']['Quantity'])) {
-        $value['attr']['Quantity'] = 0;
-      }
-      $stock_difference = (int)$value['attr']['Quantity'] - $stock_level;
+    $stock_level = intval($stock_service_manager->getStockLevel($variation));
+    if (empty($value['attr']['Quantity'])) {
+      $value['attr']['Quantity'] = 0;
+    }
+    $stock_difference = (int)$value['attr']['Quantity'] - $stock_level;
 
-      if ($stock_difference !== 0) {
-        $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
-      }
+    if ($stock_difference !== 0) {
+      $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
     }
 
     if (!empty($value['attr']['Quantity']) && (int)$value['attr']['Quantity'] === 0) {

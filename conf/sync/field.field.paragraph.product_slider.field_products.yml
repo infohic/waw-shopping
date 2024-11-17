@@ -9,6 +9,7 @@ dependencies:
     - commerce_product.commerce_product_type.electronics
     - commerce_product.commerce_product_type.fashion
     - commerce_product.commerce_product_type.fragrances
+    - commerce_product.commerce_product_type.grocery
     - commerce_product.commerce_product_type.haircare
     - commerce_product.commerce_product_type.health_nutrition
     - commerce_product.commerce_product_type.home_kitchen
@@ -45,6 +46,7 @@ settings:
       electronics: electronics
       fashion: fashion
       fragrances: fragrances
+      grocery: grocery
       haircare: haircare
       health_nutrition: health_nutrition
       home_kitchen: home_kitchen

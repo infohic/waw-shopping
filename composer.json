@@ -375,6 +375,9 @@
             },
             "drupal/simple_instagram_feed": {
                 "D10 compatible": "https://www.drupal.org/files/issues/2023-12-29/simple_instagram_feed_D10-compatibility.patch"
+            },
+            "drupal/commerce_stock": {
+                "Field widget doesn't allow to set initial stock level if purchasable entity hasn't been created": "https://www.drupal.org/files/issues/2024-05-14/commerce-stock-single-store-alter-access-check.patch"
             }
         },
         "drupal-core-project-message": {
