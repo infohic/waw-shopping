@@ -32,15 +32,11 @@ class PromotionChecker {
     }
 
     //Checking if current date is between start and end dates
-    if (isset($promo_start_date)) {
-      if ($promo_start_date && $current_date < $promo_start_date) {
-        return FALSE;
-      }
+    if (isset($promo_start_date) && $current_date < $promo_start_date) {
+      return FALSE;
     }
-    if (isset($promo_end_date)) {
-      if ($promo_end_date && $current_date > $promo_end_date) {
-        return FALSE;
-      }
+    if (isset($promo_end_date) && $current_date > $promo_end_date) {
+      return FALSE;
     }
 
     return TRUE;
