@@ -12,6 +12,7 @@ dependencies:
     - image.style.thumbnail
     - node.type.gallery
   module:
+    - field_formatter_class
     - image
     - link
     - paragraphs
@@ -61,11 +62,13 @@ content:
     settings:
       title: Paragraph
       title_plural: Paragraphs
-      edit_mode: open
+      edit_mode: closed
       add_mode: dropdown
       form_display_mode: default
-      default_paragraph_type: ''
-    third_party_settings: {  }
+      default_paragraph_type: link
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_main_title:
     type: string_textfield
     weight: 9
@@ -94,6 +97,11 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
