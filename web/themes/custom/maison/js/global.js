@@ -179,7 +179,9 @@
           header.style.transform = 'translateY(0)';
         }
         lastScrollTop = scrollTop;
-
+        if (scrollTop === 0) {
+          header.style.transform = 'translateY(0)';
+        }
         // Check if cart is open
         if ($('body').hasClass('cart-open')) {
           header.style.transform = 'translateY(0)';
