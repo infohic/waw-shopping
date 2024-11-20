@@ -87,6 +87,7 @@ dependencies:
   module:
     - commerce_price
     - commerce_stock_field
+    - datetime
     - image
     - physical
     - text
@@ -113,6 +114,14 @@ content:
     weight: 8
     region: content
     settings: {  }
+    third_party_settings: {  }
+  brandname:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   commerce_stock_always_in_stock:
     type: boolean_checkbox
@@ -276,9 +285,41 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  imageready:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  metadescription:
+    type: text_textarea
+    weight: 47
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  metatitle:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   netweight:
     type: string_textfield
     weight: 28
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  onsale:
+    type: string_textfield
+    weight: 14
     region: content
     settings:
       size: 60
@@ -301,6 +342,35 @@ content:
   productingredients:
     type: text_textarea
     weight: 30
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  pstadat:
+    type: datetime_default
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  reatopub:
+    type: boolean_checkbox
+    weight: 47
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  salemessage:
+    type: text_textarea
+    weight: 47
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  shippingfrom:
+    type: text_textarea
+    weight: 47
     region: content
     settings:
       rows: 5
@@ -337,6 +407,21 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  suppliersku:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  timestamp:
+    type: number
+    weight: 47
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -356,6 +441,14 @@ content:
   volume:
     type: string_textfield
     weight: 36
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wawpetsuppliername:
+    type: string_textfield
+    weight: 47
     region: content
     settings:
       size: 60
@@ -394,6 +487,54 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  wpfeedingguide:
+    type: text_textarea
+    weight: 47
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  wpflavourcontains:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wpfoodform:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wpfoodtexture:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wpguaranteedanalysis:
+    type: text_textarea
+    weight: 47
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  wphealthfeature:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   wplifestage:
     type: string_textfield
     weight: 38
@@ -408,6 +549,14 @@ content:
     region: content
     settings:
       size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wpnutritionalinfo:
+    type: text_textarea
+    weight: 47
+    region: content
+    settings:
+      rows: 5
       placeholder: ''
     third_party_settings: {  }
   wppackagingtype:
@@ -458,9 +607,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  wpspecialdiet:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   benefits: true
-  brandname: true
   capacity: true
   color: true
   costprice: true
@@ -470,33 +626,14 @@ hidden:
   discountamount: true
   discountpercent: true
   ean13: true
-  imageready: true
   isbn: true
   list_price: true
-  metadescription: true
   metakeywords: true
-  metatitle: true
   mpn: true
   name: true
-  onsale: true
   pritaxexc: true
   proenddat: true
   proendhou: true
   prostahou: true
-  pstadat: true
   quantity: true
-  reatopub: true
-  salemessage: true
-  shippingfrom: true
-  suppliersku: true
-  timestamp: true
   uid: true
-  wawpetsuppliername: true
-  wpfeedingguide: true
-  wpflavourcontains: true
-  wpfoodform: true
-  wpfoodtexture: true
-  wpguaranteedanalysis: true
-  wphealthfeature: true
-  wpnutritionalinfo: true
-  wpspecialdiet: true

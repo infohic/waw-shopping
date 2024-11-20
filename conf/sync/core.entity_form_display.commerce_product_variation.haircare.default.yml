@@ -72,6 +72,7 @@ dependencies:
   module:
     - commerce_price
     - commerce_stock_field
+    - datetime
     - image
     - physical
     - term_reference_fancytree
@@ -208,19 +209,19 @@ content:
     third_party_settings: {  }
   field_cost_price:
     type: commerce_price_default
-    weight: 57
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }
   field_discount_amount:
     type: commerce_price_default
-    weight: 52
+    weight: 53
     region: content
     settings: {  }
     third_party_settings: {  }
   field_final_price:
     type: commerce_price_default
-    weight: 55
+    weight: 56
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -242,7 +243,7 @@ content:
     third_party_settings: {  }
   field_out_of_stock:
     type: string_textfield
-    weight: 54
+    weight: 55
     region: content
     settings:
       size: 60
@@ -250,13 +251,13 @@ content:
     third_party_settings: {  }
   field_price_original:
     type: commerce_price_default
-    weight: 53
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   field_promo_end_date:
     type: string_textfield
-    weight: 51
+    weight: 52
     region: content
     settings:
       size: 60
@@ -273,7 +274,7 @@ content:
     third_party_settings: {  }
   field_supplier:
     type: entity_reference_autocomplete
-    weight: 56
+    weight: 57
     region: content
     settings:
       match_operator: CONTAINS
@@ -283,7 +284,7 @@ content:
     third_party_settings: {  }
   field_video:
     type: video_upload
-    weight: 58
+    weight: 59
     region: content
     settings:
       progress_indicator: throbber
@@ -407,6 +408,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  pstadat:
+    type: datetime_default
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   quantity:
     type: number
     weight: 31
@@ -492,6 +499,13 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
+  timestamp:
+    type: number
+    weight: 60
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -559,7 +573,5 @@ hidden:
   proenddat: true
   proendhou: true
   prostahou: true
-  pstadat: true
   scent: true
-  timestamp: true
   uid: true

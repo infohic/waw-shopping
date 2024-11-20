@@ -312,6 +312,14 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  imageready:
+    type: string_textfield
+    weight: 61
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   isbn:
     type: string_textfield
     weight: 24
@@ -504,6 +512,13 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
+  timestamp:
+    type: number
+    weight: 61
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -565,6 +580,4 @@ hidden:
   collections: true
   costprice: true
   created: true
-  imageready: true
-  timestamp: true
   uid: true
