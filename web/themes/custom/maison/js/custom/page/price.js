@@ -110,7 +110,7 @@
         }
 
         function reloadBlock() {
-          const blockId = '#block-maison-content';
+          const blockId = '.price-promotion-checker-block';
           $.ajax({
             url: window.location.href,
             success: function (data) {
@@ -121,7 +121,7 @@
         }
 
         updateTimer();
-        let timerInterval = setInterval(updateTimer, 500);
+        let timerInterval = setInterval(updateTimer, 5);
       } else {
         timer.css('display', 'none');
       }
