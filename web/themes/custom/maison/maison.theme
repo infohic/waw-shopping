@@ -1,6 +1,8 @@
 <?php
 
 use Drupal\commerce\PurchasableEntityInterface;
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\Core\Theme\ThemeSettings;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Template\Attribute;
@@ -269,6 +271,19 @@ function maison_form_alter(&$form, $form_state, $form_id) {
     }
     if (isset($form['advanced']['lang-fieldset'])) {
       unset($form['advanced']['lang-fieldset']);
+    }
+  }
+}
+
+function maison_preprocess_commerce_product(&$variable)
+{
+  $product = $variable['product_entity'];
+  if ($product instanceof ProductInterface) {
+    $variations = $product->getVariations();
+    foreach ($variations as $variation) {
+      if ($variation instanceof ProductVariationInterface) {
+        \Drupal::service('maison_fixes.promotion_checker')->updateVariationPrice($variation);
+      }
     }
   }
 }

@@ -56,8 +56,10 @@ dependencies:
   module:
     - commerce_price
     - commerce_stock_field
+    - datetime
     - image
     - physical
+    - text
     - video
 id: commerce_product_variation.musical_instruments.default
 targetEntityType: commerce_product_variation
@@ -88,6 +90,21 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  description:
+    type: text_textarea
+    weight: 106
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  discountpercent:
+    type: number
+    weight: 106
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   field_brand:
     type: entity_reference_autocomplete
@@ -204,17 +221,87 @@ content:
       file_directory: 'video-thumbnails/[date:custom:Y]-[date:custom:m]'
       uri_scheme: public
     third_party_settings: {  }
+  imageready:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   list_price:
     type: commerce_list_price
     weight: -1
     region: content
     settings: {  }
     third_party_settings: {  }
+  manufacturer:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  materialiomi:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  metadescription:
+    type: text_textarea
+    weight: 106
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  metatitle:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  onsale:
+    type: string_textfield
+    weight: 102
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   price:
     type: commerce_price_default
     weight: 0
     region: content
     settings: {  }
+    third_party_settings: {  }
+  pstadat:
+    type: datetime_default
+    weight: 103
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  salemessage:
+    type: text_textarea
+    weight: 106
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  shodes:
+    type: text_textarea
+    weight: 106
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
     third_party_settings: {  }
   sku:
     type: string_textfield
@@ -231,9 +318,40 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  suppliername:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  suppliersku:
+    type: string_textfield
+    weight: 106
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  timestamp:
+    type: number
+    weight: 106
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wawcategory:
+    type: string_textfield
+    weight: 106
     region: content
     settings:
       size: 60
@@ -253,31 +371,16 @@ hidden:
   color: true
   costprice: true
   created: true
-  description: true
   discountamount: true
-  discountpercent: true
-  imageready: true
-  manufacturer: true
-  materialiomi: true
-  metadescription: true
   metakeywords: true
-  metatitle: true
   name: true
-  onsale: true
   pritaxexc: true
   proenddat: true
   proendhou: true
   prostahou: true
-  pstadat: true
   quantity: true
   reatopub: true
-  salemessage: true
-  shodes: true
   size: true
   sizews: true
-  suppliername: true
-  suppliersku: true
-  timestamp: true
   uid: true
-  wawcategory: true
   weightgeneral: true

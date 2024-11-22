@@ -8,3 +8,7 @@ services:
     class: \Drupal\maison_fixes\Commands\DeleteFiles
     tags:
       - { name: drush.command }
+
+  maison_fixes.promotion_checker:
+    class: Drupal\maison_fixes\Services\PromotionChecker
+    arguments: ['@datetime.time']

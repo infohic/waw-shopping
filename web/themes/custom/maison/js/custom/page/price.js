@@ -78,25 +78,26 @@
         timer.css('display', 'block');
 
         function updateTimer() {
-
           let targetEndDate = new Date(endDate.text());
           let currentDate = new Date();
 
           let timeDifference = targetEndDate - currentDate;
 
-          if (timeDifference < 0) {
-            $("#days").text("00");
-            $("#hours").text("00");
-            $("#minutes").text("00");
-            $("#seconds").text("00");
-            clearInterval(timerInterval);
-            return;
-          }
-
           let days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
           let hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
           let minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
           let seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+          if (days <= 0 && hours <= 0 && minutes <= 0 && seconds <= 0) {
+            clearInterval(timerInterval);
+            $("#days").text("00");
+            $("#hours").text("00");
+            $("#minutes").text("00");
+            $("#seconds").text("00");
+
+            reloadBlock();
+            return;
+          }
 
           $("#days").text(padNumber(days));
           $("#hours").text(padNumber(hours));
@@ -108,8 +109,19 @@
           return number.toString().padStart(2, "0");
         }
 
+        function reloadBlock() {
+          const blockId = '.price-promotion-checker-block';
+          $.ajax({
+            url: window.location.href,
+            success: function (data) {
+              const newContent = $(data).find(blockId).html();
+              $(blockId).html(newContent);
+            }
+          });
+        }
+
         updateTimer();
-        let timerInterval = setInterval(updateTimer, 1000);
+        let timerInterval = setInterval(updateTimer, 5);
       } else {
         timer.css('display', 'none');
       }

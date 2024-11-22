@@ -64,6 +64,7 @@ dependencies:
   module:
     - commerce_price
     - commerce_stock_field
+    - datetime
     - image
     - physical
     - text
@@ -87,13 +88,13 @@ content:
     third_party_settings: {  }
   attribute_color:
     type: options_select
-    weight: 4
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
   benefits:
     type: text_textarea
-    weight: 18
+    weight: 21
     region: content
     settings:
       rows: 5
@@ -101,7 +102,7 @@ content:
     third_party_settings: {  }
   capacity:
     type: string_textfield
-    weight: 19
+    weight: 22
     region: content
     settings:
       size: 60
@@ -109,7 +110,7 @@ content:
     third_party_settings: {  }
   color:
     type: string_textfield
-    weight: 20
+    weight: 23
     region: content
     settings:
       size: 60
@@ -124,7 +125,7 @@ content:
     third_party_settings: {  }
   depth:
     type: string_textfield
-    weight: 21
+    weight: 24
     region: content
     settings:
       size: 60
@@ -132,7 +133,7 @@ content:
     third_party_settings: {  }
   description:
     type: text_textarea
-    weight: 22
+    weight: 25
     region: content
     settings:
       rows: 5
@@ -140,23 +141,13 @@ content:
     third_party_settings: {  }
   ean13:
     type: string_textfield
-    weight: 93
+    weight: 31
     region: content
     settings:
       size: 60
       placeholder: ''
     third_party_settings: {  }
   field_brand:
-    type: entity_reference_autocomplete
-    weight: 7
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_category:
     type: entity_reference_autocomplete
     weight: 8
     region: content
@@ -166,7 +157,7 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_collection:
+  field_category:
     type: entity_reference_autocomplete
     weight: 9
     region: content
@@ -176,33 +167,35 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_collection:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_cost_price:
     type: commerce_price_default
-    weight: 96
+    weight: 34
     region: content
     settings: {  }
     third_party_settings: {  }
   field_discount_amount:
     type: commerce_price_default
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
   field_final_price:
     type: commerce_price_default
-    weight: 92
+    weight: 30
     region: content
     settings: {  }
     third_party_settings: {  }
   field_gallery:
-    type: image_image
-    weight: 13
-    region: content
-    settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
-    third_party_settings: {  }
-  field_image:
     type: image_image
     weight: 14
     region: content
@@ -210,21 +203,15 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
-  field_out_of_stock:
-    type: string_textfield
+  field_image:
+    type: image_image
     weight: 15
     region: content
     settings:
-      size: 60
-      placeholder: ''
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings: {  }
-  field_price_original:
-    type: commerce_price_default
-    weight: 11
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_promo_end_date:
+  field_out_of_stock:
     type: string_textfield
     weight: 16
     region: content
@@ -232,9 +219,23 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_price_original:
+    type: commerce_price_default
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_promo_end_date:
+    type: string_textfield
+    weight: 19
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_stock:
     type: commerce_stock_level_simple_transaction
-    weight: 12
+    weight: 13
     region: content
     settings:
       step: '1'
@@ -243,7 +244,7 @@ content:
     third_party_settings: {  }
   field_supplier:
     type: entity_reference_autocomplete
-    weight: 95
+    weight: 33
     region: content
     settings:
       match_operator: CONTAINS
@@ -253,7 +254,7 @@ content:
     third_party_settings: {  }
   field_video:
     type: video_upload
-    weight: 97
+    weight: 35
     region: content
     settings:
       progress_indicator: throbber
@@ -264,7 +265,7 @@ content:
     third_party_settings: {  }
   imageready:
     type: string_textfield
-    weight: 24
+    weight: 26
     region: content
     settings:
       size: 60
@@ -272,7 +273,7 @@ content:
     third_party_settings: {  }
   isbn:
     type: string_textfield
-    weight: 94
+    weight: 32
     region: content
     settings:
       size: 60
@@ -284,35 +285,7 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  price:
-    type: commerce_price_default
-    weight: 2
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  quantity:
-    type: number
-    weight: 27
-    region: content
-    settings:
-      placeholder: ''
-    third_party_settings: {  }
-  reatopub:
-    type: boolean_checkbox
-    weight: 25
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
-  shodes:
-    type: text_textarea
-    weight: 26
-    region: content
-    settings:
-      rows: 5
-      placeholder: ''
-    third_party_settings: {  }
-  sku:
+  onsale:
     type: string_textfield
     weight: 17
     region: content
@@ -320,12 +293,61 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  status:
+  price:
+    type: commerce_price_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pstadat:
+    type: datetime_default
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  quantity:
+    type: number
+    weight: 29
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  reatopub:
     type: boolean_checkbox
-    weight: 5
+    weight: 27
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  shodes:
+    type: text_textarea
+    weight: 28
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  sku:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 6
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  timestamp:
+    type: number
+    weight: 36
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   title:
     type: string_textfield
@@ -337,7 +359,7 @@ content:
     third_party_settings: {  }
   weight:
     type: physical_measurement_default
-    weight: 6
+    weight: 7
     region: content
     settings:
       default_unit: ''
@@ -357,7 +379,6 @@ hidden:
   metakeywords: true
   metatitle: true
   name: true
-  onsale: true
   packing: true
   pritaxexc: true
   productingredients: true
@@ -365,11 +386,9 @@ hidden:
   proenddat: true
   proendhou: true
   prostahou: true
-  pstadat: true
   salemessage: true
   size: true
   suppliername: true
-  timestamp: true
   typofpro: true
   uid: true
   use: true

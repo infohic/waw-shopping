@@ -33,21 +33,25 @@
     <section class="product-info-section col-md-7">
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
-      <div class="price-section">
+      <div class="price-promotion-checker-block">
+        <div class="price-section">
+          {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+            {{ product.variation_field_price_original }}
+          {% endif %}
+          {{ product.variation_price }}
+        </div>
+        <div class="price-description">{{ price_description }}</div>
+        {#      <div class="loyalty">Receive {{ product.variation_field_loyalty_points|render|striptags|trim }} loyalty points for buying this item</div>#}
+        {{ product.variation_salemessage }}
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
-          {{ product.variation_field_price_original }}
+          <div class="timer">
+            {{ product.variation_field_promo_end_date }}
+            <span id="days">00</span>
+            <span id="hours">00</span>
+            <span id="minutes">00</span>
+            <span id="seconds">00</span>
+          </div>
         {% endif %}
-        {{ product.variation_price }}
-      </div>
-      <div class="price-description">{{ price_description }}</div>
-{#      <div class="loyalty">Receive {{ product.variation_field_loyalty_points|render|striptags|trim }} loyalty points for buying this item</div>#}
-      {{ product.variation_salemessage }}
-      <div class="timer">
-        {{ product.variation_field_promo_end_date }}
-        <span id="days">00</span>
-        <span id="hours">00</span>
-        <span id="minutes">00</span>
-        <span id="seconds">00</span>
       </div>
       {{ product.variation_shodes }}
       {{- product.variations -}}
