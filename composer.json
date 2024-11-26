@@ -260,6 +260,7 @@
         "drupal/spammaster": "^2.13",
         "drupal/superfish": "^1.4",
         "drupal/symfony_mailer": "^1.4",
+        "drupal/taxonomy_bulk_actions": "^1.0",
         "drupal/taxonomy_menu": "^3.4",
         "drupal/taxonomy_term_depth": "^2.5",
         "drupal/term_reference_fancytree": "^3.0",

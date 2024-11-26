@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b30f9ff95ee63c2a28b013ffdd82890f",
+    "content-hash": "267910725197c497a15ad6291ed50040",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -10382,6 +10382,50 @@
             "homepage": "https://www.drupal.org/project/symfony_mailer",
             "support": {
                 "source": "https://git.drupalcode.org/project/symfony_mailer"
+            }
+        },
+        {
+            "name": "drupal/taxonomy_bulk_actions",
+            "version": "1.0.7",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/taxonomy_bulk_actions.git",
+                "reference": "1.0.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/taxonomy_bulk_actions-1.0.7.zip",
+                "reference": "1.0.7",
+                "shasum": "fb3047125e44e5f3b086096a60e5ffd83c3d187d"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.7",
+                    "datestamp": "1709407769",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "b.khouy",
+                    "homepage": "https://www.drupal.org/user/3562758"
+                }
+            ],
+            "description": "Enhence taxonomy term listing with bulk actions functionnality like Delete, publish and unpublish multiple terms",
+            "homepage": "https://www.drupal.org/project/taxonomy_bulk_actions",
+            "support": {
+                "source": "https://git.drupalcode.org/project/taxonomy_bulk_actions"
             }
         },
         {
