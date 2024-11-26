@@ -208,6 +208,7 @@ module:
   taxonomy: 0
   taxonomy_bulk_actions: 0
   taxonomy_menu: 0
+  taxonomy_search_admin_form: 0
   taxonomy_term_depth: 0
   term_reference_fancytree: 0
   text: 0

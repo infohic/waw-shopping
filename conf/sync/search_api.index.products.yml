@@ -42,14 +42,6 @@ field_settings:
         - field.storage.commerce_product_variation.attribute_color
       module:
         - commerce_product
-  changed:
-    label: 'Variations » Product variation » Changed'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:changed'
-    type: date
-    dependencies:
-      module:
-        - commerce_product
   concern:
     label: 'Variations » Product variation » Concern'
     datasource_id: 'entity:commerce_product'
