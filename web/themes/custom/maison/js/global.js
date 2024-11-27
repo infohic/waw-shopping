@@ -171,7 +171,7 @@
       window.addEventListener('scroll', function() {
         let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-        if (scrollTop > lastScrollTop) {
+        if (scrollTop > lastScrollTop && scrollTop > 10 ) {
           // Scroll down
           header.style.transform = 'translateY(-100%)';
         } else {
