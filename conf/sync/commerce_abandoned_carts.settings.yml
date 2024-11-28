@@ -3,11 +3,11 @@ _core:
 timeout: 1440
 history_limit: 2880
 batch_limit: 5
-from_email: waw@waw.beauty
-from_name: 'WAW Beauty'
+from_email: waw@waw.shopping
+from_name: 'WAW Shopping'
 subject: 'Your order is incomplete.'
 customer_service_phone_number: ''
 bcc_active: false
 bcc_email: ''
-testmode: true
+testmode: false
 testmode_email: sviatoslav.bednarchuk@hicmedia.com
