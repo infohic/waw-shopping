@@ -10,15 +10,14 @@ weight: null
 plugin: stripe
 configuration:
   display_label: Stripe
-  mode: test
+  mode: live
   payment_method_types:
     - credit_card
   collect_billing_information: true
-  publishable_key: pk_test_51LdTieBGS2BXPsr3DRY4YmFoZLaImlGh3V93psCzTsAdSIic4dIuF4wgwuRsiP4fKK91lEPcbl9dRCn1xTduN8vX007NA7xj3F
-  secret_key: sk_test_51LdTieBGS2BXPsr3lkrsqV8txsgcRrGALjTOd5izWM96coxTthGPoWUmE6tAQam1wIF5aiS3yxbBgYtIhGvO4Utn00FzEsx4k8
+  publishable_key: pk_live_51NBAZqI0hpyxaVUKmgVbMjAtvz07MsChE0yDrypEVzsQzNvmhq2JSuLEFKUy7hAs8SmI1ZjXKa5jQxHVuou2cPze00Vkr13kfc
+  secret_key: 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
   enable_credit_card_icons: true
-  payment_gateway_image:
-    - '13412'
+  payment_gateway_image: {  }
 conditions:
   -
     plugin: order_shipping_method
