@@ -235,7 +235,9 @@ function mdm_shop_preprocess_views_view(array &$variables) {
       if (preg_match('/-(\d+)$/', $category_part, $matches)) {
         $category_id = $matches[1];
       }
-      $category = Term::load($category_id);
+      if ($category_id && is_numeric($category_id)) {
+        $category = Term::load($category_id);
+      }
     }
 
     $variables['category'] = $category ? $category->getName() : 'MY SHOP';
