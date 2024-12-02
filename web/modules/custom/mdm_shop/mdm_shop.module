@@ -1,14 +1,20 @@
 <?php
 
 use Drupal\commerce_price\Price;
+use Drupal\commerce_product\Entity\Product;
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\views\ViewEntityInterface;
 use Drupal\views\ViewExecutable;
 use Drupal\views\Views;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 function mdm_shop_preprocess_block__views_exposed_filter_block__shop_page_1(&$variables)
 {
@@ -242,4 +248,18 @@ function mdm_shop_preprocess_views_view(array &$variables) {
 
     $variables['category'] = $category ? $category->getName() : 'MY SHOP';
   }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_access().
+ */
+function mdm_shop_commerce_product_access(ProductInterface $product, $operation, AccountInterface $account) {
+  if ($operation === 'view') {
+    if (!$product->isPublished()) {
+      $response = new RedirectResponse('/shop');
+      $response->send();
+      exit;
+    }
+  }
+  return AccessResult::neutral();
 }
