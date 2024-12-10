@@ -360,7 +360,7 @@
             },
             "drupal/commerce_product_feeds": {
                 "Fix for object host address": "web/modules/patches/host_fix.patch",
-                "Drupal 10 Release": "https://git.drupalcode.org/project/commerce_product_feeds/-/merge_requests/13.diff"
+                "Drupal 10 Release": "web/modules/patches/commerce_feeds_drupal_10.patch"
             },
             "drupal/commerce_invoice": {
                 "Markup for footer text on invoice": "https://www.drupal.org/files/issues/2020-07-21/3160462-2.patch"
