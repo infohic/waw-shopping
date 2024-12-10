@@ -1,0 +1,785 @@
+diff --git a/commerce_product_feeds.info.yml b/commerce_product_feeds.info.yml
+index 13911426f800bced0295989eb9ccb3eedebfca13..e9f6bed66e7814e659527486a0e2ba8f04d45f14 100644
+--- a/commerce_product_feeds.info.yml
++++ b/commerce_product_feeds.info.yml
+@@ -2,8 +2,7 @@ name: Commerce Product Feeds
+ type: module
+ description: 'Provides product feeds to external services, e.g. Google or Facebook.'
+ package: Commerce (contrib)
+-core: 8.x
+-core_version_requirement: ^8 || ^9
++core_version_requirement: ^9.5 || ^10
+ dependencies:
+   - commerce:commerce_product
+   - drupal:serialization
+diff --git a/composer.json b/composer.json
+index 1bdb9552062514b170eba61920341a0dacdd2451..b8b1eb996e3067b469fa3acce1dea02b3d69736a 100644
+--- a/composer.json
++++ b/composer.json
+@@ -5,7 +5,9 @@
+     "homepage": "http://drupal.org/project/commerce_product_feeds",
+     "license": "GPL-2.0+",
+     "require": {
+-        "drupal/commerce": "^2"
++        "drupal/commerce": "^2",
++        "ext-libxml": "*",
++        "ext-simplexml": "*"
+     },
+     "extra": {
+         "drush": {
+diff --git a/src/Encoder/AtomXmlEncoder.php b/src/Encoder/AtomXmlEncoder.php
+index d3c6b7c09f67803751ef834ad2ec5bf9a9412aa9..f3d9d63b665d39d32dde3f9217712c5fb773cd65 100644
+--- a/src/Encoder/AtomXmlEncoder.php
++++ b/src/Encoder/AtomXmlEncoder.php
+@@ -14,7 +14,7 @@ class AtomXmlEncoder extends XmlEncoder {
+   /**
+    * @inheritDoc
+    */
+-  public function encode($data, $format, array $context = []) {
++  public function encode($data, $format, array $context = []): string {
+     $context += [
+       'xml_root_node_name' => 'feed',
+     ];
+diff --git a/src/Event/EntityIdEvent.php b/src/Event/EntityIdEvent.php
+new file mode 100644
+index 0000000000000000000000000000000000000000..d37b8d5defe194c55c53de804862b60b73ba9a59
+--- /dev/null
++++ b/src/Event/EntityIdEvent.php
+@@ -0,0 +1,89 @@
++<?php
++
++namespace Drupal\commerce_product_feeds\Event;
++
++use Drupal\Component\EventDispatcher\Event;
++use Drupal\Core\Entity\EntityInterface;
++
++/**
++ * Event to generate feed id for a given entity.
++ */
++class EntityIdEvent extends Event {
++
++  /**
++   * The entity.
++   *
++   * @var \Drupal\Core\Entity\EntityInterface
++   */
++  protected $entity;
++
++  /**
++   * The serializer options context.
++   *
++   * @var array
++   */
++  protected $context;
++
++  /**
++   * The entity id in the feed.
++   *
++   * @var string
++   */
++  protected $id;
++
++  /**
++   * Builds the entity id event.
++   *
++   * @param \Drupal\Core\Entity\EntityInterface $entity
++   *   The entity.
++   * @param array $context
++   *   The serializer options context.
++   */
++  public function __construct(EntityInterface $entity, array $context) {
++    $this->entity = $entity;
++    $this->context = $context;
++    $this->id = $entity->toUrl()->setAbsolute()->toString(TRUE)
++      ->getGeneratedUrl();
++  }
++
++  /**
++   * Gets the entity to generate the id for in the feed.
++   *
++   * @return \Drupal\Core\Entity\EntityInterface
++   *   The entity.
++   */
++  public function getEntity() : EntityInterface {
++    return $this->entity;
++  }
++
++  /**
++   * Gets the array of serializer options.
++   *
++   * @return array
++   *   Returns the array of options.
++   */
++  public function getContext() : array {
++    return $this->context;
++  }
++
++  /**
++   * Gets the entity id for the feed.
++   *
++   * @return string
++   *   Returns the entity id for the feed.
++   */
++  public function getId() : string {
++    return $this->id;
++  }
++
++  /**
++   * Sets the entity feed id.
++   *
++   * @param string $id
++   *   The id.
++   */
++  public function setId(string $id) {
++    $this->id = $id;
++  }
++
++}
+diff --git a/src/Event/FeedDataSelectionEventBase.php b/src/Event/FeedDataSelectionEventBase.php
+index feb2ff4e2be2714cb5534ce57b9016310278b4d7..94e837ec81a60bcf8efb0f68c1a015a819ff4da2 100644
+--- a/src/Event/FeedDataSelectionEventBase.php
++++ b/src/Event/FeedDataSelectionEventBase.php
+@@ -2,7 +2,7 @@
+
+ namespace Drupal\commerce_product_feeds\Event;
+
+-use Symfony\Component\EventDispatcher\Event;
++use Drupal\Component\EventDispatcher\Event;
+
+ abstract class FeedDataSelectionEventBase extends Event {
+
+diff --git a/src/Event/ProductSelectionEvent.php b/src/Event/ProductSelectionEvent.php
+index 547eb36a59df95dc899fcea9d881854aa4c7a2b9..13f21e8a95c8a5182b9819a51a67c320ae6850b5 100644
+--- a/src/Event/ProductSelectionEvent.php
++++ b/src/Event/ProductSelectionEvent.php
+@@ -3,7 +3,6 @@
+ namespace Drupal\commerce_product_feeds\Event;
+
+ use Drupal\Component\Assertion\Inspector;
+-use Symfony\Component\EventDispatcher\Event;
+
+ class ProductSelectionEvent extends FeedDataSelectionEventBase {
+
+diff --git a/src/Event/ProductVariationNormalizeEvent.php b/src/Event/ProductVariationNormalizeEvent.php
+index 835ec2164e9bfd15734c63b9f5148c243f17a594..8afec67dcd08e2733bc3c3f4ce1ce97b3acf407e 100644
+--- a/src/Event/ProductVariationNormalizeEvent.php
++++ b/src/Event/ProductVariationNormalizeEvent.php
+@@ -3,9 +3,9 @@
+ namespace Drupal\commerce_product_feeds\Event;
+
+ use Drupal\commerce_product\Entity\ProductVariationInterface;
++use Drupal\Component\EventDispatcher\Event;
+ use Drupal\Core\Cache\RefinableCacheableDependencyInterface;
+ use Drupal\Core\Cache\RefinableCacheableDependencyTrait;
+-use Symfony\Component\EventDispatcher\Event;
+ use Symfony\Component\Serializer\SerializerInterface;
+
+ /**
+diff --git a/src/Event/ProductVariationSelectionEvent.php b/src/Event/ProductVariationSelectionEvent.php
+index 271553c930db6d3b5ee458fd7f6cb46e6651b9a1..5f936fed0546151b6f1d873dce91baf74d342f49 100644
+--- a/src/Event/ProductVariationSelectionEvent.php
++++ b/src/Event/ProductVariationSelectionEvent.php
+@@ -3,7 +3,6 @@
+ namespace Drupal\commerce_product_feeds\Event;
+
+ use Drupal\commerce_product\Entity\ProductInterface;
+-use Symfony\Component\EventDispatcher\Event;
+
+ /**
+  * Event for selecting product variations for the feed.
+diff --git a/src/FeedGenerator.php b/src/FeedGenerator.php
+index 4369492b86ad183a65e9226178cc71cdd0b822c6..28c0ed684231f64a0d1703847e7f0727778ef7f6 100644
+--- a/src/FeedGenerator.php
++++ b/src/FeedGenerator.php
+@@ -143,12 +143,12 @@ class FeedGenerator implements FeedGeneratorInterface {
+       // entity query access feature. This is then executed in the context of
+       // the anonymous user.
+       $this->accountSwitcher->switchTo(new AnonymousUserSession());
+-      $ids = $productStorage->getQuery()->execute();
++      $ids = $productStorage->getQuery()->accessCheck(TRUE)->sort('created', 'DESC')->execute();
+       $this->accountSwitcher->switchBack();
+       return $ids;
+     }
+     $event = new ProductSelectionEvent($format, $context);
+-    $this->eventDispatcher->dispatch($eventName, $event);
++    $this->eventDispatcher->dispatch($event, $eventName);
+     return $event->getProductIds();
+   }
+
+diff --git a/src/Normalizer/CommerceProductCollectionNormalizer.php b/src/Normalizer/CommerceProductCollectionNormalizer.php
+index 4fe6c5766aa853509f2fdb62ac433c800b53bf61..10a74fe70f60501993212122bec674246d3c367a 100644
+--- a/src/Normalizer/CommerceProductCollectionNormalizer.php
++++ b/src/Normalizer/CommerceProductCollectionNormalizer.php
+@@ -3,6 +3,8 @@
+ namespace Drupal\commerce_product_feeds\Normalizer;
+
+ use DateTime;
++use Drupal\commerce_product_feeds\Normalizer\Value\AggregatedNormalization;
++use Drupal\commerce_product_feeds\Normalizer\Value\CacheableNormalization;
+ use Drupal\commerce_product_feeds\Normalizer\Value\Normalization;
+ use Drupal\commerce_product_feeds\ProductCollection;
+ use Drupal\Component\Datetime\TimeInterface;
+@@ -51,7 +53,7 @@ class CommerceProductCollectionNormalizer extends CommerceProductFeedsNormalizer
+     foreach ($object->getIterator() as $product) {
+       $values[] = $this->serializer->normalize($product, $format, $context);
+     }
+-    $normalization = Normalization::aggregatedMerged($values)->getNormalization();
++    $normalization = AggregatedNormalization::aggregatedMerged($values)->getNormalization();
+     // @see https://validator.w3.org/feed/docs/atom.html#requiredFeedElements
+     return array_merge(
+       [
+diff --git a/src/Normalizer/CommerceProductNormalizer.php b/src/Normalizer/CommerceProductNormalizer.php
+index 03e925ad40f0ad6b506d2a8f6ee8eab6d8f10df8..663943fc08843755d8ba722481fb12c5098c5bec 100644
+--- a/src/Normalizer/CommerceProductNormalizer.php
++++ b/src/Normalizer/CommerceProductNormalizer.php
+@@ -82,7 +82,7 @@ class CommerceProductNormalizer extends CommerceProductFeedsCachingNormalizerBas
+       return $variationStorage->loadEnabled($product);
+     }
+     $event = new ProductVariationSelectionEvent($product, $format, $context);
+-    $this->eventDispatcher->dispatch($eventName, $event);
++    $this->eventDispatcher->dispatch($event, $eventName);
+     return $event->getVariations();
+   }
+
+diff --git a/src/Normalizer/CommerceProductVariationNormalizer.php b/src/Normalizer/CommerceProductVariationNormalizer.php
+index 08a6976b267b4a3c0f3ba0f84d1566ab53c4ede9..a59160753cf990ad7d1038c6d72ddbd1191b12f7 100644
+--- a/src/Normalizer/CommerceProductVariationNormalizer.php
++++ b/src/Normalizer/CommerceProductVariationNormalizer.php
+@@ -4,6 +4,7 @@ namespace Drupal\commerce_product_feeds\Normalizer;
+
+ use Drupal\commerce_price\CurrencyFormatter;
+ use Drupal\commerce_product\Entity\ProductVariationInterface;
++use Drupal\commerce_product_feeds\Event\EntityIdEvent;
+ use Drupal\commerce_product_feeds\Event\ProductVariationNormalizeEvent;
+ use Drupal\commerce_product_feeds\Normalizer\Cache\NormalizedValueCacher;
+ use Drupal\commerce_product_feeds\Normalizer\Value\CacheableNormalization;
+@@ -64,10 +65,17 @@ class CommerceProductVariationNormalizer extends CommerceProductFeedsCachingNorm
+     $this->assertNormalizerObject($object);
+     /** @var \Drupal\commerce_product\Entity\ProductVariationInterface $object */
+     $price = $object->getPrice();
++
++    // Generate the id for the entity object.
++    $id_event_name = 'commerce_product_feeds.entity_id.' . $object->getEntityTypeId();
++    $id_event = new EntityIdEvent($object, $context);
++    if ($this->eventDispatcher->hasListeners($id_event_name)) {
++      $this->eventDispatcher->dispatch($id_event, $id_event_name);
++    }
++
+     $value = [
+       // Atom required values.
+-      'id' => $object->toUrl()->setAbsolute()->toString(TRUE)
+-        ->getGeneratedUrl(),
++      'id' => $id_event->getId(),
+       'updated' => $this->dateFormatter
+         ->format($object->getChangedTime(), 'custom', \DateTime::ATOM),
+       'title' => $object->label(),
+@@ -90,7 +98,7 @@ class CommerceProductVariationNormalizer extends CommerceProductFeedsCachingNorm
+     ];
+     $event = new ProductVariationNormalizeEvent($object, $this->serializer, $value, $context);
+     $this->eventDispatcher
+-      ->dispatch('commerce_product_feeds.product_variation_normalize', $event);
++      ->dispatch($event, 'commerce_product_feeds.product_variation_normalize');
+     $event->addCacheableDependency($object);
+     $value = $event->getValue();
+     Inspector::assertAllStrings($value);
+diff --git a/src/Normalizer/Value/Normalization.php b/src/Normalizer/Value/AggregatedNormalization.php
+similarity index 86%
+rename from src/Normalizer/Value/Normalization.php
+rename to src/Normalizer/Value/AggregatedNormalization.php
+index fbb0140e3fddbc13638a8205290dcf7da51981c7..8a523e3ed8f0dc30ae19becaaca453837472a444 100644
+--- a/src/Normalizer/Value/Normalization.php
++++ b/src/Normalizer/Value/AggregatedNormalization.php
+@@ -7,7 +7,7 @@ use Drupal\Component\Assertion\Inspector;
+ /**
+  * Wrapper around normalization(s).
+  */
+-class Normalization {
++class AggregatedNormalization {
+
+   /**
+    * A normalized value.
+@@ -23,7 +23,7 @@ class Normalization {
+    *   The normalized data. This value must not contain any
+    *   CacheableNormalizations.
+    */
+-  public function __construct($normalization) {
++  public function __construct(array $normalization) {
+     assert(is_array($normalization) || is_string($normalization) || is_int($normalization) || is_float($normalization) || is_bool($normalization) || is_null($normalization));
+     $this->normalization = $normalization;
+   }
+@@ -45,7 +45,7 @@ class Normalization {
+    * This does not collect cacheability data; e.g., when this is top-level
+    * and no longer necessary.
+    *
+-   * @param \Drupal\commerce_product_feeds\Normalizer\Value\Normalization[] normalizations
++   * @param \Drupal\commerce_product_feeds\Normalizer\Value\AggregatedNormalization[] normalizations
+    *   An array of Normalizations.
+    *
+    * @return static
+@@ -54,7 +54,7 @@ class Normalization {
+    *   array_merge().
+    */
+   public static function aggregatedMerged(array $normalizations) {
+-    assert(Inspector::assertAllObjects($normalizations, Normalization::class));
++    assert(Inspector::assertAllObjects($normalizations, CacheableNormalization::class));
+     return new static(
+       array_reduce(array_keys($normalizations), function ($merged, $key) use ($normalizations) {
+         if (!$normalizations[$key] instanceof CacheableOmission) {
+@@ -64,4 +64,5 @@ class Normalization {
+       }, [])
+     );
+   }
++
+ }
+diff --git a/src/Normalizer/Value/CacheableNormalization.php b/src/Normalizer/Value/CacheableNormalization.php
+index 767163a61bfec595b97ac868207f154ead9231c5..efb528c9aa4088353a79f94961fcf7ab1c477b05 100644
+--- a/src/Normalizer/Value/CacheableNormalization.php
++++ b/src/Normalizer/Value/CacheableNormalization.php
+@@ -18,7 +18,7 @@ use Drupal\Core\Cache\RefinableCacheableDependencyTrait;
+  *
+  * @see \Drupal\jsonapi\Normalizer\Value\CacheableNormalization
+  */
+-class CacheableNormalization extends Normalization implements RefinableCacheableDependencyInterface {
++class CacheableNormalization extends TemporaryArrayObjectThrowingExceptions implements RefinableCacheableDependencyInterface {
+
+   use RefinableCacheableDependencyTrait;
+
+@@ -32,8 +32,8 @@ class CacheableNormalization extends Normalization implements RefinableCacheable
+    *   CacheableNormalizations.
+    */
+   public function __construct(CacheableDependencyInterface $cacheability, $normalization) {
+-    parent::__construct($normalization);
+-    assert(static::hasNoNestedInstances($normalization));
++    assert((is_array($normalization) && static::hasNoNestedInstances($normalization)) || is_string($normalization) || is_int($normalization) || is_float($normalization) || is_bool($normalization) || is_null($normalization));
++    $this->normalization = $normalization;
+     $this->setCacheability($cacheability);
+   }
+
+@@ -122,4 +122,14 @@ class CacheableNormalization extends Normalization implements RefinableCacheable
+     return TRUE;
+   }
+
++  /**
++   * Gets the decorated normalization.
++   *
++   * @return array|string|int|float|bool|null
++   *   The normalization.
++   */
++  public function getNormalization() {
++    return $this->normalization;
++  }
++
+ }
+diff --git a/src/Normalizer/Value/TemporaryArrayObjectThrowingExceptions.php b/src/Normalizer/Value/TemporaryArrayObjectThrowingExceptions.php
+new file mode 100644
+index 0000000000000000000000000000000000000000..be9db790b49a41e889f308438ce04f5576222388
+--- /dev/null
++++ b/src/Normalizer/Value/TemporaryArrayObjectThrowingExceptions.php
+@@ -0,0 +1,276 @@
++<?php
++
++namespace Drupal\commerce_product_feeds\Normalizer\Value;
++
++/**
++ * An \ArrayObject that throws an exception when used as an ArrayObject.
++ *
++ * This is a direct copy of the JSON:API module version.
++ *
++ * @see \Drupal\jsonapi\Normalizer\Value\TemporaryArrayObjectThrowingExceptions
++ */
++class TemporaryArrayObjectThrowingExceptions extends \ArrayObject {
++
++  /**
++   * Append a value to the ArrayObject.
++   *
++   * @param mixed $value
++   *   The value to append to the ArrayObject.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function append($value): void {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort the ArrayObject.
++   *
++   * @param int $flags
++   *   The flags to sort the ArrayObject by.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function asort($flags = SORT_REGULAR): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Count the ArrayObject.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function count(): int {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Exchange the current array with another array or object.
++   *
++   * @param array|object $array
++   *   The array to replace for the current array.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function exchangeArray($array): array {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Exports the \ArrayObject to an array.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function getArrayCopy(): array {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Gets the behavior flags of the \ArrayObject.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function getFlags(): int {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Create a new iterator from an ArrayObject instance.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function getIterator(): \Iterator {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Gets the class name of the array iterator that is used by \ArrayObject::getIterator().
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function getIteratorClass(): string {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort the entries by key.
++   *
++   * @param int $flags
++   *   The flags to sort the ArrayObject by.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function ksort($flags = SORT_REGULAR): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort an array using a case insensitive "natural order" algorithm.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function natcasesort(): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort entries using a "natural order" algorithm.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function natsort(): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Returns whether the requested index exists.
++   *
++   * @param mixed $key
++   *   The index being checked.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function offsetExists($key): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Returns the value at the specified index.
++   *
++   * @param mixed $key
++   *   The index with the value.
++   *
++   * @return mixed
++   *   The value at the specified index or null.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function offsetGet($key) {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sets the value at the specified index to new value.
++   *
++   * @param mixed $key
++   *   The index being set.
++   * @param mixed $value
++   *   The new value for the key.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function offsetSet($key, $value): void {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Unsets the value at the specified index.
++   *
++   * @param mixed $key
++   *   The index being unset.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function offsetUnset($key): void {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sets the behavior flags for the \ArrayObject.
++   *
++   * @param int $flags
++   *   Set the flags that change the behavior of the \ArrayObject.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function setFlags($flags): void {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sets the iterator classname for the \ArrayObject.
++   *
++   * @param string $iteratorClass
++   *   The classname of the array iterator to use when iterating over this
++   *   object.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  public function setIteratorClass($iteratorClass): void {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort the entries with a user-defined comparison function.
++   *
++   * @param callable $callback
++   *   The comparison function must return an integer less than, equal to, or
++   *   greater than zero if the first argument is considered to be respectively
++   *   less than, equal to, or greater than the second.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function uasort($callback): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++  /**
++   * Sort the entries by keys using a user-defined comparison function.
++   *
++   * @param callable $callback
++   *   The comparison function must return an integer less than, equal to, or
++   *   greater than zero if the first argument is considered to be respectively
++   *   less than, equal to, or greater than the second.
++   *
++   * @throws \Exception
++   *   This class does not support this action but it must implement it, because
++   *   it is extending \ArrayObject.
++   */
++  #[\ReturnTypeWillChange]
++  public function uksort($callback): bool {
++    throw new \Exception('This ' . __CLASS__ . ' does not support this action but it must implement it, because it is extending \ArrayObject.');
++  }
++
++}
+diff --git a/src/ProductCollection.php b/src/ProductCollection.php
+index 365aad34ab15c63ed205b26e223f954aa1f4e388..0e30a1f5e85058641058aa61129ae8f90d53f18c 100644
+--- a/src/ProductCollection.php
++++ b/src/ProductCollection.php
+@@ -45,7 +45,7 @@ class ProductCollection implements \IteratorAggregate, \Countable {
+    * @return \Traversable
+    *   Generator.
+    */
+-  public function getIterator() {
++  public function getIterator() : \Traversable {
+     foreach ($this->data as $id) {
+       yield Product::load($id);
+     }
+@@ -57,7 +57,7 @@ class ProductCollection implements \IteratorAggregate, \Countable {
+    * @return int
+    *   The number of products.
+    */
+-  public function count() {
++  public function count() : int {
+     return count($this->data);
+   }
+
+diff --git a/src/Serializer/Serializer.php b/src/Serializer/Serializer.php
+index 7e1ccf385971583ec667e1d7423ba47f030c558a..3abeb36ccf144aa621a8e204420aa30e96a851d2 100644
+--- a/src/Serializer/Serializer.php
++++ b/src/Serializer/Serializer.php
+@@ -36,9 +36,10 @@ final class Serializer extends SymfonySerializer {
+   /**
+    * {@inheritdoc}
+    */
+-  public function normalize($data, $format = NULL, array $context = []) {
++  public function normalize($data, $format = NULL, array $context = []): array|string|int|float|bool|\ArrayObject|null {
+     if ($this->selfSupportsNormalization($data, $format, $context)) {
+-      return parent::normalize($data, $format, $context);
++      $blah = parent::normalize($data, $format, $context);
++      return $blah;
+     }
+     if ($this->fallbackNormalizer->supportsNormalization($data, $format, $context)) {
+       return $this->fallbackNormalizer->normalize($data, $format, $context);
+@@ -49,7 +50,7 @@ final class Serializer extends SymfonySerializer {
+   /**
+    * {@inheritdoc}
+    */
+-  public function supportsNormalization($data, $format = NULL, array $context = []) {
++  public function supportsNormalization($data, $format = NULL, array $context = []): bool {
+     return $this->selfSupportsNormalization($data, $format, $context) || $this->fallbackNormalizer->supportsNormalization($data, $format, $context);
+   }
+
+diff --git a/tests/src/Kernel/FeedGenerationKernelTest.php b/tests/src/Kernel/FeedGenerationKernelTest.php
+index b2d3f872c9686dd111398db61ff68917a775856c..021a3b79a5584a7b037bb2af6e1c37b4a6d535c8 100644
+--- a/tests/src/Kernel/FeedGenerationKernelTest.php
++++ b/tests/src/Kernel/FeedGenerationKernelTest.php
+@@ -1,4 +1,6 @@
+-<?php declare(strict_types=1);
++<?php
++
++declare(strict_types=1);
+
+ namespace Drupal\Tests\commerce_product_feeds\Kernel;
+
+@@ -116,7 +118,7 @@ class FeedGenerationKernelTest extends CommerceKernelTestBase {
+    *
+    * @var array
+    */
+-  public static $modules = [
++  protected static $modules = [
+     'commerce_product_feeds',
+     'commerce_product',
+     'serialization',
+@@ -167,11 +169,14 @@ class FeedGenerationKernelTest extends CommerceKernelTestBase {
+     $this->anonymousRole = Role::load('anonymous');
+   }
+
++  /**
++   * Tests generating a product feed.
++   */
+   public function testFeedGeneration(): void {
+     // Generate the test products.
+     iterator_to_array($this->productGenerator());
+
+-    libxml_use_internal_errors(true);
++    libxml_use_internal_errors(TRUE);
+
+     // Anonymous user has no permission to view.
+     $this->assertEmpty($this->generateAtom()->xpath('//x:entry'));
+@@ -203,7 +208,6 @@ class FeedGenerationKernelTest extends CommerceKernelTestBase {
+       'commerce_product_feeds_normalization',
+       'commerce_product_variation:1',
+       'commerce_product_variation_feeds_normalization',
+-      'commerce_product_variation_view',
+     ], $item->getCacheTags());
+     $this->assertSame(Cache::PERMANENT, $item->getCacheMaxAge());
+
+@@ -214,7 +218,6 @@ class FeedGenerationKernelTest extends CommerceKernelTestBase {
+       'commerce_product:1',
+       'commerce_product_variation:1',
+       'commerce_product_variation_feeds_normalization',
+-      'commerce_product_variation_view',
+     ], $item->getCacheTags());
+     $this->assertSame(Cache::PERMANENT, $item->getCacheMaxAge());
+   }
+diff --git a/tests/src/Unit/NormalizedValueCacherTest.php b/tests/src/Unit/NormalizedValueCacherTest.php
+index 7a3a34d76ce57b385f77481aeacf182e24faeee4..98967d3f23ca1ac6f378593dfec69a0724e15197 100644
+--- a/tests/src/Unit/NormalizedValueCacherTest.php
++++ b/tests/src/Unit/NormalizedValueCacherTest.php
+@@ -11,6 +11,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
+ use Drupal\Core\Entity\ContentEntityInterface;
+ use \Drupal\Tests\UnitTestCase;
+ use Prophecy\Argument;
++use Prophecy\PhpUnit\ProphecyTrait;
+
+ /**
+  * Provides unit tests for the normalized value cacher.
+@@ -22,6 +23,8 @@ use Prophecy\Argument;
+  */
+ class NormalizedValueCacherTest extends UnitTestCase {
+
++  use ProphecyTrait;
++
+   /**
+    * The normalized value cacher's backing cache prophecy object.
+    *
+@@ -53,7 +56,7 @@ class NormalizedValueCacherTest extends UnitTestCase {
+   /**
+    * {@inheritdoc}
+    */
+-  protected function setUp() {
++  protected function setUp() : void {
+     parent::setUp();
+
+     $this->cache = $this->prophesize(CacheBackendInterface::class);
