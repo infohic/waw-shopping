@@ -384,6 +384,9 @@ td.views-field-edit-quantity {
 }
 
 .view-commerce-cart-block {
+  .views-field-order-item-id {
+    display: none;
+  }
   input[value="Save"] {
     display: none;
   }
