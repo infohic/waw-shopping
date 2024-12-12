@@ -5,3 +5,11 @@ maison_fixes.ajax_add:
     _title: 'Add to Cart'
   requirements:
     _permission: 'access content'
+
+maison_fixes.ajax_remove:
+  path: '/maison_fixes/ajax/remove'
+  defaults:
+    _controller: 'maison_fixes.ajax_remove_from_cart_controller:remove'
+    _title: 'Remove item from cart'
+  requirements:
+    _permission: 'access content'

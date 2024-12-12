@@ -50,6 +50,43 @@
           }
         });
       }
+
+      $(once('removeFromCartBehavior', '.delete-order-item', context)).each(function() {
+        $(this).on('click', function(e) {
+          e.preventDefault();
+
+          var $button = $(this);
+          var $row = $button.closest('tr');
+          var orderItemId = $row.find('.views-field-order-item-id').text().trim();
+
+          // Show throbber while processing AJAX request.
+          var throbber = $('<div class="ajax-progress ajax-progress-throbber remove-from-cart-ajax"><div class="throbber">&nbsp;</div></div>');
+          $button.after(throbber);
+
+          // Handle the remove action via AJAX.
+          $.ajax({
+            url: Drupal.url('maison_fixes/ajax/remove'),
+            type: 'POST',
+            data: {
+              order_item_id: orderItemId
+            },
+            success: function(response) {
+              throbber.remove();
+              if (response.status === 'success') {
+                // Update the cart block.
+                $row.fadeOut();
+                $('#block-cart-2').replaceWith(response.cart_block);
+              } else {
+                alert('An error occurred while removing the product from the cart.');
+              }
+            },
+            error: function(xhr, status, error) {
+              throbber.remove();
+              alert('An error occurred while processing your request.');
+            }
+          });
+        });
+      });
     }
   };
 })(jQuery, Drupal, once);
