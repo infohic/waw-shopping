@@ -8,6 +8,7 @@ use Drupal\commerce_store\Entity\Store;
 use Drupal\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\HtmlCommand;
+use Drupal\views\Views;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -49,24 +50,10 @@ class AjaxRemoveFromCartController {
         if ($order_item) {
           $this->cartManager->removeOrderItem($cart, $order_item);
 
-          $machine_name = 'cart_2';
-          $block = \Drupal::entityTypeManager()
-            ->getStorage('block')
-            ->load($machine_name);
-
-          if (!empty($block)) {
-            $renderer = \Drupal::service('renderer');
-            $block_content = \Drupal::entityTypeManager()
-              ->getViewBuilder('block')
-              ->view($block);
-            $rendered_block = $renderer->renderPlain($block_content);
-
-            return new JsonResponse([
-              'status' => 'success',
-              'message' => 'Item removed from cart',
-              'cart_block' => $rendered_block,
-            ]);
-          }
+          return new JsonResponse([
+            'status' => 'success',
+            'message' => 'Item removed from cart',
+          ]);
         }
       }
     }
