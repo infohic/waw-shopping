@@ -74,8 +74,7 @@
               throbber.remove();
               if (response.status === 'success') {
                 // Update the cart block.
-                $row.fadeOut();
-                $('#block-cart-2').replaceWith(response.cart_block);
+                location.reload();
               } else {
                 alert('An error occurred while removing the product from the cart.');
               }
