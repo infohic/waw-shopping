@@ -51,10 +51,10 @@
         });
       }
 
-      $(once('removeFromCartBehavior', '.delete-order-item', context)).each(function() {
-        $(this).on('click', function(e) {
-          e.preventDefault();
+      $(document).on('click', '.delete-order-item', function(e) {
+        e.preventDefault();
 
+        $(once('deleteOrderItem', this)).each(function() {
           var $button = $(this);
           var $row = $button.closest('tr');
           var orderItemId = $row.find('.views-field-order-item-id').text().trim();
@@ -70,16 +70,42 @@
             data: {
               order_item_id: orderItemId
             },
-            success: function(response) {
+            success: function (response) {
               throbber.remove();
               if (response.status === 'success') {
                 // Update the cart block.
-                location.reload();
+                $row.fadeOut();
+                const cartBlockFooter = $('.cart--cart-block .view-footer');
+                if (response.total_price !== null) {
+                  cartBlockFooter.find('.order-total-line__subtotal .order-total-line-value').text(response.total_price);
+                  cartBlockFooter.find('.order-total-line__total .order-total-line-value').text(response.total_price);
+                } else {
+                  cartBlockFooter.find('.order-total-line__subtotal .order-total-line-value').text("0");
+                  cartBlockFooter.find('.order-total-line__total .order-total-line-value').text("0");
+                }
+                if (response.adjustment !== null) {
+                  cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text(response.adjustment);
+                } else {
+                  cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text("0");
+                }
+                if (response.quantity_item !== null) {
+                  $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);
+                } else {
+                  $('.cart--cart-block').find('.cart-block--summary__count').text();
+                }
+
+                $('.block-commerce-cart').addClass('open');
+                $('.cart-block--contents').css('transform', 'translateX(0)');
+                $('.close-button').removeClass('hidden');
+                if ($('.cart-block--contents').length <= 0) {
+                  $('.overlay-cart').hide();
+                  $('body').removeClass('no-scroll cart-open');
+                }
               } else {
                 alert('An error occurred while removing the product from the cart.');
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               throbber.remove();
               alert('An error occurred while processing your request.');
             }
