@@ -60,7 +60,7 @@
           var orderItemId = $row.find('.views-field-order-item-id').text().trim();
 
           // Show throbber while processing AJAX request.
-          var throbber = $('<div class="ajax-progress ajax-progress-throbber remove-from-cart-ajax"><div class="throbber">&nbsp;</div></div>');
+          var throbber = $('<div class="ajax-progress ajax-progress-throbber remove-from-cart-ajax"><div class="throbber" style="position: absolute; right: 10px;">&nbsp;</div></div>');
           $button.after(throbber);
 
           // Handle the remove action via AJAX.
@@ -75,6 +75,7 @@
               if (response.status === 'success') {
                 // Update the cart block.
                 $row.fadeOut();
+                $row.remove();
                 const cartBlockFooter = $('.cart--cart-block .view-footer');
                 if (response.total_price !== null) {
                   cartBlockFooter.find('.order-total-line__subtotal .order-total-line-value').text(response.total_price);
@@ -88,10 +89,10 @@
                 } else {
                   cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text("0");
                 }
-                if (response.quantity_item !== null) {
+                if (response.quantity_item !== null && response.quantity_item > 0) {
                   $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);
                 } else {
-                  $('.cart--cart-block').find('.cart-block--summary__count').text();
+                  $('.cart--cart-block').find('.cart-block--summary__count').remove();
                 }
 
                 $('.block-commerce-cart').addClass('open');

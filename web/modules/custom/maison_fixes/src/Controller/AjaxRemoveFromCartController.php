@@ -40,10 +40,7 @@ class AjaxRemoveFromCartController {
       if ($cart) {
         $order_items = $cart->get('order_items')->referencedEntities();
         $order_item = NULL;
-        $quantity_sum = NULL;
         foreach ($order_items as $item) {
-          $quantity = $item->getQuantity();
-          $quantity_sum = $quantity + $quantity_sum;
           if ($item->id() == $order_item_id) {
             $order_item = $item;
             break;
@@ -62,7 +59,10 @@ class AjaxRemoveFromCartController {
             $adjustment_num = $adjustment_amount->getNumber();
             $adjustment_currency = $adjustment_amount->getCurrencyCode();
             $adjustment_sum = NULL;
+            $quantity_sum = NULL;
             foreach ($order_items as $item_adjust) {
+              $quantity = $item_adjust->getQuantity();
+              $quantity_sum = $quantity + $quantity_sum;
               $adjustment_item = $item_adjust->getAdjustments();
               $adjustment_item_amount = $adjustment_item[0]->getAmount();
               $adjustment_item_num = $adjustment_item_amount->getNumber();
