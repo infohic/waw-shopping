@@ -110,6 +110,10 @@
         $('.overlay-cart').show();
         $('.cart-block--contents').css('transform', 'translateX(0)');
         $('.close-button').removeClass('hidden');
+        if ($('.cart-block--contents').length <= 0) {
+          $('.overlay-cart').hide();
+          $('body').removeClass('no-scroll cart-open');
+        }
       });
 
       // Close cart on overlay click

@@ -40,7 +40,10 @@ class AjaxRemoveFromCartController {
       if ($cart) {
         $order_items = $cart->get('order_items')->referencedEntities();
         $order_item = NULL;
+        $quantity_sum = NULL;
         foreach ($order_items as $item) {
+          $quantity = $item->getQuantity();
+          $quantity_sum = $quantity + $quantity_sum;
           if ($item->id() == $order_item_id) {
             $order_item = $item;
             break;
@@ -49,11 +52,43 @@ class AjaxRemoveFromCartController {
 
         if ($order_item) {
           $this->cartManager->removeOrderItem($cart, $order_item);
+          $cart->save();
+          if ($cart->getTotalPrice() !== NULL) {
+            $total_price = $cart->getTotalPrice();
+            $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
+            $formatted_price = $currency_formatter->format($total_price->getNumber(), $total_price->getCurrencyCode());
+            $adjustment = $order_item->getAdjustments();
+            $adjustment_amount = $adjustment[0]->getAmount();
+            $adjustment_num = $adjustment_amount->getNumber();
+            $adjustment_currency = $adjustment_amount->getCurrencyCode();
+            $adjustment_sum = NULL;
+            foreach ($order_items as $item_adjust) {
+              $adjustment_item = $item_adjust->getAdjustments();
+              $adjustment_item_amount = $adjustment_item[0]->getAmount();
+              $adjustment_item_num = $adjustment_item_amount->getNumber();
+              $adjustment_sum = $adjustment_item_num + $adjustment_sum;
+            }
+            $adjustment_difference = $adjustment_sum - $adjustment_num;
+            $adjustment_formatted = $currency_formatter->format($adjustment_difference, $adjustment_currency);
+          } else {
+            $formatted_price = NULL;
+            $adjustment_formatted = NULL;
+          }
+          $quantity_removed_item = $order_item->getQuantity();
+          $quantity_new = $quantity_sum - $quantity_removed_item;
 
-          return new JsonResponse([
+          $response = new JsonResponse([
             'status' => 'success',
-            'message' => 'Item removed from cart',
+            'quantity_item' => $quantity_new,
+            'total_price' => $formatted_price,
+            'adjustment' => $adjustment_formatted,
           ]);
+
+          $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');
+          $response->headers->set('Pragma', 'no-cache');
+          $response->headers->set('Expires', '0');
+
+          return $response;
         }
       }
     }

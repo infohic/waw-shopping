@@ -378,8 +378,11 @@ td.views-field-edit-quantity {
     padding: 0 15px;
     color: #383739;
   }
-  .order-total-line__total {
-
+  .views-field-unit-price__number {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 7px 0;
   }
 }
 
@@ -455,15 +458,20 @@ td.views-field-edit-quantity {
         max-width: 111px;
       }
     }
-    .views-field-purchased-entity {
-      padding-left: 0;
-    }
     .variation-checkout {
       gap: 20px;
     }
-    .views-field-quantity {
-      left: 50%;
-      margin-left: 44px;
+    .views-field-purchased-entity {
+      display: table-cell;
+      padding: 25px 1px;
+    }
+    td .field--name-field-image {
+      float: left;
+      margin-right: 15px;
+    }
+    td .field--name-title {
+      text-align: left;
+      margin-left: 10px;
     }
   }
 }
@@ -477,17 +485,6 @@ td.views-field-edit-quantity {
           width: 100%;
         }
       }
-    }
-    tbody tr td {
-      display: block;
-      padding: 25px 0;
-    }
-  }
-  td.views-field-remove-button {
-    position: absolute;
-    right: 0;
-    input {
-      background-color: transparent;
     }
   }
   td.views-field-edit-quantity {
