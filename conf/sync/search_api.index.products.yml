@@ -12,6 +12,7 @@ dependencies:
     - field.storage.commerce_product_variation.concern
     - field.storage.commerce_product_variation.field_final_price
     - field.storage.commerce_product_variation.onsale
+    - field.storage.commerce_product_variation.shodes
     - field.storage.commerce_product_variation.typofpro
     - search_api.server.shop
   module:
@@ -150,6 +151,16 @@ field_settings:
     property_path: title
     type: string
     dependencies:
+      module:
+        - commerce_product
+  shodes:
+    label: 'Variations » Product variation » Short Description '
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:shodes'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.shodes
       module:
         - commerce_product
   sku:
