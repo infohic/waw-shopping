@@ -114,6 +114,9 @@ img {
   background: #000;
 }
 
+.search-api-autocomplete-search {
+  z-index: 101;
+}
 
 @media (max-width: 769px) {
   h1 {
