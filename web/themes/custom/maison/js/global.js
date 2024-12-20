@@ -202,7 +202,7 @@
         var totalPriceElement = $("td.views-field-total-price__number");
 
         if (totalPriceElement.length && !totalPriceElement.find('span.price-text').length) {
-          totalPriceElement.prepend('<span class="price-text" style="font-size: 1.3rem; padding-right: 15px;">Price: </span>');
+          totalPriceElement.prepend('<span class="price-text" style="font-size: 16px; padding-right: 15px;">Price: </span>');
         }
       }
 
@@ -212,6 +212,11 @@
         chatButton[0].addEventListener("click", function() {
           window.open("https://wa.me/96170416736", "_blank");
         });
+      }
+
+      //Remove Cart block if we're on Cart page
+      if ($('.path-cart').length > 0) {
+        $('.block-commerce-cart').remove();
       }
     }
   };

@@ -116,25 +116,61 @@
       cursor: pointer;
     }
   }
-}
-td.views-field-remove-button {
-  .remove-item {
-    background-image: url(/themes/custom/maison/images/cancel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: #ffffff;
-    font-size: 0;
-    border: none;
-    display: block;
-    width: 20px;
-    height: 20px;
-    margin: 0 30px;
-    &:focus {
-      outline: none;
+  .views-field-order-item-id {
+    display: none;
+  }
+  .views-field-remove-button {
+    position: relative;
+    .delete-order-item {
+      display: block;
+      background: none;
+      color: #b5b5b5;
+      padding: 0;
+      position: absolute;
+      left: 28px;
+      bottom: 0;
+      font-size: 14px;
+      text-transform: none;
+      &:hover {
+        color: #d9d9d9;
+      }
     }
   }
-  input {
-    display: none;
+  td.views-field-remove-button input:focus {
+    border: none !important;
+  }
+  .ajax-progress-throbber {
+    position: absolute;
+    right: -10px;
+  }
+  .number-wrapper {
+    border: none;
+    display: flex;
+    justify-content: center;
+    .minus {
+      border: 2px solid #ebebeb;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: block;
+      line-height: 24px;
+      transition: background-color 1ms;
+      &:hover {
+        background-color: #ebebeb;
+      }
+    }
+    .plus {
+      border: 2px solid #ebebeb;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: block;
+      line-height: 28px;
+      transition: background-color 1ms;
+      &:hover {
+        background-color: #ebebeb;
+      }
+    }
   }
 }
 td.wishlist-item__action_remove {
@@ -515,10 +551,12 @@ td.views-field-edit-quantity {
     }
   }
   td.views-field-purchased-entity-1, td.views-field-purchased-entity-2{
-    display: none;
+    display: none !important;
   }
 
   .view-commerce-cart-form {
+    padding-left: 25px;
+    padding-right: 25px;
     .paypal-buttons-container {
       width: 100%;
       padding: 0 10px;
@@ -541,6 +579,65 @@ td.views-field-edit-quantity {
         padding: 14px 10px;
         float: left;
         margin: 0;
+      }
+    }
+    .views-field-unit-price__number {
+      display: none;
+    }
+    .views-field-edit-quantity {
+      .number-wrapper {
+        padding: 5px;
+      }
+      .form-item {
+        margin: 10px 0;
+      }
+    }
+    .views-field-total-price__number {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      padding: 5px;
+      margin: 10px 0 0;
+      font-size: 16px;
+      .price-text {
+        font-size: 16px;
+      }
+    }
+    .views-field-purchased-entity {
+      div {
+        display: flex;
+      }
+      .field--name-title {
+        display: block;
+        text-align: left;
+        width: 60%;
+      }
+    }
+    .views-field-remove-button {
+      padding: 0;
+      .delete-order-item {
+        left: 24px;
+      }
+    }
+    td .field--name-field-image {
+      display: block;
+      margin-right: 15px;
+      width: 40%;
+    }
+    tbody tr {
+      position: relative;
+      td {
+        display: table-cell;
+      }
+    }
+    .views-field-edit-quantity {
+      display: block;
+      width: 130px;
+      text-align: right;
+    }
+    .number-wrapper {
+      .quantity-edit-input {
+        width: 45px;
       }
     }
   }

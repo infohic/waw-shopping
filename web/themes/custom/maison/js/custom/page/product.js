@@ -77,22 +77,33 @@
                 $row.fadeOut();
                 $row.remove();
                 const cartBlockFooter = $('.cart--cart-block .view-footer');
+                const cartForm = $('.cart-form .field--name-total-price');
                 if (response.total_price !== null) {
                   cartBlockFooter.find('.order-total-line__subtotal .order-total-line-value').text(response.total_price);
+                  cartForm.find('.order-total-line__subtotal .order-total-line-value').text(response.total_price);
                   cartBlockFooter.find('.order-total-line__total .order-total-line-value').text(response.total_price);
+                  cartForm.find('.order-total-line__total .order-total-line-value').text(response.total_price);
                 } else {
                   cartBlockFooter.find('.order-total-line__subtotal .order-total-line-value').text("0");
+                  cartForm.find('.order-total-line__subtotal .order-total-line-value').text("0");
                   cartBlockFooter.find('.order-total-line__total .order-total-line-value').text("0");
+                  cartForm.find('.order-total-line__total .order-total-line-value').text("0");
                 }
                 if (response.adjustment !== null) {
                   cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text(response.adjustment);
+                  cartForm.find('.order-total-line__adjustment .order-total-line-value').text(response.adjustment);
                 } else {
                   cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text("0");
+                  cartForm.find('.order-total-line__adjustment .order-total-line-value').text("0");
                 }
                 if (response.quantity_item !== null && response.quantity_item > 0) {
                   $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);
                 } else {
                   $('.cart--cart-block').find('.cart-block--summary__count').remove();
+                }
+
+                if (cartForm.length > 0 && response.total_price === null) {
+                  location.reload();
                 }
 
                 $('.block-commerce-cart').addClass('open');

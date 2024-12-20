@@ -39,13 +39,6 @@ global-styling:
     component:
       css/style.css: { }
 
-cart_js:
-  js:
-    js/custom/components/pop_up.js: {}
-  dependencies:
-    - core/drupal
-    - core/jquery
-
 shop_js:
   js:
     js/custom/page/shop.js: { }
