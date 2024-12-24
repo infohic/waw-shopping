@@ -231,6 +231,47 @@
           }
         }
       });
+
+      //hide postal code is country is lebanon
+      const postalCodeInput = jQuery('.form-item-shipping-information-shipping-profile-address-0-address-postal-code');
+      const postalPay = jQuery('.form-item-payment-information-billing-information-address-0-address-postal-code');
+      var postalCodePayInput = jQuery('.form-item-payment-information-add-payment-method-billing-information-address-0-address-postal-code');
+
+      jQuery('.country option:selected').each(function() {
+        var optionValue = jQuery(this).val();
+        if (optionValue === 'LB') {
+          postalCodeInput.hide();
+          postalPay.hide();
+          if (postalCodePayInput.length > 0) {
+            postalCodePayInput.closest('.js-form-item').hide();
+          }
+        } else {
+          postalCodeInput.show();
+          postalPay.show();
+          if (postalCodePayInput.length > 0) {
+            postalCodePayInput.closest('.js-form-item').show();
+          }
+        }
+      });
+      // Listen for changes
+      jQuery('.country').on('change', function() {
+        jQuery('.country option:selected').each(function() {
+          var optionValue = jQuery(this).val();
+          if (optionValue === 'LB') {
+            postalCodeInput.hide();
+            postalPay.hide();
+            if (postalCodePayInput.length > 0) {
+              postalCodePayInput.closest('.js-form-item').hide();
+            }
+          } else {
+            postalCodeInput.show();
+            postalPay.show();
+            if (postalCodePayInput.length > 0) {
+              postalCodePayInput.closest('.js-form-item').show();
+            }
+          }
+        });
+      });
     }
   };
 })(jQuery, Drupal, once);
