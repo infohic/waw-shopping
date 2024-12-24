@@ -111,28 +111,26 @@
       color: #383739;
     }
   }
-  .views-field-remove-button {
-    .delete-order-item {
-      cursor: pointer;
-    }
-  }
   .views-field-order-item-id {
     display: none;
   }
   .views-field-remove-button {
-    position: relative;
+    padding: 0;
     .delete-order-item {
       display: block;
+      cursor: pointer;
       background: none;
       color: #b5b5b5;
       padding: 0;
       position: absolute;
-      left: 28px;
-      bottom: 0;
+      left: 0;
+      bottom: -24px;
       font-size: 14px;
       text-transform: none;
+      transition: color 2ms;
+      width: 100%;
       &:hover {
-        color: #d9d9d9;
+        color: #e50000;
       }
     }
   }
@@ -147,30 +145,28 @@
     border: none;
     display: flex;
     justify-content: center;
-    .minus {
+    .minus, .plus {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       border: 2px solid #ebebeb;
       border-radius: 50%;
       width: 28px;
       height: 28px;
-      display: block;
-      line-height: 24px;
-      transition: background-color 1ms;
-      &:hover {
-        background-color: #ebebeb;
-      }
-    }
-    .plus {
-      border: 2px solid #ebebeb;
-      border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      display: block;
       line-height: 28px;
       transition: background-color 1ms;
+      user-select: none;
       &:hover {
         background-color: #ebebeb;
       }
     }
+
+    .plus {
+      padding-top: 3px;
+    }
+  }
+  .field--name-field-image {
+    position: relative;
   }
 }
 td.wishlist-item__action_remove {
@@ -301,7 +297,7 @@ td.views-field-edit-quantity {
     width: 40px;
     padding: 5px 10px;
   }
-  .fa-shopping-cart {
+  .cart-block--summary {
     cursor: pointer;
   }
   thead {
@@ -459,8 +455,9 @@ td.views-field-edit-quantity {
     bottom: 0;
     font-size: 14px;
     text-transform: none;
+    transition: color 2ms;
     &:hover {
-      color: #d9d9d9;
+      color: #e50000;
     }
   }
   td.views-field-remove-button input:focus {
@@ -525,35 +522,7 @@ td.views-field-edit-quantity {
     }
   }
 }
-@media (max-width: 576px) {
-  .block-commerce-cart {
-    .cart-block--contents {
-      width: 100%;
-      thead {
-        display: block;
-        .views-field-purchased-entity {
-          width: 100%;
-        }
-      }
-    }
-  }
-  td.views-field-edit-quantity {
-    float: left;
-    padding: 0 0 0 10px;
-  }
-  td.views-field-total-price__number {
-    float: right;
-    padding: 30px;
-  }
-  td {
-    .field--name-title {
-      margin-left: 0;
-    }
-  }
-  td.views-field-purchased-entity-1, td.views-field-purchased-entity-2{
-    display: none !important;
-  }
-
+@media (max-width: 768px) {
   .view-commerce-cart-form {
     padding-left: 25px;
     padding-right: 25px;
@@ -586,7 +555,12 @@ td.views-field-edit-quantity {
     }
     .views-field-edit-quantity {
       .number-wrapper {
-        padding: 5px;
+        position: absolute;
+        right: 0;
+        padding: 17px 0;
+        .quantity-edit-input {
+          width: 45px;
+        }
       }
       .form-item {
         margin: 10px 0;
@@ -604,19 +578,14 @@ td.views-field-edit-quantity {
       }
     }
     .views-field-purchased-entity {
-      div {
+      .variation-cart {
         display: flex;
       }
       .field--name-title {
         display: block;
         text-align: left;
         width: 60%;
-      }
-    }
-    .views-field-remove-button {
-      padding: 0;
-      .delete-order-item {
-        left: 24px;
+        padding: 0;
       }
     }
     td .field--name-field-image {
@@ -635,9 +604,34 @@ td.views-field-edit-quantity {
       width: 130px;
       text-align: right;
     }
-    .number-wrapper {
-      .quantity-edit-input {
-        width: 45px;
+  }
+  td.views-field-edit-quantity {
+    float: left;
+    padding: 0 0 0 10px;
+  }
+  td.views-field-total-price__number {
+    float: right;
+    padding: 30px;
+  }
+  td {
+    .field--name-title {
+      margin-left: 0;
+    }
+  }
+  td.views-field-purchased-entity-1, td.views-field-purchased-entity-2{
+    display: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .block-commerce-cart {
+    .cart-block--contents {
+      width: 100%;
+      thead {
+        display: block;
+        .views-field-purchased-entity {
+          width: 100%;
+        }
       }
     }
   }

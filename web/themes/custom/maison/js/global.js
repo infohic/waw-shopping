@@ -218,6 +218,19 @@
       if ($('.path-cart').length > 0) {
         $('.block-commerce-cart').remove();
       }
+
+      //Replace Remove button in Cart form
+      $('.view-commerce-cart-form tr').each(function() {
+        let removeButton = $(this).find('.views-field-remove-button');
+
+        if (removeButton.length > 0) {
+          let variationCart = $(this).find('.variation-cart .field--name-field-image');
+          if (variationCart.length > 0) {
+            $('.view-commerce-cart-form thead .views-field-remove-button').remove();
+            variationCart.append(removeButton);
+          }
+        }
+      });
     }
   };
 })(jQuery, Drupal, once);
