@@ -10,13 +10,13 @@ weight: null
 plugin: paypal_checkout
 configuration:
   display_label: PayPal
-  mode: live
+  mode: test
   payment_method_types:
     - paypal_checkout
   collect_billing_information: true
   payment_solution: smart_payment_buttons
-  client_id: AVUlm1iAA8Sug7Y_fyDQ63X2mS3kKm-Ou-swdI3QUaBaao3UcaObcpujZEcoOlmGaul-MeV3V3uGzaYV
-  secret: EJ0b3vAqcQs38Q0w2MpZTK5bjMAEc8Ju2Cio00sJk3ezTQVb2NpzLMgJ6Wv_M-OJGMlwJtAqgzpz4VHb
+  client_id: AXEFPq0KmV_a9hxWk8VY6zwGkgvneH3USHFXtOmjKTU6t-F62NoeFWVRWdGO838GueEC9vqZs6yYW9Dy
+  secret: ECP3-sWY__d05-sjuZF-5t8Lts9YnlCJcoEMv64tRO7oDrKW086WSeV69DR0eK-vIevY7hiRWvMLyB-q
   intent: capture
   disable_funding: {  }
   disable_card:
@@ -34,7 +34,8 @@ configuration:
   enable_on_cart: false
   webhook_id: ''
   enable_credit_card_icons: false
-  payment_gateway_image: {  }
+  payment_gateway_image:
+    - '13411'
 conditions:
   -
     plugin: order_shipping_method
