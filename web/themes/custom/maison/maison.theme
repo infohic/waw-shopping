@@ -287,3 +287,23 @@ function maison_preprocess_commerce_product(&$variable)
     }
   }
 }
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function maison_preprocess_superfish(&$variables) {
+  //Sort Shop by brand menu through code
+  if ($variables["element"]["#menu_name"] === "main") {
+    $tree = $variables["element"]["#tree"];
+    foreach ($tree as $tree_link) {
+      if (isset($tree_link->link) && $tree_link->link->getPluginId() === "taxonomy_menu.menu_link:taxonomy_menu.menu_link.brands.258") {
+        if (isset($tree_link->subtree)) {
+          $subtree = &$tree_link->subtree;
+          uasort($subtree, function ($a, $b) {
+            return strcmp($a->link->getTitle(), $b->link->getTitle());
+          });
+        }
+      }
+    }
+  }
+}
