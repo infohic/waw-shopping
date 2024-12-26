@@ -307,4 +307,3 @@ function maison_preprocess_superfish(&$variables) {
     }
   }
 }
-
