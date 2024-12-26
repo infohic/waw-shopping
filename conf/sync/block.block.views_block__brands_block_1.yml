@@ -5,6 +5,7 @@ dependencies:
   config:
     - views.view.brands
   module:
+    - block_classes
     - system
     - views
   theme:
@@ -26,4 +27,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: /brands
+    pages: /brands/shop-brand-258
