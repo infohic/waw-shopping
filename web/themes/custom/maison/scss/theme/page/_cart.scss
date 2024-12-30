@@ -370,6 +370,7 @@ td.views-field-edit-quantity {
             border-top: 2px solid #ebebeb;
             padding-top: 20px;
             background: #f4f4f4;
+            z-index: 10;
           }
           tbody tr:first-child {
             border-top: none;
@@ -396,6 +397,7 @@ td.views-field-edit-quantity {
         font-weight: 700;
         background: #f4f4f4;
         padding: 16px 10px 20px;
+        z-index: 10;
         a {
           background-color: #000;
           border-radius: 15px;
