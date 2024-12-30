@@ -35,6 +35,7 @@
               // Update the cart block content if it exists.
               if (response.cart_block_html) {
                 $('.cart--cart-block').replaceWith(response.cart_block_html);
+                handleCartBlock();
               }
 
               // Add a message after overlay-links div
@@ -124,6 +125,24 @@
           });
         });
       });
+
+      $(document).ready(function() {
+        handleCartBlock();
+      });
+
+      function handleCartBlock() {
+        jQuery('.view-commerce-cart-block tr').each(function () {
+          let removeButtonBlock = $(this).find('.views-field-remove-button');
+
+          if (removeButtonBlock.length > 0) {
+            let variationCartBlock = $(this).find('.variation-cart .field--name-field-image');
+            if (variationCartBlock.length > 0) {
+              $('.view-commerce-cart-form thead .views-field-remove-button').remove();
+              variationCartBlock.append(removeButtonBlock);
+            }
+          }
+        });
+      }
     }
   };
 })(jQuery, Drupal, once);
