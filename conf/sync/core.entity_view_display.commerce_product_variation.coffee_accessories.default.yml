@@ -68,22 +68,12 @@ targetEntityType: commerce_product_variation
 bundle: coffee_accessories
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 10
-    region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   field_brand:
     type: entity_reference_label
@@ -91,7 +81,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   field_category:
     type: entity_reference_label
@@ -109,13 +99,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -127,13 +117,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -169,14 +159,14 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
   field_video:
     type: video_url
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   onsale:
     type: string
@@ -218,7 +208,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   sku:
     type: string
@@ -240,6 +230,7 @@ hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   attribute_size: true
   capacity: true
   collections: true

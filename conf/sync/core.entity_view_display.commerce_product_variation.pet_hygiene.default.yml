@@ -99,22 +99,12 @@ targetEntityType: commerce_product_variation
 bundle: pet_hygiene
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 10
-    region: content
   benefits:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   capacity:
     type: string
@@ -122,7 +112,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 24
+    weight: 23
     region: content
   depth:
     type: string
@@ -130,14 +120,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 25
+    weight: 24
     region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   field_brand:
     type: entity_reference_label
@@ -145,7 +135,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 17
+    weight: 16
     region: content
   field_category:
     type: entity_reference_label
@@ -169,7 +159,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 18
+    weight: 17
     region: content
   field_discount_amount:
     type: commerce_price_default
@@ -178,7 +168,7 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 22
+    weight: 21
     region: content
   field_final_price:
     type: commerce_price_default
@@ -187,19 +177,19 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 23
+    weight: 22
     region: content
   field_gallery:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -211,13 +201,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -229,7 +219,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 21
+    weight: 20
     region: content
   field_price_original:
     type: commerce_price_calculated
@@ -261,7 +251,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 20
+    weight: 19
     region: content
   field_supplier:
     type: entity_reference_label
@@ -271,14 +261,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 19
+    weight: 18
     region: content
   field_video:
     type: video_url
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   for:
     type: string
@@ -286,7 +276,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 26
+    weight: 25
     region: content
   grossweight:
     type: string
@@ -294,7 +284,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 27
+    weight: 26
     region: content
   height:
     type: string
@@ -302,7 +292,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 28
+    weight: 27
     region: content
   name:
     type: string
@@ -310,7 +300,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 29
+    weight: 28
     region: content
   netweight:
     type: string
@@ -318,7 +308,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 30
+    weight: 29
     region: content
   onsale:
     type: string
@@ -334,7 +324,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 31
+    weight: 30
     region: content
   price:
     type: price_difference_formatter
@@ -365,14 +355,14 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 32
+    weight: 31
     region: content
   productingredients:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
   proendhou:
     type: string
@@ -380,7 +370,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 33
+    weight: 32
     region: content
   prostahou:
     type: string
@@ -388,7 +378,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 34
+    weight: 33
     region: content
   salemessage:
     type: text_default
@@ -402,7 +392,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   size:
     type: string
@@ -410,7 +400,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 35
+    weight: 34
     region: content
   sku:
     type: string
@@ -433,7 +423,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 16
+    weight: 15
     region: content
   volume:
     type: string
@@ -441,7 +431,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 38
+    weight: 37
     region: content
   wawpetsuppliername:
     type: string
@@ -449,14 +439,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 37
+    weight: 36
     region: content
   weight:
     type: physical_measurement_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 39
+    weight: 38
     region: content
   width:
     type: string
@@ -464,7 +454,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 40
+    weight: 39
     region: content
   wpbreedsize:
     type: string
@@ -472,7 +462,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 41
+    weight: 40
     region: content
   wpfeature:
     type: string
@@ -480,7 +470,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 42
+    weight: 41
     region: content
   wpflavourcontains:
     type: string
@@ -488,7 +478,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 43
+    weight: 42
     region: content
   wpfoodform:
     type: string
@@ -496,7 +486,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 44
+    weight: 43
     region: content
   wpfoodtexture:
     type: string
@@ -504,7 +494,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 45
+    weight: 44
     region: content
   wphealthfeature:
     type: string
@@ -512,7 +502,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 46
+    weight: 45
     region: content
   wplifestage:
     type: string
@@ -520,7 +510,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 47
+    weight: 46
     region: content
   wpmaterial:
     type: string
@@ -528,7 +518,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 48
+    weight: 47
     region: content
   wppackagingtype:
     type: string
@@ -536,7 +526,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 49
+    weight: 48
     region: content
   wppetbreed:
     type: string
@@ -544,7 +534,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 50
+    weight: 49
     region: content
   wppettype:
     type: string
@@ -552,7 +542,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 51
+    weight: 50
     region: content
   wpproducttype:
     type: string
@@ -560,7 +550,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 52
+    weight: 51
     region: content
   wpshape:
     type: string
@@ -568,7 +558,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 53
+    weight: 52
     region: content
   wpsize:
     type: string
@@ -576,7 +566,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 36
+    weight: 35
     region: content
   wpspecialdiet:
     type: string
@@ -584,12 +574,13 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 54
+    weight: 53
     region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   attribute_net_weight: true
   brandname: true
   color: true

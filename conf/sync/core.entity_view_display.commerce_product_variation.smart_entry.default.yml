@@ -102,22 +102,12 @@ targetEntityType: commerce_product_variation
 bundle: smart_entry
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 16
-    region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 16
     region: content
   field_brand:
     type: entity_reference_label
@@ -285,7 +275,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 18
+    weight: 17
     region: content
   sku:
     type: string
@@ -307,6 +297,7 @@ hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   color: true
   commerce_variation_cart_form: true
   costprice: true

@@ -81,31 +81,21 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 26
-    region: content
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 10
+    weight: 25
     region: content
   benefits:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   field_brand:
     type: entity_reference_label
@@ -115,7 +105,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 18
+    weight: 17
     region: content
   field_category:
     type: entity_reference_label
@@ -136,7 +126,7 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 25
+    weight: 24
     region: content
   field_discount_amount:
     type: commerce_price_default
@@ -145,7 +135,7 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 21
+    weight: 20
     region: content
   field_final_price:
     type: commerce_price_default
@@ -154,19 +144,19 @@ content:
       strip_trailing_zeroes: false
       currency_display: symbol
     third_party_settings: {  }
-    weight: 23
+    weight: 22
     region: content
   field_gallery:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -178,13 +168,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -196,7 +186,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 22
+    weight: 21
     region: content
   field_price_original:
     type: commerce_price_calculated
@@ -228,7 +218,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 20
+    weight: 19
     region: content
   field_supplier:
     type: entity_reference_label
@@ -236,14 +226,14 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 24
+    weight: 23
     region: content
   field_video:
     type: video_url
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   onsale:
     type: string
@@ -279,14 +269,14 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 27
+    weight: 26
     region: content
   productingredients:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   salemessage:
     type: text_default
@@ -300,7 +290,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 16
+    weight: 15
     region: content
   sku:
     type: string
@@ -315,7 +305,7 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 16
     region: content
   title:
     type: string
@@ -331,18 +321,19 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 19
+    weight: 18
     region: content
   use:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
 hidden:
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   capacity: true
   collections: true
   color: true
