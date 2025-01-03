@@ -409,6 +409,24 @@
             }
           }
         }
+
+        .field--name-field-category {
+          a {
+            background-color: #383739;
+            padding: 5px 10px;
+            font-size: 14px;
+            line-height: 24px;
+            color: #ffffff;
+            font-weight: bold;
+          }
+          .field__items {
+            .field__item {
+              &:after {
+                content: none;
+              }
+            }
+          }
+        }
       }
 
       .field--type-ds {
