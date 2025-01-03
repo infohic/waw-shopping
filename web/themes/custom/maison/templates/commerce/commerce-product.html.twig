@@ -53,21 +53,21 @@
           </div>
         {% endif %}
       </div>
+      {{ product.variation_field_brand }}
       {{ product.variation_shodes }}
       {{- product.variations -}}
+      {{ product.variation_field_stock }}
       {{ product.add_to_wishlist_link }}
       <div class="extra-fields">
         {{ product.variation_sku }}
         {{ product.variation_field_category }}
         {{ product.variation_capacity}}
-        {{ product.variation_field_brand }}
         {{ product.variation_typofpro }}
         {{ product.variation_attributes }}
         {{ product.variation_wplifestage }}
         {{ product.variation_wppettype }}
         {{ product.variation_wpproducttype }}
         {{ product.variation_concern }}
-        {{ product.variation_field_stock }}
       </div>
       <div
         class="field field--name-dynamic-token-fieldcommerce-product-variation-share field--type-ds field--label-inline clearfix">
