@@ -365,12 +365,21 @@
 
         input {
           padding: 19px 26px 16px 26px;
+          border-radius: 5px;
+          background: none;
+          background-color: #000;
+          border: 1px solid #000;
+          transition: all 300ms;
           &:disabled {
             background-color: #383739;
             cursor: not-allowed;
           }
         }
 
+        .button:hover {
+          color: #000;
+          background-color: transparent;
+        }
       }
 
       .extra-fields {
@@ -418,6 +427,7 @@
             line-height: 24px;
             color: #ffffff;
             font-weight: bold;
+            border-radius: 5px;
           }
           .field__items {
             .field__item {
