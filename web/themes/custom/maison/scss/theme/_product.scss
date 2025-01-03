@@ -328,8 +328,6 @@
 
       .extra-fields {
         border-top: 2px solid #ebebeb;
-        display: flex;
-        flex-wrap: wrap;
 
         .field__item {
           color: #383739;
@@ -363,14 +361,6 @@
               }
             }
           }
-        }
-
-        .field--label-inline:nth-child(2n+1) {
-          width: 50%;
-        }
-
-        .field--label-inline:nth-child(2n) {
-          width: 50%;
         }
       }
 
