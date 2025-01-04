@@ -32,7 +32,6 @@ global-styling:
     js/custom/page/product.js: { }
     js/custom/components/form.js: { }
     js/custom/components/menu.js: { }
-    js/custom/components/breadcrumbs.js: { }
     js/custom/components/video.js: { }
     js/custom/components/components.js: { }
   css:

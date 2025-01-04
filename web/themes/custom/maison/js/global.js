@@ -25,7 +25,6 @@
       });
 
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
-      $('.block-system-breadcrumb-block').addClass('container');
       $('.block--type-image-link .field--name-field-item').addClass('view-content row');
       $('.block--type-image-link .field--name-field-item .field__item').addClass('col-md-3 views-row');
       $('.views-row').css('padding-top', '15px');

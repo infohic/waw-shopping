@@ -2,6 +2,12 @@
   z-index: 1;
   max-width: 100%;
   background-color: #e9ecef;
+  padding: 0 2%;
+
+  .breadcrumb {
+    padding: 0.5em 0;
+  }
+
   .breadcrumb-img {
     border: none;
     background: none;
@@ -22,5 +28,11 @@
     width: 100%;
     height: 150px;
     object-fit: cover;
+  }
+}
+
+@media (max-width: 1280px) {
+  .block-system-breadcrumb-block {
+    padding: 0 5%;
   }
 }
