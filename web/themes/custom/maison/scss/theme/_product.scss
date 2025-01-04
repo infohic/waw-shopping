@@ -430,7 +430,9 @@
             border-radius: 5px;
           }
           .field__items {
+            gap: 10px;
             .field__item {
+              padding: 0;
               &:after {
                 content: none;
               }
