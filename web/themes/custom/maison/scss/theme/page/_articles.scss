@@ -57,6 +57,21 @@
 }
 
 .page-node-type-article {
+  .article-title {
+    padding: 0 30px;
+    text-align: center;
+  }
+
+  .article-description {
+    padding: 0 30px;
+  }
+
+  .content-block.title-hidden {
+    .node-title {
+      display: none;
+    }
+  }
+
   .region-content {
     .node--type-article {
       padding: 0 30px;

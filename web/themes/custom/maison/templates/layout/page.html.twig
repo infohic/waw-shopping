@@ -207,6 +207,18 @@
       <div class="clearfix content">
         {# content__container #}
         <div class="clearfix">
+          {% if page.article_title %}
+            <div class="article-title">
+              <h1>
+                {{ page.article_title }}
+              </h1>
+            </div>
+          {% endif %}
+          {% if page.article_description %}
+            <div class="article-description">
+              {{ page.article_description }}
+            </div>
+          {% endif %}
           <div class="row no-gutters">
             {% if page.sitebar_first %}
               <div class="{{ sidebar_first_grid_class }}">
@@ -220,9 +232,15 @@
             {% if page.content %}
               <div class="{{ main_grid_class }}">
                 {# content #}
-                <div class="clearfix content__section content-block">
-                  {{ page.content }}
-                </div>
+                {% if page.article_title %}
+                  <div class="clearfix content__section content-block title-hidden">
+                    {{ page.content }}
+                  </div>
+                {% else %}
+                  <div class="clearfix content__section content-block">
+                    {{ page.content }}
+                  </div>
+                {% endif %}
                 {# EOF:content #}
               </div>
             {% endif %}
