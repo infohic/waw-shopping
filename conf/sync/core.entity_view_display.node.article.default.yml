@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.article.body
     - field.field.node.article.field_comment
+    - field.field.node.article.field_description
     - field.field.node.article.field_gallery_images
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
@@ -30,25 +31,34 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
     region: content
   field_gallery_images:
     type: colorbox
     label: above
     settings:
-      colorbox_node_style: blog_gallery_111x201
-      colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: blog_gallery_111x201
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: blog-gallery
       ds:
         ds_limit: ''
-    weight: 3
+    weight: 4
     region: content
   field_image:
     type: image
@@ -61,7 +71,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 0
+    weight: 1
     region: content
   field_tags:
     type: entity_reference_label
@@ -73,12 +83,12 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 4
+    weight: 5
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
 hidden:
   entity_print_view_epub: true
