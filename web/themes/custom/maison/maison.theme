@@ -337,3 +337,8 @@ function maison_preprocess_field(&$variables) {
     }
   }
 }
+
+function maison_preprocess_views_view(&$variables) {
+  $view_title = &$variables["view_array"]["#title"]["#markup"];
+  $variables["view_title"] = $view_title;
+}
