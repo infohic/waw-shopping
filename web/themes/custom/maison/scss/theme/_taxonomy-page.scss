@@ -8,10 +8,17 @@
 
     .view-content.row {
       margin: 0;
-      gap: 20px;
     }
 
     .title-tags {
+      text-align: center;
+    }
+
+    .field--name-field-image {
+      text-align: center;
+    }
+
+    .field--name-node-title {
       text-align: center;
     }
   }

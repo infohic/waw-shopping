@@ -72,7 +72,11 @@
 
   {% if rows %}
     <div class="view-content row">
-      {{ rows }}
+      {% for row in rows %}
+        <div class="col-3">
+          {{ row }}
+        </div>
+      {% endfor %}
     </div>
   {% elseif empty %}
     <div class="view-empty">
