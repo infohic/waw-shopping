@@ -128,12 +128,14 @@ function maison_preprocess_page(&$variables) {
     $variables['#attached']['library'][] = 'maison/shop_js';
   }
 
+  //Change place for title and description in Article pages
   $current_route = \Drupal::routeMatch();
   $node = $current_route->getParameter('node');
   if (isset($node)) {
     if ($node->getType() === "article") {
       $page_title = $node->getTitle();
       $variables['page']['article_title'] = $page_title;
+
       $description = $node->get('field_description')->processed;
       $variables['page']['article_description'] = $description;
     }

@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.article.body
+    - field.field.node.article.field_blocks
     - field.field.node.article.field_comment
     - field.field.node.article.field_description
     - field.field.node.article.field_gallery_images
@@ -15,6 +16,7 @@ dependencies:
   module:
     - colorbox
     - ds
+    - entity_reference_revisions
     - field_formatter_class
     - image
     - text
@@ -32,6 +34,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_blocks:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 6
     region: content
   field_description:
     type: text_default

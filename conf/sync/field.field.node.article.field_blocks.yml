@@ -1,0 +1,84 @@
+uuid: 5cd4d81e-511c-4c13-97b0-95028852db5a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_blocks
+    - node.type.article
+    - paragraphs.paragraphs_type.ad_blocks
+    - paragraphs.paragraphs_type.brands
+    - paragraphs.paragraphs_type.collections
+    - paragraphs.paragraphs_type.four_pillars_section
+    - paragraphs.paragraphs_type.fullwidth_slider
+    - paragraphs.paragraphs_type.product_block
+    - paragraphs.paragraphs_type.product_slider
+    - paragraphs.paragraphs_type.product_slider_block
+  module:
+    - entity_reference_revisions
+id: node.article.field_blocks
+field_name: field_blocks
+entity_type: node
+bundle: article
+label: Blocks
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      collections: collections
+      product_slider: product_slider
+      ad_blocks: ad_blocks
+      brands: brands
+      fullwidth_slider: fullwidth_slider
+      product_block: product_block
+      four_pillars_section: four_pillars_section
+      product_slider_block: product_slider_block
+    negate: 0
+    target_bundles_drag_drop:
+      ad_block:
+        weight: 8
+        enabled: false
+      ad_blocks:
+        weight: 9
+        enabled: true
+      brands:
+        weight: 11
+        enabled: true
+      card:
+        weight: 5
+        enabled: false
+      collections:
+        weight: 7
+        enabled: true
+      four_pillars_item:
+        weight: 20
+        enabled: false
+      four_pillars_section:
+        weight: 21
+        enabled: true
+      fullwidth_slider:
+        weight: 15
+        enabled: true
+      link:
+        weight: 6
+        enabled: false
+      product_block:
+        weight: 19
+        enabled: true
+      product_slider:
+        weight: 7
+        enabled: true
+      product_slider_block:
+        weight: 22
+        enabled: true
+      slide:
+        weight: 8
+        enabled: false
+      splashback:
+        weight: 21
+        enabled: false
+field_type: entity_reference_revisions

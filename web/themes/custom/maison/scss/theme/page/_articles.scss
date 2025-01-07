@@ -72,6 +72,22 @@
     }
   }
 
+  .field--name-field-blocks {
+    width: 100vw;
+    position: relative;
+    margin-left: -7px;
+    padding-left: 37px;
+    padding-right: 30px;
+
+    .field__item {
+      width: 100%;
+    }
+
+    .paragraph--type--slide {
+      padding: 0;
+    }
+  }
+
   .region-content {
     .node--type-article {
       padding: 0 30px;
