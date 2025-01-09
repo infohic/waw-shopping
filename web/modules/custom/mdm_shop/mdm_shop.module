@@ -249,17 +249,3 @@ function mdm_shop_preprocess_views_view(array &$variables) {
     $variables['category'] = $category ? $category->getName() : 'MY SHOP';
   }
 }
-
-/**
- * Implements hook_ENTITY_TYPE_access().
- */
-function mdm_shop_commerce_product_access(ProductInterface $product, $operation, AccountInterface $account) {
-  if ($operation === 'view') {
-    if (!$product->isPublished()) {
-      $response = new RedirectResponse('/shop');
-      $response->send();
-      exit;
-    }
-  }
-  return AccessResult::neutral();
-}
