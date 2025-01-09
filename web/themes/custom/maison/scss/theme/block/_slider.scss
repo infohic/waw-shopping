@@ -114,6 +114,14 @@
   align-items: center;
 }
 
+.gallery-arrow {
+  font-size: 45px;
+  rotate: 180deg;
+  text-align: center;
+  left: 75px;
+  cursor: pointer;
+}
+
 @media (max-width: 992px) {
   .paragraph--type--slide {
     padding: 0 15px;

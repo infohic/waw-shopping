@@ -122,6 +122,43 @@
         }]
       });
 
+      $('.gallery-main-image').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        infinite: true,
+        arrows: false,
+        fade: true,
+        responsive: [{
+          breakpoint: 768,
+          settings: {
+            dots: true,
+          }
+        }]
+      });
+
+      $('.gallery-slider').slick({
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        asNavFor: '.gallery-main-image',
+        vertical: true,
+        verticalSwiping: true,
+        arrows: true,
+        nextArrow: '<div class="gallery-arrow"><span>⌃</span></div>',
+      });
+
+      $('.gallery-slider .slick-slide').on('click', function (e) {
+        e.preventDefault();
+        var index = $(this).data('slick-index');
+        $('.gallery-main-image').slick('slickGoTo', index);
+      });
+
+      $('.gallery-main-image').on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        $('.gallery-slider .slick-slide').removeClass('active');
+        $('.gallery-slider .slick-slide[data-slick-index="' + nextSlide + '"]').addClass('active');
+      });
+
+      $('.gallery-slider .slick-slide[data-slick-index="0"]').addClass('active');
+
       $(context).find('.field--name-field-cards').slick({
         slidesToShow: 3,
         slidesToScroll: 1,

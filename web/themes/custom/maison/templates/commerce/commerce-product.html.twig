@@ -23,14 +23,36 @@
 #}
 <article{{ attributes }}>
   <div class="product-full product-wrapper row">
-    <section class="gallery-section col-md-5">
-      {{ product.variation_field_ad_text }}
-      {{ product.variation_field_image }}
-      <div class="gallery-slider">
-        {{ product.variation_field_gallery }}
+    <section class="gallery-section col-lg-5">
+      <div class="gallery-row row">
+        <div class="gallery-slider col-md-4">
+          {% if product.variation_field_image.0 %}
+            <div class="slider-thumbnail">
+              <img src="{{file_url(product.variation_field_image.0['#item'].entity.uri.value | image_style('webp_')) }}">
+            </div>
+          {% endif %}
+          {% for item in product.variation_field_gallery['#items'] %}
+            <div class="slider-thumbnail">
+              <img src="{{ item.entity.uri.value | image_style('webp_') }}">
+            </div>
+          {% endfor %}
+
+        </div>
+        <div class="gallery-main-image col-md-8">
+          {% if product.variation_field_image.0 %}
+            <div class="slider-main">
+              <img src="{{ file_url(product.variation_field_image.0['#item'].entity.uri.value | image_style('webp_product_page_560x850')) }}">
+            </div>
+          {% endif %}
+          {% for item in product.variation_field_gallery['#items'] %}
+            <div class="slider-main">
+              <img src="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}">
+            </div>
+          {% endfor %}
+        </div>
       </div>
     </section>
-    <section class="product-info-section col-md-7">
+    <section class="product-info-section col-lg-7">
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
       <div class="price-promotion-checker-block">
