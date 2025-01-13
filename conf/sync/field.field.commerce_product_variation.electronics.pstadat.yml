@@ -1,0 +1,21 @@
+uuid: 29d98d13-a970-4e93-93e0-77dd196d9793
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.pstadat
+  module:
+    - datetime
+id: commerce_product_variation.electronics.pstadat
+field_name: pstadat
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Promo Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
