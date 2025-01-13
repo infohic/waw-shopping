@@ -31,6 +31,16 @@
               <img src="{{file_url(product.variation_field_image.0['#item'].entity.uri.value | image_style('webp_')) }}">
             </div>
           {% endif %}
+          {% if product.variation_youvidid.0['#context'].value %}
+            <div class="slider-thumbnail">
+              <img
+                src="https://img.youtube.com/vi/{{ product.variation_youvidid.0['#context'].value }}/hqdefault.jpg"
+                alt="YouTube Thumbnail"
+                width="130"
+                height="130"
+              >
+            </div>
+          {% endif %}
           {% for item in product.variation_field_gallery['#items'] %}
             <div class="slider-thumbnail">
               <img src="{{ item.entity.uri.value | image_style('webp_') }}">
@@ -41,12 +51,27 @@
         <div class="gallery-main-image col-md-8">
           {% if product.variation_field_image.0 %}
             <div class="slider-main">
-              <img src="{{ file_url(product.variation_field_image.0['#item'].entity.uri.value | image_style('webp_product_page_560x850')) }}">
+              <img
+                data-lazy="{{ file_url(product.variation_field_image.0['#item'].entity.uri.value | image_style('webp_product_page_560x850')) }}"
+                loading="lazy"
+                alt="Main Product Image">
+            </div>
+          {% endif %}
+          {% if product.variation_youvidid.0['#context'].value %}
+            <div class="slider-main">
+              <img
+                data-lazy="https://img.youtube.com/vi/{{ product.variation_youvidid.0['#context'].value }}/hqdefault.jpg"
+                class="youtube-thumbnail"
+                data-video="https://www.youtube.com/embed/{{ product.variation_youvidid.0['#context'].value }}"
+                alt="YouTube Video" loading="lazy">
             </div>
           {% endif %}
           {% for item in product.variation_field_gallery['#items'] %}
             <div class="slider-main">
-              <img src="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}">
+              <img
+                data-lazy="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}"
+                loading="lazy"
+                alt="Gallery Image">
             </div>
           {% endfor %}
         </div>

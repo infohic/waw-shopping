@@ -123,6 +123,7 @@
       });
 
       $('.gallery-main-image').slick({
+        lazyLoad: 'ondemand',
         slidesToShow: 1,
         slidesToScroll: 1,
         infinite: true,
@@ -158,6 +159,19 @@
       });
 
       $('.gallery-slider .slick-slide[data-slick-index="0"]').addClass('active');
+
+      document.querySelectorAll('.youtube-thumbnail').forEach(thumbnail => {
+        thumbnail.addEventListener('click', function () {
+          const iframe = document.createElement('iframe');
+          iframe.src = this.dataset.video;
+          iframe.width = '100%';
+          iframe.height = 'auto';
+          iframe.frameBorder = '0';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          this.parentNode.replaceChild(iframe, this);
+        });
+      });
 
       $(context).find('.field--name-field-cards').slick({
         slidesToShow: 3,
