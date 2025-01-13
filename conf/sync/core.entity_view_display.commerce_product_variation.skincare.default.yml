@@ -360,6 +360,14 @@ content:
     third_party_settings: {  }
     weight: 18
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 29
+    region: content
 hidden:
   add_to_wishlist_link: true
   attribute_capacity: true
@@ -411,4 +419,3 @@ hidden:
   volume: true
   weight: true
   width: true
-  youvidid: true

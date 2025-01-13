@@ -444,6 +444,14 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 22
+    region: content
 hidden:
   add_to_wishlist_link: true
   agerandesdev: true
@@ -645,4 +653,3 @@ hidden:
   wircomtec: true
   wirnettec: true
   worwitws: true
-  youvidid: true

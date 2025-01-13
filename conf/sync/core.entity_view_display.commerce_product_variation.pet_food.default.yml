@@ -596,6 +596,14 @@ content:
     third_party_settings: {  }
     weight: 53
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 57
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
@@ -631,4 +639,3 @@ hidden:
   shippingfrom: true
   suppliersku: true
   timestamp: true
-  youvidid: true

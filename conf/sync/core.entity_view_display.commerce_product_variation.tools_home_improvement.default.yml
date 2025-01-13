@@ -223,6 +223,14 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 15
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
@@ -269,4 +277,3 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
-  youvidid: true
