@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.outdoor.wawcategory
     - field.field.commerce_product_variation.outdoor.weight
     - field.field.commerce_product_variation.outdoor.weightgeneral
+    - field.field.commerce_product_variation.outdoor.youvidid
 id: commerce_product_variation.outdoor.sku
 targetEntityType: commerce_product_variation
 bundle: outdoor
@@ -126,3 +127,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

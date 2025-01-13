@@ -69,6 +69,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
+    - field.field.commerce_product_variation.haircare.youvidid
 id: commerce_product_variation.haircare.sku
 targetEntityType: commerce_product_variation
 bundle: haircare
@@ -158,3 +159,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

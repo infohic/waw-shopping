@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.musical_instruments.wawcategory
     - field.field.commerce_product_variation.musical_instruments.weight
     - field.field.commerce_product_variation.musical_instruments.weightgeneral
+    - field.field.commerce_product_variation.musical_instruments.youvidid
     - responsive_image.styles.mobile_product
   module:
     - commerce_order
@@ -239,3 +240,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

@@ -37,6 +37,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.name
     - field.field.commerce_product_variation.grocery.onsale
     - field.field.commerce_product_variation.grocery.pritaxexc
+    - field.field.commerce_product_variation.grocery.productingredients
     - field.field.commerce_product_variation.grocery.proenddat
     - field.field.commerce_product_variation.grocery.proendhou
     - field.field.commerce_product_variation.grocery.prostahou
@@ -53,6 +54,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.wawcategory
     - field.field.commerce_product_variation.grocery.weight
     - field.field.commerce_product_variation.grocery.weightgeneral
+    - field.field.commerce_product_variation.grocery.youvidid
   module:
     - field_formatter_class
     - image
@@ -123,6 +125,7 @@ hidden:
   price: true
   pritaxexc: true
   product_id: true
+  productingredients: true
   proenddat: true
   proendhou: true
   prostahou: true
@@ -141,3 +144,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

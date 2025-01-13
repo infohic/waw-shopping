@@ -69,6 +69,7 @@ dependencies:
     - field.field.commerce_product_variation.haircare.volume
     - field.field.commerce_product_variation.haircare.weight
     - field.field.commerce_product_variation.haircare.width
+    - field.field.commerce_product_variation.haircare.youvidid
     - image.style.webp_
   module:
     - field_formatter_class
@@ -174,3 +175,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

@@ -10,6 +10,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.attribute_size
     - field.field.commerce_product_variation.beauty_personal_care.capacity
     - field.field.commerce_product_variation.beauty_personal_care.collections
+    - field.field.commerce_product_variation.beauty_personal_care.color
     - field.field.commerce_product_variation.beauty_personal_care.concern
     - field.field.commerce_product_variation.beauty_personal_care.costprice
     - field.field.commerce_product_variation.beauty_personal_care.couofdis
@@ -72,6 +73,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.volume
     - field.field.commerce_product_variation.beauty_personal_care.weight
     - field.field.commerce_product_variation.beauty_personal_care.width
+    - field.field.commerce_product_variation.beauty_personal_care.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -599,6 +601,7 @@ content:
     third_party_settings: {  }
 hidden:
   collections: true
+  color: true
   costprice: true
   created: true
   discountamount: true
@@ -609,3 +612,4 @@ hidden:
   scent: true
   sizews: true
   uid: true
+  youvidid: true

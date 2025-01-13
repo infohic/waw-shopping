@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.home_kitchen.wawcategory
     - field.field.commerce_product_variation.home_kitchen.weight
     - field.field.commerce_product_variation.home_kitchen.weightgeneral
+    - field.field.commerce_product_variation.home_kitchen.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -408,3 +409,4 @@ hidden:
   sizews: true
   uid: true
   weightgeneral: true
+  youvidid: true

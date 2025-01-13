@@ -76,6 +76,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.wpshape
     - field.field.commerce_product_variation.pet_accessories.wpsize
     - field.field.commerce_product_variation.pet_accessories.wpspecialdiet
+    - field.field.commerce_product_variation.pet_accessories.youvidid
     - image.style.webp_
   module:
     - field_formatter_class
@@ -188,3 +189,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

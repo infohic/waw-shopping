@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.tech_computer.wawcategory
     - field.field.commerce_product_variation.tech_computer.weight
     - field.field.commerce_product_variation.tech_computer.weightgeneral
+    - field.field.commerce_product_variation.tech_computer.youvidid
     - responsive_image.styles.mobile_product
   module:
     - commerce_order
@@ -239,3 +240,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

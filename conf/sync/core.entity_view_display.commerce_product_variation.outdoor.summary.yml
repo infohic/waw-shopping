@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.outdoor.wawcategory
     - field.field.commerce_product_variation.outdoor.weight
     - field.field.commerce_product_variation.outdoor.weightgeneral
+    - field.field.commerce_product_variation.outdoor.youvidid
   module:
     - field_formatter_class
     - image
@@ -141,3 +142,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

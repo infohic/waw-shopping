@@ -61,6 +61,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -121,13 +122,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -139,13 +140,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
       colorbox_image_style: webp_product_page_560x850
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: webp_product_page_560x850
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -320,3 +321,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

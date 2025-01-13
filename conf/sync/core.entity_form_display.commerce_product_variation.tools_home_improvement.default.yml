@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.tools_home_improvement.wawcategory
     - field.field.commerce_product_variation.tools_home_improvement.weight
     - field.field.commerce_product_variation.tools_home_improvement.weightgeneral
+    - field.field.commerce_product_variation.tools_home_improvement.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -349,3 +350,4 @@ hidden:
   sizews: true
   uid: true
   weightgeneral: true
+  youvidid: true

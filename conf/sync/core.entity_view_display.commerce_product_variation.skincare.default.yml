@@ -71,6 +71,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.wbskityp
     - field.field.commerce_product_variation.skincare.weight
     - field.field.commerce_product_variation.skincare.width
+    - field.field.commerce_product_variation.skincare.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -410,3 +411,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

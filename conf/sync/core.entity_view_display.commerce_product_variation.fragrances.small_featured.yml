@@ -61,6 +61,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
   module:
     - commerce_order
     - field_formatter_class
@@ -154,3 +155,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

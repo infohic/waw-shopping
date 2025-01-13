@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.toys_games.wawcategory
     - field.field.commerce_product_variation.toys_games.weight
     - field.field.commerce_product_variation.toys_games.weightgeneral
+    - field.field.commerce_product_variation.toys_games.youvidid
 id: commerce_product_variation.toys_games.sku
 targetEntityType: commerce_product_variation
 bundle: toys_games
@@ -126,3 +127,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.coffee_accessories.wawcategory
     - field.field.commerce_product_variation.coffee_accessories.weight
     - field.field.commerce_product_variation.coffee_accessories.weightgeneral
+    - field.field.commerce_product_variation.coffee_accessories.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -270,3 +271,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

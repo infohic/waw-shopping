@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.musical_instruments.wawcategory
     - field.field.commerce_product_variation.musical_instruments.weight
     - field.field.commerce_product_variation.musical_instruments.weightgeneral
+    - field.field.commerce_product_variation.musical_instruments.youvidid
 id: commerce_product_variation.musical_instruments.sku
 targetEntityType: commerce_product_variation
 bundle: musical_instruments
@@ -126,3 +127,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

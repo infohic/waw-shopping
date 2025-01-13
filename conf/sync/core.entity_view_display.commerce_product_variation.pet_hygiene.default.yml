@@ -83,6 +83,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.wpshape
     - field.field.commerce_product_variation.pet_hygiene.wpsize
     - field.field.commerce_product_variation.pet_hygiene.wpspecialdiet
+    - field.field.commerce_product_variation.pet_hygiene.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -612,3 +613,4 @@ hidden:
   wpfeedingguide: true
   wpguaranteedanalysis: true
   wpnutritionalinfo: true
+  youvidid: true

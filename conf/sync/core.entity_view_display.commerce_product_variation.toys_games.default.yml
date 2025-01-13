@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.toys_games.wawcategory
     - field.field.commerce_product_variation.toys_games.weight
     - field.field.commerce_product_variation.toys_games.weightgeneral
+    - field.field.commerce_product_variation.toys_games.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -268,3 +269,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

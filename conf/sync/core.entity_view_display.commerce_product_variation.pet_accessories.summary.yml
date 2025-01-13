@@ -76,6 +76,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.wpshape
     - field.field.commerce_product_variation.pet_accessories.wpsize
     - field.field.commerce_product_variation.pet_accessories.wpspecialdiet
+    - field.field.commerce_product_variation.pet_accessories.youvidid
 id: commerce_product_variation.pet_accessories.summary
 targetEntityType: commerce_product_variation
 bundle: pet_accessories
@@ -165,3 +166,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

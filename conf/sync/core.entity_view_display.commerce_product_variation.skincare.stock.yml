@@ -72,6 +72,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.wbskityp
     - field.field.commerce_product_variation.skincare.weight
     - field.field.commerce_product_variation.skincare.width
+    - field.field.commerce_product_variation.skincare.youvidid
   module:
     - commerce_order
     - field_formatter_class
@@ -176,3 +177,4 @@ hidden:
   wbskityp: true
   weight: true
   width: true
+  youvidid: true

@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.tools_home_improvement.wawcategory
     - field.field.commerce_product_variation.tools_home_improvement.weight
     - field.field.commerce_product_variation.tools_home_improvement.weightgeneral
+    - field.field.commerce_product_variation.tools_home_improvement.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -268,3 +269,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

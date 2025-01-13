@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.tech_computer.wawcategory
     - field.field.commerce_product_variation.tech_computer.weight
     - field.field.commerce_product_variation.tech_computer.weightgeneral
+    - field.field.commerce_product_variation.tech_computer.youvidid
     - image.style.webp_
   module:
     - field_formatter_class
@@ -142,3 +143,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

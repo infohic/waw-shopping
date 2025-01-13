@@ -71,6 +71,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.wbskityp
     - field.field.commerce_product_variation.skincare.weight
     - field.field.commerce_product_variation.skincare.width
+    - field.field.commerce_product_variation.skincare.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -603,3 +604,4 @@ hidden:
   proendhou: true
   prostahou: true
   uid: true
+  youvidid: true

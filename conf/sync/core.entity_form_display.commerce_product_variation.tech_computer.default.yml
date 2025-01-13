@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.tech_computer.wawcategory
     - field.field.commerce_product_variation.tech_computer.weight
     - field.field.commerce_product_variation.tech_computer.weightgeneral
+    - field.field.commerce_product_variation.tech_computer.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -363,3 +364,4 @@ hidden:
   sizews: true
   uid: true
   weightgeneral: true
+  youvidid: true

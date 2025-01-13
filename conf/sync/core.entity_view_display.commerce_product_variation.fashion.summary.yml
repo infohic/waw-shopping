@@ -66,6 +66,7 @@ dependencies:
     - field.field.commerce_product_variation.fashion.weight
     - field.field.commerce_product_variation.fashion.weightgeneral
     - field.field.commerce_product_variation.fashion.width
+    - field.field.commerce_product_variation.fashion.youvidid
   module:
     - field_formatter_class
     - image
@@ -167,3 +168,4 @@ hidden:
   weight: true
   weightgeneral: true
   width: true
+  youvidid: true

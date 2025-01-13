@@ -84,6 +84,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.wpshape
     - field.field.commerce_product_variation.pet_hygiene.wpsize
     - field.field.commerce_product_variation.pet_hygiene.wpspecialdiet
+    - field.field.commerce_product_variation.pet_hygiene.youvidid
     - responsive_image.styles.mobile_product
   module:
     - commerce_order
@@ -289,3 +290,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

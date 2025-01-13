@@ -47,6 +47,10 @@ dependencies:
     - field.field.commerce_product_variation.makeup.pritaxexc
     - field.field.commerce_product_variation.makeup.productingredients
     - field.field.commerce_product_variation.makeup.producttype
+    - field.field.commerce_product_variation.makeup.proenddat
+    - field.field.commerce_product_variation.makeup.proendhou
+    - field.field.commerce_product_variation.makeup.prostahou
+    - field.field.commerce_product_variation.makeup.pstadat
     - field.field.commerce_product_variation.makeup.quantity
     - field.field.commerce_product_variation.makeup.reatopub
     - field.field.commerce_product_variation.makeup.salemessage
@@ -63,6 +67,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.volume
     - field.field.commerce_product_variation.makeup.weight
     - field.field.commerce_product_variation.makeup.width
+    - field.field.commerce_product_variation.makeup.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -580,4 +585,9 @@ hidden:
   collections: true
   costprice: true
   created: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
   uid: true
+  youvidid: true

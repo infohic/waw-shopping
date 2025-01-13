@@ -65,6 +65,7 @@ dependencies:
     - field.field.commerce_product_variation.fashion.weight
     - field.field.commerce_product_variation.fashion.weightgeneral
     - field.field.commerce_product_variation.fashion.width
+    - field.field.commerce_product_variation.fashion.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -234,6 +235,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 9
+    region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 15
     region: content
 hidden:
   add_to_cart_link: true

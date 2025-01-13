@@ -84,6 +84,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.wpshape
     - field.field.commerce_product_variation.pet_hygiene.wpsize
     - field.field.commerce_product_variation.pet_hygiene.wpspecialdiet
+    - field.field.commerce_product_variation.pet_hygiene.youvidid
 id: commerce_product_variation.pet_hygiene.summary
 targetEntityType: commerce_product_variation
 bundle: pet_hygiene
@@ -181,3 +182,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

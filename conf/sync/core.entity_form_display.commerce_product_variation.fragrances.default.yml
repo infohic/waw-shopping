@@ -60,6 +60,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -394,3 +395,4 @@ hidden:
   use: true
   volume: true
   width: true
+  youvidid: true

@@ -83,6 +83,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.wpshape
     - field.field.commerce_product_variation.pet_hygiene.wpsize
     - field.field.commerce_product_variation.pet_hygiene.wpspecialdiet
+    - field.field.commerce_product_variation.pet_hygiene.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -637,3 +638,4 @@ hidden:
   prostahou: true
   quantity: true
   uid: true
+  youvidid: true

@@ -52,6 +52,7 @@ dependencies:
     - field.field.commerce_product_variation.outdoor.wawcategory
     - field.field.commerce_product_variation.outdoor.weight
     - field.field.commerce_product_variation.outdoor.weightgeneral
+    - field.field.commerce_product_variation.outdoor.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -391,3 +392,4 @@ hidden:
   sizews: true
   uid: true
   weightgeneral: true
+  youvidid: true

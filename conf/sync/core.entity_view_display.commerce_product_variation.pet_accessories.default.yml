@@ -75,6 +75,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.wpshape
     - field.field.commerce_product_variation.pet_accessories.wpsize
     - field.field.commerce_product_variation.pet_accessories.wpspecialdiet
+    - field.field.commerce_product_variation.pet_accessories.youvidid
     - image.style.webp_product_page_560x850
   module:
     - colorbox
@@ -596,3 +597,4 @@ hidden:
   search_api_excerpt: true
   suppliersku: true
   timestamp: true
+  youvidid: true
