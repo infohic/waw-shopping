@@ -56,10 +56,10 @@ dependencies:
     - field.field.commerce_product_variation.grocery.youvidid
     - image.style.webp_product_page_560x850
   module:
-    - colorbox
     - commerce_order
     - commerce_stock_field
     - field_formatter_class
+    - image
     - price_difference_formatter
     - text
     - video
@@ -94,34 +94,26 @@ content:
     weight: 5
     region: content
   field_gallery:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 7
     region: content
   field_image:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
