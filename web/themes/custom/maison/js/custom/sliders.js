@@ -129,6 +129,7 @@
         infinite: true,
         arrows: false,
         fade: true,
+        verticalSwiping: false,
         responsive: [{
           breakpoint: 768,
           settings: {
@@ -143,7 +144,9 @@
         asNavFor: '.gallery-main-image',
         vertical: true,
         verticalSwiping: true,
+        horizontalSwiping: false,
         arrows: true,
+        infinite: false,
         nextArrow: '<div class="gallery-arrow"><span>⌃</span></div>',
       });
 
