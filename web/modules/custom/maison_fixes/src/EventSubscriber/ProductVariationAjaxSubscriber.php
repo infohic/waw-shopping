@@ -35,7 +35,6 @@ class ProductVariationAjaxSubscriber implements EventSubscriberInterface {
     $prodactAjaxClass = 'product--variation-field--variation_field_gallery__' . $productId;
     $productVariation = $event->getProductVariation();
     $gallery = $productVariation->get('field_gallery')->getValue();
-    $file_url_generator = \Drupal::service('file_url_generator');
     $new_content .= '<div class="field-gallery ' . $prodactAjaxClass . '">';
     foreach ($gallery as $item) {
       $file_id = $item['target_id'];
