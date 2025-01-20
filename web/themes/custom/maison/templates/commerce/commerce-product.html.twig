@@ -22,7 +22,6 @@
  */
 #}
 <article{{ attributes }}>
-{#  {{ dump(product.variation_field_image) }}#}
   <div class="product-full product-wrapper row">
     <section class="gallery-section col-lg-5">
       <div class="gallery-row row">
@@ -43,10 +42,10 @@
             </div>
           {% endif %}
           {% for item in product.variation_field_gallery['#items'] %}
-            <div class="slider-thumbnail">
-              <div class="{{ product.variation_field_image['#ajax_replace_class'] }}">
-                <img src="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}">
-              </div>
+            <div class="{{ product.variation_field_gallery['#ajax_replace_class'] }} field-gallery">
+                <div class="slider-thumbnail">
+                  <img src="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}">
+                </div>
             </div>
           {% endfor %}
 
@@ -68,7 +67,7 @@
           {% endif %}
           {% for item in product.variation_field_gallery['#items'] %}
             <div class="slider-main">
-              <div class="{{ product.variation_field_image['#ajax_replace_class'] }}">
+              <div class="{{ product.variation_field_gallery['#ajax_replace_class'] }}">
                 <img
                   data-lazy="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}"
                   loading="lazy"

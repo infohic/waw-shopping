@@ -16,3 +16,8 @@ services:
   maison_fixes.ajax_remove_from_cart_controller:
     class: Drupal\maison_fixes\Controller\AjaxRemoveFromCartController
     arguments: ['@commerce_cart.cart_manager', '@commerce_cart.cart_provider']
+
+  maison_fixes.product_variation_ajax_subscriber:
+    class: Drupal\maison_fixes\EventSubscriber\ProductVariationAjaxSubscriber
+    tags:
+      - { name: event_subscriber }
