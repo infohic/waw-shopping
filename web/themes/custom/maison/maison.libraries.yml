@@ -35,6 +35,7 @@ global-styling:
     js/custom/components/video.js: { }
     js/custom/components/components.js: { }
     js/custom/components/productChangeAttributeHandler.js: { }
+    js/custom/components/updateCartQuantity.js: { }
   css:
     component:
       css/style.css: { }

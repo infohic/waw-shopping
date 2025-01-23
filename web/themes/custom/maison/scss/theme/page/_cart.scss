@@ -287,6 +287,9 @@ td.views-field-edit-quantity {
       max-width: 111px;
     }
   }
+  [data-drupal-selector="edit-actions"] {
+    display: none;
+  }
   .views-field-quantity {
     position: absolute;
     margin-top: 10px;
@@ -294,7 +297,7 @@ td.views-field-edit-quantity {
     color: #fff;
     border-radius: 20px;
     left: 100px;
-    width: 40px;
+    width: 50px;
     padding: 5px 10px;
     z-index: 1;
   }
@@ -316,6 +319,9 @@ td.views-field-edit-quantity {
       padding: 0;
     }
     .views-field-remove-button {
+      display: none;
+    }
+    .views-field-edit-quantity {
       display: none;
     }
   }
@@ -433,6 +439,38 @@ td.views-field-edit-quantity {
   }
   .views-table {
     position: relative;
+  }
+  .views-field-edit-quantity {
+    position: relative;
+    .js-form-type-number {
+      position: absolute;
+      right: 163px;
+    }
+    .number-wrapper {
+      border: none;
+      display: flex;
+      justify-content: center;
+      min-width: 150px;
+      .minus, .plus {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #ebebeb;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        transition: background-color 1ms;
+        user-select: none;
+        &:hover {
+          background-color: #ebebeb;
+        }
+      }
+
+      .plus {
+        padding-top: 3px;
+      }
+    }
   }
 }
 .toolbar-icon-10 {
@@ -628,10 +666,10 @@ td.views-field-edit-quantity {
       width: 130px;
       text-align: right;
     }
-  }
-  td.views-field-edit-quantity {
-    float: left;
-    padding: 0 0 0 10px;
+    td.views-field-edit-quantity {
+      float: left;
+      padding: 0 0 0 10px;
+    }
   }
   td.views-field-total-price__number {
     float: right;
@@ -656,6 +694,21 @@ td.views-field-edit-quantity {
         .views-field-purchased-entity {
           width: 100%;
         }
+      }
+    }
+    .views-field-edit-quantity {
+      padding: 0;
+      .js-form-type-number {
+        top: 100px;
+        right: 0;
+        width: 100vw;
+      }
+      input {
+        width: 35px;
+      }
+      .number-wrapper {
+        position: absolute;
+        left: 140px;
       }
     }
   }
