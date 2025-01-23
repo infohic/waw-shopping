@@ -544,6 +544,11 @@ td.views-field-edit-quantity {
         width: 100%;
       }
     }
+    .views-field-edit-quantity {
+      .number-wrapper {
+        z-index: 2;
+      }
+    }
   }
   td {
     .field--name-field-image {
