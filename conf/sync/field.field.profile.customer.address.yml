@@ -23,10 +23,19 @@ settings:
   available_countries: {  }
   langcode_override: ''
   field_overrides:
+    givenName:
+      override: optional
+    familyName:
+      override: optional
+    addressLine1:
+      override: optional
+    addressLine2:
+      override: optional
     addressLine3:
       override: hidden
     postalCode:
       override: optional
+    locality:
+      override: optional
   fields: {  }
-  disable_postal_code_validation: 0
 field_type: address
