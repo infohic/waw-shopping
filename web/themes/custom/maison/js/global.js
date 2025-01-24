@@ -22,7 +22,16 @@
       $(document).ajaxStop(function () {
         $('.ajax-progress-throbber .throbber').empty();
       });
+      $(function() {
 
+        // Add 'use-ajax' class when the page is first loaded
+        $('a[href="/shop?page=1"]').addClass('use-ajax');
+
+        // Ensure the class is added if the pager is updated dynamically via AJAX
+        $(document).ajaxComplete(function() {
+          $('a[href="/shop?page=1"]').addClass('use-ajax');
+        });
+      });
       jQuery(document).ready(function() {
 
         let fields = [
