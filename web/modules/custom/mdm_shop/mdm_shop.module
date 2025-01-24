@@ -145,12 +145,14 @@ function mdm_shop_metatags_alter(array &$metatags, array &$context) {
     $category_id = $matches[2];
     $category = Term::load($category_id);
     if ($category) {
-      $metatags['og_title'] = $category->getName() . '|' . '[site:name]';
-      $metatags['title'] = $category->getName() . '|' . '[site:name]';
+      $metatags['og_title'] = 'Shop ' . $category->getName() . ' | ' . '[site:name]';
+      $metatags['title'] = 'Shop ' . $category->getName() . ' | ' . '[site:name]';
+
+      if ($formatted_tags = metatag_generate_entity_overrides($category)) {
+        $metatags['description'] = $formatted_tags['description']['#attributes']['content'] ?? '';
+      }
     }
-    if ($formatted_tags = metatag_generate_entity_overrides($category)) {
-      $metatags['description'] = $formatted_tags['description']['#attributes']['content'];
-    }
+
   }
   // Adding pagination reference
   $request = \Drupal::request();
@@ -247,18 +249,4 @@ function mdm_shop_preprocess_views_view(array &$variables) {
 
     $variables['category'] = $category ? $category->getName() : 'MY SHOP';
   }
-}
-
-/**
- * Implements hook_ENTITY_TYPE_access().
- */
-function mdm_shop_commerce_product_access(ProductInterface $product, $operation, AccountInterface $account) {
-  if ($operation === 'view') {
-    if (!$product->isPublished()) {
-      $response = new RedirectResponse('/shop');
-      $response->send();
-      exit;
-    }
-  }
-  return AccessResult::neutral();
 }
