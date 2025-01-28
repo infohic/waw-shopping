@@ -13,6 +13,7 @@ use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\migrate\MigrateExecutableInterface;
@@ -117,7 +118,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->transliteration = $transliteration;
-    $this->default_image_url = 'public://products/default.png';
+    $this->default_image_url = PublicStream::baseUrl() . '/products/default.png';
   }
 
   /**

@@ -2,9 +2,8 @@
 
 namespace Drupal\mdm_rest\Helpers\DataBuilder\Product;
 
-
 use Drupal;
-use Drupal\commerce_order\Entity\OrderItem;
+use Drupal\commerce\Context;
 use Drupal\commerce_store\Entity\Store;
 use Drupal\mdm_rest\Entity\ProductVariationCustom;
 use Drupal\mdm_rest\Helpers\DataBuilder\Abstraction\DataBuilder;
@@ -18,13 +17,13 @@ class VariationDataBuilder extends DataBuilder
   public function __construct(ProductVariationCustom $variation)
   {
     parent::__construct();
-    
+
     $vocabulary = Vocabulary::load('categories');
     $categories = $variation->field_category->getValue();
     $categoryData = [];
     foreach ($categories as $category_info) {
 
-      $category_exists = \Drupal::entityTypeManager()
+      $category_exists = Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
           'tid' => $category_info['target_id'],
@@ -37,30 +36,24 @@ class VariationDataBuilder extends DataBuilder
 
     $adjustment_types = array("promotion" => "promotion");
 
-    $currentUser = \Drupal::currentUser();
+    $currentUser = Drupal::currentUser();
     $customerAccount = $currentUser->getAccount();
     $storeId = 1; // Replace with the actual store ID.
     $store = Store::load($storeId);
 
-    $context = New Drupal\commerce\Context($customerAccount ,$store);
+    $context = New Context($customerAccount ,$store);
 
-    $priceCalculator = \Drupal::service('commerce_order.price_calculator');
-    $calculatedPrice = $priceCalculator->calculate($variation, 1, $context, $adjustment_types);
+    $priceCalculator = Drupal::service('commerce_order.price_calculator');
     $originalPrice = $variation->getDiscountedPrice();
 
     if($variation->getPrice()) {
+      $calculatedPrice = $priceCalculator->calculate($variation, 1, $context, $adjustment_types);
       $prices[] = [
         'amount' => (float)$variation->getPrice()->getNumber(),
         'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber(),
         'originalPrice' => (float)$originalPrice,
         'currency' => $variation->getPrice()->getCurrencyCode(),
       ];
-//      $prices[] = [
-//        'amount' => (float)$variation->price->number * $rates['rates']['USD']['LBP']['value'],
-//        'newAmount' => (float)$calculatedPrice->getCalculatedPrice()->getNumber() * $rates['rates']['USD']['LBP']['value'],
-//        'originalPrice' => (float)$originalPrice * $rates['rates']['USD']['LBP']['value'],
-//        'currency' => 'LBP',
-//      ];
     }
 
     $this->data = [

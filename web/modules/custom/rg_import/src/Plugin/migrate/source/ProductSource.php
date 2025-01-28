@@ -121,6 +121,7 @@ class ProductSource extends SourcePluginExtension
           if ($type === 'smart_entry') {
             $url .= '&cur=USD';
           }
+          $url .= '&channel=wawshop';
           $urls[] = $url;
         }
       }
