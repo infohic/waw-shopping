@@ -55,18 +55,19 @@ class AjaxUpdateQuantityCart extends ControllerBase {
           $total_price = $cart->getTotalPrice();
           $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
           $formatted_price = $currency_formatter->format($total_price->getNumber(), $total_price->getCurrencyCode());
+
           $adjustment_sum = NULL;
+          $adjustments = $cart->collectAdjustments();
+          foreach ($adjustments as $adjustment) {
+            $adjustment_sum += $adjustment->getAmount()->getNumber();
+          }
+          $adjustment_formatted = $currency_formatter->format($adjustment_sum, $total_price->getCurrencyCode());
+
           $quantity_sum = NULL;
           foreach ($order_items as $item_adjust) {
             $quantity_item = $item_adjust->getQuantity();
             $quantity_sum = $quantity_item + $quantity_sum;
-            $adjustment_item = $item_adjust->getAdjustments();
-            $adjustment_item_amount = $adjustment_item[0]->getAmount();
-            $adjustment_currency = $adjustment_item_amount->getCurrencyCode();
-            $adjustment_item_num = $adjustment_item_amount->getNumber();
-            $adjustment_sum = $adjustment_item_num + $adjustment_sum;
           }
-          $adjustment_formatted = $currency_formatter->format($adjustment_sum, $adjustment_currency);
         }
 
         $response = new JsonResponse([
