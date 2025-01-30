@@ -352,6 +352,7 @@
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
             },
             "drupal/facets": {
+                "session not set fix": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",
                 "Patch for correct display of color from 'Facets view mode processor' module": "web/modules/patches/facet-facets_view_mode_processor_issue.patch",
                 "Facets range widget patch": "web/modules/patches/facets-range-slider-issues-3187163-22.patch",
                 "Facets summary range slider fix": "https://www.drupal.org/files/issues/2023-01-09/3008561-7.patch"
