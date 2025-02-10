@@ -36,6 +36,7 @@ global-styling:
     js/custom/components/components.js: { }
     js/custom/components/productChangeAttributeHandler.js: { }
     js/custom/components/updateCartQuantity.js: { }
+    js/custom/components/variationAjaxFix.js: { }
   css:
     component:
       css/style.css: { }

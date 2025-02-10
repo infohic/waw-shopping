@@ -21,3 +21,12 @@ maison_fixes.update_cart_quantity:
     _title: 'Update Cart Quantity'
   requirements:
     _permission: 'access content'
+
+maison_fixes.custom_variation.load:
+  path: '/custom-variation/load'
+  defaults:
+    _controller: 'Drupal\maison_fixes\Controller\VariationController::loadVariation'
+    _title: 'Load Variation'
+  requirements:
+    _permission: 'access content'
+  methods: ['POST']

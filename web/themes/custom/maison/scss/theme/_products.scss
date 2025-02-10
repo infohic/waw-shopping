@@ -476,14 +476,22 @@
         input {
           display: none;
         }
+        input:focus {
+          border: none !important;
+        }
 
         input + label div .field--name-field-image img {
           display: inline;
         }
 
-        input:checked + label {
+        input:checked + label,  input.active + label {
           font-weight: bold;
           color: #000000;
+        }
+
+        input.not-active + label {
+          font-weight: normal;
+          color: #383739;
         }
 
         input:checked + label div .field--name-field-color .color_field__swatch {
@@ -491,7 +499,16 @@
           border: none;
         }
 
-        input:checked + label[for*="capacity"] {
+        input.active + label div .field--name-field-color .color_field__swatch {
+          outline: 4px #383739 double;
+          border: none;
+        }
+
+        input.not-active + label div .field--name-field-color .color_field__swatch {
+          outline: none;
+        }
+
+        input:checked + label[for*="capacity"], input.active + label[for*="capacity"] {
           background-color: #000000;
           border-radius: 5px;
           color: #ffffff;
@@ -500,7 +517,8 @@
           font-size: 12px;
           display: block;
         }
-        input + label[for*="capacity"] {
+
+        input + label[for*="capacity"], input.not-active + label[for*="capacity"] {
           background-color: #e0e0e0;
           border-radius: 5px;
           color: #000;
@@ -538,7 +556,7 @@
           padding: 14px;
         }
 
-        input:checked + label[for*="scent"]{
+        input:checked + label[for*="scent"], input.active + label[for*="scent"] {
           border: #949494 1px solid;
           margin: -3px;
           padding: 1px;
@@ -619,7 +637,7 @@
       padding: 10px;
       background: #000;
       font-size: 24px;
-      letter-spacing: 0px;
+      letter-spacing: 0;
       color: #ffffff;
       font-weight: bold;
       width: 75px;

@@ -118,6 +118,13 @@ img {
   z-index: 101;
 }
 
+//styles for throbber
+.ajax-progress-throbber {
+  .throbber {
+    padding: 1px 20px 2px;
+  }
+}
+
 @media (max-width: 769px) {
   h1 {
     font-size: 16px;
