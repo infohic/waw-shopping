@@ -1,9 +1,11 @@
 .pager {
   a {
+    display: inline-block;
+    border-radius: 25px;
+    padding: 10px;
+    width: 350px;
     font-size: 18px;
     font-weight: 500;
-    padding: 16px 40px;
-    border-radius: 5px;
     background-color: #000;
     border: 1px solid #000;
     transition: all 300ms;
@@ -28,6 +30,14 @@
       &:hover {
         text-decoration: none;
       }
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .pager {
+    a {
+      width: 70%;
     }
   }
 }
