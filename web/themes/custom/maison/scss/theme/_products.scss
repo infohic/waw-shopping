@@ -506,6 +506,7 @@
 
         input.not-active + label div .field--name-field-color .color_field__swatch {
           outline: none;
+          border: 1px solid;
         }
 
         input:checked + label[for*="capacity"], input.active + label[for*="capacity"] {
