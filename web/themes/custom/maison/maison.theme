@@ -296,6 +296,7 @@ function maison_form_alter(&$form, $form_state, $form_id) {
 function maison_preprocess_commerce_product(&$variable)
 {
   $product = $variable['product_entity'];
+  $variable['product_id'] = $product->id();
   if ($product instanceof ProductInterface) {
     $variations = $product->getVariations();
     foreach ($variations as $variation) {

@@ -51,7 +51,9 @@
           {{ product.variation_price }}
       </div>
       <h3 class="product-title">{{ product.variation_title }}</h3>
-      {{- product.variations -}}
+      <div class="product-id" data-drupal-selector="{{ product_id }}">
+        {{- product.variations -}}
+      </div>
       <h4 class="product-attributes">
         {{ product.variation_attributes.variation_attribute_color }}
         {{ product.variation_attributes.variation_attribute_size }}
