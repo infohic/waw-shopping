@@ -9,19 +9,6 @@
 
   Drupal.behaviors.global = {
     attach: function(context, settings) {
-      // On AJAX start, show the loader
-      $(document).ajaxStart(function () {
-        $('.ajax-progress-throbber .throbber').html(`
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-        `);
-      });
-
-      // On AJAX stop, remove the loader content
-      $(document).ajaxStop(function () {
-        $('.ajax-progress-throbber .throbber').empty();
-      });
       $(function() {
 
         // Add 'use-ajax' class when the page is first loaded
@@ -180,6 +167,16 @@
           }
         });
       });
+
+      //Express-checkout
+      if (window.location.pathname.includes('/checkout/') && window.location.pathname.includes('/login')) {
+        setTimeout(() => {
+          const guestButton = document.querySelector('input[name="op"][value="Continue as Guest"]');
+          if (guestButton) {
+            guestButton.click();
+          }
+        }, 0); // Try to click the button as soon as possible
+      }
 
       if (screen.width < 992) {
         // Operations with classes

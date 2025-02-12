@@ -3,6 +3,7 @@
 use Drupal\commerce\PurchasableEntityInterface;
 use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Theme\ThemeSettings;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Template\Attribute;
@@ -51,6 +52,15 @@ function maison_preprocess_commerce_cart_block(&$variables)
 {
   $variables["count_text"] = $variables["count"];
   $variables["icon"]["#uri"] = '/themes/custom/maison/images/cart.png';
+
+  // Fetch the current user object.
+  $current_user = \Drupal::currentUser();
+
+  // Get the checkout ID for the current user.
+  $checkout_id = get_user_checkout_id($current_user);
+
+  // Pass the checkout ID to the variables.
+  $variables['checkout_id'] = $checkout_id ?: 'default'; // Fallback if no ID found.
 }
 
 /**
@@ -348,4 +358,32 @@ function maison_preprocess_field(&$variables) {
 function maison_preprocess_views_view(&$variables) {
   $view_title = &$variables["view_array"]["#title"]["#markup"];
   $variables["view_title"] = $view_title;
+}
+
+/**
+ * Fetches the checkout ID (order ID) for the current user.
+ *
+ * @param \Drupal\Core\Session\AccountProxyInterface $current_user
+ *   The current user service.
+ *
+ * @return int|null
+ *   The order ID (checkout ID) if found, otherwise NULL.
+ */
+function get_user_checkout_id(AccountProxyInterface $current_user) {
+  // Load the cart provider service.
+  /** @var \Drupal\commerce_cart\CartProviderInterface $cart_provider */
+  $cart_provider = \Drupal::service('commerce_cart.cart_provider');
+
+  // Get the cart orders for the current user.
+  $carts = $cart_provider->getCarts();
+
+  // If there's at least one cart, return its order ID.
+  if (!empty($carts)) {
+    /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+    $order = reset($carts);
+    return $order->id();
+  }
+
+  // Return NULL if no carts found.
+  return NULL;
 }

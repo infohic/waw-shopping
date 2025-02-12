@@ -14,6 +14,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Drupal\Core\Routing\TrustedRedirectResponse;
 
 /**
  * Class AjaxAddToCartController.
@@ -106,5 +108,31 @@ class AjaxAddToCartController extends ControllerBase
     }
 
     return new JsonResponse(['status' => 'error']);
+  }
+
+  /**
+   * Redirects to the order information page for the given checkout ID.
+   *
+   * @param string $checkout_id
+   *   The checkout ID passed from the route.
+   *
+   * @return \Symfony\Component\HttpFoundation\RedirectResponse
+   *   Redirects to the order information page or login page.
+   */
+  public function redirectToOrder($checkout_id) {
+    // Log the checkout ID for debugging.
+    \Drupal::logger('maison_fixes')->notice('Redirecting checkout ID: ' . $checkout_id);
+
+    // Check if the user is anonymous.
+    $current_user = \Drupal::currentUser();
+
+    if ($current_user->isAnonymous()) {
+      // Use TrustedRedirectResponse for better security.
+      $url = '/checkout/' . $checkout_id . '/order_information';
+      return new TrustedRedirectResponse($url);
+    }
+
+    // Redirect logged-in users to the order information page.
+    return $this->redirect('commerce_checkout.form', ['commerce_order' => $checkout_id, 'step' => 'order_information']);
   }
 }

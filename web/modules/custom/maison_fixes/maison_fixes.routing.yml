@@ -30,3 +30,13 @@ maison_fixes.custom_variation.load:
   requirements:
     _permission: 'access content'
   methods: ['POST']
+
+maison_fixes.express_checkout:
+  path: '/maison_fixes/express-checkout/{checkout_id}'
+  defaults:
+    _controller: '\Drupal\maison_fixes\Controller\AjaxAddToCartController::redirectToOrder'
+    _title: 'Express Checkout'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'

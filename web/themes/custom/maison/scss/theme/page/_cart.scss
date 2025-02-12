@@ -278,7 +278,6 @@ td.views-field-edit-quantity {
 .toolbar-icon-10 {
   .block-commerce-cart .cart-block--contents {
     margin-top: 79px;
-    height: 91vh;
   }
 }
 .block-commerce-cart {
@@ -344,7 +343,7 @@ td.views-field-edit-quantity {
       padding-top: 55px;
       padding-bottom: 0;
       .cart-block--contents__items {
-        height: calc(100svh - 217px);
+        height: calc(100svh - 295px);
         max-height: 100%;
         overflow: auto;
         .cart-block {
@@ -370,7 +369,7 @@ td.views-field-edit-quantity {
           .view-footer {
             position: fixed;
             right: 0;
-            bottom: 5rem;
+            bottom: 156px;
             height: 79px;
             width: 100%;
             border-top: 2px solid #ebebeb;
@@ -393,16 +392,16 @@ td.views-field-edit-quantity {
       .cart-block--contents__items::-webkit-scrollbar-thumb {
         background-color: #f4f4f4;
       }
-      .cart-block--contents__links {
+      .cart-block-checkout-links {
         position: fixed;
-        height: 80px;
+        height: 156px;
         width: 100%;
         right: 0;
         bottom: 0;
         text-align: center;
         font-weight: 700;
         background: #f4f4f4;
-        padding: 16px 10px 20px;
+        padding: 16px 10px 16px;
         z-index: 10;
         a {
           background-color: #000;
@@ -410,12 +409,15 @@ td.views-field-edit-quantity {
           color: #fff;
           text-align: center;
           font-weight: 700;
-          padding: 15px 0;
+          padding: 10px 0;
           display: block;
           width: 100%;
           text-transform: uppercase;
           text-decoration: none;
         }
+      }
+      .cart-block--contents__express-checkout, .cart-block--contents__express-login {
+        margin-bottom: 10px;
       }
     }
   }
@@ -469,17 +471,6 @@ td.views-field-edit-quantity {
 
       .plus {
         padding-top: 3px;
-      }
-    }
-  }
-}
-.toolbar-icon-10 {
-  .block-commerce-cart {
-    .cart-block--contents {
-      .cart-block--contents__inner {
-        .cart-block--contents__items {
-          height: calc(100vh - 215px - 39px);
-        }
       }
     }
   }
