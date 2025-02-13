@@ -34,7 +34,7 @@ function maison_preprocess_commerce_product__details(&$variables) {
 
     $variables['product']['variation_field_gallery'] = $product['variation_field_gallery'];
   }
-  if ($variables['product']['variation_field_stock'][0]['#value']) {
+  if ($variables['product']['variation_field_stock']) {
     $stock = $variables['product']['variation_field_stock'][0]['#value'];
     if ($stock === 0) {
       $variables["product"]["out_of_stock"] = "Out of stock";
