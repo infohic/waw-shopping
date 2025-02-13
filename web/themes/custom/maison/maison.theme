@@ -2,6 +2,7 @@
 
 use Drupal\commerce\PurchasableEntityInterface;
 use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Theme\ThemeSettings;
@@ -32,6 +33,12 @@ function maison_preprocess_commerce_product__details(&$variables) {
     }
 
     $variables['product']['variation_field_gallery'] = $product['variation_field_gallery'];
+  }
+  $stock = $variables['product']['variation_field_stock'][0]['#value'];
+  if ($stock === 0) {
+    $variables["product"]["out_of_stock"] = "Out of stock";
+  } else {
+    unset($variables["product"]["out_of_stock"]);
   }
 }
 

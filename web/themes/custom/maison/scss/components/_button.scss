@@ -48,3 +48,10 @@
     color: #fff;
   }
 }
+
+//Out of stock button
+.out-of-stock-button {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}

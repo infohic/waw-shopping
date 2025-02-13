@@ -60,8 +60,13 @@
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
       {{ product.variation_salemessage }}
-      {{ product.variation_add_to_cart_link }}
-      {{ product.variation_field_out_of_stock }}
+      {% if product.out_of_stock %}
+        <button class="out-of-stock-button add-to-cart-link" disabled>
+          {{ product.out_of_stock }}
+        </button>
+      {% else %}
+        {{ product.variation_add_to_cart_link }}
+      {% endif %}
     </section>
   </div>
 </article>
