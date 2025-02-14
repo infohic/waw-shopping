@@ -16,7 +16,7 @@ third_party_settings:
 id: exposedformshoppage_1_3
 theme: maison
 region: sitebar_first
-weight: -35
+weight: -36
 provider: null
 plugin: 'views_exposed_filter_block:shop-page_1'
 settings:

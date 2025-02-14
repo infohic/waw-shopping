@@ -12,7 +12,7 @@ dependencies:
 id: cartbanner
 theme: maison
 region: breadcrumbs
-weight: -25
+weight: -28
 provider: null
 plugin: 'block_content:0c79ad19-7087-4255-9157-410a2c5282c6'
 settings:

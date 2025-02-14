@@ -16,7 +16,7 @@ third_party_settings:
 id: collections
 theme: maison
 region: breadcrumbs
-weight: -29
+weight: -32
 provider: null
 plugin: 'facet_block:collections'
 settings:

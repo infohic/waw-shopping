@@ -1,0 +1,12 @@
+diff --git a/modules/facets_summary/src/Plugin/facets_summary/processor/ResetFacetsProcessor.php b/modules/facets_summary/src/Plugin/facets_summary/processor/ResetFacetsProcessor.php
+index dbf33c8..ebf6046 100644
+--- a/modules/facets_summary/src/Plugin/facets_summary/processor/ResetFacetsProcessor.php
++++ b/modules/facets_summary/src/Plugin/facets_summary/processor/ResetFacetsProcessor.php
+@@ -91,6 +91,7 @@ class ResetFacetsProcessor extends ProcessorPluginBase implements BuildProcessor
+     catch (\InvalidArgumentException $e) {
+       $url = Url::fromUri($path);
+     }
++    $url->setRouteParameter('facets_query', '');
+     $url->setOptions(['query' => $query_params]);
+     // Check if reset link text is not set or it contains only whitespaces.
+     // Set text from settings or set default text.

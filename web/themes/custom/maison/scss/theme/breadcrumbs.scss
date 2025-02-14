@@ -1,8 +1,61 @@
-.block-system-breadcrumb-block {
+.region-breadcrumbs {
   z-index: 1;
   max-width: 100%;
   background-color: #e9ecef;
-  padding: 0 2%;
+  padding: 10px 15px;
+
+  .block-facets-summary-blocksummary {
+    ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  .facet-summary-item--facet {
+    a {
+      background-color: #383739;
+      padding: 5px 10px;
+      font-size: 14px;
+      line-height: 24px;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+  }
+
+  .facet-item__title {
+    display: none;
+  }
+
+  .facet-summary-item--clear {
+    a {
+      background-color: #383739;
+      padding: 5px 10px;
+      font-size: 14px;
+      line-height: 24px;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+  }
+}
+
+.content__section {
+  .block-facets-summary-blocksummary {
+    display: none;
+  }
+}
+
+.path-shop {
+  .block-system-breadcrumb-block {
+    display: none;
+  }
+}
+
+.block-system-breadcrumb-block {
 
   .breadcrumb {
     padding: 0.5em 0;
