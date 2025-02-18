@@ -585,6 +585,7 @@ hidden:
   entity_print_view_word_docx: true
   field_cost_price: true
   imageready: true
+  langcode: true
   list_price: true
   metadescription: true
   metakeywords: true

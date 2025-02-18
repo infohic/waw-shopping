@@ -355,6 +355,7 @@ hidden:
   for: true
   height: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true

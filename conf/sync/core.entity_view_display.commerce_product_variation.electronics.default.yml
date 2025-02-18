@@ -542,6 +542,7 @@ hidden:
   isbn: true
   keybaccolsup: true
   keyboarddescription: true
+  langcode: true
   lcdtype: true
   lencoades: true
   lenstype: true

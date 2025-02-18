@@ -161,6 +161,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   manufacturer: true
   metadescription: true
   metakeywords: true

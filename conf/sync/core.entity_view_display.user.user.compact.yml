@@ -42,6 +42,7 @@ hidden:
   field_date_of_birth: true
   field_subscription: true
   field_telephone: true
+  langcode: true
   member_for: true
   search_api_excerpt: true
   simplenews: true

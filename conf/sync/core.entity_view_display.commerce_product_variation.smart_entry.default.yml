@@ -306,6 +306,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   linavacol: true
   linavamor: true
   linbatlif: true

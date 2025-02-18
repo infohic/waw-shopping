@@ -116,6 +116,7 @@ hidden:
   field_supplier: true
   field_video: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true

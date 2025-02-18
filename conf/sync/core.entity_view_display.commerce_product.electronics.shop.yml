@@ -68,6 +68,7 @@ hidden:
   entity_print_view_word_docx: true
   field_brand: true
   field_upsale: true
+  langcode: true
   overall_rating: true
   search_api_excerpt: true
   stores: true

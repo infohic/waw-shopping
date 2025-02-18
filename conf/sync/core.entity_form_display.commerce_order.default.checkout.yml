@@ -41,6 +41,7 @@ hidden:
   billing_profile: true
   cart: true
   created: true
+  customer_comments: true
   field_device: true
   field_payment: true
   field_payment_intent_id: true

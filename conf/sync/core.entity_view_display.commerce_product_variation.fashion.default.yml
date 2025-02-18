@@ -264,6 +264,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true

@@ -240,6 +240,7 @@ hidden:
   grossweight: true
   height: true
   imageready: true
+  langcode: true
   list_price: true
   metadescription: true
   metakeywords: true
