@@ -285,6 +285,69 @@ body.no-scroll {
   }
 }
 
+//Solar search autocomplete styles
+.autocomplete-suggestion-item {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 6px;
+height: 40px;
+cursor: pointer;
+transition: background-color 0.3s ease-in-out;
+}
+
+.product-image {
+width: 40px;
+height: 40px;
+object-fit: contain;
+}
+
+.autocomplete-suggestion-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .autocomplete-suggestion-item {
+    padding: 4px;
+    height: 35px;
+    overflow: hidden;
+  }
+
+  .product-image {
+    width: 25px;
+    height: 25px;
+  }
+
+  .autocomplete-suggestion-label {
+    font-size: 10px;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-api-autocomplete-suggestion {
+    width: 100%;
+    max-width: 340px;
+    overflow-x: auto;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-api-autocomplete-suggestion {
+    width: 750px;
+  }
+  .autocomplete-suggestion-item:first-child {
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+}
+
 @media (max-width: 767px) {
   .footer-bottom {
     h2 {

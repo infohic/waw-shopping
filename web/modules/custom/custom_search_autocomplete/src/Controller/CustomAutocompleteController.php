@@ -83,6 +83,7 @@ class CustomAutocompleteController extends BaseAutocompleteController {
       ]);
 
       $solrData = json_decode($solrResponse->getBody()->getContents(), true);
+      \Drupal::logger('solrData')->info($solrData);
 
       if (!empty($solrData['response']['docs'])) {
         foreach ($solrData['response']['docs'] as $doc) {
