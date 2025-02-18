@@ -248,6 +248,7 @@
         "drupal/search404": "^2.1",
         "drupal/search_api": "^1.18",
         "drupal/search_api_autocomplete": "^1.4",
+        "drupal/search_api_solr": "^4.3",
         "drupal/security_review": "^2.0",
         "drupal/seo_checklist": "^5.2",
         "drupal/simple_instagram_feed": "^3.11",
