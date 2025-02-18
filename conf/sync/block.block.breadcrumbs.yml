@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
+    - block_classes
     - system
   theme:
     - maison
@@ -21,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "*\r\n!<front>\r\n!/about\r\n!/wishlist/*\r\n!/checkout/*\r\n/user/login"
+    pages: "/*\r\n!<front>\r\n!/about\r\n!/wishlist/*\r\n!/checkout/*\r\n/user/login\r\n/blog"
