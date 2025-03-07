@@ -245,7 +245,7 @@
         "drupal/robotstxt": "^1.4",
         "drupal/schema_metatag": "^2.1",
         "drupal/search404": "^2.1",
-        "drupal/search_api": "^1.18",
+        "drupal/search_api": "1.37.0",
         "drupal/search_api_autocomplete": "^1.4",
         "drupal/security_review": "^2.0",
         "drupal/seo_checklist": "^5.2",
