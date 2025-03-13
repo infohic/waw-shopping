@@ -3,6 +3,7 @@
 namespace Drupal\mdm_rest\Plugin\rest\resource\Order;
 
 use Drupal\commerce_order\Entity\Order;
+use Drupal\commerce_shipping\ShippingMethodStorage;
 use Drupal\Core\Entity\EntityStorageException;
 use Drupal\mdm_rest\Helpers\DataBuilder\Order\OrderDataBuilder;
 use Drupal\mdm_rest\Helpers\OrderHelper;
@@ -51,6 +52,20 @@ class OrderInfoEnterResource extends ResourceBase
       $order_profile->populateFromProfile($profile);
       $order_profile->save();
       $order->setBillingProfile($order_profile);
+
+      /** @var ShippingMethodStorage $storage */
+      $storage = \Drupal::entityTypeManager()->getStorage('commerce_shipping_method');
+      $shippingMethods = $storage->loadMultipleForShipment($shipment);
+      foreach ($shippingMethods as $shippingMethod) {
+        $shipment->setShippingMethod($shippingMethod);
+        $shipment->save();
+
+        $order->set('shipments', [$shipment]);
+        $order->save();
+
+        OrderHelper::recalculateShipping($shipment);
+        $order->save();
+      }
     }
 
     if (!empty($email)) {
