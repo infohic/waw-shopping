@@ -49,8 +49,12 @@ class SetShippingMethodResource extends ResourceBase
     $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
 
     OrderHelper::recalculateShipping($shipment, $shippingMethodId);
+    $order = Order::load($order->id()); // Reload order before saving
     $order->save();
+
     $firstShipment->entity->save();
+
+    $order = Order::load($order->id()); // Reload order again
     $order->save();
 
     $response = [

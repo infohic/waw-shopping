@@ -5,6 +5,7 @@ namespace Drupal\mdm_rest\Plugin\rest\resource\Order;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_payment\Entity\PaymentGateway;
+use Drupal\commerce_store\Entity\Store;
 use Drupal\mdm_rest\Helpers\DataBuilder\Order\PaymentGatewayDataBuilder;
 use Drupal\rest\Plugin\ResourceBase;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -20,7 +21,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class PaymentMethodsResource extends ResourceBase {
+class PaymentMethodsResource extends ResourceBase
+{
 
   /**
    * Responds to GET requests.
@@ -30,22 +32,35 @@ class PaymentMethodsResource extends ResourceBase {
    * @return JsonResponse Throws exception expected.
    * Throws exception expected.
    */
-  public function get(): JsonResponse {
+  public function get(): JsonResponse
+  {
     $paymentGateways = PaymentGateway::loadMultiple();
 
     $orderId = \Drupal::request()->query->get('orderId');
     $order = Order::load($orderId);
 
+    $store = Store::load(1);
+    $allowedCountries = [];
+    if ($store) {
+      $allowedCountries = array_column($store->get('shipping_countries')->getValue(), 'value');
+    }
+
     $data = [];
-    if (!empty($order)) {
-      foreach ($paymentGateways as $gateway) {
-        if ($gateway->applies($order)) {
-          $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
+    if (!empty($order) && !empty($allowedCountries)) {
+      $shipments = $order->get('shipments')->referencedEntities();
+      $shipment = reset($shipments);
+      if ($shipment) {
+        $address = $shipment->getShippingProfile()->get('address')->getValue();
+        $countryCode = $address[0]['country_code'] ?? null;
+
+        if (in_array($countryCode, $allowedCountries)) {
+          foreach ($paymentGateways as $name => $gateway) {
+            if ($name === "manual" && $countryCode !== "LB") {
+              continue;
+            }
+            $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
+          }
         }
-      }
-    } else {
-      foreach ($paymentGateways as $gateway) {
-        $data[] = PaymentGatewayDataBuilder::create($gateway)->getData();
       }
     }
 
