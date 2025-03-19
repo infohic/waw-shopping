@@ -437,6 +437,12 @@
         }
       }
     }
+
+    .timer {
+      .field--name-field-promo-end-date {
+        display: none;
+      }
+    }
   }
   .block-product-details {
     margin-top: 70px;
