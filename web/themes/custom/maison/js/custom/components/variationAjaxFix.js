@@ -55,8 +55,8 @@
                 if (response.success) {
                   product.find('.final-price').text(response.price);
                   product.find('.field--name-title').text(response.title);
-                  product.find('.field--name-field-image').html(response.main_image);
-                  product.find('.field--name-field-gallery').html(response.gallery_image);
+                  product.find('.gallery-section .field--name-field-image').html(response.main_image);
+                  product.find('.gallery-section .field--name-field-gallery').html(response.gallery_image);
                   product.find('.add-to-cart-link').attr('data-variation', response.variation_id).data('variation', response.variation_id);
                 }
               },
