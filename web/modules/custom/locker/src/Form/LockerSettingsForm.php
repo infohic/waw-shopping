@@ -191,7 +191,6 @@ class LockerSettingsForm extends ConfigFormBase {
       '#options' => array_combine(\DateTimeZone::listIdentifiers(), \DateTimeZone::listIdentifiers()),
       '#description' => t('Set launch date for this web site. Default template redirects to root drupal URI at this specific time.'),
       '#default_value' => $unlock_timezone,
-      '#required' => $element['#required'],
       '#states' => [
         'visible' => [
           ':input[name="locker_active"]' => ['value' => 'yes'],
