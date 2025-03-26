@@ -1,0 +1,297 @@
+uuid: 4276fa38-37e4-42b4-ae40-871b1863d258
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.commerce_product_variation.attribute_capacity
+    - field.storage.commerce_product_variation.attribute_color
+    - field.storage.commerce_product_variation.concern
+    - field.storage.commerce_product_variation.field_brand
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.field_collection
+    - field.storage.commerce_product_variation.field_final_price
+    - field.storage.commerce_product_variation.field_image
+    - field.storage.commerce_product_variation.manufacturer
+    - field.storage.commerce_product_variation.onsale
+    - field.storage.commerce_product_variation.shodes
+    - field.storage.commerce_product_variation.typofpro
+  module:
+    - commerce_product
+third_party_settings:
+  search_api_solr:
+    highlighter:
+      regex: {  }
+      highlight: {  }
+    mlt: {  }
+    term_modifiers: {  }
+    advanced: {  }
+    multilingual:
+      specific_languages: {  }
+id: solr_products
+name: 'Solr products'
+description: ''
+read_only: false
+field_settings:
+  attribute_capacity:
+    label: 'Variations » Product variation » Capacity'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:attribute_capacity'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_capacity
+      module:
+        - commerce_product
+  attribute_color:
+    label: 'Variations » Product variation » Color'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:attribute_color'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.attribute_color
+      module:
+        - commerce_product
+  concern:
+    label: 'Variations » Product variation » Concern'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:concern'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.concern
+      module:
+        - commerce_product
+  created:
+    label: Created
+    datasource_id: 'entity:commerce_product'
+    property_path: created
+    type: date
+    dependencies:
+      module:
+        - commerce_product
+  created_variation:
+    label: 'Variations » Product variation » Created'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:created'
+    type: date
+    dependencies:
+      module:
+        - commerce_product
+  field_brand:
+    label: 'Variations » Product variation » Brand'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_brand'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_brand
+      module:
+        - commerce_product
+  field_category:
+    label: 'Variations » Product variation » Category'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_category'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_category
+      module:
+        - commerce_product
+  field_collection:
+    label: 'Variations » Product variation » Collection'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_collection'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_collection
+      module:
+        - commerce_product
+  field_image:
+    label: 'Variations » Product variation » Image'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_image'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_image
+      module:
+        - commerce_product
+  final_price:
+    label: 'Variations » Product variation » Final Price » Number'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_final_price:number'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_final_price
+      module:
+        - commerce_product
+  manufacturer:
+    label: 'Variations » Product variation » Brand Name'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:manufacturer'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.manufacturer
+      module:
+        - commerce_product
+  number:
+    label: 'Variations » Product variation » Price » Number'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:price:number'
+    type: string
+    dependencies:
+      module:
+        - commerce_product
+  onsale:
+    label: 'Variations » Product variation » On Sale'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:onsale'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.onsale
+      module:
+        - commerce_product
+  product_id:
+    label: ID
+    datasource_id: 'entity:commerce_product'
+    property_path: product_id
+    type: integer
+    dependencies:
+      module:
+        - commerce_product
+  product_title:
+    label: Title
+    datasource_id: 'entity:commerce_product'
+    property_path: title
+    type: string
+    dependencies:
+      module:
+        - commerce_product
+  shodes:
+    label: 'Variations » Product variation » Short Description '
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:shodes'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.shodes
+      module:
+        - commerce_product
+  sku:
+    label: 'Variations » Product variation » SKU'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:sku'
+    type: text
+    dependencies:
+      module:
+        - commerce_product
+  status:
+    label: Published
+    datasource_id: 'entity:commerce_product'
+    property_path: status
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
+  status_variation:
+    label: 'Variations » Product variation » Published'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:status'
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
+  title:
+    label: 'Variations » Product variation » Title'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:title'
+    type: text
+    dependencies:
+      module:
+        - commerce_product
+  typofpro:
+    label: 'Variations » Product variation » Type of product'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:typofpro'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.typofpro
+      module:
+        - commerce_product
+datasource_settings:
+  'entity:commerce_product':
+    bundles:
+      default: true
+      selected: {  }
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: false
+    fields:
+      - concern
+      - final_price
+      - manufacturer
+      - number
+      - onsale
+      - product_title
+      - shodes
+      - sku
+      - title
+      - typofpro
+    title: true
+    alt: true
+    tags:
+      b: 2
+      em: 1
+      h1: 5
+      h2: 3
+      h3: 2
+      strong: 2
+      u: 1
+  ignore_character:
+    weights:
+      preprocess_index: -10
+      preprocess_query: -10
+    all_fields: false
+    fields:
+      - manufacturer
+      - sku
+      - title
+    ignorable: "['¿¡!?,.:;]"
+    ignorable_classes:
+      - Pc
+      - Pd
+      - Pe
+      - Pf
+      - Pi
+      - Po
+      - Ps
+  language_with_fallback: {  }
+  rendered_item: {  }
+  solr_date_range:
+    weights: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: null

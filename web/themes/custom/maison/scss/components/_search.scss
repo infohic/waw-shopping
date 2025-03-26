@@ -1,0 +1,23 @@
+.search-api-autocomplete-suggestion {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.autocomplete-suggestion-item{
+display: flex;
+align-items: center;
+gap: 10px; 
+}
+  
+.product-image {
+width: 40px;
+height: auto;
+}
+
+@media (max-width: 992px) {
+body .slideout-toggle {
+    z-index: 99 ;
+ }
+}
+

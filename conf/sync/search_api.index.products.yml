@@ -3,21 +3,20 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.commerce_product_variation.field_brand
-    - field.storage.commerce_product_variation.manufacturer
     - field.storage.commerce_product_variation.attribute_capacity
-    - field.storage.commerce_product_variation.field_category
-    - field.storage.commerce_product_variation.field_collection
     - field.storage.commerce_product_variation.attribute_color
     - field.storage.commerce_product_variation.concern
+    - field.storage.commerce_product_variation.field_brand
+    - field.storage.commerce_product_variation.field_category
+    - field.storage.commerce_product_variation.field_collection
     - field.storage.commerce_product_variation.field_final_price
+    - field.storage.commerce_product_variation.manufacturer
     - field.storage.commerce_product_variation.onsale
     - field.storage.commerce_product_variation.shodes
     - field.storage.commerce_product_variation.typofpro
     - search_api.server.shop
   module:
     - commerce_product
-    - search_api
 id: products
 name: Products
 description: ''
@@ -345,6 +344,7 @@ tracker_settings:
     indexing_order: fifo
 options:
   cron_limit: 50
+  delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
 server: shop

@@ -199,6 +199,7 @@
         "drupal/commerce_wishlist": "^3.0@beta",
         "drupal/config_devel": "^1.9",
         "drupal/config_ignore": "^3.3",
+        "drupal/config_split": "^2.0",
         "drupal/core-composer-scaffold": "^10.3",
         "drupal/core-project-message": "^10.3",
         "drupal/core-recommended": "^10.3",
@@ -245,8 +246,9 @@
         "drupal/robotstxt": "^1.4",
         "drupal/schema_metatag": "^2.1",
         "drupal/search404": "^2.1",
-        "drupal/search_api": "1.37.0",
+        "drupal/search_api": "1.38",
         "drupal/search_api_autocomplete": "^1.4",
+        "drupal/search_api_solr": "4.3",
         "drupal/security_review": "^2.0",
         "drupal/seo_checklist": "^5.2",
         "drupal/simple_instagram_feed": "^3.11",
@@ -342,6 +344,10 @@
             ]
         },
         "patches": {
+            "drupal/search_api": {
+                "Fix search index API issue": "web/modules/patches/search_api.patch",
+                "Declaration of Drupal\\search_api_solr\\Plugin\\search_api\\backend\\SearchApiSolrBackend::__sleep() must be compatible": "https://www.drupal.org/files/issues/2024-06-18/type_declaration.patch"
+            },
             "drupal/migrate_plus": {
                 "Migrate Plus pager and token": "https://www.drupal.org/files/issues/2024-01-19/migrate_plus-support_paging-2640516-137.diff",
                 "Migrate Plus pager custom adjust for contrib patch": "web/modules/patches/migrate-plus-custom-pager-selector-fix-2640516.patch"
