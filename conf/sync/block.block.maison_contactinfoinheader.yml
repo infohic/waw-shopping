@@ -1,0 +1,35 @@
+uuid: c282a1c6-ac72-49d1-b47e-243fe71baa4a
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:a27321e1-b733-4da0-a73b-5386ad19de2b'
+  module:
+    - block_classes
+    - block_content
+    - mobile_detect
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: contantinfo-header
+id: maison_contactinfoinheader
+theme: maison
+region: top_header_first
+weight: 0
+provider: null
+plugin: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
+settings:
+  id: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
+  label: 'Contact info in header'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      desktop: desktop

@@ -3,14 +3,13 @@ langcode: en
 status: true
 dependencies:
   module:
-    - block_classes
     - system
   theme:
     - maison
 id: breadcrumbs
 theme: maison
 region: breadcrumbs
-weight: -36
+weight: -37
 provider: null
 plugin: system_breadcrumb_block
 settings:

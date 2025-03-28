@@ -65,30 +65,58 @@
 <div id="page-wrapper">
   <div id="page">
     {% if page.top_header_first or page.top_header_second %}
-      {# top-header #}
-      <div class="clearfix top-header pink-background">
-        {# top-header__container #}
-        <div class="clearfix container-fluid">
-          <div class="row align-items-center row-header-block">
-            {% if page.top_header_first %}
-              <div class="col-md-8">
-                {# top-header-first #}
-                <div class="clearfix top-header__section top-header-first">
-                  {{ page.top_header_first }}
-                </div>
-                {# EOF:top-header-first #}
+      <div class="top-header-main">
+        <div class="clearfix top-header">
+          {% if page.top_header_first %}
+            <div class="clearfix top-header__section top-header-first">
+              {{ page.top_header_first }}
+            </div>
+          {% endif %}
+
+          {% if page.top_header_second %}
+            <div class="clearfix top-header__section top-header-second">
+              <div class="region region-top-header-second">
+                {% if is_tablet %}
+                  <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
+                    <span class="burger-icon">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </span>
+                  </button>
+                  {{ page.top_header_second.maison_branding }}
+                {% else %}
+                  <div class="branding-burger-block">
+                    {{ page.top_header_second.maison_branding }}
+                    <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
+                    <span class="burger-icon">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </span>
+                    </button>
+                  </div>
+                {% endif %}
+                {{ page.top_header_second.maison_exposedformshoppage_1 }}
+                {% if page.top_header_second.wishlist_2 %}
+                  <div class="login-cart-block wishlist-exist">
+                    {{ page.top_header_second.useraccountmenu }}
+                    {{ page.top_header_second.wishlist_2 }}
+                    {{ page.top_header_second.cart_2 }}
+                    <div class="overlay-cart"></div>
+                  </div>
+                {% else %}
+                  <div class="login-cart-block">
+                    {{ page.top_header_second.useraccountmenu }}
+                    {{ page.top_header_second.cart_2 }}
+                    <div class="overlay-cart"></div>
+                  </div>
+                {% endif %}
               </div>
-            {% endif %}
-            {% if page.top_header_second %}
-              <div class="col-md-4">
-                {# top-header-second #}
-                <div class="clearfix top-header__section top-header-second">
-                  {{ page.top_header_second }}
-                </div>
-                {# EOF:top-header-second #}
-              </div>
-            {% endif %}
-          </div>
+            </div>
+          {% endif %}
         </div>
       </div>
     {% endif %}
@@ -108,17 +136,6 @@
         <div class="overlay-slideout"></div>
       </div>
       {# EOF: slideout #}
-
-      {# EOF: slideout-toggle #}
-      <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
-        <span class="burger-icon">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-      {# EOF: slideout-toggle #}
     {% endif %}
 
     <div class="page-container">

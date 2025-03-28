@@ -164,13 +164,13 @@
       }
     }
   }
-}   
+}
 .order-total-line__total{
   font-size: 1.2rem;
 }
 
 input:focus {
-  border: 2px solid black !important; 
+  border: 2px solid black !important;
 }
 .checkout-item-quantity{
   position: absolute;
@@ -364,7 +364,7 @@ input:focus {
 
 // input:checked + label[for*="new--credit_card--stripe"]{
 //   border-bottom: red;
-// }  
+// }
 
 .checkout-pane .fieldset-wrapper .form-radios{
   // background: #F4F4F4;
@@ -547,10 +547,6 @@ input.form-text{
     display: flex;
     justify-content: center;
     padding-top:15px
-  }
-  #edit-actions{
-    position: relative;
-    bottom: 0;
   }
   #edit-order-fieldscheckout{
     margin-top: 40px;

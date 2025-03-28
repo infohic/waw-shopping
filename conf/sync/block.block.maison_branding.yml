@@ -14,8 +14,8 @@ _core:
   default_config_hash: Cy3vkpYrD1O5JG-BeEnokF0bByHYDEa8CBfWivB4_SQ
 id: maison_branding
 theme: maison
-region: header
-weight: -39
+region: top_header_second
+weight: -37
 provider: null
 plugin: system_branding_block
 settings:

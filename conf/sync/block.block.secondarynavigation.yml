@@ -15,7 +15,7 @@ third_party_settings:
 id: secondarynavigation
 theme: maison
 region: header
-weight: -37
+weight: -38
 provider: null
 plugin: 'superfish:secondary'
 settings:

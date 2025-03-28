@@ -12,7 +12,7 @@ dependencies:
 id: accountbanner
 theme: maison
 region: breadcrumbs
-weight: -31
+weight: -32
 provider: null
 plugin: 'block_content:3c2f1379-6c48-4770-b6b5-cbc5db401aa0'
 settings:

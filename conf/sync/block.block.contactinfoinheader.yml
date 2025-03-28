@@ -12,7 +12,7 @@ dependencies:
 id: contactinfoinheader
 theme: maison
 region: content_top
-weight: -37
+weight: -36
 provider: null
 plugin: 'block_content:a27321e1-b733-4da0-a73b-5386ad19de2b'
 settings:

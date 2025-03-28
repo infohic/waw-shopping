@@ -288,27 +288,34 @@
 
       // Fixed Menu in top
       let lastScrollTop = 0;
-      const header = document.querySelector('.top-header');
-      const pageContainer = document.querySelector('.page-container');
+      let isHeaderFixed = false;
+      const header = $('.top-header');
+      const headerParent = header.parent();
+      const headerHeight = header.outerHeight();
 
-      window.addEventListener('scroll', function() {
-        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      headerParent.css('position', 'relative');
+      $(window).on('scroll', function () {
+        let scrollTop = $(this).scrollTop();
 
-        if (scrollTop > lastScrollTop && scrollTop > 10 ) {
-          // Scroll down
-          header.style.transform = 'translateY(-100%)';
-        } else {
-          // Scroll up
-          header.style.transform = 'translateY(0)';
+        if (scrollTop > headerHeight && !isHeaderFixed) {
+          isHeaderFixed = true;
+          headerParent.css('height', headerHeight);
+          header.addClass('top-header-scroll');
+          setTimeout(() => {
+            header.addClass('top-header-fixed');
+          },10);
+
+          setTimeout(() => {
+            header.removeClass('top-header-scroll');
+          }, 10);
+        }
+
+        if (scrollTop === 0 && isHeaderFixed) {
+          isHeaderFixed = false;
+          header.removeClass('top-header-fixed top-header-scroll');
+          headerParent.css('height', 'auto');
         }
         lastScrollTop = scrollTop;
-        if (scrollTop === 0) {
-          header.style.transform = 'translateY(0)';
-        }
-        // Check if cart is open
-        if ($('body').hasClass('cart-open')) {
-          header.style.transform = 'translateY(0)';
-        }
       });
 
       let contentRegion = $('#block-maison-content');

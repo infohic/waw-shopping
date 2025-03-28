@@ -13,7 +13,7 @@ _core:
 id: maison_account_menu
 theme: maison
 region: header
-weight: -35
+weight: -36
 provider: null
 plugin: 'system_menu_block:account'
 settings:
