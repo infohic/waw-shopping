@@ -50,20 +50,11 @@ body.no-scroll {
     min-height: 39px;
   }
 }
-.top-header-scroll {
-  top: -400px;
-}
 
 .top-header-fixed {
   position: fixed;
   top: 0;
   width: 100%;
-}
-
-.toolbar-icon-10 {
-  .top-header-fixed {
-    padding-top: 79px;
-  }
 }
 
 .top-header-first {

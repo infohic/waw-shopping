@@ -76,7 +76,7 @@
           {% if page.top_header_second %}
             <div class="clearfix top-header__section top-header-second">
               <div class="region region-top-header-second">
-                {% if is_tablet %}
+                {% if is_tablet() or is_mobile() %}
                   <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
                     <span class="burger-icon">
                       <span></span>
@@ -179,8 +179,9 @@
       </div>
     {% endif %}
 
-      {% if page.breadcrumbs %}
-        {# breadcrumbs #}
+    {% if page.breadcrumbs %}
+      {# breadcrumbs #}
+      <div class="breadcrumbs-main-block">
         <div class="clearfix breadcrumbs">
           {# breadcrumbs__container #}
           <div class="clearfix container-fluid p-0">
@@ -197,7 +198,8 @@
             </div>
           </div>
         </div>
-      {% endif %}
+      </div>
+    {% endif %}
 
     {% if page.content_top %}
       {# content_top #}

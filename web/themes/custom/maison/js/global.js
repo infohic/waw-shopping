@@ -287,35 +287,56 @@
       });
 
       // Fixed Menu in top
-      let lastScrollTop = 0;
-      let isHeaderFixed = false;
-      const header = $('.top-header');
-      const headerParent = header.parent();
-      const headerHeight = header.outerHeight();
+      $(document).ready(function () {
+        let lastScrollTop = 0;
+        let isHeaderFixed = false;
+        const header = $('.top-header');
+        const breadcrumbs = $('.breadcrumbs');
+        const headerParent = header.parent();
+        const breadcrumbsParent = breadcrumbs.parent();
+        const headerTopHeight = header.outerHeight();
+        const headerHeight = $('.header').outerHeight();
+        const breadcrumbsHeight = breadcrumbs.outerHeight();
+        const toollbarPadding = $('body').css('padding-top');
 
-      headerParent.css('position', 'relative');
-      $(window).on('scroll', function () {
-        let scrollTop = $(this).scrollTop();
+        headerParent.css('position', 'relative');
+        function checkScrollPosition() {
+          let scrollTop = $(window).scrollTop();
 
-        if (scrollTop > headerHeight && !isHeaderFixed) {
-          isHeaderFixed = true;
-          headerParent.css('height', headerHeight);
-          header.addClass('top-header-scroll');
-          setTimeout(() => {
+          if (scrollTop > 0 && !isHeaderFixed) {
+            isHeaderFixed = true;
+            headerParent.css('height', headerTopHeight);
             header.addClass('top-header-fixed');
-          },10);
+            setTimeout(() => {
+              header.css('padding-top', toollbarPadding);
+            }, 10);
+          }
+          if (scrollTop === 0 && isHeaderFixed) {
+            isHeaderFixed = false;
+            header.removeClass('top-header-fixed top-header-scroll');
+            header.css('padding-top', 0);
+            headerParent.css('height', 'auto');
+          }
 
-          setTimeout(() => {
-            header.removeClass('top-header-scroll');
-          }, 10);
-        }
+          //Fixed Breadcrumb to top
+          if (scrollTop > (headerHeight)) {
+            breadcrumbsParent.css('height', breadcrumbsHeight);
+            breadcrumbs.addClass('breadcrumbs-fixed');
+            breadcrumbs.css('top', headerTopHeight);
+            setTimeout(() => {
+              breadcrumbs.css('padding-top', toollbarPadding);
+            }, 10);
+          }
+          if (scrollTop <= (headerHeight)) {
+            breadcrumbs.removeClass('breadcrumbs-fixed');
+            breadcrumbs.removeClass('breadcrumbs-scroll');
+            breadcrumbs.css('padding-top', 0);
+          }
 
-        if (scrollTop === 0 && isHeaderFixed) {
-          isHeaderFixed = false;
-          header.removeClass('top-header-fixed top-header-scroll');
-          headerParent.css('height', 'auto');
+          lastScrollTop = scrollTop;
         }
-        lastScrollTop = scrollTop;
+        $(window).on('scroll', checkScrollPosition);
+        checkScrollPosition();
       });
 
       let contentRegion = $('#block-maison-content');

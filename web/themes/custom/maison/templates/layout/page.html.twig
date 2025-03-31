@@ -179,8 +179,9 @@
       </div>
     {% endif %}
 
-      {% if page.breadcrumbs %}
-        {# breadcrumbs #}
+    {% if page.breadcrumbs %}
+      {# breadcrumbs #}
+      <div class="breadcrumbs-main-block">
         <div class="clearfix breadcrumbs">
           {# breadcrumbs__container #}
           <div class="clearfix container-fluid p-0">
@@ -197,7 +198,8 @@
             </div>
           </div>
         </div>
-      {% endif %}
+      </div>
+    {% endif %}
 
     {% if page.content_top %}
       {# content_top #}

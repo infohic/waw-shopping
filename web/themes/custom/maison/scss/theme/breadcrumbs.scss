@@ -1,4 +1,5 @@
 .region-breadcrumbs {
+  min-height: 38px;
 
   .block-facets-summary-blocksummary {
     ul {
@@ -12,13 +13,17 @@
 
   .facet-summary-item--facet {
     a {
+      position: relative;
+      display: flex;
+      gap: 5px;
       background-color: #383739;
-      padding: 5px 10px;
-      font-size: 14px;
-      line-height: 24px;
+      padding: 4px 10px 2px;
+      font-size: 12px;
+      line-height: 20px;
       color: #ffffff;
       font-weight: bold;
       border-radius: 5px;
+      align-items: center;
     }
   }
 
@@ -44,13 +49,17 @@
 
   .facet-summary-item--clear {
     a {
+      position: relative;
+      display: flex;
+      gap: 5px;
       background-color: #383739;
-      padding: 5px 10px;
-      font-size: 14px;
-      line-height: 24px;
+      padding: 4px 10px 2px;
+      font-size: 12px;
+      line-height: 20px;
       color: #ffffff;
       font-weight: bold;
       border-radius: 5px;
+      align-items: center;
     }
   }
 }
@@ -60,9 +69,14 @@
     z-index: 1;
     max-width: 100%;
     background-color: #e9ecef;
-    padding: 10px 15px;
-    min-height: 44px;
+    padding: 5px 20px;
   }
+}
+
+.breadcrumbs.breadcrumbs-fixed {
+  position: fixed;
+  width: 100%;
+  z-index: 103;
 }
 
 .content__section {
