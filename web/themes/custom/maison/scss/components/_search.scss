@@ -1,23 +1,117 @@
 .search-api-autocomplete-suggestion {
-display: flex;
-flex-direction: column;
-gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.autocomplete-suggestion-item{
-display: flex;
-align-items: center;
-gap: 10px; 
+.autocomplete-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-  
+
 .product-image {
-width: 40px;
-height: auto;
+  width: 40px;
+  height: auto;
+}
+
+.search-api-autocomplete-search {
+  width: 36.88vw;
+  overflow: hidden;
+  .search-api-autocomplete-suggestion span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.search {
+  padding: 0 20px;
+  .search-toggle {
+    cursor: pointer;
+    display: none;
+  }
+  .search-toggle:before {
+    content: url(/themes/custom/maison/images/search.png);
+    max-width: none;
+  }
+  .js-form-item-search-api-fulltext {
+    margin: 0;
+  }
+  form {
+    width: 36.88vw;
+
+    .form-type-select {
+      display: none;
+    }
+    .form-text {
+      border: 1px solid #000;
+      border-radius: 15px;
+      width: 36.88vw;
+      padding: 9px;
+      margin: 0;
+      background-image: none;
+      color: #383739;
+      user-select: none;
+    }
+    input.form-text:focus {
+      border: 1px solid #000 !important;
+    }
+  }
+  .form-actions {
+    margin: 0;
+    .button {
+      background-image: url(/themes/custom/maison/images/search.png);
+      background-repeat: no-repeat;
+      font-size: 0;
+      padding: 0;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+  form, form.active {
+    display: block;
+    .form-actions {
+      position: absolute;
+      top: 7px;
+      right: 30px;
+      input {
+        padding: 10px;
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+.search.mobile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 20px;
+  form {
+    width: 80vw;
+    position: relative;
+
+    .form-text {
+      padding: 6px;
+      width: 80vw;
+    }
+
+    .form-actions {
+      top: 5px;
+      right: 15px;
+    }
+  }
 }
 
 @media (max-width: 992px) {
-body .slideout-toggle {
-    z-index: 99 ;
- }
+  body .slideout-toggle {
+    z-index: 99;
+  }
 }
-
