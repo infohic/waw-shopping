@@ -62,7 +62,6 @@
       let full_discount_price = $('.product-full .field--name-field-price-original', context);
       let timer = $('.product-full .timer', context);
       let endDate = $(".field--name-field-promo-end-date", context);
-      endDate.css('display', 'none');
 
       for (let i = 0; i < full_default_price.length; i++) {
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {

@@ -134,25 +134,26 @@ function mdm_shop_metatags_alter(array &$metatags, array &$context) {
     $category_id = $matches[4];
     $category = Term::load($category_id);
     // Apply view overrides.
-    if ($tags = metatag_views_get_view_tags($view, $display_id, $args)) {
+    if (metatag_views_get_view_tags($view, $display_id, $args)) {
       $category_name = ($category && method_exists($category, 'getName')) ? $category->getName() : 'Unknown Category';
       $brand_name = ($brand && method_exists($brand, 'getName')) ? $brand->getName() : 'Unknown Brand';
-      $tags['og_title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
-      $tags['title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
-      $tags['description'] = "Discover a whole new way to shop with '" . $brand_name . "' brand and exclusive '" . $category_name . "' collection. Best prices await online!";
-      $metatags = array_merge($metatags, $tags);
+      $metatags['og_title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
+      $metatags['title'] = "Buy '" . $category_name . "' category products from '" . $brand_name . "' brand online at the best price in Lebanon | [site:name]";
+      $metatags['description'] = "Discover a whole new way to shop with '" . $brand_name . "' brand and exclusive '" . $category_name . "' collection. Best prices await online!";
     }
   } elseif (preg_match('/category\/([^\d]+)(\d+)/', $facets_query, $matches)) {
     $category_id = $matches[2];
     $category = Term::load($category_id);
-    if ($category && $formated_tags = metatag_generate_entity_overrides($category)) {
-      $tags['og_title'] = $category->getName() . '|' . '[site:name]';
-      $tags['title'] = $category->getName() . '|' . '[site:name]';
-      $tags['description'] = $formated_tags['description']['#attributes']['content'];
-      $metatags = array_merge($metatags, $tags);
-    }
-  }
+    if ($category) {
+      $metatags['og_title'] = 'Shop ' . $category->getName() . ' | ' . '[site:name]';
+      $metatags['title'] = 'Shop ' . $category->getName() . ' | ' . '[site:name]';
 
+      if ($formatted_tags = metatag_generate_entity_overrides($category)) {
+        $metatags['description'] = $formatted_tags['description']['#attributes']['content'] ?? '';
+      }
+    }
+
+  }
   // Adding pagination reference
   $request = \Drupal::request();
   $query_params = $request->query->all();

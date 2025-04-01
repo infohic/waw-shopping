@@ -41,6 +41,7 @@ class NotificationController extends ControllerBase {
 
   public function pushNotification(Request $request, $type)
   {
+    $productsLimit = 100;
     $data = json_decode($request->getContent(), TRUE);
 
     if ($type === 'general') {
@@ -57,9 +58,10 @@ class NotificationController extends ControllerBase {
         $query = \Drupal::entityQuery('commerce_product_variation')
           ->condition('field_category', $categoryId)
           ->condition('status', 1)
+          ->sort('changed' , 'DESC')
           ->accessCheck(false);
         $variationIds = $query->execute();
-        $variations = ProductVariation::loadMultiple($variationIds);
+        $variations = ProductVariation::loadMultiple(array_slice($variationIds, 0, $productsLimit));
         $productIds = [];
         foreach ($variations as $variation) {
           $productIds[] = $variation->get('product_id')->getString();
@@ -75,9 +77,10 @@ class NotificationController extends ControllerBase {
         $query = \Drupal::entityQuery('commerce_product_variation')
           ->condition('field_brand', $brandId)
           ->condition('status', 1)
+          ->sort('changed' , 'DESC')
           ->accessCheck(false);
         $variationIds = $query->execute();
-        $variations = ProductVariation::loadMultiple($variationIds);
+        $variations = ProductVariation::loadMultiple(array_slice($variationIds, 0, $productsLimit));
         $productIds = [];
         foreach ($variations as $variation) {
           $productIds[] = $variation->get('product_id')->getString();

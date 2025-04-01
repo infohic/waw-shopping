@@ -118,9 +118,11 @@ class DataHelper
 
   public static function extractKeyValues($array, $key)
   {
-    return array_map(function ($item) use ($key) {
+    $keyValueArr =  array_map(function ($item) use ($key) {
       return isset($item->{$key}) ? $item->{$key} : null;
     }, $array);
+
+    return array_unique($keyValueArr);
   }
 
 }

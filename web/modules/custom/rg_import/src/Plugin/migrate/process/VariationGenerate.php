@@ -13,6 +13,7 @@ use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\migrate\MigrateExecutableInterface;
@@ -117,7 +118,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->transliteration = $transliteration;
-    $this->default_image_url = 'public://products/default.png';
+    $this->default_image_url = PublicStream::baseUrl() . '/products/default.png';
   }
 
   /**
@@ -601,7 +602,15 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     // Setting 1 loyalty point per currency point for each variation
 //    $variation->set('field_loyalty_points', new Price('1', 'USD'));
 
-    $variation->save();
+    try {
+      $variation->save();
+    } catch (\Exception $exception) {
+      \Drupal::logger('variation_generate_cron')->error('Issue with saving variation with SKU: @sku. Message: @message, data: @data', [
+        '@sku' => $value['sku'],
+        '@message' => $exception->getMessage(),
+        '@data' => print_r($variation->toArray(), TRUE),
+      ]);
+    }
 
     /*
       TODO: To change import for multistore I see several options:
