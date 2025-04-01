@@ -6,6 +6,7 @@ dependencies:
     - views.view.shop
   module:
     - block_classes
+    - mobile_detect
     - system
     - views
   theme:
@@ -30,3 +31,9 @@ visibility:
     id: request_path
     negate: false
     pages: "/shop\r\n/shop/*\r\n!/product/*"
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      phone: phone
+      tablet: tablet
