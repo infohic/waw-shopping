@@ -7,6 +7,7 @@ dependencies:
   module:
     - block_classes
     - facets
+    - mobile_detect
     - system
   theme:
     - maison
@@ -24,9 +25,15 @@ settings:
   label: Brand
   label_display: visible
   provider: facets
+  context_mapping: {  }
   block_id: variationsproductvariationbrand_2
 visibility:
   request_path:
     id: request_path
     negate: false
     pages: "/shop\r\n/shop/*\r\n!/product/*"
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      desktop: desktop

@@ -28,6 +28,12 @@
       font-weight: 600;
     }
   }
+  .facets-widget-searchbox-no-result {
+    display: none;
+  }
+  .js-facets-widget {
+    margin-left: 10px;
+  }
 }
 .facet-checkbox {
   h2 {
@@ -62,6 +68,21 @@
         width: 100%;
       }
     }
+  }
+  .facets-widget-searchbox {
+    display: none;
+    font-size: 14px;
+    height: 40px;
+    letter-spacing: .4px;
+    margin: 2px 0 18px;
+    padding: 5px 10px;
+    background: #fff;
+    color: #9d9d9d;
+    vertical-align: baseline;
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid gray !important;
+    outline: none !important;
   }
 }
 .search-facet {
@@ -102,7 +123,17 @@
   .item-list__checkbox {
     display: block;
   }
+  .facets-widget-searchbox {
+    display: block;
+  }
 }
+
+.block-facet--links {
+  .facets-widget-searchbox {
+    display: none;
+  }
+}
+
 .type-facet, .concern-facet, .brand-facet, .onsale-facet {
   select {
     padding: 11px 30px 12px 10px;
@@ -249,9 +280,6 @@
     }
   }
 }
-.mobile-filters {
-  display: none;
-}
 
 @media (max-width: 1200px) {
   .search-facet {
@@ -263,16 +291,30 @@
 
 @media (max-width: 992px) {
   #block-filterby {
-    right: 5px;
-    top: 30%;
+    right: 2px;
+    top: 0;
     position: absolute;
     background: transparent;
     z-index: 2;
     border: none;
+    color: #fff;
+    height: 100%;
+    .field--name-body {
+      display: flex;
+      align-items: center;
+      background: #000;
+      width: 100%;
+      height: 100%;
+      padding: 0 10px;
+    }
     .filter-by {
       display: flex;
+      align-items: center;
       &:after {
-        content: url(/themes/custom/maison/images/filter_icon.webp);
+        content: url(/themes/custom/maison/images/filter-icon.svg);
+        width: 20px;
+        height: 20px;
+        filter: invert(1);
       }
     }
   }
@@ -389,11 +431,6 @@
     h2::after {
       content: none;
     }
-    .facet-checkbox.open {
-      h2::after {
-        content: none;
-      }
-    }
     .item-list__checkbox {
       display: none;
     }
@@ -437,12 +474,49 @@
     .facets-widget-checkbox,
     .facets-widget-dropdown {
       display: none;
+      height: calc(100vh - 147px);
     }
     .js-facets-links {
       li {
         flex-direction: column;
       }
     }
+  }
+  .mobile-filters.facet-checkbox.open {
+    h2::after {
+      content: none;
+    }
+    .facets-widget-searchbox {
+      display: none;
+    }
+  }
+  .facet-buttons-wrapper {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    width: 100%;
+    height: 83px;
+    button {
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+  .facet-clear-button {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+  }
+  .facet-apply-button {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 30px;
   }
   .facet {
     text-align: left;
@@ -569,34 +643,10 @@
   display: none;
 }
 
-@media (max-width: 767px) {
-  .facets-widget-checkbox {
-    height: 86vh;
-  }
-  .facets-widget-links {
-    height: 86vh;
-  }
-  .facets-widget-range_slider {
-    height: 86vh;
-  }
-}
-
 @media (max-width: 576px) {
   .search-facet {
     .form-actions {
       right: 15%;
     }
-  }
-}
-
-@media (max-width: 400px) {
-  .facets-widget-checkbox {
-    height: 84vh;
-  }
-  .facets-widget-links {
-    height: 84vh;
-  }
-  .facets-widget-range_slider {
-    height: 84vh;
   }
 }

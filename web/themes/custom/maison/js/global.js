@@ -214,12 +214,36 @@
         }
       );
 
+      //Close filter-breadcrumb modal window
+      jQuery(document).on('click', '.filter-breadcrumb .close', function () {
+        $('html').css('overflow', 'auto');
+      });
       // Added open class to mobile-filter for changing styles when it open
       $('.mobile-filters').on('click', function() {
         $('.mobile-filters').each(function() {
           $(this).removeClass('open');
         });
         $(this).addClass('open');
+        $('html').css('overflow', 'hidden');
+      });
+
+      //buttons functionality for mobile filters
+      function createFacetButtons() {
+        // Re-bind the apply button click functionality after appending
+        $('.facet-apply-button').on('click', function () {
+          $('#filterBreadcrumb').modal('hide');
+          $('html').css('overflow', 'auto');
+        });
+      }
+
+      // Call the function on page load
+      $(document).ready(function () {
+        createFacetButtons();
+
+        // Re-run the function on window resize
+        $(window).resize(function () {
+          createFacetButtons();
+        });
       });
 
       // Open cart on click
@@ -525,7 +549,6 @@
           }
         }
       });
-
     }
   };
 })(jQuery, Drupal, once);
