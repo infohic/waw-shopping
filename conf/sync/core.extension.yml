@@ -62,11 +62,13 @@ module:
   config: 0
   config_devel: 0
   config_ignore: 0
+  config_split: 0
   contact: 0
   contextual: 0
   csv_importer: 0
   csv_serialization: 0
   ctools: 0
+  custom_search_autocomplete: 0
   datetime: 0
   dblog: 0
   devel: 0
