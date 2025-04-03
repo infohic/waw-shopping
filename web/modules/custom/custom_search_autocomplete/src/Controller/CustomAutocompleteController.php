@@ -174,11 +174,11 @@ class CustomAutocompleteController extends BaseAutocompleteController {
         $config = $this->configFactory->get('search_api.server.apache_solr_server');
         
         // Extract Solr connection details
-        $solr_host = $config->get('backend_config.connector_config.host');
-        $solr_port = $config->get('backend_config.connector_config.port');
-        $solr_core = $config->get('backend_config.connector_config.core');
-        $solr_username = $config->get('backend_config.connector_config.username');
-        $solr_password = $config->get('backend_config.connector_config.password');
+        $solr_host = Settings::get('solr_host') ?? $config->get('backend_config.connector_config.host');
+        $solr_port = Settings::get('solr_port') ?? $config->get('backend_config.connector_config.port');
+        $solr_core = Settings::get('solr_core') ?? $config->get('backend_config.connector_config.core');
+        $solr_username = Settings::get('solr_username') ?? $config->get('backend_config.connector_config.username');
+        $solr_password = Settings::get('solr_password') ?? $config->get('backend_config.connector_config.password');
         
             // Construct Solr query URL
         $solr_url = "http://{$solr_host}:{$solr_port}/solr/{$solr_core}/select";
