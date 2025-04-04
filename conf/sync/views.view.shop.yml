@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - block.block.summary
     - search_api.index.products
   module:
     - better_exposed_filters
@@ -406,30 +405,7 @@ display:
       relationships: {  }
       css_class: products
       use_ajax: true
-      header:
-        entity_block:
-          id: entity_block
-          table: views
-          field: entity_block
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: entity
-          empty: false
-          target: summary
-          view_mode: default
-          tokenize: true
-          bypass_access: false
-        result:
-          id: result
-          table: views
-          field: result
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: result
-          empty: false
-          content: '<span class="view-header-products">Showing @start - @end of @total products</span>'
+      header: {  }
       footer: {  }
       display_extenders: {  }
     cache_metadata:

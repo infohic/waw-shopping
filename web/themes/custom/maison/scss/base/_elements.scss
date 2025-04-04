@@ -92,10 +92,21 @@ img {
 }
 
 .sort-in-shop {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
   select {
+    font-size: 12px;
     border-radius: 15px;
-    padding: 8px 16px 8px 16px;
+    padding: 4px 33px 2px 8px;
     user-select: none;
+    border: 2px solid #000;
+  }
+  .js-form-type-select {
+    margin: 0;
   }
 }
 
@@ -123,6 +134,12 @@ img {
 .ajax-progress-throbber {
   .throbber {
     padding: 1px 20px 2px;
+  }
+}
+
+@media (max-width: 991px) {
+  .sort-in-shop {
+    display: none;
   }
 }
 

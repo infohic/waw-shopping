@@ -16,7 +16,7 @@ third_party_settings:
 id: summary
 theme: maison
 region: breadcrumbs
-weight: -38
+weight: -39
 provider: null
 plugin: 'facets_summary_block:summary'
 settings:

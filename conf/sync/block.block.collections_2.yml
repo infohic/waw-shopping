@@ -16,7 +16,7 @@ third_party_settings:
 id: collections_2
 theme: maison
 region: sitebar_first
-weight: -27
+weight: -30
 provider: null
 plugin: 'facet_block:collections'
 settings:

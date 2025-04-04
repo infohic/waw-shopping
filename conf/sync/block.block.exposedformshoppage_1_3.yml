@@ -15,8 +15,8 @@ third_party_settings:
     block_class: 'sort-by-exposedform sort-in-shop'
 id: exposedformshoppage_1_3
 theme: maison
-region: sitebar_first
-weight: -36
+region: breadcrumbs
+weight: -34
 provider: null
 plugin: 'views_exposed_filter_block:shop-page_1'
 settings:

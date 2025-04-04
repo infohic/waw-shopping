@@ -16,7 +16,7 @@ third_party_settings:
 id: color
 theme: maison
 region: sitebar_first
-weight: -26
+weight: -29
 provider: null
 plugin: 'facet_block:color'
 settings:
