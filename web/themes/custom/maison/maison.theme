@@ -373,11 +373,6 @@ function maison_preprocess_field(&$variables) {
   }
 }
 
-function maison_preprocess_views_view(&$variables) {
-  $view_title = &$variables["view_array"]["#title"]["#markup"];
-  $variables["view_title"] = $view_title;
-}
-
 /**
  * Fetches the checkout ID (order ID) for the current user.
  *
@@ -404,4 +399,14 @@ function get_user_checkout_id(AccountProxyInterface $current_user) {
 
   // Return NULL if no carts found.
   return NULL;
+}
+
+//Adding template for Blog pages
+function maison_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  $path = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
+
+  if (strpos($alias, '/blog') === 0) {
+    $suggestions[] = 'page__blog';
+  }
 }

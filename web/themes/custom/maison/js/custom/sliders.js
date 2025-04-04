@@ -295,38 +295,6 @@
         });
       }
 
-      $( document ).ready(function() {
-        $(context).find('.product-latest-category .view-content').slick({
-          slidesToShow: 6,
-          slidesToScroll: 1,
-          arrows: true,
-          fade: false,
-          adaptiveHeight: false,
-          infinite: true,
-          prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-          nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-          dots: false,
-          useTransform: true,
-          speed: 400,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-          responsive: [
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-              }
-            },
-            {
-              breakpoint: 768,
-              settings: {
-                slidesToShow: 2,
-                slidesToScroll: 2,
-              },
-            },]
-        });
-      });
-
       $(context).find('.paragraph-slider').slick({
         slidesToShow: 6,
         slidesToScroll: 1,

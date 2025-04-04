@@ -248,8 +248,8 @@ display:
         type: default
         options:
           grouping: {  }
-          row_class: col-12
-          default_row_class: false
+          row_class: 'col-6 col-sm-6 col-md-4 col-lg-2 shop-product'
+          default_row_class: true
       row:
         type: fields
       query:
