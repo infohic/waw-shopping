@@ -299,6 +299,7 @@
     border: none;
     color: #fff;
     height: 100%;
+    width: 80px;
     .field--name-body {
       display: flex;
       align-items: center;
@@ -377,7 +378,7 @@
     }
     .modal-content {
       border: none;
-      height: 100vh;
+      height: 100dvh;
       width: 100vw;
     }
     .filter-category {
@@ -393,10 +394,8 @@
   .mobile-filters.open {
     background: #fff;
     border-left: 2px solid;
-    .facet {
-      h2 {
-        color: #000;
-      }
+    h2 {
+      color: #000;
     }
     .item-list__checkbox {
       display: block;
@@ -417,10 +416,8 @@
     background: #000;
     border-bottom: 1px solid #ffffff;
     padding-bottom: 0;
-    .facet {
-      h2 {
-        color: #fff;
-      }
+    h2 {
+      color: #fff;
     }
     .facet-checkbox .facet-item {
       padding: 5px 20px;
@@ -474,7 +471,7 @@
     .facets-widget-checkbox,
     .facets-widget-dropdown {
       display: none;
-      height: calc(100vh - 147px);
+      height: calc(100dvh - 147px);
     }
     .js-facets-links {
       li {
@@ -524,8 +521,9 @@
     width: 100%;
     max-width: 100%;
     h2 {
-      padding: 30px 10px;
-      font-size: 15px;
+      padding: 15px 10px;
+      font-size: 12px;
+      width: 40%;
     }
   }
   .categories-facet {
@@ -636,6 +634,15 @@
       transform: rotate(180deg);
       top: 3px;
     }
+  }
+
+  .facet-summary {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    width: calc(100vw - 103px);
+    box-sizing: border-box;
+    scrollbar-width: none;
   }
 }
 

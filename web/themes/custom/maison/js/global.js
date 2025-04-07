@@ -227,6 +227,37 @@
         $('html').css('overflow', 'hidden');
       });
 
+      // Function to toggle 'open' class for the current facet and close others
+      function toggleFacet(facetClass) {
+        $(document).find('.facet').removeClass('open');
+        let selector = `[data-drupal-facet-id="${facetClass}"]`;
+        $(document).find(selector).closest('.facet').addClass('open');
+      }
+
+      // Handle facet checkbox changes
+      if (window.innerWidth > 768) {
+        jQuery(document).ajaxComplete(function () {
+          jQuery('.facet-checkbox').each(function() {
+            var facet = jQuery(this);
+            if (facet.find('input[type="checkbox"]:checked').length > 0) {
+              facet.addClass('open');
+            } else {
+              facet.removeClass('open');
+            }
+          });
+        });
+      }
+
+      // Handle the change event for mobile facets
+      if (window.innerWidth <= 768) {
+        jQuery(document).on('click', '.facet-item', function () {
+          let facetActive = $(this).closest('ul').attr('data-drupal-facet-id');
+          jQuery(document).ajaxComplete(function () {
+            toggleFacet(facetActive);
+          });
+        });
+      }
+
       //buttons functionality for mobile filters
       function createFacetButtons() {
         // Re-bind the apply button click functionality after appending

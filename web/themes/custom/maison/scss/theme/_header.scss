@@ -619,6 +619,21 @@ ul.sf-menu .sf-with-ul {
       }
     }
   }
+
+  .secondary-menu {
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+
+    #superfish-secondary {
+      justify-content: unset;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      scrollbar-width: none;
+    }
+  }
 }
 
 @media (max-width: 576px) {

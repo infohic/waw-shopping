@@ -385,43 +385,6 @@
           },]
       });
 
-      if (screen.width < 992) {
-        $(context).find('#superfish-secondary').slick({
-          slidesToShow: 8,
-          slidesToScroll: 1,
-          arrows: false,
-          fade: false,
-          adaptiveHeight: true,
-          infinite: false,
-          dots: false,
-          useTransform: true,
-          speed: 400,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-          responsive: [
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: 5,
-                slidesToScroll: 1,
-              }
-            },
-            {
-              breakpoint: 576,
-              settings: {
-                slidesToShow: 4,
-                slidesToScroll: 1,
-              }
-            },
-            {
-              breakpoint: 480,
-              settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-              }
-            },]
-        });
-      }
-
       if (screen.width < 768) {
         $(context).find('.articles-content .view-content').slick({
           slidesToShow: 1,
