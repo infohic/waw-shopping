@@ -3,6 +3,30 @@
 
   Drupal.behaviors.quantityUpdate = {
     attach: function (context, settings) {
+
+      //Change quantity max value (shouldn't be more than in stock it's)
+      function quantityStock() {
+        $('.stock', context).each(function () {
+          const stock = $(this);
+          const stockValue = stock.find('.qty-stock').text().trim();
+          const stockValueProd = stock.find('.field__item').text().trim();
+          const quantityFieldProd = stock.closest('.product-full').find('.field--name-quantity input');
+          if (quantityFieldProd.length) {
+            quantityFieldProd.attr('max', stockValueProd);
+          }
+          const quantityField = stock.closest('tr').find('.views-field-edit-quantity input');
+          if (quantityField.length) {
+            quantityField.attr('max', stockValue);
+          }
+        });
+      }
+      $(document).ready(function () {
+        quantityStock();
+      });
+      $(document).ajaxSuccess(function(event, xhr, settings) {
+        quantityStock();
+      });
+
       $(once('quantity-handlers', context.querySelectorAll('.minus, .plus'))).on('click', function (event) {
         const button = event.currentTarget;
         var row = button.closest('tr');

@@ -323,6 +323,9 @@ td.views-field-edit-quantity {
     .views-field-edit-quantity {
       display: none;
     }
+    .views-field-field-stock {
+      display: none;
+    }
   }
   tbody {
     position: relative;
@@ -473,6 +476,22 @@ td.views-field-edit-quantity {
         padding-top: 3px;
       }
     }
+  }
+  .stock {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: end;
+    height: 162px;
+    padding: 0;
+  }
+  .stock-block {
+    position: absolute;
+    left: 195px;
+    bottom: 0;
+    display: flex;
+    color: rgb(237, 85, 127);
+    gap: 5px;
   }
 }
 
@@ -706,6 +725,10 @@ td.views-field-edit-quantity {
         position: absolute;
         left: 140px;
       }
+    }
+    .stock-block {
+      left: 169px;
+      bottom: -12px;
     }
   }
   .view-commerce-cart-form {
