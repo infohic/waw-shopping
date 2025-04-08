@@ -89,11 +89,11 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.workinghumidity
     - image.style.webp_product_page_560x850
   module:
-    - colorbox
     - commerce_order
     - commerce_price
     - commerce_stock_field
     - field_formatter_class
+    - image
     - price_difference_formatter
     - text
     - video
@@ -102,22 +102,12 @@ targetEntityType: commerce_product_variation
 bundle: smart_entry
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 16
-    region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 16
     region: content
   field_brand:
     type: entity_reference_label
@@ -131,12 +121,10 @@ content:
     type: entity_reference_label
     label: inline
     settings:
-      link: false
+      link: true
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 2
     region: content
   field_discount_amount:
@@ -158,34 +146,26 @@ content:
     weight: 7
     region: content
   field_gallery:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 4
     region: content
   field_image:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -285,7 +265,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 18
+    weight: 17
     region: content
   sku:
     type: string
@@ -307,6 +287,7 @@ hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   color: true
   commerce_variation_cart_form: true
   costprice: true
@@ -325,6 +306,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   linavacol: true
   linavamor: true
   linbatlif: true

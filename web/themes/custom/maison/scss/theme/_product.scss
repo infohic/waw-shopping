@@ -1,6 +1,19 @@
 .path-product {
   .product-full {
     margin: 0 3rem;
+
+    .gallery-main-image {
+      .slick-track {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .slider-thumbnail {
+      display: flex !important;
+      justify-content: center;
+    }
+
     .gallery-section {
       .overlay-images {
         .gallery-image {
@@ -22,49 +35,41 @@
       }
 
       .gallery-slider {
-        margin: 10px 0;
+        position: relative;
+        width: 100%;
+        height: 100%;
 
-        .field--type-image {
-          display: -webkit-box;
-          display: -webkit-flex;
-          display: -ms-flexbox;
-          display: flex;
-          gap: 15px;
+        .slick-slide.active  {
+          img {
+            border: 2px double;
+          }
+        }
+
+        .slick-track {
+          padding: 0 !important;
+        }
+
+        .slick-prev {
+          display: none !important;
         }
 
         img {
-          width: 100%;
+          width: 130px;
+          height: 130px;
+          object-fit: cover;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+
+        .slick-slide {
+          margin: 10px 0;
         }
       }
 
-      .gallery-slider {
-        .slick-slide {
-          padding: 0 5px;
-        }
-
-        .prev-arrow {
-          left: -5%;
-
-          &:hover {
-            cursor: pointer;
-
-            span {
-              color: #ffffff;
-            }
-          }
-        }
-
-        .next-arrow {
-          right: -5%;
-
-          &:hover {
-            cursor: pointer;
-
-            span {
-              color: #ffffff;
-            }
-          }
-        }
+      .slider-main {
+        text-align: center;
+        display: flex !important;
+        justify-content: center;
       }
     }
 
@@ -138,7 +143,7 @@
         fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-color"] {
           .form-radios {
             input[checked="checked"] {
-              display: inline-block;
+              display: none;
               position: absolute;
               border: none;
               padding: 3px 42px 3px 3px;
@@ -164,21 +169,33 @@
             }
           }
         }
+        fieldset[data-drupal-selector="edit-purchased-entity-0-attributes-attribute-capacity"] {
+          .form-radios {
+            input[checked="checked"] {
+              background-color: black;
+            }
+          }
+        }
 
         fieldset {
-          margin: 10px 0 0 0;
+          margin: 25px 0;
 
-          .color_field__swatch {
-            outline: 1px solid #ebebeb;
+          .field--name-name {
+            padding-top: 5px;
+          }
+
+          input:checked + label .color_field__swatch {
+            outline: 4px #383739 double;
           }
 
           .form-radios {
             display: inline-flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 20px;
 
             .form-item {
               text-align: center;
+              padding: 0;
             }
 
             .form-item.form-item-purchased-entity-0-attributes-attribute-size {
@@ -217,10 +234,6 @@
           label {
             margin: 0;
             cursor: pointer;
-            //.field--name-field-color {
-            //  width: 26px;
-            //  height: 26px;
-            //}
           }
         }
       }
@@ -233,8 +246,12 @@
         }
       }
 
+      .field--name-field-brand {
+        margin-top: 25px;
+      }
+
       .field--name-shodes {
-        margin-top: 50px;
+        margin-top: 25px;
         max-width: 681px;
         font-size: 14px;
         line-height: 30px;
@@ -244,6 +261,10 @@
         p {
           margin: 0;
         }
+      }
+
+      .field--name-field-stock {
+        padding-bottom: 25px;
       }
 
       .field--name-variations {
@@ -312,24 +333,62 @@
         }
       }
 
+      .number-wrapper {
+        border: none;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin-right: 1em;
+
+        .minus, .plus {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border: 2px solid #ebebeb;
+          border-radius: 50%;
+          width: 35px;
+          height: 35px;
+          line-height: 35px;
+          transition: background-color 2ms;
+          user-select: none;
+          &:hover {
+            background-color: #ebebeb;
+          }
+        }
+        .plus {
+          padding-top: 3px;
+        }
+        .minus {
+          padding-bottom: 1px;
+        }
+      }
+
       .form-actions {
         display: inline-block;
-        margin: 0 0 10px 0;
+        margin: 0;
+        padding-bottom: 25px;
 
         input {
           padding: 19px 26px 16px 26px;
+          border-radius: 5px;
+          background: none;
+          background-color: #000;
+          border: 1px solid #000;
+          transition: all 300ms;
           &:disabled {
             background-color: #383739;
             cursor: not-allowed;
           }
         }
 
+        .button:hover {
+          color: #000;
+          background-color: transparent;
+        }
       }
 
       .extra-fields {
         border-top: 2px solid #ebebeb;
-        display: flex;
-        flex-wrap: wrap;
 
         .field__item {
           color: #383739;
@@ -365,17 +424,30 @@
           }
         }
 
-        .field--label-inline:nth-child(2n+1) {
-          width: 50%;
-        }
-
-        .field--label-inline:nth-child(2n) {
-          width: 50%;
+        .field--name-field-category {
+          a {
+            background-color: #383739;
+            padding: 5px 10px;
+            font-size: 14px;
+            line-height: 24px;
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 5px;
+          }
+          .field__items {
+            gap: 10px;
+            .field__item {
+              padding: 0;
+              &:after {
+                content: none;
+              }
+            }
+          }
         }
       }
 
       .field--type-ds {
-        padding-top: 30px;
+        padding-top: 25px;
 
         a {
           color: #000;
@@ -437,7 +509,6 @@
         }
       }
     }
-
     .timer {
       .field--name-field-promo-end-date {
         display: none;
@@ -601,9 +672,6 @@
 }
 
 @media (max-width: 1200px) {
-  .path-product .product-info-section .form-actions input:first-child {
-    margin: 0 0 20px 0;
-  }
   .path-product {
     .block-views-blockproduct-blocks-block-2 {
       .row {
@@ -642,15 +710,6 @@
       }
     }
   }
-  .path-product .product-info-section .form-actions input {
-    margin: 0 0 20px 0;
-  }
-  .path-product .gallery-section .gallery-slider .prev-arrow {
-    left: 5%;
-  }
-  .path-product .gallery-section .gallery-slider .next-arrow {
-    right: 5%;
-  }
   .path-product {
     .block-views-blockproduct-blocks-block-2 {
       .row {
@@ -660,6 +719,10 @@
           }
         }
       }
+    }
+
+    .product-full .product-info-section .field--type-ds {
+      padding-bottom: 25px;
     }
   }
   .products-slider {
@@ -694,6 +757,29 @@
   .path-product {
     .product-full {
       margin: auto;
+    }
+
+    .gallery-slider {
+      display: none;
+    }
+
+    .slider-main {
+      display: flex !important;
+      justify-content: center;
+    }
+
+    .slick-dots {
+      top: 99%;
+
+      li button:before {
+        border: 0;
+        background: #ddd;
+        border-radius: 50%;
+      }
+
+      li.slick-active button:before {
+        background: #444;
+      }
     }
 
     .product-info-section {
@@ -746,5 +832,14 @@
     .slick-slider {
       padding: 0;
     }
+  }
+}
+
+@media (max-width: 380px) {
+  .path-product .product-info-section .form-actions input:first-child {
+    margin-bottom: 20px;
+  }
+  .path-product .product-info-section .form-actions input:last-child {
+    margin-left: 0;
   }
 }

@@ -1,9 +1,9 @@
-uuid: e3550e92-f6d5-4833-92cd-08c7ada8b850
+uuid: b8677e46-8071-4c90-99bd-9c00d32b9683
 langcode: en
 status: true
 dependencies:
   config:
-    - views.view.product_category_latest
+    - views.view.products_by_category
   module:
     - block_classes
     - system
@@ -13,18 +13,17 @@ dependencies:
 third_party_settings:
   block_classes:
     block_class: product-latest-category
-id: product_category_latest
+id: maison_views_block__products_by_category_block_1
 theme: maison
 region: content
-weight: -29
+weight: 0
 provider: null
-plugin: 'views_block:product_category_latest-block_latest_category'
+plugin: 'views_block:products_by_category-block_1'
 settings:
-  id: 'views_block:product_category_latest-block_latest_category'
+  id: 'views_block:products_by_category-block_1'
   label: ''
   label_display: '0'
   provider: views
-  context_mapping: {  }
   views_label: ''
   items_per_page: none
 visibility:

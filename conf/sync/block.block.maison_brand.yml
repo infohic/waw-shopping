@@ -1,0 +1,40 @@
+uuid: e19193f9-1c48-41d7-9de5-e2a7326bb048
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.variations_product_variation_brand
+  module:
+    - block_classes
+    - facets
+    - mobile_detect
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet brand-facet facet-checkbox'
+id: maison_brand
+theme: maison
+region: facets_region
+weight: -37
+provider: null
+plugin: 'facet_block:variations_product_variation_brand'
+settings:
+  id: 'facet_block:variations_product_variation_brand'
+  label: Brand
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: maison_brand
+visibility:
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      phone: phone
+      tablet: tablet
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

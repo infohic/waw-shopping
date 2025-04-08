@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.toys_games.wawcategory
     - field.field.commerce_product_variation.toys_games.weight
     - field.field.commerce_product_variation.toys_games.weightgeneral
+    - field.field.commerce_product_variation.toys_games.youvidid
   module:
     - commerce_order
     - field_formatter_class
@@ -108,6 +109,7 @@ hidden:
   field_supplier: true
   field_video: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true
@@ -138,3 +140,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

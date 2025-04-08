@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.home_kitchen.wawcategory
     - field.field.commerce_product_variation.home_kitchen.weight
     - field.field.commerce_product_variation.home_kitchen.weightgeneral
+    - field.field.commerce_product_variation.home_kitchen.youvidid
 id: commerce_product_variation.home_kitchen.sku
 targetEntityType: commerce_product_variation
 bundle: home_kitchen
@@ -97,6 +98,7 @@ hidden:
   field_supplier: true
   field_video: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true
@@ -126,3 +128,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

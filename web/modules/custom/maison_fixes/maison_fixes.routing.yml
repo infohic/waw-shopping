@@ -13,3 +13,30 @@ maison_fixes.ajax_remove:
     _title: 'Remove item from cart'
   requirements:
     _permission: 'access content'
+
+maison_fixes.update_cart_quantity:
+  path: '/maison_fixes/ajax/updateCartQuantity'
+  defaults:
+    _controller: '\Drupal\maison_fixes\Controller\AjaxUpdateQuantityCart::updateCartQuantity'
+    _title: 'Update Cart Quantity'
+  requirements:
+    _permission: 'access content'
+
+maison_fixes.custom_variation.load:
+  path: '/custom-variation/load'
+  defaults:
+    _controller: 'Drupal\maison_fixes\Controller\VariationController::loadVariation'
+    _title: 'Load Variation'
+  requirements:
+    _permission: 'access content'
+  methods: ['POST']
+
+maison_fixes.express_checkout:
+  path: '/maison_fixes/express-checkout/{checkout_id}'
+  defaults:
+    _controller: '\Drupal\maison_fixes\Controller\AjaxAddToCartController::redirectToOrder'
+    _title: 'Express Checkout'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'

@@ -1,0 +1,19 @@
+uuid: d3061e3c-257d-4eaf-b61c-4ee6f4f464ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.toys_games
+    - field.storage.commerce_product_variation.youvidid
+id: commerce_product_variation.toys_games.youvidid
+field_name: youvidid
+entity_type: commerce_product_variation
+bundle: toys_games
+label: 'YouTube Video ID'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

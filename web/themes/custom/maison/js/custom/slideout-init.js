@@ -13,8 +13,10 @@ jQuery(document).ready(function($) {
   // Toggle button
   document.querySelector('.burger-icon').addEventListener('click', function() {
     slideout.toggle();
-    var topValue = $('body').css('padding-top');
+    var topValue = $('.top-header').height();
+    var topValueToolbar = $('body').css('padding-top');
     $(".slideout-menu").css("top", topValue);
+    $(".slideout-menu").css("padding-top", topValueToolbar);
   });
   slideout.on('beforeopen', function() {
     document.querySelector('.slideout-toggle--fixed').classList.add('js-slideout-toggle--fixed-open');

@@ -61,9 +61,11 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
     - responsive_image.styles.mobile_product
   module:
     - commerce_order
+    - commerce_stock_field
     - field_formatter_class
     - price_difference_formatter
     - responsive_image
@@ -76,12 +78,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 9
+    weight: 10
     region: content
   field_gallery:
     type: responsive_image
@@ -115,7 +117,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_price_original:
     type: commerce_price_calculated
@@ -132,7 +134,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 6
+    weight: 7
+    region: content
+  field_stock:
+    type: commerce_stock_level_simple
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
     region: content
   onsale:
     type: string
@@ -140,7 +149,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   price:
     type: price_difference_formatter
@@ -160,14 +169,14 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 7
+    weight: 8
     region: content
   salemessage:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   title:
     type: string
@@ -175,7 +184,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
 hidden:
   attribute_capacity: true
@@ -201,13 +210,13 @@ hidden:
   field_discount_amount: true
   field_final_price: true
   field_promo_end_date: true
-  field_stock: true
   field_supplier: true
   field_video: true
   for: true
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true
@@ -236,3 +245,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

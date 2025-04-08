@@ -162,6 +162,10 @@ dependencies:
     - field.field.commerce_product_variation.electronics.processorcore
     - field.field.commerce_product_variation.electronics.processorspeed
     - field.field.commerce_product_variation.electronics.processortype
+    - field.field.commerce_product_variation.electronics.proenddat
+    - field.field.commerce_product_variation.electronics.proendhou
+    - field.field.commerce_product_variation.electronics.prostahou
+    - field.field.commerce_product_variation.electronics.pstadat
     - field.field.commerce_product_variation.electronics.quantity
     - field.field.commerce_product_variation.electronics.rammeminssiz
     - field.field.commerce_product_variation.electronics.reatopub
@@ -211,6 +215,7 @@ dependencies:
     - field.field.commerce_product_variation.electronics.wircomtec
     - field.field.commerce_product_variation.electronics.wirnettec
     - field.field.commerce_product_variation.electronics.worwitws
+    - field.field.commerce_product_variation.electronics.youvidid
   module:
     - commerce_order
     - field_formatter_class
@@ -348,6 +353,7 @@ hidden:
   isbn: true
   keybaccolsup: true
   keyboarddescription: true
+  langcode: true
   lcdtype: true
   lencoades: true
   lenstype: true
@@ -402,6 +408,10 @@ hidden:
   processorspeed: true
   processortype: true
   product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
   quantity: true
   rammeminssiz: true
   reatopub: true
@@ -454,3 +464,4 @@ hidden:
   wircomtec: true
   wirnettec: true
   worwitws: true
+  youvidid: true

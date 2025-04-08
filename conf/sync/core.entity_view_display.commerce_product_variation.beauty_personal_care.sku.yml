@@ -11,6 +11,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.attribute_size
     - field.field.commerce_product_variation.beauty_personal_care.capacity
     - field.field.commerce_product_variation.beauty_personal_care.collections
+    - field.field.commerce_product_variation.beauty_personal_care.color
     - field.field.commerce_product_variation.beauty_personal_care.concern
     - field.field.commerce_product_variation.beauty_personal_care.costprice
     - field.field.commerce_product_variation.beauty_personal_care.couofdis
@@ -73,6 +74,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.volume
     - field.field.commerce_product_variation.beauty_personal_care.weight
     - field.field.commerce_product_variation.beauty_personal_care.width
+    - field.field.commerce_product_variation.beauty_personal_care.youvidid
 id: commerce_product_variation.beauty_personal_care.sku
 targetEntityType: commerce_product_variation
 bundle: beauty_personal_care
@@ -95,6 +97,7 @@ hidden:
   attribute_size: true
   capacity: true
   collections: true
+  color: true
   commerce_variation_cart_form: true
   concern: true
   costprice: true
@@ -127,6 +130,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true
@@ -166,3 +170,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

@@ -76,9 +76,11 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.wpshape
     - field.field.commerce_product_variation.pet_accessories.wpsize
     - field.field.commerce_product_variation.pet_accessories.wpspecialdiet
+    - field.field.commerce_product_variation.pet_accessories.youvidid
     - responsive_image.styles.mobile_product
   module:
     - commerce_order
+    - commerce_stock_field
     - field_formatter_class
     - price_difference_formatter
     - responsive_image
@@ -91,12 +93,12 @@ content:
   add_to_cart_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 9
+    weight: 10
     region: content
   add_to_wishlist_link:
     settings: {  }
     third_party_settings: {  }
-    weight: 10
+    weight: 11
     region: content
   field_gallery:
     type: responsive_image
@@ -109,7 +111,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 7
+    weight: 8
     region: content
   field_image:
     type: responsive_image
@@ -122,7 +124,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 6
+    weight: 7
     region: content
   field_out_of_stock:
     type: string
@@ -130,7 +132,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_price_original:
     type: commerce_price_calculated
@@ -148,6 +150,13 @@ content:
       field_formatter_class:
         class: ''
     weight: 3
+    region: content
+  field_stock:
+    type: commerce_stock_level_simple
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
     region: content
   onsale:
     type: string
@@ -175,7 +184,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 5
+    weight: 6
     region: content
   salemessage:
     type: text_default
@@ -190,7 +199,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   title:
     type: string
@@ -225,13 +234,13 @@ hidden:
   field_discount_amount: true
   field_final_price: true
   field_promo_end_date: true
-  field_stock: true
   field_supplier: true
   field_video: true
   for: true
   grossweight: true
   height: true
   imageready: true
+  langcode: true
   list_price: true
   metadescription: true
   metakeywords: true
@@ -273,3 +282,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

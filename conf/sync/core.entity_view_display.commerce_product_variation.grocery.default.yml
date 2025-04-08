@@ -36,6 +36,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.name
     - field.field.commerce_product_variation.grocery.onsale
     - field.field.commerce_product_variation.grocery.pritaxexc
+    - field.field.commerce_product_variation.grocery.productingredients
     - field.field.commerce_product_variation.grocery.proenddat
     - field.field.commerce_product_variation.grocery.proendhou
     - field.field.commerce_product_variation.grocery.prostahou
@@ -52,13 +53,13 @@ dependencies:
     - field.field.commerce_product_variation.grocery.wawcategory
     - field.field.commerce_product_variation.grocery.weight
     - field.field.commerce_product_variation.grocery.weightgeneral
+    - field.field.commerce_product_variation.grocery.youvidid
     - image.style.webp_product_page_560x850
   module:
-    - colorbox
     - commerce_order
     - commerce_stock_field
-    - ds
     - field_formatter_class
+    - image
     - price_difference_formatter
     - text
     - video
@@ -67,22 +68,12 @@ targetEntityType: commerce_product_variation
 bundle: grocery
 mode: default
 content:
-  attribute_color:
-    type: entity_reference_label
-    label: inline
-    settings:
-      link: false
-    third_party_settings:
-      field_formatter_class:
-        class: ''
-    weight: 10
-    region: content
   description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 11
     region: content
   field_brand:
     type: entity_reference_label
@@ -90,49 +81,39 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   field_category:
     type: entity_reference_label
     label: inline
     settings:
-      link: false
+      link: true
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 5
     region: content
   field_gallery:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 7
     region: content
   field_image:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -168,14 +149,14 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
   field_video:
     type: video_url
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
   onsale:
     type: string
@@ -217,7 +198,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   sku:
     type: string
@@ -235,10 +216,19 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 15
+    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
   attribute_capacity: true
+  attribute_color: true
   attribute_size: true
   capacity: true
   color: true
@@ -256,6 +246,7 @@ hidden:
   field_out_of_stock: true
   field_supplier: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true
@@ -265,6 +256,7 @@ hidden:
   name: true
   pritaxexc: true
   product_id: true
+  productingredients: true
   proenddat: true
   proendhou: true
   prostahou: true

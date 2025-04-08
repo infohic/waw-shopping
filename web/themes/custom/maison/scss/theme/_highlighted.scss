@@ -23,6 +23,11 @@
       color: #111111;
     }
   }
+  .field--name-field-image {
+    img {
+      width: 100%;
+    }
+  }
 }
 
 @media (max-width: 992px) {

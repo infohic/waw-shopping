@@ -54,6 +54,7 @@ dependencies:
     - field.field.commerce_product_variation.coffee_accessories.wawcategory
     - field.field.commerce_product_variation.coffee_accessories.weight
     - field.field.commerce_product_variation.coffee_accessories.weightgeneral
+    - field.field.commerce_product_variation.coffee_accessories.youvidid
     - image.style.webp_
   module:
     - field_formatter_class
@@ -115,6 +116,7 @@ hidden:
   field_supplier: true
   field_video: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true
@@ -144,3 +146,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

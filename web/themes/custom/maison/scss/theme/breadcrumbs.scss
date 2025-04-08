@@ -1,7 +1,101 @@
+.region-breadcrumbs {
+
+  .block-facets-summary-blocksummary {
+    ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  .facet-summary-item--facet {
+    a {
+      position: relative;
+      display: flex;
+      gap: 5px;
+      background-color: #383739;
+      padding: 4px 10px 2px;
+      font-size: 12px;
+      line-height: 20px;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 5px;
+      align-items: center;
+    }
+  }
+
+  .facet-summary-item--facet {
+    display: flex;
+
+    .field--name-field-color {
+      display: none;
+    }
+  }
+
+  .facet-item__status {
+    display: none;
+  }
+
+  .facet-summary-item--clear {
+    display: flex;
+  }
+
+  .facet-item__title {
+    display: none;
+  }
+
+  .facet-summary-item--clear {
+    a {
+      position: relative;
+      display: flex;
+      gap: 5px;
+      background-color: #383739;
+      padding: 4px 10px 2px;
+      font-size: 12px;
+      line-height: 20px;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 5px;
+      align-items: center;
+    }
+  }
+}
+
+.path-shop {
+  .region-breadcrumbs {
+    z-index: 1;
+    max-width: 100%;
+    background-color: #e9ecef;
+    padding: 5px 20px;
+    min-height: 38px;
+  }
+}
+
+.breadcrumbs.breadcrumbs-fixed {
+  position: fixed;
+  width: 100%;
+  z-index: 103;
+}
+
+.content__section {
+  .block-facets-summary-blocksummary {
+    display: none;
+  }
+}
+
+.path-shop {
+  .block-system-breadcrumb-block {
+    display: none;
+  }
+}
+
 .block-system-breadcrumb-block {
-  z-index: 1;
-  max-width: 100%;
-  background-color: #e9ecef;
+  .breadcrumb {
+    padding: 10px 15px;
+  }
+
   .breadcrumb-img {
     border: none;
     background: none;

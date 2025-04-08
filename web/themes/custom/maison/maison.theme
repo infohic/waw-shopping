@@ -2,7 +2,9 @@
 
 use Drupal\commerce\PurchasableEntityInterface;
 use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Theme\ThemeSettings;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Template\Attribute;
@@ -32,6 +34,15 @@ function maison_preprocess_commerce_product__details(&$variables) {
 
     $variables['product']['variation_field_gallery'] = $product['variation_field_gallery'];
   }
+  if (isset($variables['product']['variation_field_stock']) && !empty($variables['product']['variation_field_stock'])) {
+    $stock_value = $variables['product']['variation_field_stock'][0]['#value'] ?? NULL;
+    $stock = (int) $stock_value;
+    if ($stock < 1) {
+      $variables["product"]["out_of_stock"] = "Out of stock";
+    } else {
+      unset($variables["product"]["out_of_stock"]);
+    }
+  }
 }
 
 /**
@@ -51,6 +62,15 @@ function maison_preprocess_commerce_cart_block(&$variables)
 {
   $variables["count_text"] = $variables["count"];
   $variables["icon"]["#uri"] = '/themes/custom/maison/images/cart.png';
+
+  // Fetch the current user object.
+  $current_user = \Drupal::currentUser();
+
+  // Get the checkout ID for the current user.
+  $checkout_id = get_user_checkout_id($current_user);
+
+  // Pass the checkout ID to the variables.
+  $variables['checkout_id'] = $checkout_id ?: 'default'; // Fallback if no ID found.
 }
 
 /**
@@ -128,6 +148,24 @@ function maison_preprocess_page(&$variables) {
     $variables['#attached']['library'][] = 'maison/shop_js';
   }
 
+  //Change place for title and description in Article pages
+  $current_route = \Drupal::routeMatch();
+  $node = $current_route->getParameter('node');
+  if (isset($node)) {
+    if ($node->getType() === "article") {
+      $page_title = $node->getTitle();
+      $variables['page']['article_title'] = $page_title;
+
+      $description = $node->get('field_description')->processed;
+      $variables['page']['article_description'] = $description;
+    }
+  }
+
+  if (\Drupal::routeMatch()->getRouteName() === 'view.shop.page_1') {
+    \Drupal::service('page_cache_kill_switch')->trigger();
+    // Disable cache for this page for both anonymous and authenticated users.
+    $variables['#cache']['max-age'] = 0;
+  }
 }
 
 /**
@@ -278,6 +316,7 @@ function maison_form_alter(&$form, $form_state, $form_id) {
 function maison_preprocess_commerce_product(&$variable)
 {
   $product = $variable['product_entity'];
+  $variable['product_id'] = $product->id();
   if ($product instanceof ProductInterface) {
     $variations = $product->getVariations();
     foreach ($variations as $variation) {
@@ -305,5 +344,69 @@ function maison_preprocess_superfish(&$variables) {
         }
       }
     }
+  }
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function maison_preprocess_field(&$variables) {
+  //Replace default path for categories
+  if ($variables["element"]["#field_name"] === "field_category") {
+    foreach ($variables["items"] as &$item) {
+      if (isset($item['content']['#url'])) {
+        $url_object = $item['content']['#url'];
+        $current_path = $url_object->toString();
+        if (strpos($current_path, '/categories/') !== false) {
+          $taxonomy_id = $url_object->getRouteParameters()['taxonomy_term'];
+          $modified_path = str_replace('/categories/', '/shop/category/', $current_path) . '-' . $taxonomy_id;
+        }
+        elseif (strpos($current_path, '/category/') !== false) {
+          $modified_path = '/shop' . $current_path;
+        }
+        else {
+          $modified_path = $current_path;
+        }
+        $item['link'] = Url::fromUri('internal:' . $modified_path)->toString();
+      }
+    }
+  }
+}
+
+/**
+ * Fetches the checkout ID (order ID) for the current user.
+ *
+ * @param \Drupal\Core\Session\AccountProxyInterface $current_user
+ *   The current user service.
+ *
+ * @return int|null
+ *   The order ID (checkout ID) if found, otherwise NULL.
+ */
+function get_user_checkout_id(AccountProxyInterface $current_user) {
+  // Load the cart provider service.
+  /** @var \Drupal\commerce_cart\CartProviderInterface $cart_provider */
+  $cart_provider = \Drupal::service('commerce_cart.cart_provider');
+
+  // Get the cart orders for the current user.
+  $carts = $cart_provider->getCarts();
+
+  // If there's at least one cart, return its order ID.
+  if (!empty($carts)) {
+    /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+    $order = reset($carts);
+    return $order->id();
+  }
+
+  // Return NULL if no carts found.
+  return NULL;
+}
+
+//Adding template for Blog pages
+function maison_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  $path = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
+
+  if (strpos($alias, '/blog') === 0) {
+    $suggestions[] = 'page__blog';
   }
 }

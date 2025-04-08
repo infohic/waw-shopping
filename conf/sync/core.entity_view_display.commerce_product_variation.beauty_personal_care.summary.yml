@@ -11,6 +11,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.attribute_size
     - field.field.commerce_product_variation.beauty_personal_care.capacity
     - field.field.commerce_product_variation.beauty_personal_care.collections
+    - field.field.commerce_product_variation.beauty_personal_care.color
     - field.field.commerce_product_variation.beauty_personal_care.concern
     - field.field.commerce_product_variation.beauty_personal_care.costprice
     - field.field.commerce_product_variation.beauty_personal_care.couofdis
@@ -73,6 +74,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.volume
     - field.field.commerce_product_variation.beauty_personal_care.weight
     - field.field.commerce_product_variation.beauty_personal_care.width
+    - field.field.commerce_product_variation.beauty_personal_care.youvidid
     - image.style.product_page
   module:
     - colorbox
@@ -100,13 +102,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: product_small
-      colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: product_small
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -118,13 +120,13 @@ content:
     type: colorbox
     label: hidden
     settings:
-      colorbox_node_style: product_page
-      colorbox_node_style_first: ''
       colorbox_image_style: ''
       colorbox_gallery: post
       colorbox_gallery_custom: ''
       colorbox_caption: auto
       colorbox_caption_custom: ''
+      colorbox_node_style: product_page
+      colorbox_node_style_first: ''
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -159,6 +161,7 @@ hidden:
   attribute_size: true
   capacity: true
   collections: true
+  color: true
   commerce_variation_cart_form: true
   concern: true
   costprice: true
@@ -188,6 +191,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true
@@ -227,3 +231,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

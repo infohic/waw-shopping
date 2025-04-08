@@ -9,7 +9,7 @@ dependencies:
 id: checkoutprogress
 theme: maison
 region: breadcrumbs
-weight: -30
+weight: -35
 provider: null
 plugin: commerce_checkout_progress
 settings:

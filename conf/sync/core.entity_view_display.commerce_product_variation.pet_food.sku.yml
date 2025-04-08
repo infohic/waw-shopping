@@ -84,6 +84,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_food.wpshape
     - field.field.commerce_product_variation.pet_food.wpsize
     - field.field.commerce_product_variation.pet_food.wpspecialdiet
+    - field.field.commerce_product_variation.pet_food.youvidid
 id: commerce_product_variation.pet_food.sku
 targetEntityType: commerce_product_variation
 bundle: pet_food
@@ -138,6 +139,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   metadescription: true
   metakeywords: true
@@ -188,3 +190,4 @@ hidden:
   wpshape: true
   wpsize: true
   wpspecialdiet: true
+  youvidid: true

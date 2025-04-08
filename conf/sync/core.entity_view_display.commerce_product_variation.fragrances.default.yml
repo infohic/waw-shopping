@@ -60,14 +60,15 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
     - image.style.webp_product_page_560x850
   module:
-    - colorbox
     - commerce_order
     - commerce_price
     - commerce_stock_field
     - ds
     - field_formatter_class
+    - image
     - price_difference_formatter
     - text
     - video
@@ -113,12 +114,10 @@ content:
     type: entity_reference_label
     label: inline
     settings:
-      link: false
+      link: true
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 5
     region: content
   field_cost_price:
@@ -149,34 +148,26 @@ content:
     weight: 21
     region: content
   field_gallery:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_node_style: webp_
-      colorbox_node_style_first: ''
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
-      ds:
-        ds_limit: ''
     weight: 7
     region: content
   field_image:
-    type: colorbox
+    type: image
     label: hidden
     settings:
-      colorbox_node_style: webp_product_page_560x850
-      colorbox_node_style_first: ''
-      colorbox_image_style: webp_product_page_560x850
-      colorbox_gallery: post
-      colorbox_gallery_custom: ''
-      colorbox_caption: auto
-      colorbox_caption_custom: ''
+      image_link: ''
+      image_style: webp_product_page_560x850
+      image_loading:
+        attribute: lazy
     third_party_settings:
       field_formatter_class:
         class: ''
@@ -337,6 +328,14 @@ content:
     third_party_settings: {  }
     weight: 13
     region: content
+  youvidid:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 28
+    region: content
 hidden:
   attribute_capacity: true
   attribute_color: true
@@ -356,6 +355,7 @@ hidden:
   for: true
   height: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true

@@ -5,7 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.article.body
+    - field.field.node.article.field_blocks
     - field.field.node.article.field_comment
+    - field.field.node.article.field_description
     - field.field.node.article.field_gallery_images
     - field.field.node.article.field_image
     - field.field.node.article.field_tags
@@ -60,8 +62,11 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_blocks: true
   field_comment: true
+  field_description: true
   field_gallery_images: true
   field_tags: true
+  langcode: true
   links: true
   search_api_excerpt: true

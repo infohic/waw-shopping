@@ -53,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.tools_home_improvement.wawcategory
     - field.field.commerce_product_variation.tools_home_improvement.weight
     - field.field.commerce_product_variation.tools_home_improvement.weightgeneral
+    - field.field.commerce_product_variation.tools_home_improvement.youvidid
     - image.style.webp_
   module:
     - field_formatter_class
@@ -113,6 +114,7 @@ hidden:
   field_supplier: true
   field_video: true
   imageready: true
+  langcode: true
   list_price: true
   manufacturer: true
   materialiomi: true
@@ -142,3 +144,4 @@ hidden:
   wawcategory: true
   weight: true
   weightgeneral: true
+  youvidid: true

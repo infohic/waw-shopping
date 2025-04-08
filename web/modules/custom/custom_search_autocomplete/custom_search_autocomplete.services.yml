@@ -1,0 +1,5 @@
+services:
+  custom_search_autocomplete.route_subscriber:
+    class: Drupal\custom_search_autocomplete\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }

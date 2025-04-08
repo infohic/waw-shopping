@@ -8,6 +8,7 @@ module:
   advagg_css_minify: 0
   advagg_js_minify: 0
   advagg_mod: 0
+  ajax_loader: 0
   automated_cron: 0
   better_exposed_filters: 0
   big_pipe: 0
@@ -66,6 +67,7 @@ module:
   csv_importer: 0
   csv_serialization: 0
   ctools: 0
+  custom_search_autocomplete: 0
   datetime: 0
   dblog: 0
   devel: 0
@@ -106,6 +108,7 @@ module:
   jquery_ui_slider: 0
   jquery_ui_touch_punch: 0
   js_cookie: 0
+  language: 0
   layout_discovery: 0
   link: 0
   locker: 0
@@ -190,6 +193,9 @@ module:
   search_api: 0
   search_api_autocomplete: 0
   search_api_db: 0
+  search_api_solr: 0
+  search_api_solr_admin: 0
+  search_api_solr_autocomplete: 0
   security_review: 0
   seo_checklist: 0
   serialization: 0
@@ -227,6 +233,7 @@ module:
   views_data_export: 0
   views_dynamic_fields_and_filters: 0
   views_field_view: 0
+  views_load_more: 0
   views_ui: 0
   ds: 1
   mdm_shop: 1
