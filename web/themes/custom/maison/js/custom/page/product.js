@@ -38,6 +38,8 @@
                 handleCartBlock();
               }
 
+              Drupal.attachBehaviors($('.cart--cart-block')[0], Drupal.settings);
+
               // Add a message after overlay-links div
               $button.closest('.product-wrapper').find('.overlay-links').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
               $button.closest('.mirror-paragraph').find('.container-buttons').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');

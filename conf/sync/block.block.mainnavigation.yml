@@ -11,7 +11,7 @@ dependencies:
 id: mainnavigation
 theme: maison
 region: top_header_first
-weight: -36
+weight: -37
 provider: null
 plugin: 'system_menu_block:main'
 settings:

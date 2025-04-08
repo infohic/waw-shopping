@@ -122,6 +122,66 @@
         }]
       });
 
+      let galleryMainImg = $('.gallery-main-image', context);
+      if (galleryMainImg.length > 0 && !galleryMainImg.hasClass('slick-initialized')) {
+        galleryMainImg.slick({
+          lazyLoad: 'ondemand',
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          infinite: true,
+          arrows: false,
+          fade: true,
+          verticalSwiping: false,
+          responsive: [{
+            breakpoint: 768,
+            settings: {
+              dots: true,
+            }
+          }]
+        });
+
+        galleryMainImg.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+          $('.gallery-slider .slick-slide').removeClass('active');
+          $('.gallery-slider .slick-slide[data-slick-index="' + nextSlide + '"]').addClass('active');
+        });
+      }
+
+      let gallerySliderImg = $('.gallery-slider', context);
+      if (gallerySliderImg.length > 0 && !gallerySliderImg.hasClass('slick-initialized')) {
+        gallerySliderImg.slick({
+          slidesToShow: 4,
+          slidesToScroll: 4,
+          asNavFor: '.gallery-main-image',
+          vertical: true,
+          verticalSwiping: true,
+          horizontalSwiping: false,
+          arrows: true,
+          infinite: false,
+          nextArrow: '<div class="gallery-arrow"><span>⌃</span></div>',
+        });
+
+        $('.gallery-slider .slick-slide').on('click', function (e) {
+          e.preventDefault();
+          var index = $(this).data('slick-index');
+          $('.gallery-main-image').slick('slickGoTo', index);
+        });
+
+        $('.gallery-slider .slick-slide[data-slick-index="0"]').addClass('active');
+      }
+
+      document.querySelectorAll('.youtube-thumbnail').forEach(thumbnail => {
+        thumbnail.addEventListener('click', function () {
+          var iframe = document.createElement('iframe');
+          iframe.src = this.dataset.video;
+          iframe.width = '100%';
+          iframe.height = 'auto';
+          iframe.frameBorder = '0';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          this.parentNode.replaceChild(iframe, this);
+        });
+      });
+
       $(context).find('.field--name-field-cards').slick({
         slidesToShow: 3,
         slidesToScroll: 1,
@@ -202,65 +262,38 @@
           }]
       });
 
-      $(context).find('.products-slider .view-content').slick({
-        slidesToShow: 6,
-        slidesToScroll: 1,
-        arrows: true,
-        fade: false,
-        adaptiveHeight: false,
-        infinite: true,
-        prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-        nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-        dots: false,
-        useTransform: true,
-        speed: 400,
-        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-        responsive: [
-          {
-          breakpoint: 992,
-          settings: {
-            slidesToShow: 3,
-            slidesToScroll: 1,
-          }
-        },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 2,
+      let productSlider = $(context).find('.products-slider .view-content');
+      if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
+        $(context).find('.products-slider .view-content').slick({
+          slidesToShow: 6,
+          slidesToScroll: 1,
+          arrows: true,
+          fade: false,
+          adaptiveHeight: false,
+          infinite: true,
+          prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+          nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+          dots: false,
+          useTransform: true,
+          speed: 400,
+          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+          responsive: [
+            {
+              breakpoint: 992,
+              settings: {
+                slidesToShow: 3,
+                slidesToScroll: 1,
+              }
             },
-          },]
-      });
-
-      $(context).find('.view-product-category-latest .view-content').slick({
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: true,
-        fade: false,
-        adaptiveHeight: false,
-        infinite: true,
-        prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-        nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-        dots: false,
-        useTransform: true,
-        speed: 400,
-        cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-        responsive: [
-          {
-            breakpoint: 992,
-            settings: {
-              slidesToShow: 3,
-              slidesToScroll: 1,
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 2,
-            },
-          },]
-      });
+            {
+              breakpoint: 768,
+              settings: {
+                slidesToShow: 2,
+                slidesToScroll: 2,
+              },
+            },]
+        });
+      }
 
       $(context).find('.paragraph-slider').slick({
         slidesToShow: 6,
@@ -351,43 +384,6 @@
             },
           },]
       });
-
-      if (screen.width < 992) {
-        $(context).find('#superfish-secondary').slick({
-          slidesToShow: 8,
-          slidesToScroll: 1,
-          arrows: false,
-          fade: false,
-          adaptiveHeight: true,
-          infinite: false,
-          dots: false,
-          useTransform: true,
-          speed: 400,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-          responsive: [
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: 5,
-                slidesToScroll: 1,
-              }
-            },
-            {
-              breakpoint: 576,
-              settings: {
-                slidesToShow: 4,
-                slidesToScroll: 1,
-              }
-            },
-            {
-              breakpoint: 480,
-              settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-              }
-            },]
-        });
-      }
 
       if (screen.width < 768) {
         $(context).find('.articles-content .view-content').slick({

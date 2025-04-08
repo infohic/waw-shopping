@@ -16,7 +16,7 @@ third_party_settings:
 id: concactinfo
 theme: maison
 region: sitebar_first
-weight: -28
+weight: -32
 provider: null
 plugin: 'block_content:06def0a1-2382-458c-ac5f-6ada774f6376'
 settings:

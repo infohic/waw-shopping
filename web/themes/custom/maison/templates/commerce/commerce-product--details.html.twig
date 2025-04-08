@@ -51,15 +51,22 @@
           {{ product.variation_price }}
       </div>
       <h3 class="product-title">{{ product.variation_title }}</h3>
-      {{- product.variations -}}
+      <div class="product-id" data-drupal-selector="{{ product_id }}">
+        {{- product.variations -}}
+      </div>
       <h4 class="product-attributes">
         {{ product.variation_attributes.variation_attribute_color }}
         {{ product.variation_attributes.variation_attribute_size }}
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
       {{ product.variation_salemessage }}
-      {{ product.variation_add_to_cart_link }}
-      {{ product.variation_field_out_of_stock }}
+      {% if product.out_of_stock %}
+        <button class="out-of-stock-button add-to-cart-link" disabled>
+          {{ product.out_of_stock }}
+        </button>
+      {% else %}
+        {{ product.variation_add_to_cart_link }}
+      {% endif %}
     </section>
   </div>
 </article>

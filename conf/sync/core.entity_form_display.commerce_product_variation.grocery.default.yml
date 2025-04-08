@@ -36,6 +36,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.name
     - field.field.commerce_product_variation.grocery.onsale
     - field.field.commerce_product_variation.grocery.pritaxexc
+    - field.field.commerce_product_variation.grocery.productingredients
     - field.field.commerce_product_variation.grocery.proenddat
     - field.field.commerce_product_variation.grocery.proendhou
     - field.field.commerce_product_variation.grocery.prostahou
@@ -52,6 +53,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.wawcategory
     - field.field.commerce_product_variation.grocery.weight
     - field.field.commerce_product_variation.grocery.weightgeneral
+    - field.field.commerce_product_variation.grocery.youvidid
     - image.style.thumbnail
   module:
     - commerce_price
@@ -122,19 +124,19 @@ content:
     third_party_settings: {  }
   field_cost_price:
     type: commerce_price_default
-    weight: 16
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
   field_discount_amount:
     type: commerce_price_default
-    weight: 17
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
   field_final_price:
     type: commerce_price_default
-    weight: 18
+    weight: 19
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -156,7 +158,7 @@ content:
     third_party_settings: {  }
   field_out_of_stock:
     type: string_textfield
-    weight: 21
+    weight: 22
     region: content
     settings:
       size: 60
@@ -164,13 +166,13 @@ content:
     third_party_settings: {  }
   field_price_original:
     type: commerce_price_default
-    weight: 19
+    weight: 20
     region: content
     settings: {  }
     third_party_settings: {  }
   field_promo_end_date:
     type: string_textfield
-    weight: 24
+    weight: 25
     region: content
     settings:
       size: 60
@@ -178,7 +180,7 @@ content:
     third_party_settings: {  }
   field_stock:
     type: commerce_stock_level_simple_transaction
-    weight: 20
+    weight: 21
     region: content
     settings:
       step: '1'
@@ -197,13 +199,20 @@ content:
     third_party_settings: {  }
   field_video:
     type: video_embed
-    weight: 25
+    weight: 26
     region: content
     settings:
       allowed_providers:
         youtube: youtube
       file_directory: 'video-thumbnails/[date:custom:Y]-[date:custom:m]'
       uri_scheme: public
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
     third_party_settings: {  }
   list_price:
     type: commerce_list_price
@@ -213,7 +222,7 @@ content:
     third_party_settings: {  }
   onsale:
     type: string_textfield
-    weight: 22
+    weight: 23
     region: content
     settings:
       size: 60
@@ -227,7 +236,7 @@ content:
     third_party_settings: {  }
   pstadat:
     type: datetime_default
-    weight: 23
+    weight: 24
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -248,7 +257,7 @@ content:
     third_party_settings: {  }
   timestamp:
     type: number
-    weight: 26
+    weight: 27
     region: content
     settings:
       placeholder: ''
@@ -270,6 +279,14 @@ content:
       allow_unit_change: true
       available_units: {  }
     third_party_settings: {  }
+  youvidid:
+    type: string_textfield
+    weight: 16
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   capacity: true
   color: true
@@ -286,6 +303,7 @@ hidden:
   metatitle: true
   name: true
   pritaxexc: true
+  productingredients: true
   proenddat: true
   proendhou: true
   prostahou: true

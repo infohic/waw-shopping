@@ -61,6 +61,7 @@ dependencies:
     - field.field.commerce_product_variation.fragrances.volume
     - field.field.commerce_product_variation.fragrances.weight
     - field.field.commerce_product_variation.fragrances.width
+    - field.field.commerce_product_variation.fragrances.youvidid
 id: commerce_product_variation.fragrances.sku
 targetEntityType: commerce_product_variation
 bundle: fragrances
@@ -111,6 +112,7 @@ hidden:
   height: true
   imageready: true
   isbn: true
+  langcode: true
   list_price: true
   manufacturer: true
   metadescription: true
@@ -142,3 +144,4 @@ hidden:
   volume: true
   weight: true
   width: true
+  youvidid: true

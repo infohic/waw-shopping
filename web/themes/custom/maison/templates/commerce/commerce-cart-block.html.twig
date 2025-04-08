@@ -1,6 +1,6 @@
-<div{{ attributes}}>
+<div{{ attributes }}>
   <div class="cart-block--summary">
-    <img src="/themes/custom/maison/images/bag-shop.png" alt="Cart" class="shopping-cart">
+    <i class="fa fa-shopping-cart"><span class="sr-only">cart</span></i>
     {% if count %}
       <span class="cart-block--summary__count">{{ count_text }}</span>
     {% endif %}
@@ -12,9 +12,27 @@
         <div class="cart-block--contents__items">
           {{ content }}
         </div>
-        <div class="cart-block--contents__links">
-          {{ links }}
-        </div>
+        {% if logged_in %}
+          <div class="cart-block-checkout-links logged-in">
+            <div class="cart-block--contents__links">
+              {{ links }}
+            </div>
+          </div>
+        {% elseif not is_logged_in %}
+          <div class="cart-block-checkout-links">
+            <div class="cart-block--contents__express-checkout">
+              <a href="/maison_fixes/express-checkout/{{ checkout_id }}?express_checkout=1"
+                 data-checkout-id="{{ checkout_id }}"
+                 class="continue-checkout-link">
+                Express Checkout
+              </a>
+            </div>
+
+            <div class="cart-block--contents__links">
+              {{ links }}
+            </div>
+          </div>
+        {% endif %}
       </div>
     </div>
   {% endif %}

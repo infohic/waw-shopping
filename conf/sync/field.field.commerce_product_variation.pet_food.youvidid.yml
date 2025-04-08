@@ -1,0 +1,19 @@
+uuid: 6b049ed5-279c-4628-9a25-351c26900d4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_food
+    - field.storage.commerce_product_variation.youvidid
+id: commerce_product_variation.pet_food.youvidid
+field_name: youvidid
+entity_type: commerce_product_variation
+bundle: pet_food
+label: 'YouTube Video ID'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

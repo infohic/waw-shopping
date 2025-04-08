@@ -278,7 +278,6 @@ td.views-field-edit-quantity {
 .toolbar-icon-10 {
   .block-commerce-cart .cart-block--contents {
     margin-top: 79px;
-    height: 91vh;
   }
 }
 .block-commerce-cart {
@@ -287,6 +286,9 @@ td.views-field-edit-quantity {
       max-width: 111px;
     }
   }
+  [data-drupal-selector="edit-actions"] {
+    display: none;
+  }
   .views-field-quantity {
     position: absolute;
     margin-top: 10px;
@@ -294,7 +296,7 @@ td.views-field-edit-quantity {
     color: #fff;
     border-radius: 20px;
     left: 100px;
-    width: 40px;
+    width: 50px;
     padding: 5px 10px;
     z-index: 1;
   }
@@ -318,6 +320,12 @@ td.views-field-edit-quantity {
     .views-field-remove-button {
       display: none;
     }
+    .views-field-edit-quantity {
+      display: none;
+    }
+    .views-field-field-stock {
+      display: none;
+    }
   }
   tbody {
     position: relative;
@@ -338,7 +346,7 @@ td.views-field-edit-quantity {
       padding-top: 55px;
       padding-bottom: 0;
       .cart-block--contents__items {
-        height: calc(100svh - 217px);
+        height: calc(100svh - 251px);
         max-height: 100%;
         overflow: auto;
         .cart-block {
@@ -364,7 +372,7 @@ td.views-field-edit-quantity {
           .view-footer {
             position: fixed;
             right: 0;
-            bottom: 5rem;
+            bottom: 112px;
             height: 79px;
             width: 100%;
             border-top: 2px solid #ebebeb;
@@ -387,16 +395,16 @@ td.views-field-edit-quantity {
       .cart-block--contents__items::-webkit-scrollbar-thumb {
         background-color: #f4f4f4;
       }
-      .cart-block--contents__links {
+      .cart-block-checkout-links {
         position: fixed;
-        height: 80px;
+        height: 112px;
         width: 100%;
         right: 0;
         bottom: 0;
         text-align: center;
         font-weight: 700;
         background: #f4f4f4;
-        padding: 16px 10px 20px;
+        padding: 16px 10px 16px;
         z-index: 10;
         a {
           background-color: #000;
@@ -404,12 +412,15 @@ td.views-field-edit-quantity {
           color: #fff;
           text-align: center;
           font-weight: 700;
-          padding: 15px 0;
+          padding: 10px 0;
           display: block;
           width: 100%;
           text-transform: uppercase;
           text-decoration: none;
         }
+      }
+      .cart-block--contents__express-checkout, .cart-block--contents__express-login {
+        margin-bottom: 10px;
       }
     }
   }
@@ -434,16 +445,53 @@ td.views-field-edit-quantity {
   .views-table {
     position: relative;
   }
-}
-.toolbar-icon-10 {
-  .block-commerce-cart {
-    .cart-block--contents {
-      .cart-block--contents__inner {
-        .cart-block--contents__items {
-          height: calc(100vh - 215px - 39px);
+  .views-field-edit-quantity {
+    position: relative;
+    .js-form-type-number {
+      position: absolute;
+      right: 163px;
+    }
+    .number-wrapper {
+      border: none;
+      display: flex;
+      justify-content: center;
+      min-width: 150px;
+      .minus, .plus {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #ebebeb;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        transition: background-color 1ms;
+        user-select: none;
+        &:hover {
+          background-color: #ebebeb;
         }
       }
+
+      .plus {
+        padding-top: 3px;
+      }
     }
+  }
+  .stock {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: end;
+    height: 162px;
+    padding: 0;
+  }
+  .stock-block {
+    position: absolute;
+    left: 195px;
+    bottom: 0;
+    display: flex;
+    color: rgb(237, 85, 127);
+    gap: 5px;
   }
 }
 
@@ -504,6 +552,11 @@ td.views-field-edit-quantity {
       .form-text,
       .coupon-redemption-form__coupons {
         width: 100%;
+      }
+    }
+    .views-field-edit-quantity {
+      .number-wrapper {
+        z-index: 2;
       }
     }
   }
@@ -628,10 +681,10 @@ td.views-field-edit-quantity {
       width: 130px;
       text-align: right;
     }
-  }
-  td.views-field-edit-quantity {
-    float: left;
-    padding: 0 0 0 10px;
+    td.views-field-edit-quantity {
+      float: left;
+      padding: 0 0 0 10px;
+    }
   }
   td.views-field-total-price__number {
     float: right;
@@ -657,6 +710,25 @@ td.views-field-edit-quantity {
           width: 100%;
         }
       }
+    }
+    .views-field-edit-quantity {
+      padding: 0;
+      .js-form-type-number {
+        top: 100px;
+        right: 0;
+        width: 100vw;
+      }
+      input {
+        width: 35px;
+      }
+      .number-wrapper {
+        position: absolute;
+        left: 140px;
+      }
+    }
+    .stock-block {
+      left: 169px;
+      bottom: -12px;
     }
   }
   .view-commerce-cart-form {

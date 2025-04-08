@@ -23,14 +23,62 @@
 #}
 <article{{ attributes }}>
   <div class="product-full product-wrapper row">
-    <section class="gallery-section col-md-5">
-      {{ product.variation_field_ad_text }}
-      {{ product.variation_field_image }}
-      <div class="gallery-slider">
-        {{ product.variation_field_gallery }}
+    <section class="gallery-section col-lg-5">
+      <div class="gallery-row row">
+        <div class="gallery-slider col-md-3">
+          {% if product.variation_field_image.0 %}
+            <div class="slider-thumbnail">
+              {{ product.variation_field_image }}
+            </div>
+          {% endif %}
+          {% if product.variation_youvidid.0['#context'].value %}
+            <div class="slider-thumbnail">
+              <img
+                src="https://img.youtube.com/vi/{{ product.variation_youvidid.0['#context'].value }}/hqdefault.jpg"
+                alt="YouTube Thumbnail"
+                width="130"
+                height="auto"
+              >
+            </div>
+          {% endif %}
+          {% for item in product.variation_field_gallery['#items'] %}
+            <div class="{{ product.variation_field_gallery['#ajax_replace_class'] }} field-gallery">
+                <div class="slider-thumbnail">
+                  <img src="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}">
+                </div>
+            </div>
+          {% endfor %}
+
+        </div>
+        <div class="gallery-main-image col-md-9">
+          {% if product.variation_field_image.0 %}
+            <div class="slider-main">
+              {{ product.variation_field_image }}
+            </div>
+          {% endif %}
+          {% if product.variation_youvidid.0['#context'].value %}
+            <div class="slider-main">
+              <img
+                data-lazy="https://img.youtube.com/vi/{{ product.variation_youvidid.0['#context'].value }}/hqdefault.jpg"
+                class="youtube-thumbnail"
+                data-video="https://www.youtube.com/embed/{{ product.variation_youvidid.0['#context'].value }}"
+                loading="lazy">
+            </div>
+          {% endif %}
+          {% for item in product.variation_field_gallery['#items'] %}
+            <div class="slider-main">
+              <div class="{{ product.variation_field_gallery['#ajax_replace_class'] }}">
+                <img
+                  data-lazy="{{ item.entity.uri.value | image_style('webp_product_page_560x850') }}"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+          {% endfor %}
+        </div>
       </div>
     </section>
-    <section class="product-info-section col-md-7">
+    <section class="product-info-section col-lg-7">
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
       <div class="price-promotion-checker-block">
@@ -53,21 +101,21 @@
           </div>
         {% endif %}
       </div>
+      {{ product.variation_field_brand }}
       {{ product.variation_shodes }}
       {{- product.variations -}}
+      {{ product.variation_field_stock }}
       {{ product.add_to_wishlist_link }}
       <div class="extra-fields">
         {{ product.variation_sku }}
         {{ product.variation_field_category }}
         {{ product.variation_capacity}}
-        {{ product.variation_field_brand }}
         {{ product.variation_typofpro }}
         {{ product.variation_attributes }}
         {{ product.variation_wplifestage }}
         {{ product.variation_wppettype }}
         {{ product.variation_wpproducttype }}
         {{ product.variation_concern }}
-        {{ product.variation_field_stock }}
       </div>
       <div
         class="field field--name-dynamic-token-fieldcommerce-product-variation-share field--type-ds field--label-inline clearfix">

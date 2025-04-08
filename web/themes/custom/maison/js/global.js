@@ -9,6 +9,116 @@
 
   Drupal.behaviors.global = {
     attach: function(context, settings) {
+      $(function() {
+
+        // Add 'use-ajax' class when the page is first loaded
+        $('a[href="/shop?page=1"]').addClass('use-ajax');
+
+        // Ensure the class is added if the pager is updated dynamically via AJAX
+        $(document).ajaxComplete(function() {
+          $('a[href="/shop?page=1"]').addClass('use-ajax');
+        });
+      });
+      jQuery(document).ready(function() {
+
+        let fields = [
+          '.form-item-shipping-information-shipping-profile-address-0-address-given-name input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-family-name input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-address-line1 input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-locality input',
+          '.form-item-shipping-information-shipping-profile-field-phone-0-value input',
+
+          '.form-item-payment-information-billing-information-address-0-address-given-name input',
+          '.form-item-payment-information-billing-information-address-0-address-locality input',
+          '.form-item-payment-information-billing-information-address-0-address-address-line1 input',
+          '.form-item-payment-information-add-payment-method-billing-information-field-phone-0-value input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-locality input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-given-name input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-address-line1 input'
+        ];
+
+        // Add form-required class to labels
+        jQuery.each(fields, function (index, selector) {
+          let field = jQuery(selector);
+          let label = field.closest('.form-item').find('label');
+          label.addClass('form-required');
+        });
+        if (window.location.href.includes('order_information')) {
+          const style = document.createElement('style');
+          style.textContent = `
+							.path-checkout .messages.messages--error {
+									display: none;
+							}
+					`;
+          document.head.appendChild(style);
+        }
+        jQuery('.country').on('change', function () {
+          let pageUrl = window.location.href;
+
+          // Hide the error message if on "order_information" page
+          if (pageUrl.includes("order_information")) {
+            jQuery('.messages.messages--error').hide();
+          }
+        });
+      });
+
+      jQuery('input[type="submit"][value="Continue to review"]').click(function(event) {
+        // Define fields to validate
+        let fields = [
+          // Shipping Information
+          '.form-item-shipping-information-shipping-profile-address-0-address-given-name input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-family-name input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-address-line1 input',
+          '.form-item-shipping-information-shipping-profile-address-0-address-locality input',
+          '.form-item-shipping-information-shipping-profile-field-phone-0-value input',
+
+          // Billing Information
+          '.form-item-payment-information-billing-information-address-0-address-given-name input',
+          '.form-item-payment-information-billing-information-address-0-address-locality input',
+          '.form-item-payment-information-billing-information-address-0-address-address-line1 input',
+          '.form-item-payment-information-add-payment-method-billing-information-field-phone-0-value input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-locality input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-given-name input',
+          '.form-item-payment-information-add-payment-method-billing-information-address-0-address-address-line1 input'
+        ];
+
+        let formIsValid = true;
+
+        // Validate each field
+        jQuery.each(fields, function(index, selector) {
+          let field = jQuery(selector);
+          let label = field.closest('.form-item').find('label');
+
+          // Check if field is visible and empty
+          if (field.is(':visible') && field.val().trim() === '') {
+            formIsValid = false;
+            field.addClass('required error').attr('aria-invalid', 'true');
+            label.addClass('form-required');
+          } else if (field.is(':visible') && field.val().trim() !== '') {
+            field.removeClass('required error').attr('aria-invalid', 'false');
+            label.removeClass('form-required');
+          }
+        });
+
+        // Prevent form submission if validation fails
+        if (!formIsValid) {
+          event.preventDefault();
+        }
+      });
+
+      jQuery('input[type="text"], input[type="email"], input[type="tel"], textarea').on('input', function() {
+        let field = jQuery(this);
+        let label = field.closest('.form-item').find('label');
+
+        // If the field is not empty, remove the required class
+        if (field.val().trim() !== '') {
+          field.removeClass('required error').attr('aria-invalid', 'false');
+          label.removeClass('form-required');
+        } else {
+          field.addClass('required error').attr('aria-invalid', 'true');
+          label.addClass('form-required');
+        }
+      });
 
       document.addEventListener('DOMContentLoaded', function() {
         let video = document.querySelector('video[autoplay]');
@@ -25,7 +135,6 @@
       });
 
       $('.checkout-pane-coupon-redemption .form-text').attr('placeholder', 'Have a coupon?');
-      $('.block-system-breadcrumb-block').addClass('container');
       $('.block--type-image-link .field--name-field-item').addClass('view-content row');
       $('.block--type-image-link .field--name-field-item .field__item').addClass('col-md-3 views-row');
       $('.views-row').css('padding-top', '15px');
@@ -58,6 +167,16 @@
           }
         });
       });
+
+      //Express-checkout
+      if (window.location.pathname.includes('/checkout/') && window.location.pathname.includes('/login')) {
+        setTimeout(() => {
+          const guestButton = document.querySelector('input[name="op"][value="Continue as Guest"]');
+          if (guestButton) {
+            guestButton.click();
+          }
+        }, 0); // Try to click the button as soon as possible
+      }
 
       if (screen.width < 992) {
         // Operations with classes
@@ -95,12 +214,67 @@
         }
       );
 
+      //Close filter-breadcrumb modal window
+      jQuery(document).on('click', '.filter-breadcrumb .close', function () {
+        $('html').css('overflow', 'auto');
+      });
       // Added open class to mobile-filter for changing styles when it open
       $('.mobile-filters').on('click', function() {
         $('.mobile-filters').each(function() {
           $(this).removeClass('open');
         });
         $(this).addClass('open');
+        $('html').css('overflow', 'hidden');
+      });
+
+      // Function to toggle 'open' class for the current facet and close others
+      function toggleFacet(facetClass) {
+        $(document).find('.facet').removeClass('open');
+        let selector = `[data-drupal-facet-id="${facetClass}"]`;
+        $(document).find(selector).closest('.facet').addClass('open');
+      }
+
+      // Handle facet checkbox changes
+      if (window.innerWidth > 768) {
+        jQuery(document).ajaxComplete(function () {
+          jQuery('.facet-checkbox').each(function() {
+            var facet = jQuery(this);
+            if (facet.find('input[type="checkbox"]:checked').length > 0) {
+              facet.addClass('open');
+            } else {
+              facet.removeClass('open');
+            }
+          });
+        });
+      }
+
+      // Handle the change event for mobile facets
+      if (window.innerWidth <= 768) {
+        jQuery(document).on('click', '.facet-item', function () {
+          let facetActive = $(this).closest('ul').attr('data-drupal-facet-id');
+          jQuery(document).ajaxComplete(function () {
+            toggleFacet(facetActive);
+          });
+        });
+      }
+
+      //buttons functionality for mobile filters
+      function createFacetButtons() {
+        // Re-bind the apply button click functionality after appending
+        $('.facet-apply-button').on('click', function () {
+          $('#filterBreadcrumb').modal('hide');
+          $('html').css('overflow', 'auto');
+        });
+      }
+
+      // Call the function on page load
+      $(document).ready(function () {
+        createFacetButtons();
+
+        // Re-run the function on window resize
+        $(window).resize(function () {
+          createFacetButtons();
+        });
       });
 
       // Open cart on click
@@ -168,28 +342,56 @@
       });
 
       // Fixed Menu in top
-      let lastScrollTop = 0;
-      const header = document.querySelector('.top-header');
-      const pageContainer = document.querySelector('.page-container');
+      $(document).ready(function () {
+        let lastScrollTop = 0;
+        let isHeaderFixed = false;
+        const header = $('.top-header');
+        const breadcrumbs = $('.breadcrumbs');
+        const headerParent = header.parent();
+        const breadcrumbsParent = breadcrumbs.parent();
+        const headerTopHeight = header.outerHeight();
+        const headerHeight = $('.header').outerHeight();
+        const breadcrumbsHeight = breadcrumbs.outerHeight();
+        const toollbarPadding = $('body').css('padding-top');
 
-      window.addEventListener('scroll', function() {
-        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        headerParent.css('position', 'relative');
+        function checkScrollPosition() {
+          let scrollTop = $(window).scrollTop();
 
-        if (scrollTop > lastScrollTop && scrollTop > 10 ) {
-          // Scroll down
-          header.style.transform = 'translateY(-100%)';
-        } else {
-          // Scroll up
-          header.style.transform = 'translateY(0)';
+          if (scrollTop > 0 && !isHeaderFixed) {
+            isHeaderFixed = true;
+            headerParent.css('height', headerTopHeight);
+            header.addClass('top-header-fixed');
+            setTimeout(() => {
+              header.css('padding-top', toollbarPadding);
+            }, 10);
+          }
+          if (scrollTop === 0 && isHeaderFixed) {
+            isHeaderFixed = false;
+            header.removeClass('top-header-fixed top-header-scroll');
+            header.css('padding-top', 0);
+            headerParent.css('height', 'auto');
+          }
+
+          //Fixed Breadcrumb to top
+          if (scrollTop > (headerHeight)) {
+            breadcrumbsParent.css('height', breadcrumbsHeight);
+            breadcrumbs.addClass('breadcrumbs-fixed');
+            breadcrumbs.css('top', headerTopHeight);
+            setTimeout(() => {
+              breadcrumbs.css('padding-top', toollbarPadding);
+            }, 10);
+          }
+          if (scrollTop <= (headerHeight)) {
+            breadcrumbs.removeClass('breadcrumbs-fixed');
+            breadcrumbs.removeClass('breadcrumbs-scroll');
+            breadcrumbs.css('padding-top', 0);
+          }
+
+          lastScrollTop = scrollTop;
         }
-        lastScrollTop = scrollTop;
-        if (scrollTop === 0) {
-          header.style.transform = 'translateY(0)';
-        }
-        // Check if cart is open
-        if ($('body').hasClass('cart-open')) {
-          header.style.transform = 'translateY(0)';
-        }
+        $(window).on('scroll', checkScrollPosition);
+        checkScrollPosition();
       });
 
       let contentRegion = $('#block-maison-content');
@@ -271,6 +473,112 @@
             }
           }
         });
+      });
+
+      // New search box functionality added below:
+      const $facetsWidgetSearchbox = $('.facets-widget-searchbox', context);
+
+      $facetsWidgetSearchbox.on("keyup", function () {
+        let $input = $(this);
+        let $context = $input.parent();
+        let $facetsWidgetSearchboxNoResult = $context.find('.facets-widget-searchbox-no-result');
+        let $targetList = $context.find('.facets-widget-searchbox-list');
+        let targetListId = $targetList.attr('data-drupal-facet-id');
+        let $facetsSoftLimitLink = $context.find('.facets-soft-limit-link');
+        let filter = $input.val().toUpperCase();
+        let displayCount = 0;
+        let display = getDisplayBehavior.call(this);
+
+        $("[data-drupal-facet-id='" + targetListId + "'] li").each(function () {
+          if (filter !== '') {
+            search.call(this, filter, display, $targetList, $context);
+          } else {
+            displayCount = resetSearch.call(this, $facetsSoftLimitLink, display, displayCount);
+          }
+        });
+
+        handleNoResults(targetListId, $facetsWidgetSearchboxNoResult);
+      });
+
+      function search(filter, display, $targetList, $context) {
+        let value = $(this).find('.facet-item__value').html();
+
+        if (value.toUpperCase().indexOf(filter) !== -1) {
+          if (!$(this).hasClass('hide-if-no-result')) {
+            $(this).css('display', display);
+          }
+          $context.find('.facets-soft-limit-link').css('display', 'inline');
+        } else {
+          if (!$(this).hasClass('facet-item--expanded')) {
+            $(this).css('display', 'none');
+          } else {
+            $(this).addClass('hide-if-no-result');
+          }
+
+          $context.find('.facets-soft-limit-link').css('display', 'none');
+        }
+      }
+
+      function resetSearch($facetsSoftLimitLink, display, displayCount) {
+        if ($facetsSoftLimitLink.length === 0 || $facetsSoftLimitLink.hasClass('open')) {
+          if (!$(this).hasClass('hide-if-no-result')) {
+            $(this).css('display', display);
+          }
+        } else {
+          if (displayCount >= 5) {
+            if (!$(this).hasClass('facet-item--expanded')) {
+              $(this).css('display', 'none');
+            } else {
+              $(this).addClass('hide-if-no-result');
+            }
+          } else {
+            if (!$(this).hasClass('hide-if-no-result')) {
+              $(this).css('display', display);
+            }
+            displayCount += 1;
+          }
+        }
+        $facetsSoftLimitLink.css('display', 'inline');
+
+        return displayCount;
+      }
+
+      function getDisplayBehavior() {
+        switch ($(this).attr('data-type')) {
+          case 'checkbox':
+            return 'flex';
+
+          case 'links':
+            return 'inline';
+        }
+      }
+
+      function handleNoResults(targetListId, $facetsWidgetSearchboxNoResult) {
+        if ($("[data-drupal-facet-id='" + targetListId + "'] li:visible:not(.hide-if-no-result)").length === 0) {
+          $facetsWidgetSearchboxNoResult.removeClass('hide');
+          $('.hide-if-no-result').addClass('hide');
+        } else {
+          $facetsWidgetSearchboxNoResult.addClass('hide');
+          $('.hide-if-no-result').removeClass('hide');
+        }
+      }
+      jQuery('#edit-submit-shop--2').off(); // Remove all events from the submit button
+      // When the search form is submitted
+      $('.search-bar').submit(function (e) {
+        // Get the value of the search input field
+        var searchQuery = $('#edit-search-api-fulltext, #edit-search-api-fulltext--2').val().trim();
+
+        if (searchQuery) {
+          var currentUrl = window.location.href;
+
+          // Check if the search_api_fulltext query param already exists
+          if (currentUrl.indexOf('search_api_fulltext') === -1) {
+            // If the query parameter is not present, add it to the URL
+            var newUrl = new URL(currentUrl);
+            newUrl.searchParams.set('search_api_fulltext', searchQuery);
+            window.history.pushState({ path: newUrl.href }, '', newUrl.href);
+          }
+        }
       });
     }
   };

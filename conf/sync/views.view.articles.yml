@@ -1041,7 +1041,7 @@ display:
     display_plugin: page
     position: 2
     display_options:
-      title: ''
+      title: Blog
       fields:
         field_image:
           id: field_image

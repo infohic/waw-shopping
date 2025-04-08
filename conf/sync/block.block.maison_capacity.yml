@@ -7,6 +7,7 @@ dependencies:
   module:
     - block_classes
     - facets
+    - mobile_detect
     - system
   theme:
     - maison
@@ -16,7 +17,7 @@ third_party_settings:
 id: maison_capacity
 theme: maison
 region: sitebar_first
-weight: -32
+weight: -35
 provider: null
 plugin: 'facet_block:capacity'
 settings:
@@ -31,3 +32,8 @@ visibility:
     id: request_path
     negate: false
     pages: "/shop/*\r\n!/product/*"
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      desktop: desktop

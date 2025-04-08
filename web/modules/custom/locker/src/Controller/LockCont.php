@@ -4,20 +4,12 @@ namespace Drupal\locker\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Datetime\DrupalDateTime;
-use Drupal\Core\Extension\ModuleExtensionList;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Locker bridge controller.
  */
 class LockCont extends ControllerBase {
-
-  public function __construct(public ModuleExtensionList $moduleExtensionList) {}
-
-  public static function create(ContainerInterface $container) {
-    return new static($container->get('extension.list.module'));
-  }
 
   /**
    * {@inheritdoc}
@@ -32,12 +24,12 @@ class LockCont extends ControllerBase {
 
     $content['form'] = \Drupal::service('renderer')->renderRoot($form);
     $content['css'] = '<link type="text/css" rel="stylesheet" href="'
-      . base_path() . $this->moduleExtensionList->getPath('locker') . '/css/locker.css'
+      . base_path() . \Drupal::service('extension.list.module')->getPath('locker') . '/css/locker.css'
       . '" media="all" />';
 
     $content['js'] =
-      '<s' . 'cript type="text/javascript" src="' . base_path() . $this->moduleExtensionList->getPath('locker') . '/assets/vendor/jquery/jquery.min.js' . '"></s' . 'cript>' .
-      '<s' . 'cript src="' . base_path() . $this->moduleExtensionList->getPath('locker') . '/js/locker.js' . '"></s' . 'cript>';
+      '<s' . 'cript type="text/javascript" src="' . base_path() . \Drupal::service('extension.path.resolver')->getPath('core', 'libraries') . '/assets/vendor/jquery/jquery.min.js' . '"></s' . 'cript>' .
+      '<s' . 'cript src="' . base_path() . \Drupal::service('extension.list.module')->getPath('locker') . '/js/locker.js' . '"></s' . 'cript>';
 
     $config = \Drupal::config('locker.settings');
     $content['locker_access_options'] = $config->get('locker_access_options');

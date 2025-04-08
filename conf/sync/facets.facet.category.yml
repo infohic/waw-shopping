@@ -35,7 +35,7 @@ widget:
   config:
     show_numbers: true
     soft_limit: 0
-    show_reset_link: true
+    show_reset_link: false
     reset_text: 'Back to Main Menu '
     hide_reset_when_no_selection: false
     soft_limit_settings:

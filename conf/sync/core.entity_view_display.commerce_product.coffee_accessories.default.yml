@@ -95,6 +95,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_brand: true
+  langcode: true
   search_api_excerpt: true
   stores: true
   uid: true

@@ -3,12 +3,12 @@ langcode: en
 status: true
 dependencies:
   config:
-    - block.block.summary
     - search_api.index.products
   module:
     - better_exposed_filters
     - search_api
     - user
+    - views_load_more
 id: shop
 label: Shop
 module: views
@@ -98,18 +98,13 @@ display:
               tools_home_improvement: details
               toys_games: details
       pager:
-        type: full
+        type: load_more
         options:
           offset: 0
           pagination_heading_level: h4
-          items_per_page: 30
+          items_per_page: 12
           total_pages: null
           id: 0
-          tags:
-            next: Next
-            previous: Previous
-            first: ''
-            last: ''
           expose:
             items_per_page: false
             items_per_page_label: 'Items per page'
@@ -118,7 +113,14 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          quantity: 4
+          more_button_text: 'Load more'
+          end_text: ''
+          advanced:
+            content_selector: ''
+            pager_selector: ''
+          effects:
+            type: ''
+            speed: slow
       exposed_form:
         type: bef
         options:
@@ -402,31 +404,8 @@ display:
           query_tags: {  }
       relationships: {  }
       css_class: products
-      use_ajax: false
-      header:
-        entity_block:
-          id: entity_block
-          table: views
-          field: entity_block
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: entity
-          empty: false
-          target: summary
-          view_mode: default
-          tokenize: true
-          bypass_access: false
-        result:
-          id: result
-          table: views
-          field: result
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: result
-          empty: false
-          content: '<span class="view-header-products">Showing @start - @end of @total products</span>'
+      use_ajax: true
+      header: {  }
       footer: {  }
       display_extenders: {  }
     cache_metadata:

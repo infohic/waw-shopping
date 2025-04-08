@@ -1,3 +1,25 @@
 .block-views-blockcategories-block-2 {
   margin-top: 30px;
 }
+
+.path-taxonomy {
+  .view-taxonomy-term {
+    padding: 0 30px;
+
+    .view-content.row {
+      margin: 0;
+    }
+
+    .title-tags {
+      text-align: center;
+    }
+
+    .field--name-field-image {
+      text-align: center;
+    }
+
+    .field--name-node-title {
+      text-align: center;
+    }
+  }
+}

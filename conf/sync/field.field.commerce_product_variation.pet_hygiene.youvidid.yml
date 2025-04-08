@@ -1,0 +1,19 @@
+uuid: 1566cafd-ad51-477d-b821-c2ba983f753e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_hygiene
+    - field.storage.commerce_product_variation.youvidid
+id: commerce_product_variation.pet_hygiene.youvidid
+field_name: youvidid
+entity_type: commerce_product_variation
+bundle: pet_hygiene
+label: 'YouTube Video ID'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

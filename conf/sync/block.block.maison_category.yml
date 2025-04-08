@@ -1,0 +1,33 @@
+uuid: ca6cb25e-656f-4451-b007-febf5292dfb7
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.category
+  module:
+    - block_classes
+    - facets
+    - system
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'mobile-filters facet categories-facet'
+id: maison_category
+theme: maison
+region: facets_region
+weight: -38
+provider: null
+plugin: 'facet_block:category'
+settings:
+  id: 'facet_block:category'
+  label: 'WAW Shop'
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: maison_category
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/shop\r\n/shop/*\r\n!/product/*"

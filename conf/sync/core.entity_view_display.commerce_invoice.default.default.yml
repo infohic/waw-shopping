@@ -77,6 +77,7 @@ hidden:
   entity_print_view_word_docx: true
   invoice_file: true
   invoice_number: true
+  langcode: true
   orders: true
   search_api_excerpt: true
   store_id: true

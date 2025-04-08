@@ -93,5 +93,6 @@ hidden:
   commerce_remote_id: true
   contact: true
   field_agree: true
+  langcode: true
   language: true
   path: true

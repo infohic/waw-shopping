@@ -1,0 +1,33 @@
+uuid: f8a2aa7e-07ce-47f4-8bb0-6f58fc865ad5
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - block_classes
+    - mobile_detect
+    - views
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: 'search search-bar'
+id: maison_exposedformshoppage_1
+theme: maison
+region: top_header_second
+weight: -36
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_1'
+settings:
+  id: 'views_exposed_filter_block:shop-page_1'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+visibility:
+  mobile_detect_device_type:
+    id: mobile_detect_device_type
+    negate: false
+    devices:
+      desktop: desktop
