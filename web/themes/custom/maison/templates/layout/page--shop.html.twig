@@ -231,18 +231,9 @@
               <div class="col-lg-2 col-lg-p-0 fix-sidebar-first">
               {# sitebar-first #}
                 <div class="clearfix sitebar-first__section sitebar-first">
-                  {{ page.sitebar_first |without('category', 'maison_onsale_2', 'variationsproductvariationbrand_2', 'typeofproduct', 'concern', 'maison_color', 'maison_capacity') }}
-                  {% if not is_mobile and not is_tablet %}
-                    <div class="filter-category">
-                      {{ maison_onsale_filter }}
-                      {{ category_filter }}
-                      {{ color_filter }}
-                      {{ variationsproductvariationbrand_filter }}
-                      {{ typeofproduct_filter }}
-                      {{ concern_filter }}
-                      {{ capacity_filter }}
-                    </div>
-                  {% endif %}
+                  <div class="filter-category">
+                    {{ page.sitebar_first }}
+                  </div>
                 </div>
                 {# EOF:sitebar-first #}
               </div>

@@ -346,7 +346,7 @@ td.views-field-edit-quantity {
       padding-top: 55px;
       padding-bottom: 0;
       .cart-block--contents__items {
-        height: calc(100svh - 295px);
+        height: calc(100svh - 251px);
         max-height: 100%;
         overflow: auto;
         .cart-block {
@@ -372,7 +372,7 @@ td.views-field-edit-quantity {
           .view-footer {
             position: fixed;
             right: 0;
-            bottom: 156px;
+            bottom: 112px;
             height: 79px;
             width: 100%;
             border-top: 2px solid #ebebeb;
@@ -397,7 +397,7 @@ td.views-field-edit-quantity {
       }
       .cart-block-checkout-links {
         position: fixed;
-        height: 156px;
+        height: 112px;
         width: 100%;
         right: 0;
         bottom: 0;
