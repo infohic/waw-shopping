@@ -192,20 +192,22 @@
       }
     }
   }
-  input {
-    margin: 10px 0 0 0;
-    width: 45px;
-    height: 10px;
-    position: absolute;
-    border: none;
-    border-radius: unset;
-    &:checked {
-      z-index: 2;
-      padding: 8px;
-      border-bottom: #000000 2px solid;
-      background: none;
-      &:after {
-        content: '';
+  .js-facets-checkbox-links {
+    input {
+      margin: 10px 0 0 0;
+      width: 45px;
+      height: 10px;
+      position: absolute;
+      border: none;
+      border-radius: unset;
+      &:checked {
+        z-index: 2;
+        padding: 8px;
+        border-bottom: #000000 2px solid;
+        background: none;
+        &:after {
+          content: '';
+        }
       }
     }
   }
