@@ -19,6 +19,8 @@
 }
 
 .brand-products {
+  padding-top: 40px;
+  border-top: 1px solid rgba(0, 0, 0, .1);
   .views-exposed-form {
     display: inline-block;
     position: absolute;
@@ -28,6 +30,13 @@
 
     .form-actions {
       display: none;
+    }
+
+    .form-select {
+      border-radius: 15px;
+      padding: 4px 33px 2px 8px;
+      border: 2px solid #000;
+      font-size: 12px;
     }
   }
 
@@ -64,6 +73,7 @@
   }
 
   .brand-products {
+    padding-top: 0;
     .views-exposed-form {
       position: relative;
     }

@@ -8,6 +8,7 @@ dependencies:
     - better_exposed_filters
     - commerce_product
     - user
+    - views_load_more
 id: brand_products
 label: 'Brand Products'
 module: views
@@ -89,17 +90,13 @@ display:
           separator: ', '
           field_api_classes: false
       pager:
-        type: full
+        type: load_more
         options:
           offset: 0
-          items_per_page: 60
+          pagination_heading_level: h4
+          items_per_page: 12
           total_pages: null
           id: 0
-          tags:
-            next: Next
-            previous: Previous
-            first: ''
-            last: ''
           expose:
             items_per_page: false
             items_per_page_label: 'Items per page'
@@ -108,8 +105,14 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          quantity: 4
-          pagination_heading_level: h4
+          more_button_text: 'Load more'
+          end_text: ''
+          advanced:
+            content_selector: ''
+            pager_selector: ''
+          effects:
+            type: ''
+            speed: slow
       exposed_form:
         type: bef
         options:
@@ -284,21 +287,9 @@ display:
           plugin_id: standard
           required: true
       css_class: 'products brand-products'
+      use_ajax: true
       group_by: true
-      header:
-        area:
-          id: area
-          table: views
-          field: area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text
-          empty: false
-          content:
-            value: "<hr>\r\n<h1>[current-page:title] PRODUCTS</h1>"
-            format: full_html
-          tokenize: false
+      header: {  }
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -325,7 +316,7 @@ display:
         simple_sitemap_display_extender: {  }
         views_dynamic_fields_and_filters:
           settings:
-            add_query_cache_tags: 1
+            add_query_cache_tags: true
       block_hide_empty: true
     cache_metadata:
       max-age: -1
