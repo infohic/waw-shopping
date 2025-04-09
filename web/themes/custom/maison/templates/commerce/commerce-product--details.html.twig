@@ -42,6 +42,11 @@
           {% endif %}
         </div>
       </div>
+      {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+        <div class="discount-block">
+          <div class="discount-label">Sale</div>
+        </div>
+      {% endif %}
     </section>
     <section class="product-info-section col-md-12">
       <div class="price-section">

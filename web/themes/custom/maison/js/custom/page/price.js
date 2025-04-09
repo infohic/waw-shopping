@@ -4,34 +4,6 @@
 
   Drupal.behaviors.price = {
     attach: function(context, settings) {
-      let product_cards = $('.products .product-wrapper.row', context);
-
-      product_cards.each(function() {
-        let original_price = $(this).find('.original-price');
-        let final_price = $(this).find('.final-price');
-        let discount_price = $(this).find('.field--name-field-price-original');
-
-        if (original_price.length > 0) {
-          // If original price is present, apply additional styling
-          $(once('price', this)).find('.gallery-section').append('<div class="sale-label">S A L E</div>');
-          original_price.css('text-decoration', 'line-through');
-          final_price.css('background', '#ff4747');
-        }
-        if (discount_price.length > 0) {
-          $(once('price', this)).find('.gallery-section').append('<div class="discount-block"><div class="discount-label">Sale</div></div>');
-          $(this).find('.discount-label').show();
-          final_price.css('color', '#000');
-          final_price.css('font-weight', '700');
-          $(this).find('.field--name-price').css({
-            'position': 'absolute',
-            'left': '50%',
-            'transform': 'translateX(-50%)'
-          });
-        } else {
-          $(this).find('.discount-label').hide();
-        }
-      });
-
       //Discount price for product block
       let product_block = $('.paragraph--type--product-block', context);
 
