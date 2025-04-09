@@ -24,4 +24,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "/user/*\r\n/contact\r\n!/user/*/wishlist/*\r\n/categories/*\r\n/404-error\r\n/*\r\n!/brands/*\r\n!/blog*\r\n!/shop*\r\n!/terms\r\n!/privacy-policy\r\n!/return-policy\r\n!<front>\r\n!/cart"
+    pages: "/user/*\r\n/contact\r\n!/user/*/wishlist/*\r\n/categories/*\r\n/404-error\r\n/*\r\n/brands/*\r\n!/blog*\r\n!/shop*\r\n!/terms\r\n!/privacy-policy\r\n!/return-policy\r\n!<front>\r\n!/cart"

@@ -28,14 +28,11 @@
 
   .facet-summary-item--facet {
     display: flex;
+    user-select: none;
 
     .field--name-field-color {
       display: none;
     }
-  }
-
-  .facet-item__status {
-    display: none;
   }
 
   .facet-summary-item--clear {
@@ -59,6 +56,7 @@
       font-weight: bold;
       border-radius: 5px;
       align-items: center;
+      user-select: none;
     }
   }
 }
