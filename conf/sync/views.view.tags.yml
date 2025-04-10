@@ -102,7 +102,7 @@ display:
           label: ''
           exclude: false
           alter:
-            alter_text: true
+            alter_text: false
             text: '<a href="#" class="tag">{{ name }}</a>'
             make_link: false
             path: ''
@@ -223,6 +223,10 @@ display:
             operator_list: {  }
       style:
         type: default
+        options:
+          grouping: {  }
+          row_class: 'col-6 col-sm-3 tag'
+          default_row_class: false
       row:
         type: fields
       query:
@@ -251,7 +255,11 @@ display:
     position: 1
     display_options:
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
+        simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
     cache_metadata:
       max-age: -1
       contexts:

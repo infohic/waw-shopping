@@ -192,14 +192,6 @@ function maison_page_attachments_alter(&$page) {
   }
 }
 
-
-/**
- * Implements hook_preprocess_HOOK() for grid isotope layout.
- */
-function maison_preprocess_views_view_list__articles(&$variables) {
-  $variables['#attached']['library'][] = 'maison/isotope-filters-grid-init';
-}
-
 /**
  * Implements hook_theme_suggestions_HOOK_alter() for taxonomies.
  *
