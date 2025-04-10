@@ -199,10 +199,14 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $original_price = new Price(0, 'USD');
     $discount_amount = new Price(0, 'USD');
 
-    if ($value['attr']['ReaToPub'] === NULL) {
-      $variation->set('status', FALSE);
-    } else {
+    $variation_id = $variation->id();
+
+    if ($value['attr']['ReaToPub']) {
       $variation->set('status', $value['attr']['ReaToPub']);
+    } else {
+      $variation->set('status', FALSE);
+      $variation->save();
+      return $variation_id;
     }
 
     if (!empty($value['images'])) {
@@ -610,6 +614,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         '@message' => $exception->getMessage(),
         '@data' => print_r($variation->toArray(), TRUE),
       ]);
+      return $variation_id;
     }
 
     /*
@@ -639,7 +644,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     $variation->save();
-    return $variation->id();
+    return $variation_id;
   }
 
   /**
