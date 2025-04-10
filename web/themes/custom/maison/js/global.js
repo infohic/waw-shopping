@@ -3,23 +3,23 @@
  * Global utilities.
  *
  */
-(function($, Drupal, once) {
+(function ($, Drupal, once) {
 
   'use strict';
 
   Drupal.behaviors.global = {
-    attach: function(context, settings) {
-      $(function() {
+    attach: function (context, settings) {
+      $(function () {
 
         // Add 'use-ajax' class when the page is first loaded
         $('a[href="/shop?page=1"]').addClass('use-ajax');
 
         // Ensure the class is added if the pager is updated dynamically via AJAX
-        $(document).ajaxComplete(function() {
+        $(document).ajaxComplete(function () {
           $('a[href="/shop?page=1"]').addClass('use-ajax');
         });
       });
-      jQuery(document).ready(function() {
+      jQuery(document).ready(function () {
 
         let fields = [
           '.form-item-shipping-information-shipping-profile-address-0-address-given-name input',
@@ -62,7 +62,7 @@
         });
       });
 
-      jQuery('input[type="submit"][value="Continue to review"]').click(function(event) {
+      jQuery('input[type="submit"][value="Continue to review"]').click(function (event) {
         // Define fields to validate
         let fields = [
           // Shipping Information
@@ -85,7 +85,7 @@
         let formIsValid = true;
 
         // Validate each field
-        jQuery.each(fields, function(index, selector) {
+        jQuery.each(fields, function (index, selector) {
           let field = jQuery(selector);
           let label = field.closest('.form-item').find('label');
 
@@ -106,7 +106,7 @@
         }
       });
 
-      jQuery('input[type="text"], input[type="email"], input[type="tel"], textarea').on('input', function() {
+      jQuery('input[type="text"], input[type="email"], input[type="tel"], textarea').on('input', function () {
         let field = jQuery(this);
         let label = field.closest('.form-item').find('label');
 
@@ -120,10 +120,10 @@
         }
       });
 
-      document.addEventListener('DOMContentLoaded', function() {
+      document.addEventListener('DOMContentLoaded', function () {
         let video = document.querySelector('video[autoplay]');
         if (video) {
-          video.addEventListener('ended', function() {
+          video.addEventListener('ended', function () {
             this.currentTime = 0;
             this.play();
           });
@@ -219,8 +219,8 @@
         $('html').css('overflow', 'auto');
       });
       // Added open class to mobile-filter for changing styles when it open
-      $('.mobile-filters').on('click', function() {
-        $('.mobile-filters').each(function() {
+      $('.mobile-filters').on('click', function () {
+        $('.mobile-filters').each(function () {
           $(this).removeClass('open');
         });
         $(this).addClass('open');
@@ -232,20 +232,6 @@
         $(document).find('.facet').removeClass('open');
         let selector = `[data-drupal-facet-id="${facetClass}"]`;
         $(document).find(selector).closest('.facet').addClass('open');
-      }
-
-      // Handle facet checkbox changes
-      if (window.innerWidth > 768) {
-        jQuery(document).ajaxComplete(function () {
-          jQuery('.facet-checkbox').each(function() {
-            var facet = jQuery(this);
-            if (facet.find('input[type="checkbox"]:checked').length > 0) {
-              facet.addClass('open');
-            } else {
-              facet.removeClass('open');
-            }
-          });
-        });
       }
 
       // Handle the change event for mobile facets
@@ -267,6 +253,32 @@
         });
       }
 
+      //Add custom throbber to Sort in shop while ajax works
+      var throbber;
+      $(document).on('change', '.sort-in-shop .form-select', function () {
+        var sortInShop = $(this);
+        var existingDrupalThrobber = $('.ajax-progress.ajax-progress-fullscreen');
+        if (existingDrupalThrobber.length) {
+          existingDrupalThrobber.remove();
+        }
+        if (!throbber || !throbber.length) {
+          throbber = $('<div class="ajax-progress ajax-progress-fullscreen"><div class="ajax-throbber sk-wave">\n' +
+            '              <div class="sk-wave-rect"></div>\n' +
+            '              <div class="sk-wave-rect"></div>\n' +
+            '              <div class="sk-wave-rect"></div>\n' +
+            '              <div class="sk-wave-rect"></div>\n' +
+            '            </div></div>');
+          sortInShop.after(throbber);
+        }
+
+        $(document).one('ajaxComplete', function () {
+          if (throbber && throbber.length) {
+            throbber.remove();
+            throbber = null;
+          }
+        });
+      });
+
       // Call the function on page load
       $(document).ready(function () {
         createFacetButtons();
@@ -278,7 +290,7 @@
       });
 
       // Open cart on click
-      $(document).on('click', '.block-commerce-cart', function() {
+      $(document).on('click', '.block-commerce-cart', function () {
         $(this).addClass('open');
         $('body').addClass('no-scroll cart-open');
         $('.overlay-cart').show();
@@ -291,7 +303,7 @@
       });
 
       // Close cart on overlay click
-      $(document).on('click', '.overlay-cart', function() {
+      $(document).on('click', '.overlay-cart', function () {
         $('.block-commerce-cart').removeClass('open');
         $('body').removeClass('no-scroll cart-open');
         $(this).hide();
@@ -300,7 +312,7 @@
       });
 
       // Close cart on close button click
-      $(document).on('click', '.close-button', function(event) {
+      $(document).on('click', '.close-button', function (event) {
         event.stopPropagation();
         $('.block-commerce-cart').removeClass('open');
         $('body').removeClass('no-scroll cart-open');
@@ -355,6 +367,7 @@
         const toollbarPadding = $('body').css('padding-top');
 
         headerParent.css('position', 'relative');
+
         function checkScrollPosition() {
           let scrollTop = $(window).scrollTop();
 
@@ -390,6 +403,7 @@
 
           lastScrollTop = scrollTop;
         }
+
         $(window).on('scroll', checkScrollPosition);
         checkScrollPosition();
       });
@@ -411,7 +425,7 @@
       //Added functionality to open chat-button
       const chatButton = once('chat-button', document.querySelector(".chat-button"));
       if (chatButton.length > 0) {
-        chatButton[0].addEventListener("click", function() {
+        chatButton[0].addEventListener("click", function () {
           window.open("https://wa.me/96170416736", "_blank");
         });
       }
@@ -422,7 +436,7 @@
       }
 
       //Replace Remove button in Cart form
-      $('.view-commerce-cart-form tr').each(function() {
+      $('.view-commerce-cart-form tr').each(function () {
         let removeButton = $(this).find('.views-field-remove-button');
 
         if (removeButton.length > 0) {
@@ -439,7 +453,7 @@
       const postalPay = jQuery('.form-item-payment-information-billing-information-address-0-address-postal-code');
       var postalCodePayInput = jQuery('.form-item-payment-information-add-payment-method-billing-information-address-0-address-postal-code');
 
-      jQuery('.country option:selected').each(function() {
+      jQuery('.country option:selected').each(function () {
         var optionValue = jQuery(this).val();
         if (optionValue === 'LB') {
           postalCodeInput.hide();
@@ -456,8 +470,8 @@
         }
       });
       // Listen for changes
-      jQuery('.country').on('change', function() {
-        jQuery('.country option:selected').each(function() {
+      jQuery('.country').on('change', function () {
+        jQuery('.country option:selected').each(function () {
           var optionValue = jQuery(this).val();
           if (optionValue === 'LB') {
             postalCodeInput.hide();
@@ -562,6 +576,7 @@
           $('.hide-if-no-result').removeClass('hide');
         }
       }
+
       jQuery('#edit-submit-shop--2').off(); // Remove all events from the submit button
       // When the search form is submitted
       $('.search-bar').submit(function (e) {
@@ -576,7 +591,7 @@
             // If the query parameter is not present, add it to the URL
             var newUrl = new URL(currentUrl);
             newUrl.searchParams.set('search_api_fulltext', searchQuery);
-            window.history.pushState({ path: newUrl.href }, '', newUrl.href);
+            window.history.pushState({path: newUrl.href}, '', newUrl.href);
           }
         }
       });
