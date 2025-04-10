@@ -386,21 +386,6 @@
       });
 
       if (screen.width < 768) {
-        $(context).find('.articles-content .view-content').slick({
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: true,
-          prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-          nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-          fade: false,
-          adaptiveHeight: false,
-          infinite: true,
-          dots: true,
-          useTransform: true,
-          speed: 400,
-          cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-        });
-
         $(context).find('.view-gallery .row').slick({
           slidesToShow: 1,
           slidesToScroll: 1,

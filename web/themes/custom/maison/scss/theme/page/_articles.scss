@@ -301,22 +301,26 @@
     .view-tags {
       margin-top: 20px;
       .view-content {
-        display: flex;
-        .views-row {
-          border: 2px solid #ebebeb;
-          border-radius: 5px;
-          margin: 0 10px 10px 0;
-          transition: all 300ms;
+        .tag {
+          padding: 5px;
+        }
+        .views-field {
+          border-bottom: 5px solid #ebebeb;
+          border-radius: 15px;
+          height: 100%;
+          width: 100%;
+          transition: all ease 0.5s;
           a {
             font-size: 14px;
-            line-height: 30px;
             color: #383739;
             font-weight: bold;
-            padding: 10px 20px;
+            padding: 10px;
+            display: block;
           }
           &:hover {
             cursor: pointer;
             background-color: #383739;
+            border-bottom: 5px solid #383739;
             a {
               color: #ffffff;
               text-decoration: none;

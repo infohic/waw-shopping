@@ -13,6 +13,7 @@ dependencies:
     - node
     - taxonomy
     - user
+    - views_load_more
 id: articles
 label: Articles
 module: views
@@ -1238,9 +1239,29 @@ display:
           separator: ', '
           field_api_classes: false
       pager:
-        type: none
+        type: load_more
         options:
           offset: 0
+          pagination_heading_level: h4
+          items_per_page: 8
+          total_pages: null
+          id: 0
+          expose:
+            items_per_page: false
+            items_per_page_label: 'Items per page'
+            items_per_page_options: '5, 10, 25, 50'
+            items_per_page_options_all: false
+            items_per_page_options_all_label: '- All -'
+            offset: false
+            offset_label: Offset
+          more_button_text: 'Load more'
+          end_text: ''
+          advanced:
+            content_selector: ''
+            pager_selector: ''
+          effects:
+            type: ''
+            speed: slow
       arguments: {  }
       filters:
         status:
@@ -1273,14 +1294,11 @@ display:
         groups:
           1: AND
       style:
-        type: html_list
+        type: default
         options:
           grouping: {  }
-          row_class: 'col-md-3 col-sm-6 isotope-item pb-3 views-row {{ field_tags }}'
+          row_class: 'col-md-3 col-sm-6 pb-3 views-row {{ field_tags }}'
           default_row_class: false
-          type: ul
-          wrapper_class: 'isotope-container row m-0'
-          class: ''
       row:
         type: fields
         options:
@@ -1319,6 +1337,7 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
+        - url.query_args
         - 'user.node_grants:view'
         - user.permissions
       tags:
