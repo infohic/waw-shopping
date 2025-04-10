@@ -343,6 +343,7 @@ display:
           min_length: 2
           fields:
             - shodes
+            - sku
             - title
         status_variation:
           id: status_variation
