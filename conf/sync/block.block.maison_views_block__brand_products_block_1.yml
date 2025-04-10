@@ -1,18 +1,22 @@
-uuid: 2d3dd35a-899b-4b12-93e5-453ef0b0ff1d
+uuid: 83724587-9ba1-4bd3-9a39-290361a7eef9
 langcode: en
 status: true
 dependencies:
   config:
     - views.view.brand_products
   module:
+    - block_classes
     - system
     - views
   theme:
     - maison
-id: views_block__brand_products_block_1
+third_party_settings:
+  block_classes:
+    block_class: brand-products
+id: maison_views_block__brand_products_block_1
 theme: maison
 region: content_bottom
-weight: -33
+weight: -31
 provider: null
 plugin: 'views_block:brand_products-block_1'
 settings:
@@ -20,7 +24,6 @@ settings:
   label: ''
   label_display: '0'
   provider: views
-  context_mapping: {  }
   views_label: ''
   items_per_page: none
 visibility:
