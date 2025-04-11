@@ -187,10 +187,10 @@ display:
             format: full_html
           tokenize: false
       sorts:
-        product_id:
-          id: product_id
+        changed:
+          id: changed
           table: search_api_index_products
-          field: product_id
+          field: changed
           relationship: none
           group_type: group
           admin_label: ''
@@ -198,7 +198,7 @@ display:
           order: DESC
           expose:
             label: Newest
-            field_identifier: product_id
+            field_identifier: changed
           exposed: true
         number:
           id: number
