@@ -34,5 +34,5 @@ numberPattern: continue_from_waw_shopping
 refresh_mode: customer
 refresh_frequency: 300
 sendReceipt: true
-receiptBcc: 'sales@hicmedia.com, rosy.ghssoub@hicmedia.com, wawbeauty@hicmedia.com'
+receiptBcc: 'sales@hicmedia.com, rosy.ghssoub@hicmedia.com, wawbeauty@hicmedia.com, danielle.sayes@hicmedia.com'
 receiptSubject: ''
