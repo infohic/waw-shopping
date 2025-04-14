@@ -8,6 +8,7 @@ use Drupal\file\Entity\File;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\commerce_tax\Entity\TaxType;
 
 /**
  * Controller for getting data from variationId
@@ -37,7 +38,26 @@ class VariationController extends ControllerBase {
         $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
         $final_price = $variation->get('field_final_price')->getValue();
         if ($variation->get('field_final_price') !== null) {
-          $variation_price = $currency_formatter->format($final_price[0]["number"], $final_price[0]["currency_code"]);
+          $variation_price_original = $currency_formatter->format($final_price[0]["number"], $final_price[0]["currency_code"]);
+        }
+
+        $tax_type = TaxType::load('custom_vat');
+        if ($tax_type) {
+          $plugin = $tax_type->getPlugin();
+          $zones = $plugin->buildZones();
+          $zone = reset($zones);
+          $rates = $zone->getRates();
+          $rate_amount = reset($rates);
+          $percentage = $rate_amount->getPercentage();
+          if ($variation->get('price') !== null) {
+            $base_price = $variation->get('price')->first()->toPrice();
+            $tax_amount = $percentage->calculateTaxAmount($base_price, FALSE);
+            $price_with_tax = $base_price->add($tax_amount);
+            $price_number   = (float) $price_with_tax->getNumber();
+            $price_currency = $price_with_tax->getCurrencyCode();
+            $rounded_number = round($price_number, 2);
+            $variation_price = $currency_formatter->format($rounded_number, $price_currency);
+          }
         }
 
         $variation_url = $variation->toUrl()->toString();
@@ -91,6 +111,7 @@ class VariationController extends ControllerBase {
           'title' => $variation->getTitle(),
           'image' => $variation->get('field_image')->entity->createFileUrl(),
           'price' => $variation_price,
+          'price_original' => $variation_price_original,
           'main_image' => $image_html,
           'gallery_image' => $image_html_gallery,
         ]);
