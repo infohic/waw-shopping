@@ -166,6 +166,13 @@ function maison_preprocess_page(&$variables) {
     // Disable cache for this page for both anonymous and authenticated users.
     $variables['#cache']['max-age'] = 0;
   }
+
+  $search_value = \Drupal::request()->query->get('search_api_fulltext');
+  $variables['#cache']['max-age'] = 0;
+  // If the search query exists, add it to the variables
+  if (!empty($search_value)) {
+    $variables['search_api_fulltext'] = $search_value;
+  }
 }
 
 /**
