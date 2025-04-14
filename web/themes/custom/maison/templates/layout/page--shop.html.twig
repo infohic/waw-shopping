@@ -242,6 +242,11 @@
               <div class="col-lg-10 col-lg-p-0 fix-content">
                 {# content #}
                 <div class="clearfix content__section content-block">
+                  <div id="search-message-wrapper">
+                    {% if search_api_fulltext %}
+                      <b><h3 class="search-text">Results for "{{ search_api_fulltext }}" <a href="/shop" class="reset-link">Reset Filters</a></h3></b>
+                    {% endif %}
+                  </div>
                   {{ page.content }}
                 </div>
                 {# EOF:content #}
