@@ -54,6 +54,9 @@
                 throbber.remove();
                 if (response.success) {
                   product.find('.final-price').text(response.price);
+                  if ( product.find('.field--name-field-price-original').length > 0) {
+                    product.find('.field--name-field-price-original').text(response.price_original);
+                  }
                   product.find('.field--name-title').text(response.title);
                   product.find('.gallery-section .field--name-field-image').html(response.main_image);
                   product.find('.gallery-section .field--name-field-gallery').html(response.gallery_image);
