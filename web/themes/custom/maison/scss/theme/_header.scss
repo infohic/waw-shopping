@@ -655,11 +655,19 @@ ul.sf-menu .sf-with-ul {
     }
   }
   .login-cart-block {
-    min-width: 74px;
+    min-width: 90px;
   }
   .top-header-second {
     .slideout-toggle {
-      min-width: 74px;
+      min-width: 90px;
+    }
+    .region-top-header-second.wishlist-exist {
+      .slideout-toggle {
+        min-width: 128px;
+      }
+    }
+    .login-cart-block.wishlist-exist {
+      min-width: 100px;
     }
   }
 }
