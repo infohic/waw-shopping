@@ -62,6 +62,10 @@
  * @see html.html.twig
  */
 #}
+{% if page.top_header_second.wishlist_2 %}
+  {% set wishlist_exsist = 'wishlist-exist' %}
+{% endif %}
+
 <div id="page-wrapper">
   <div id="page">
     {% if page.top_header_first or page.top_header_second %}
@@ -75,7 +79,7 @@
 
           {% if page.top_header_second %}
             <div class="clearfix top-header__section top-header-second">
-              <div class="region region-top-header-second">
+              <div class="region region-top-header-second {{ wishlist_exsist }}">
                 {% if is_tablet() or is_mobile() %}
                   <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
                     <span class="burger-icon">
@@ -101,7 +105,7 @@
                 {% endif %}
                 {{ page.top_header_second.maison_exposedformshoppage_1 }}
                 {% if page.top_header_second.wishlist_2 %}
-                  <div class="login-cart-block wishlist-exist">
+                  <div class="login-cart-block {{ wishlist_exsist }}">
                     {{ page.top_header_second.useraccountmenu }}
                     {{ page.top_header_second.wishlist_2 }}
                     {{ page.top_header_second.cart_2 }}
