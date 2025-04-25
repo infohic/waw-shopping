@@ -6,3 +6,4 @@ ignored_config_entities:
   - core.menu.static_menu_link_overrides
   - google_tag.container.main
   - locker.settings
+  - search_api.server.apache_solr_server
