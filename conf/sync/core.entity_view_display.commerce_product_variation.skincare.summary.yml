@@ -75,6 +75,7 @@ dependencies:
     - field.field.commerce_product_variation.skincare.youvidid
   module:
     - commerce_price
+    - field_formatter_class
 id: commerce_product_variation.skincare.summary
 targetEntityType: commerce_product_variation
 bundle: skincare
@@ -84,18 +85,22 @@ content:
     type: commerce_price_default
     label: above
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: -1
     region: content
   price:
     type: commerce_price_default
     label: above
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
     region: content
 hidden:

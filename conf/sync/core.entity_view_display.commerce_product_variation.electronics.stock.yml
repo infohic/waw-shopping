@@ -228,7 +228,7 @@ content:
     type: commerce_price_calculated
     label: hidden
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
       adjustment_types:
         tax: tax

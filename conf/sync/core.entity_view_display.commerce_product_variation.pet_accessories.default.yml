@@ -156,18 +156,22 @@ content:
     type: commerce_price_default
     label: hidden
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 21
     region: content
   field_final_price:
     type: commerce_price_default
     label: hidden
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 22
     region: content
   field_gallery:
@@ -208,7 +212,7 @@ content:
     type: commerce_price_calculated
     label: hidden
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
       adjustment_types:
         tax: tax
@@ -313,6 +317,7 @@ content:
     type: price_difference_formatter
     label: hidden
     settings:
+      strip_trailing_zeroes: '1'
       currency_display: symbol
       adjustment_types:
         promotion: promotion
@@ -320,7 +325,6 @@ content:
         fee: 0
         shipping: 0
         shipping_promotion: 0
-      strip_trailing_zeroes: 0
       display_elements:
         discount_percentage: 0
         discount_currency: 0
