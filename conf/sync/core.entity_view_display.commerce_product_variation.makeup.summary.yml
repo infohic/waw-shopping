@@ -71,6 +71,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.youvidid
   module:
     - commerce_price
+    - field_formatter_class
     - image
 id: commerce_product_variation.makeup.summary
 targetEntityType: commerce_product_variation
@@ -111,18 +112,22 @@ content:
     type: commerce_price_default
     label: above
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: -1
     region: content
   price:
     type: commerce_price_default
     label: above
     settings:
-      strip_trailing_zeroes: false
+      strip_trailing_zeroes: true
       currency_display: symbol
-    third_party_settings: {  }
+    third_party_settings:
+      field_formatter_class:
+        class: ''
     weight: 0
     region: content
 hidden:

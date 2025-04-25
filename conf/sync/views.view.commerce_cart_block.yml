@@ -384,7 +384,7 @@ display:
           click_sort_column: number
           type: commerce_price_default
           settings:
-            strip_trailing_zeroes: false
+            strip_trailing_zeroes: true
             currency_display: symbol
           group_column: ''
           group_columns: {  }

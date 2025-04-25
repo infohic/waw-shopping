@@ -469,8 +469,8 @@ display:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  is_secondary: false
                 select_all_none: false
                 select_all_none_nested: false
                 display_inline: true
@@ -482,14 +482,14 @@ display:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  is_secondary: false
               placed:
                 plugin_id: bef_datepicker
                 advanced:
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  is_secondary: false
       access:
         type: perm
         options:
@@ -1338,7 +1338,7 @@ display:
           variants: {  }
         views_dynamic_fields_and_filters:
           settings:
-            add_query_cache_tags: 1
+            add_query_cache_tags: true
       path: admin/commerce/dashboard
       displays:
         page_1: page_1
@@ -1777,11 +1777,7 @@ display:
         simple_sitemap_display_extender:
           variants: {  }
         views_dynamic_fields_and_filters:
-          settings:
-            case_insensitive: 0
-            add_query_cache_tags: 1
           parameters:
-            help_text: ''
             dff1: ''
             dff2: ''
             dff3: placed_1
@@ -1791,6 +1787,10 @@ display:
             dff7: ''
             dff8: ''
             dff9: ''
+            help_text: ''
+          settings:
+            case_insensitive: false
+            add_query_cache_tags: true
       path: admin/commerce/dashboard
       menu:
         type: normal

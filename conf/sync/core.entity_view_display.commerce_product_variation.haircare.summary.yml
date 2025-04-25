@@ -131,6 +131,7 @@ content:
     type: price_difference_formatter
     label: hidden
     settings:
+      strip_trailing_zeroes: '1'
       currency_display: symbol
       adjustment_types:
         promotion: promotion
@@ -141,7 +142,6 @@ content:
       display_elements:
         discount_percentage: discount_percentage
         discount_currency: 0
-      strip_trailing_zeroes: 0
     third_party_settings:
       field_formatter_class:
         class: ''
