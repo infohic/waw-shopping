@@ -607,6 +607,11 @@
       cursor: pointer;
     }
   }
+
+  .overlay-wrapper {
+    display: flex;
+    justify-content: center;
+  }
 }
 .products-slider.new-products {
   .prev-arrow {
@@ -732,10 +737,10 @@
   }
   .products-slider.new-products {
     .prev-arrow {
-      left: -5%;
+      left: -3%;
     }
     .next-arrow {
-      right: -5%;
+      right: -3%;
     }
   }
 }
@@ -743,11 +748,6 @@
 
   .products-slider {
     margin: auto;
-    .slick-slide {
-      .overlay-wrapper {
-        display: inline-block;
-      }
-    }
 
     .next-arrow {
       text-align: right;
