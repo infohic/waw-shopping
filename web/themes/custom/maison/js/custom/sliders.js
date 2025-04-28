@@ -267,28 +267,28 @@
             }]
         });
 
-        let productSlider = $(context).find('.products-slider .view-content');
-        if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
-          $(context).find('.products-slider .view-content').slick({
-            slidesToShow: 6,
-            slidesToScroll: 1,
-            arrows: true,
-            fade: false,
-            adaptiveHeight: false,
-            infinite: true,
-            prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
-            nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
-            dots: false,
-            useTransform: true,
-            speed: 400,
-            cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
-          });
-        }
-
         let paragraphSlider = $('.paragraph-slider', context);
+        let productSlider = $(context).find('.products-slider .view-content');
         if (screen.width > 992) {
           if (paragraphSlider.length > 0 && !paragraphSlider.hasClass('slick-initialized')) {
             paragraphSlider.slick({
+              slidesToShow: 6,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              adaptiveHeight: false,
+              infinite: true,
+              prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+              nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+              dots: false,
+              useTransform: true,
+              speed: 400,
+              cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+            });
+          }
+
+          if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
+            $(context).find('.products-slider .view-content').slick({
               slidesToShow: 6,
               slidesToScroll: 1,
               arrows: true,
@@ -365,6 +365,25 @@
             },]
         });
 
+        if (screen.width < 400) {
+          if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
+            $(context).find('.products-slider .view-content').slick({
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              adaptiveHeight: false,
+              infinite: true,
+              prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+              nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+              dots: false,
+              useTransform: true,
+              speed: 400,
+              cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+            });
+          }
+        }
+
         if (screen.width < 768) {
           $(context).find('.view-gallery .row').slick({
             slidesToShow: 1,
@@ -397,6 +416,23 @@
               cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
             });
           }
+
+          if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
+            $(context).find('.products-slider .view-content').slick({
+              slidesToShow: 2,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              adaptiveHeight: false,
+              infinite: true,
+              prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+              nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+              dots: false,
+              useTransform: true,
+              speed: 400,
+              cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+            });
+          }
         }
         if (screen.width < 992) {
           $('.view-collections > .view-content > .views-row').addClass('container-fluid');
@@ -415,6 +451,23 @@
 
           if (paragraphSlider.length > 0 && !paragraphSlider.hasClass('slick-initialized')) {
             paragraphSlider.slick({
+              slidesToShow: 3,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              adaptiveHeight: false,
+              infinite: true,
+              prevArrow: '<div class="prev-arrow arrow-slider"><span>‹</span></div>',
+              nextArrow: '<div class="next-arrow arrow-slider"><span>›</span></div>',
+              dots: false,
+              useTransform: true,
+              speed: 400,
+              cssEase: 'cubic-bezier(0.77, 0, 0.18, 1)',
+            });
+          }
+
+          if (productSlider.length > 0 && !productSlider.hasClass('slick-initialized')) {
+            $(context).find('.products-slider .view-content').slick({
               slidesToShow: 3,
               slidesToScroll: 1,
               arrows: true,
