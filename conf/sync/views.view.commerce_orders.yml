@@ -4,17 +4,22 @@ status: true
 dependencies:
   config:
     - field.storage.commerce_order.field_device
+    - field.storage.commerce_order.field_order_notes
     - field.storage.commerce_order.field_payment
     - field.storage.commerce_order.shipments
+    - field.storage.profile.address
+    - field.storage.profile.field_phone
   module:
+    - address
     - commerce
     - commerce_invoice
     - commerce_order
     - commerce_price
+    - commerce_shipping
     - commerce_store
-    - entity_reference_revisions
     - file
     - options
+    - profile
     - state_machine
     - user
 _core:
@@ -874,68 +879,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        operations:
-          id: operations
-          table: commerce_order
-          field: operations
-          relationship: none
+        address:
+          id: address
+          table: profile__address
+          field: address
+          relationship: shipping_profile
           group_type: group
           admin_label: ''
-          entity_type: commerce_order
-          plugin_id: entity_operations
-          label: Operations
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          destination: true
-        mail_1:
-          id: mail_1
-          table: commerce_invoice_field_data
-          field: mail
-          relationship: reverse__commerce_invoice__orders
-          group_type: group
-          admin_label: ''
-          entity_type: commerce_invoice
-          entity_field: mail
           plugin_id: field
-          label: 'Contact email'
+          label: Address
           exclude: false
           alter:
             alter_text: false
@@ -976,10 +928,10 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: value
-          type: basic_string
+          click_sort_column: langcode
+          type: address_default
           settings: {  }
-          group_column: value
+          group_column: ''
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -989,17 +941,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        payment_method:
-          id: payment_method
-          table: commerce_invoice_field_data
-          field: payment_method
-          relationship: reverse__commerce_invoice__orders
+        field_phone:
+          id: field_phone
+          table: profile__field_phone
+          field: field_phone
+          relationship: shipping_profile
           group_type: group
           admin_label: ''
-          entity_type: commerce_invoice
-          entity_field: payment_method
           plugin_id: field
-          label: 'Payment method'
+          label: Phone
           exclude: false
           alter:
             alter_text: false
@@ -1054,17 +1004,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        billing_profile__target_id:
-          id: billing_profile__target_id
-          table: commerce_order
-          field: billing_profile__target_id
+        field_order_notes:
+          id: field_order_notes
+          table: commerce_order__field_order_notes
+          field: field_order_notes
           relationship: none
           group_type: group
           admin_label: ''
-          entity_type: commerce_order
-          entity_field: billing_profile
           plugin_id: field
-          label: 'Billing information'
+          label: 'Order notes'
           exclude: false
           alter:
             alter_text: false
@@ -1105,11 +1053,10 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_revisions_entity_view
-          settings:
-            view_mode: default
-          group_column: ''
+          click_sort_column: value
+          type: basic_string
+          settings: {  }
+          group_column: value
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -1119,6 +1066,57 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        operations:
+          id: operations
+          table: commerce_order
+          field: operations
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: commerce_order
+          plugin_id: entity_operations
+          label: Operations
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          destination: true
       pager:
         type: full
         options:
@@ -1448,6 +1446,26 @@ display:
           entity_type: commerce_order
           plugin_id: entity_reverse
           required: false
+        reverse__commerce_shipment__order_id:
+          id: reverse__commerce_shipment__order_id
+          table: commerce_order
+          field: reverse__commerce_shipment__order_id
+          relationship: none
+          group_type: group
+          admin_label: Shipment
+          entity_type: commerce_order
+          plugin_id: standard
+          required: false
+        shipping_profile:
+          id: shipping_profile
+          table: commerce_shipment
+          field: shipping_profile
+          relationship: reverse__commerce_shipment__order_id
+          group_type: group
+          admin_label: 'Shipping Profile'
+          entity_type: commerce_shipment
+          plugin_id: standard
+          required: false
       use_ajax: false
       header:
         area:
@@ -1467,8 +1485,11 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
+        - 'config:field.storage.commerce_order.field_order_notes'
         - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
+        - 'config:field.storage.profile.address'
+        - 'config:field.storage.profile.field_phone'
       cacheable: false
   page_1:
     id: page_1
@@ -1526,6 +1547,9 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.commerce_order.field_device'
+        - 'config:field.storage.commerce_order.field_order_notes'
         - 'config:field.storage.commerce_order.field_payment'
         - 'config:field.storage.commerce_order.shipments'
+        - 'config:field.storage.profile.address'
+        - 'config:field.storage.profile.field_phone'
       cacheable: false
