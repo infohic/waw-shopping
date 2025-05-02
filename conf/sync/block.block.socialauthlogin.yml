@@ -14,7 +14,7 @@ third_party_settings:
 id: socialauthlogin
 theme: maison
 region: content
-weight: -26
+weight: -27
 provider: null
 plugin: social_auth_login
 settings:

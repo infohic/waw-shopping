@@ -16,7 +16,7 @@ third_party_settings:
 id: maison_contactinfoincontenttop
 theme: maison
 region: content_top
-weight: 0
+weight: -34
 provider: null
 plugin: 'block_content:2480c7e1-5728-43bc-9b68-b5e49a82dd5b'
 settings:

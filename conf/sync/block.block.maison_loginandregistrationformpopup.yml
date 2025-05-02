@@ -14,8 +14,8 @@ third_party_settings:
     block_class: already-user-checkout
 id: maison_loginandregistrationformpopup
 theme: maison
-region: content
-weight: -32
+region: content_top
+weight: -35
 provider: null
 plugin: login_register_form_popup
 settings:

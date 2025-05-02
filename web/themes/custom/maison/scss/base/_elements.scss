@@ -6,7 +6,7 @@ body {
   font-weight: 400;
 }
 h1 {
-  font-size: 36px;
+  font-size: 2rem;
   letter-spacing: 5px;
   font-weight: bold;
   text-transform:  uppercase;
@@ -144,12 +144,6 @@ img {
   }
 }
 
-@media (max-width: 769px) {
-  h1 {
-    font-size: 16px;
-  }
-}
-
 @keyframes zoomInOut {
   0% {
     transform: scale(0);
@@ -159,5 +153,11 @@ img {
   }
   100% {
     transform: scale(1); /* Original size */
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.5rem;
   }
 }
