@@ -209,19 +209,13 @@
       {# content_top #}
       <div class="clearfix content-top">
         {# content-top__container #}
-        <div class="clearfix mx-5">
-          <div class="row">
-            {% if page.content_top %}
-              <div class="col-md-12">
-                {# content_top #}
-                <div class="clearfix content_top__section content-top-content">
-                  {{ page.content_top }}
-                </div>
-                {# EOF:header #}
-              </div>
-            {% endif %}
+        {% if page.content_top %}
+          {# content_top #}
+          <div class="clearfix content_top__section content-top-content">
+            {{ page.content_top }}
           </div>
-        </div>
+          {# EOF:header #}
+        {% endif %}
       </div>
     {% endif %}
 

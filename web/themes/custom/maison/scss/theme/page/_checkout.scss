@@ -38,7 +38,7 @@
     background-color: #000;
     color: #fff;
     padding: 10px 0;
-    margin-bottom: 1rem;
+    margin: 1rem 0;
     h2 {
       margin: 0 0 0.5rem;
       font-size: 16px;
@@ -252,10 +252,10 @@ input:focus {
 .checkout-pane-order-summary {
   legend {
     span {
-      font-size: 24px;
+      font-size: 1.2rem;
       line-height: 24px;
       color: #111111;
-      font-weight: 600;
+      font-weight: 700;
     }
   }
   input[type="radio"] {
@@ -564,12 +564,6 @@ input.form-text{
   }
   .checkout-progress {
     margin: 0;
-    .checkout-progress--step {
-      font-size: 8px;
-    }
-    .checkout-progress--step:before, .checkout-progress--step:after {
-      font-size: 18px;
-    }
   }
   .layout-region-checkout-secondary{
     right: 0 !important;
@@ -588,11 +582,6 @@ input.form-text{
     display: flex;
     justify-content: center;
     width: 100%;
-  }
-  .checkout-pane-shipping-information legend{
-    display: flex;
-    justify-content: center;
-    padding-top:15px
   }
   #edit-order-fieldscheckout{
     margin-top: 40px;
