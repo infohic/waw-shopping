@@ -21,7 +21,7 @@
         {% elseif not is_logged_in %}
           <div class="cart-block-checkout-links">
             <div class="cart-block--contents__express-checkout">
-              <a href="/maison_fixes/express-checkout/{{ checkout_id }}?express_checkout=1"
+              <a href="/checkout/{{ checkout_id }}/order_information"
                  data-checkout-id="{{ checkout_id }}"
                  class="continue-checkout-link">
                 Express Checkout

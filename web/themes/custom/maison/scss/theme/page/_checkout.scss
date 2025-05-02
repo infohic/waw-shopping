@@ -29,11 +29,74 @@
   }
   .layout-region-checkout-secondary{
     border: 1px solid #ccc6c6;
-    // background: #e7e1e1;
     background: #F4F4F4;
     padding: 25px;
     position: relative;
     right: 10%;
+  }
+  .already-user-checkout {
+    background-color: #000;
+    color: #fff;
+    padding: 10px 0;
+    margin-bottom: 1rem;
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 16px;
+    }
+    .Login-Register-popup-link {
+      text-align: center;
+      .ajax-progress.ajax-progress-throbber {
+        position: absolute;
+      }
+      a {
+        color: #fff;
+      }
+    }
+  }
+  .ui-dialog-titlebar {
+    background: #000;
+  }
+  .ui-dialog-title {
+    font-size: 20px;
+    color: #fff;
+  }
+  .ui-dialog-buttonpane {
+    background: #000;
+    .button {
+      border: 1px solid #fff;
+      border-radius: 30px;
+      background-color: #000;
+      color: #fff;
+    }
+  }
+  .ui-dialog-titlebar-close::before {
+    content: "×";
+    display: block;
+    text-align: center;
+    font-size: 19px;
+    color: #fff;
+  }
+  .ui-widget.ui-widget-content {
+    width: 35vw !important;
+  }
+  .user-login-form input.form-text {
+    padding: 8px;
+  }
+  .checkout-progress {
+    margin: 0;
+  }
+  .user-register-form {
+    .form-item {
+      input, input.form-email  {
+        padding: 8px;
+      }
+    }
+    .field--name-field-date-of-birth .container-inline input {
+      padding: 8px;
+    }
+    input[type=checkbox]:checked:after, input[type=radio]:checked:after {
+      margin: -2px 0 0 -4px;
+    }
   }
 }
 .checkout-pane-coupon-redemption {
@@ -184,6 +247,7 @@ input:focus {
 
 }
 .checkout-pane-payment-information,
+.checkout-pane-contact-information,
 .checkout-pane-shipping-information,
 .checkout-pane-order-summary {
   legend {
@@ -191,7 +255,7 @@ input:focus {
       font-size: 24px;
       line-height: 24px;
       color: #111111;
-      font-weight: 700;
+      font-weight: 600;
     }
   }
   input[type="radio"] {
@@ -302,38 +366,20 @@ input:focus {
   .checkout-progress--step__current {
     opacity: 1;
   }
-  .checkout-progress__Log:before {
-    // content: "\f007";
-    // font-size: 1.5rem;
-  }
   .checkout-progress__Log:after {
     content: "›";
     font-weight: normal;
     font-size: 1.5rem;
   }
-  .checkout-progress__Order:before {
-    // content: "\f0d1";
-    // font-weight: bold;
-    // font-size: 1.5rem;
-  }
   .checkout-progress__Order:after {
-    // content: "➪";
     content: "›";
     font-weight: normal;
     font-size: 1.5rem;
-  }
-  .checkout-progress__Review:before {
-    // content: "\f022";
-    // font-size: 1.5rem;
   }
   .checkout-progress__Review:after {
     content: "›";
     font-weight: normal;
     font-size: 1.5rem;
-  }
-  .checkout-progress__Complete:before {
-    // content: "\f058";
-    // font-size: 1.5rem;
   }
   .checkout-progress__Complete:after {
     content: "";
@@ -362,12 +408,7 @@ input:focus {
   border-bottom: none;
 }
 
-// input:checked + label[for*="new--credit_card--stripe"]{
-//   border-bottom: red;
-// }
-
 .checkout-pane .fieldset-wrapper .form-radios{
-  // background: #F4F4F4;
   background: white;
   border: 1px solid black;
   border-radius: 5px;
@@ -450,11 +491,6 @@ input.form-text{
 }
 
 @media (max-width: 1200px) {
-  //.path-checkout {
-  //  legend {
-  //    padding-top: 30px;
-  //  }
-  //}
   .checkout-pane-payment-information,
   .checkout-pane-contact-information {
     width: 100%;
@@ -496,6 +532,12 @@ input.form-text{
         width: 26px;
       }
     }
+  }
+}
+
+@media (max-width: 991px) {
+  .path-checkout .ui-widget.ui-widget-content {
+    width: 70vw !important;
   }
 }
 
@@ -568,6 +610,9 @@ input.form-text{
       width: 100%;
       display: block;
     }
+    .ui-widget.ui-widget-content {
+      width: 90vw !important;
+    }
   }
   .checkout-order-summary {
     tbody tr td {
@@ -584,5 +629,3 @@ input.form-text{
     left: 0;
   }
 }
-
-

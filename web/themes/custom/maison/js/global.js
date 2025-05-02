@@ -168,16 +168,6 @@
         });
       });
 
-      //Express-checkout
-      if (window.location.pathname.includes('/checkout/') && window.location.pathname.includes('/login')) {
-        setTimeout(() => {
-          const guestButton = document.querySelector('input[name="op"][value="Continue as Guest"]');
-          if (guestButton) {
-            guestButton.click();
-          }
-        }, 0); // Try to click the button as soon as possible
-      }
-
       if (screen.width < 992) {
         // Operations with classes
         $('.path-shop .fix-content').addClass('col-md-12');
