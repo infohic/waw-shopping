@@ -16,7 +16,7 @@ third_party_settings:
 id: maison_views_block__products_by_category_block_1
 theme: maison
 region: content
-weight: 0
+weight: -27
 provider: null
 plugin: 'views_block:products_by_category-block_1'
 settings:

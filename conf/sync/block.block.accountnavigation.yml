@@ -11,7 +11,7 @@ dependencies:
 id: accountnavigation
 theme: maison
 region: content
-weight: -31
+weight: -29
 provider: null
 plugin: account_nav
 settings:

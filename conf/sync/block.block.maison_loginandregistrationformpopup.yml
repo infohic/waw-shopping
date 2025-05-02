@@ -1,0 +1,38 @@
+uuid: 310a7984-112e-4fcd-95c2-849e0570d016
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_classes
+    - login_popup_custom
+    - system
+    - user
+  theme:
+    - maison
+third_party_settings:
+  block_classes:
+    block_class: already-user-checkout
+id: maison_loginandregistrationformpopup
+theme: maison
+region: content
+weight: -32
+provider: null
+plugin: login_register_form_popup
+settings:
+  id: login_register_form_popup
+  label: 'Are you already user?'
+  label_display: visible
+  provider: login_popup_custom
+  show_logout_link: 0
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/checkout*'
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      anonymous: anonymous
