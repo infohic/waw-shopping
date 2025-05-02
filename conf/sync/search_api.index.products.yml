@@ -157,7 +157,7 @@ field_settings:
     label: Title
     datasource_id: 'entity:commerce_product'
     property_path: title
-    type: string
+    type: text
     dependencies:
       module:
         - commerce_product

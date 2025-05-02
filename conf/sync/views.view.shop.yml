@@ -342,6 +342,7 @@ display:
           parse_mode: terms
           min_length: 2
           fields:
+            - product_title
             - shodes
             - sku
             - title
