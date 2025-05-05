@@ -4,7 +4,7 @@
 
 .order-export .view-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
   padding: 5px 0;
 }
 
@@ -58,3 +58,84 @@
 .order-export .views-row td {
   width: 300px;
 }
+.flex-row {
+  display: flex;
+  justify-content: space-between; /* Distribute space evenly */
+  align-items: flex-start; /* Align items to the start of the row */
+  gap: 1rem; /* Add spacing between items */
+}
+
+.flex-row div {
+  flex: 1; /* Distribute equal space to all items */
+}
+
+.field-label {
+  font-weight: bold; /* Highlight labels */
+  margin-right: 0.5rem; /* Add spacing after the label */
+}
+
+.shipping-fields {
+  max-width: 40%; /* Optional: Limit the width for shipping fields */
+}
+
+.admin-comment {
+  text-align: left; /* Ensure proper alignment for comments */
+}
+.order-export.suppliers .total-sum-tax-ex .orders-profit-label {
+  display: none;
+}
+.order-export.suppliers .total-sum-tax-ex .orders-profit-value {
+  display: none;
+}
+.order-export.suppliers .total-quantity .orders-quantity-label {
+  display: none;
+}
+.order-export.suppliers .total-quantity .orders-quantity-value {
+  display: none;
+}
+.order-export.suppliers .cost-total-sum-tax-ex .orders-profit-label {
+  display: none;
+}
+.order-export.suppliers .cost-total-sum-tax-ex .orders-profit-value {
+  display: none;
+}
+.order-export.suppliers .total-profit .orders-profit-vat-label {
+  display: none;
+}
+.order-export.suppliers .total-profit .orders-profit-vat-value {
+  display: none;
+}
+.order-export.suppliers .total-profit .orders-profit-label {
+  margin-left: 120px;
+}
+.order-export.suppliers .cost-total-sum-tax-ex {
+  margin-right: 120px;
+}
+.order-export.suppliers .total-shipping {
+  display: none;
+}
+.order-export.suppliers .total-sum {
+  display: none;
+}
+.order-export.suppliers .total-vat .orders-totals-label {
+  display: none;
+}
+.order-export.suppliers .total-vat .orders-totals-value {
+  display: none;
+}
+.order-export .total-profit .orders-profit-label-supplier {
+  display: none;
+}
+.order-export .total-profit .orders-profit-value-supplier {
+  display: none;
+}
+.order-export .total-vat .orders-totals-label-supplier {
+  display: none;
+}
+.order-export .total-vat .orders-totals-value-supplier {
+  display: none;
+}
+.order-export .total-profit .orders-profit-vat-label{
+  margin-left: 45px;
+}
+
