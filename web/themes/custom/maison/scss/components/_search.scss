@@ -90,28 +90,32 @@
 }
 
 .search.mobile {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 5px 20px;
-  form {
-    width: 80vw;
-    position: relative;
-
-    .form-text {
-      padding: 6px;
-      width: 80vw;
-    }
-
-    .form-actions {
-      top: 5px;
-      right: 15px;
-    }
-  }
+  display: none;
 }
 
 @media (max-width: 992px) {
   body .slideout-toggle {
     z-index: 99;
+  }
+
+  .search.mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 20px;
+    form {
+      width: 80vw;
+      position: relative;
+
+      .form-text {
+        padding: 6px;
+        width: 80vw;
+      }
+
+      .form-actions {
+        top: 5px;
+        right: 15px;
+      }
+    }
   }
 }

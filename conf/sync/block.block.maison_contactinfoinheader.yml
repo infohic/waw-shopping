@@ -7,7 +7,6 @@ dependencies:
   module:
     - block_classes
     - block_content
-    - mobile_detect
   theme:
     - maison
 third_party_settings:
@@ -27,9 +26,4 @@ settings:
   status: true
   info: ''
   view_mode: full
-visibility:
-  mobile_detect_device_type:
-    id: mobile_detect_device_type
-    negate: false
-    devices:
-      desktop: desktop
+visibility: {  }

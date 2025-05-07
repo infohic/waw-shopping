@@ -371,60 +371,10 @@ ul.sf-menu .sf-with-ul {
       border: none !important;
     }
   }
-  .form-actions {
-    margin: 0;
-    .button {
-      background-image: url(/themes/custom/maison/images/search.png);
-      background-repeat: no-repeat;
-      font-size: 0;
-      padding: 0;
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      &:focus {
-        outline: none;
-      }
-    }
-  }
-  form, form.active {
-    display: block;
-    .form-actions {
-      position: absolute;
-      top: 7px;
-      right: 30px;
-      input {
-        padding: 10px;
-        background-color: transparent;
-      }
-    }
-  }
 }
 
-.search.mobile {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 5px 20px;
-  form {
-    width: 80vw;
-    position: relative;
-
-    .form-text {
-      padding: 6px;
-      width: 80vw;
-    }
-
-    .form-actions {
-      top: 5px;
-      right: 15px;
-    }
-  }
-}
-
-.branding-burger-block {
-  display: flex;
-  align-items: center;
-  min-width: 250px;
+.left-header-menu-mobile {
+  display: none;
 }
 
 .login-cart-block {
@@ -459,6 +409,18 @@ ul.sf-menu .sf-with-ul {
 #main-taxonomy-menumenu-linktaxonomy-menumenu-linkcategories369--4 {
   a {
     color: red;
+  }
+}
+
+.mobile-logo {
+  display: none;
+}
+
+@media (min-width: 993px) {
+  .branding-burger-block {
+    display: flex;
+    align-items: center;
+    min-width: 250px;
   }
 }
 
@@ -636,6 +598,25 @@ ul.sf-menu .sf-with-ul {
 
   .region-top-header-second {
     padding: 0;
+    .search {
+      display: none;
+    }
+  }
+
+  .left-header-menu-mobile {
+    display: block;
+  }
+
+  .contantinfo-header {
+    display: none;
+  }
+
+  .desktop-logo {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: block;
   }
 }
 
