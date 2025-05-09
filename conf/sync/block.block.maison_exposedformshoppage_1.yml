@@ -6,7 +6,6 @@ dependencies:
     - views.view.shop
   module:
     - block_classes
-    - mobile_detect
     - views
   theme:
     - maison
@@ -25,9 +24,4 @@ settings:
   label_display: '0'
   provider: views
   views_label: ''
-visibility:
-  mobile_detect_device_type:
-    id: mobile_detect_device_type
-    negate: false
-    devices:
-      desktop: desktop
+visibility: {  }

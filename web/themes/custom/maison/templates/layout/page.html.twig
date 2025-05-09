@@ -80,8 +80,11 @@
           {% if page.top_header_second %}
             <div class="clearfix top-header__section top-header-second">
               <div class="region region-top-header-second {{ wishlist_exsist }}">
-                {% if is_tablet() or is_mobile() %}
-                  <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
+                <div class="branding-burger-block">
+                  <div class="desktop-logo">
+                    {{ page.top_header_second.maison_branding }}
+                  </div>
+                  <button class="slideout-toggle slideout-toggle--fixed desktop" aria-label="Open menu">
                     <span class="burger-icon">
                       <span></span>
                       <span></span>
@@ -89,20 +92,10 @@
                       <span></span>
                     </span>
                   </button>
+                </div>
+                <div class="mobile-logo">
                   {{ page.top_header_second.maison_branding }}
-                {% else %}
-                  <div class="branding-burger-block">
-                    {{ page.top_header_second.maison_branding }}
-                    <button class="slideout-toggle slideout-toggle--fixed" aria-label="Open menu">
-                    <span class="burger-icon">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </span>
-                    </button>
-                  </div>
-                {% endif %}
+                </div>
                 {{ page.top_header_second.maison_exposedformshoppage_1 }}
                 {% if page.top_header_second.wishlist_2 %}
                   <div class="login-cart-block {{ wishlist_exsist }}">
