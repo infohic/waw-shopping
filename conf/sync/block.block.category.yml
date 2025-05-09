@@ -13,7 +13,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'facet categories-facet'
+    block_class: 'facet categories-facet facet-checkbox'
 id: category
 theme: maison
 region: sitebar_first
