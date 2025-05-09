@@ -41,10 +41,10 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
 
     // TODO: Add multistore. Now it works only for first store in the list
     $store = array_shift($stores);
-    $adjustment_types = ['tax' => 'tax'];
+//    $adjustment_types = ['tax' => 'tax'];
     $context = new Context(\Drupal::currentUser(), Store::load($store->id()));
     /** @var PriceCalculatorResult $prices */
-    $prices = $commerce_price_calc->calculate($variation, 1, $context, $adjustment_types);
+    $prices = $commerce_price_calc->calculate($variation, 1, $context);
     $calculated_price = $prices->getCalculatedPrice()->getNumber() . ' ' . $prices->getCalculatedPrice()->getCurrencyCode();
 
     $image_field = $variation->field_image;
