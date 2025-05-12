@@ -1,0 +1,9 @@
+diff --git a/src/Plugin/Commerce/CheckoutPane/ShippingInformation.php b/src/Plugin/Commerce/CheckoutPane/ShippingInformation.php
+index aaaa..bbbb cccc
+--- a/src/Plugin/Commerce/CheckoutPane/ShippingInformation.php
++++ b/src/Plugin/Commerce/CheckoutPane/ShippingInformation.php
+@@ -23,4 +23,4 @@  * @CommerceCheckoutPane(
+  *   id = "shipping_information",
+- *   label = @Translation("Shipping information"),
++ *   label = @Translation("🇱🇧 Lebanon Shipping information"),
+  *   wrapper_element = "fieldset",
