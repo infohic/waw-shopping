@@ -12,7 +12,7 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    block_class: 'mobile-filters facet categories-facet'
+    block_class: 'mobile-filters facet categories-facet facet-checkbox'
 id: maison_category
 theme: maison
 region: facets_region
