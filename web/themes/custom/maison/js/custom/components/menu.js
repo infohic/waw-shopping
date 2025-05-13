@@ -15,7 +15,7 @@
         const logo = $("#block-maison-branding").clone();
         const user = $("#block-useraccountmenu");
         const currency = $("#block-currencyblock");
-        const social = $("#block-footersocialbookmarks");
+        const social = $("#block-footersocialbookmarks").clone();
 
         const regionSlideout = once('menuBurger', '.region-slideout', context);
         $(regionSlideout).prepend(logo).append(social);
