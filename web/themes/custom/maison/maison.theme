@@ -44,6 +44,16 @@ function maison_preprocess_commerce_product__details(&$variables) {
       unset($variables["product"]["out_of_stock"]);
     }
   }
+
+  if ($variables["product"]["variation_field_price_original"][0]["#calculated_price"] && $variables["product"]["variation_price"][0]["#final_price"]) {
+    $raw_price = $variables["product"]["variation_price"][0]["#final_price"];
+    $price_original = (float) str_replace(['$', ','], '', $raw_price);
+    $raw_price_calc = $variables["product"]["variation_field_price_original"][0]["#calculated_price"];
+    $calculated_price = (float) str_replace(['$', ','], '', $raw_price_calc);
+    $discount_calc = $price_original/$calculated_price*100;
+    $discount_percent = round(100 - $discount_calc);
+    $variables["product"]["discount_percent"] = $discount_percent;
+  }
 }
 
 /**

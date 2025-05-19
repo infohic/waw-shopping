@@ -115,6 +115,15 @@
   }
 }
 
+.region-footer-second {
+  .footer-social-bookmarks {
+    color: #fff;
+    a {
+      color: #fff;
+    }
+  }
+}
+
 @media (max-width: 992px) {
   .top-footer-form {
     .field--type-email {
