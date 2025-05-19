@@ -243,7 +243,6 @@
         "drupal/registration_link": "^2.3",
         "drupal/rest_export_nested": "^1.2",
         "drupal/restui": "^1.21",
-        "drupal/robotstxt": "^1.4",
         "drupal/schema_metatag": "^2.1",
         "drupal/search404": "^2.1",
         "drupal/search_api": "1.38",
@@ -389,9 +388,6 @@
             },
             "drupal/commerce_stock": {
                 "Field widget doesn't allow to set initial stock level if purchasable entity hasn't been created": "https://www.drupal.org/files/issues/2024-05-14/commerce-stock-single-store-alter-access-check.patch"
-            },
-            "drupal/commerce_shipping": {
-                "Changed Shipping information label": "web/modules/patches/shipping-info.patch"
             }
         },
         "drupal-core-project-message": {

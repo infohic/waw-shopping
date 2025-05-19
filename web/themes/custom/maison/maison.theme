@@ -5,6 +5,7 @@ use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Theme\ThemeSettings;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Template\Attribute;
@@ -400,12 +401,19 @@ function get_user_checkout_id(AccountProxyInterface $current_user) {
   return NULL;
 }
 
-//Adding template for Blog pages
 function maison_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  //Adding template for Blog pages
   $path = \Drupal::service('path.current')->getPath();
   $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
 
   if (strpos($alias, '/blog') === 0) {
     $suggestions[] = 'page__blog';
+  }
+}
+
+function maison_preprocess_fieldset(&$variables) {
+  //Change Shipping information label
+  if (isset($variables["legend"]["title"]["#markup"]) && $variables["legend"]["title"]["#markup"] instanceof TranslatableMarkup && $variables["legend"]["title"]["#markup"]->getUntranslatedString() === "Shipping information") {
+    $variables["legend"]["title"]["#markup"] = new TranslatableMarkup("🇱🇧 Lebanon Shipping information");
   }
 }
