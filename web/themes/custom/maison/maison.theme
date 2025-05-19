@@ -45,7 +45,7 @@ function maison_preprocess_commerce_product__details(&$variables) {
     }
   }
 
-  if (isset(["product"]["variation_field_price_original"][0]["#calculated_price"], ["product"]["variation_price"][0]["#final_price"])) {
+  if (isset($variables["product"]["variation_field_price_original"][0]["#calculated_price"], $variables["product"]["variation_price"][0]["#final_price"])) {
     $raw_price = $variables["product"]["variation_price"][0]["#final_price"];
     $price_original = (float) str_replace(['$', ','], '', $raw_price);
     $raw_price_calc = $variables["product"]["variation_field_price_original"][0]["#calculated_price"];
