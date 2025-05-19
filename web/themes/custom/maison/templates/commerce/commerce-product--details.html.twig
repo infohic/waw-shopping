@@ -49,6 +49,20 @@
       {% endif %}
     </section>
     <section class="product-info-section col-md-12">
+      {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+        <div class="discount-percent">
+          <div class="percent-off">
+            {% if product.variation_discountpercent %}
+              {{ product.variation_discountpercent }}
+            {% else %}
+              {{ product.discount_percent }}%
+            {% endif %}
+          </div>
+          <div class="sale-message">
+            {{ product.variation_salemessage }}
+          </div>
+        </div>
+      {% endif %}
       <div class="price-section">
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
           {{ product.variation_field_price_original }}
