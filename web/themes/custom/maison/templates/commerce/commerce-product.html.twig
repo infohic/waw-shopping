@@ -82,15 +82,35 @@
       <h1 class="product-title">{{ product.variation_title }}</h1>
       {{ product.overall_rating }}
       <div class="price-promotion-checker-block">
+        {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+            {% if product.variation_salemessage.0 %}
+              <div class="sale-message">
+                {{ product.variation_salemessage }}
+              </div>
+            {% endif %}
+        {% endif %}
         <div class="price-section">
           {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
-            {{ product.variation_field_price_original }}
+            <div class="percent-off">
+              {% if product.variation_discountpercent %}
+                {{ product.variation_discountpercent }}
+              {% else %}
+                -{{ product.discount_percent }}%
+              {% endif %}
+            </div>
           {% endif %}
           {{ product.variation_price }}
+          {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+            <div class="price-description">{{ price_description }}</div>
+            <div class="list-old-price">
+              List Price: {{ product.variation_field_price_original }}
+            </div>
+          {% endif %}
         </div>
-        <div class="price-description">{{ price_description }}</div>
+        {% if product.variation_field_price_original|render|striptags|trim == product.variation_price|render|striptags|trim %}
+          <div class="price-description">{{ price_description }}</div>
+        {% endif %}
         {#      <div class="loyalty">Receive {{ product.variation_field_loyalty_points|render|striptags|trim }} loyalty points for buying this item</div>#}
-        {{ product.variation_salemessage }}
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
           <div class="timer">
             {{ product.variation_field_promo_end_date }}

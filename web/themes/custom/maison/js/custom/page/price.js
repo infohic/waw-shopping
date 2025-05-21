@@ -37,11 +37,11 @@
 
       for (let i = 0; i < full_default_price.length; i++) {
         if (full_default_price.get([i]).innerHTML !== full_sale_price.get([i]).innerHTML) {
-          $(full_sale_price.get([i])).show().css('color', '#ff4747');
+          $(full_sale_price.get([i])).show().css('color', '#383739');
         }
       }
       if (full_discount_price.length !== 0) {
-        full_sale_price.css('color', '#ff4747');
+        full_sale_price.css('color', '#383739');
       } else {
         full_sale_price.css('color', '#383739');
       }

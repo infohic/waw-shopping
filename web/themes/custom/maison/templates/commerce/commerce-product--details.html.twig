@@ -55,12 +55,14 @@
             {% if product.variation_discountpercent %}
               {{ product.variation_discountpercent }}
             {% else %}
-              {{ product.discount_percent }}%
+              {{ product.discount_percent }}% off
             {% endif %}
           </div>
-          <div class="sale-message">
-            {{ product.variation_salemessage }}
-          </div>
+          {% if product.variation_salemessage.0 %}
+            <div class="sale-message">
+              {{ product.variation_salemessage }}
+            </div>
+          {% endif %}
         </div>
       {% endif %}
       <div class="price-section">
@@ -78,7 +80,6 @@
         {{ product.variation_attributes.variation_attribute_size }}
         {{ product.variation_attributes.variation_attribute_material }}
       </h4>
-      {{ product.variation_salemessage }}
       {% if product.out_of_stock %}
         <button class="out-of-stock-button add-to-cart-link" disabled>
           {{ product.out_of_stock }}

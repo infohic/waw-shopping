@@ -354,9 +354,6 @@
       color: #000;
     }
   }
-  .field--name-salemessage {
-    color: #000;
-  }
 
   .price-section {
     display: flex;
@@ -617,6 +614,9 @@
   }
   .sale-message {
     color: #E5232E;
+    p {
+      margin: 0;
+    }
   }
 }
 .container-fluid.shop-page {
