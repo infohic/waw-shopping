@@ -83,33 +83,28 @@
       {{ product.overall_rating }}
       <div class="price-promotion-checker-block">
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+          <div class="discount-percent">
+            <div class="percent-off">
+              {% if product.variation_discountpercent %}
+                {{ product.variation_discountpercent }}
+              {% else %}
+                {{ product.discount_percent }}% off
+              {% endif %}
+            </div>
             {% if product.variation_salemessage.0 %}
               <div class="sale-message">
                 {{ product.variation_salemessage }}
               </div>
             {% endif %}
+          </div>
         {% endif %}
         <div class="price-section">
           {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
-            <div class="percent-off">
-              {% if product.variation_discountpercent %}
-                {{ product.variation_discountpercent }}
-              {% else %}
-                -{{ product.discount_percent }}%
-              {% endif %}
-            </div>
+            {{ product.variation_field_price_original }}
           {% endif %}
           {{ product.variation_price }}
-          {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
-            <div class="price-description">{{ price_description }}</div>
-            <div class="list-old-price">
-              List Price: {{ product.variation_field_price_original }}
-            </div>
-          {% endif %}
         </div>
-        {% if product.variation_field_price_original|render|striptags|trim == product.variation_price|render|striptags|trim %}
-          <div class="price-description">{{ price_description }}</div>
-        {% endif %}
+        <div class="price-description">{{ price_description }}</div>
         {#      <div class="loyalty">Receive {{ product.variation_field_loyalty_points|render|striptags|trim }} loyalty points for buying this item</div>#}
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
           <div class="timer">

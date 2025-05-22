@@ -57,6 +57,11 @@ class VariationController extends ControllerBase {
             $price_currency = $price_with_tax->getCurrencyCode();
             $rounded_number = round($price_number, 2);
             $variation_price = $currency_formatter->format($rounded_number, $price_currency);
+
+            //Calculation of discount_percent
+            $final_price_number = (float) $final_price[0]["number"];
+            $discount_calc = $price_number/$final_price_number*100;
+            $discount_percent = round(100 - $discount_calc);
           }
         }
 
@@ -114,6 +119,7 @@ class VariationController extends ControllerBase {
           'price_original' => $variation_price_original,
           'main_image' => $image_html,
           'gallery_image' => $image_html_gallery,
+          'discount_percent' => $discount_percent,
         ]);
       }
     }
