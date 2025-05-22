@@ -567,11 +567,11 @@
         }
       }
 
-      jQuery('#edit-submit-shop--2').off(); // Remove all events from the submit button
+      jQuery('#edit-submit-shop--3').off(); // Remove all events from the submit button
       // When the search form is submitted
       $('.search-bar').submit(function (e) {
         // Get the value of the search input field
-        var searchQuery = $('#edit-search-api-fulltext, #edit-search-api-fulltext--2').val().trim();
+        var searchQuery = $('#edit-search-api-fulltext, #edit-search-api-fulltext--3').val().trim();
 
         if (searchQuery) {
           var currentUrl = window.location.href;
