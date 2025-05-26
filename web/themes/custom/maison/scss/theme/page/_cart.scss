@@ -398,14 +398,14 @@ td.views-field-edit-quantity {
       }
       .cart-block-checkout-links {
         position: fixed;
-        height: 112px;
+        height: 92px;
         width: 100%;
         right: 0;
         bottom: 0;
         text-align: center;
         font-weight: 700;
         background: #f4f4f4;
-        padding: 16px 10px 16px;
+        padding: 6px 10px 6px;
         z-index: 10;
         a {
           background-color: #000;
@@ -423,6 +423,12 @@ td.views-field-edit-quantity {
       .cart-block--contents__express-checkout, .cart-block--contents__express-login {
         margin-bottom: 10px;
       }
+    }
+  }
+  .order-total-line__adjustment--promotion,
+  .order-total-line__discount {
+    .order-total-line-value {
+      color: rgb(237, 85, 127);
     }
   }
   .order-total-line {
