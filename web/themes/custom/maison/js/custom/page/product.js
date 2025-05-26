@@ -99,6 +99,13 @@
                   cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text("0");
                   cartForm.find('.order-total-line__adjustment .order-total-line-value').text("0");
                 }
+                if (response.discount !== null) {
+                  cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text(response.discount);
+                  cartForm.find('.order-total-line__discount .order-total-line-value').text(response.discount);
+                } else {
+                  cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text("0");
+                  cartForm.find('.order-total-line__discount .order-total-line-value').text("0");
+                }
                 if (response.quantity_item !== null && response.quantity_item > 0) {
                   $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);
                 } else {

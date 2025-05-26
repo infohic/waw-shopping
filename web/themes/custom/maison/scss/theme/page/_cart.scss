@@ -26,7 +26,8 @@
       float: right;
     }
     .order-total-line__total,
-    .order-total-line__adjustment {
+    .order-total-line__adjustment,
+    .order-total-line__discount {
       padding-top: 0;
       .order-total-line-value {
         color: #ff4747;
@@ -346,7 +347,7 @@ td.views-field-edit-quantity {
       padding-top: 55px;
       padding-bottom: 0;
       .cart-block--contents__items {
-        height: calc(100svh - 251px);
+        height: calc(100svh - 271px);
         max-height: 100%;
         overflow: auto;
         .cart-block {
@@ -373,7 +374,7 @@ td.views-field-edit-quantity {
             position: fixed;
             right: 0;
             bottom: 112px;
-            height: 79px;
+            height: 100px;
             width: 100%;
             border-top: 2px solid #ebebeb;
             padding-top: 20px;

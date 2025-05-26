@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\commerce\PurchasableEntityInterface;
+use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
@@ -425,5 +426,35 @@ function maison_preprocess_fieldset(&$variables) {
   //Change Shipping information label
   if (isset($variables["legend"]["title"]["#markup"]) && $variables["legend"]["title"]["#markup"] instanceof TranslatableMarkup && $variables["legend"]["title"]["#markup"]->getUntranslatedString() === "Shipping information") {
     $variables["legend"]["title"]["#markup"] = new TranslatableMarkup("🇱🇧 Lebanon Shipping information");
+  }
+}
+
+function maison_preprocess_commerce_order_total_summary(&$variables) {
+  $order_items = $variables["order_entity"]->get('order_items')->getValue();
+  $order_item_ids = [];
+  foreach ($order_items as $order_item_id) {
+    $order_item_ids[] = $order_item_id['target_id'];
+  }
+
+  /** @var \Drupal\commerce_order\Entity\OrderItem[] $order_items */
+  $order_items = OrderItem::loadMultiple($order_item_ids);
+
+  $discount_amount = 0;
+  foreach ($order_items as $order_item) {
+    $purchased_entity = $order_item->getPurchasedEntity();
+    if ($order_item->getUnitPrice()) {
+      $unit_price = $order_item->getUnitPrice();
+      if (isset($unit_price)) {
+        $unit_price_number = $unit_price->getNumber();
+        $unit_price_currency = $unit_price->getCurrencyCode();
+      }
+    }
+    if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
+      $discount_amount += $purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number;
+    }
+  }
+  if (isset($discount_amount, $unit_price_currency)) {
+    $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
+    $variables['discount_amount'] = $currency_formatter->format($discount_amount, $unit_price_currency);
   }
 }
