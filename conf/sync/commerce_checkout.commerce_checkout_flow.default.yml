@@ -21,12 +21,6 @@ configuration:
   guest_new_account: false
   guest_new_account_notify: false
   panes:
-    login:
-      step: _disabled
-      weight: 11
-      allow_guest_checkout: true
-      allow_registration: false
-      registration_form_mode: register
     contact_information:
       step: order_information
       weight: 0
@@ -39,15 +33,6 @@ configuration:
     payment_information:
       step: order_information
       weight: 2
-    review:
-      step: _disabled
-      weight: 10
-    stripe_review:
-      step: _disabled
-      weight: 9
-      button_id: edit-actions-next
-      auto_submit_review_form: false
-      setup_future_usage: ''
     payment_process:
       step: payment
       weight: 3
@@ -65,19 +50,34 @@ configuration:
     completion_register:
       step: complete
       weight: 6
-    customer_comments:
-      step: _disabled
-      weight: 12
     order_summary:
       step: _sidebar
-      weight: 7
+      weight: 8
       view: ''
     'order_fields:checkout':
       step: _sidebar
-      weight: 8
+      weight: 9
       wrapper_element: fieldset
       display_label: 'Additional information'
-    coupon_redemption:
+    stripe_review:
+      step: _disabled
+      weight: 10
+      button_id: edit-actions-next
+      auto_submit_review_form: false
+      setup_future_usage: ''
+    review:
+      step: _disabled
+      weight: 11
+    login:
+      step: _disabled
+      weight: 12
+      allow_guest_checkout: true
+      allow_registration: false
+      registration_form_mode: register
+    customer_comments:
       step: _disabled
       weight: 13
+    coupon_redemption:
+      step: _sidebar
+      weight: 7
       allow_multiple: false
