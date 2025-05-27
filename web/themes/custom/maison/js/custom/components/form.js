@@ -8,6 +8,10 @@
       let checkoutSubmit = $(context).find('[data-drupal-selector="edit-checkout"]');
       checkoutSubmit.appendTo($('.view-commerce-cart-form .field--name-total-price'));
 
+      $(document).ajaxComplete(function () {
+        checkoutSubmit.appendTo($('.view-commerce-cart-form .field--name-total-price'));
+      });
+
       // Handle plus button click
       $(once('global', '.plus', context)).on('click', function () {
         let input = $(this).parent().find('.form-number');
