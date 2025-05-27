@@ -26,13 +26,22 @@
     </div>
   {% endif %}
   {% for adjustment in totals.adjustments %}
-    <div class="order-total-line order-total-line__adjustment order-total-line__adjustment--{{ adjustment.type|clean_class }}">
-      <span class="order-total-line-label">{{ adjustment.label }} </span><span class="order-total-line-value">{{ adjustment.amount|commerce_price_format }}</span>
-    </div>
+    {% if adjustment.type is not same as("promotion") %}
+      <div class="order-total-line order-total-line__adjustment order-total-line__adjustment--{{ adjustment.type|clean_class }}">
+        <span class="order-total-line-label">{{ adjustment.label }} </span><span class="order-total-line-value">{{ adjustment.amount|commerce_price_format }}</span>
+      </div>
+    {% endif %}
+  {% endfor %}
+  {% for adjustment in totals.adjustments %}
+    {% if adjustment.type is same as("promotion") %}
+      <div class="order-total-line order-total-line__adjustment order-total-line__adjustment--{{ adjustment.type|clean_class }}">
+        <span class="order-total-line-label">{{ adjustment.label }} </span><span class="order-total-line-value">{{ adjustment.amount|commerce_price_format }}</span>
+      </div>
+    {% endif %}
   {% endfor %}
   {% if discount_amount %}
     <div class="order-total-line order-total-line__discount order-total-line__discount">
-      <span class="order-total-line-label">{{ 'Discount'|t }}</span><span class="order-total-line-value">{{ discount_amount }}</span>
+      <span class="order-total-line-label">{{ 'Discount'|t }}</span><span class="order-total-line-value">-{{ discount_amount }}</span>
     </div>
   {% endif %}
   {% if totals.total %}

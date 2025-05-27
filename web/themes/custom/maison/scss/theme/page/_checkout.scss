@@ -396,6 +396,15 @@ input:focus {
 .commerce-checkout-flow {
   padding-left: 15px;
   padding-right: 15px;
+  .order-total-line__adjustment--promotion,
+  .order-total-line__discount {
+    .order-total-line-value {
+      color: #ff4747;
+    }
+  }
+  .order-total-line-value {
+    min-width: 65px;
+  }
 }
 
 .form-item-payment-information-payment-method{
