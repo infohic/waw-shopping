@@ -50,10 +50,14 @@ configuration:
     completion_register:
       step: complete
       weight: 6
+    coupon_redemption:
+      step: _sidebar
+      weight: 7
+      allow_multiple: false
     order_summary:
       step: _sidebar
       weight: 8
-      view: ''
+      view: commerce_checkout_order_summary
     'order_fields:checkout':
       step: _sidebar
       weight: 9
@@ -77,7 +81,3 @@ configuration:
     customer_comments:
       step: _disabled
       weight: 13
-    coupon_redemption:
-      step: _sidebar
-      weight: 7
-      allow_multiple: false

@@ -98,6 +98,57 @@
       margin: -2px 0 0 -4px;
     }
   }
+  .view-commerce-checkout-order-summary {
+    .view-content.row {
+      flex-direction: column;
+      margin: 0;
+    }
+    .views-row {
+      padding-bottom: 15px;
+      display: flex;
+      gap: 35px;
+      border-bottom: 2px solid #ebebeb;
+    }
+    .views-row:first-child {
+      border-top: 2px solid #ebebeb;
+    }
+    .title-price-section {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      .purchased-entity,
+      .total-price-number {
+        display: flex;
+        align-items: center;
+      }
+    }
+    .field--name-total-price {
+      margin-top: 30px;
+    }
+    .view-header {
+      font-size: 1.2rem;
+      line-height: 24px;
+      color: #111;
+      font-weight: 700;
+    }
+    .views-field-field-image {
+      img {
+        width: 100px;
+        height: 100px;
+        max-width: none;
+      }
+    }
+    .views-field-quantity {
+      position: absolute;
+      left: 80px;
+      margin-top: -5px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border-radius: 20px;
+      width: 40px;
+      padding: 5px 10px;
+    }
+  }
 }
 .checkout-pane-coupon-redemption {
   label {
