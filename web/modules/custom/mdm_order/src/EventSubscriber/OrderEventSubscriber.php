@@ -3,6 +3,8 @@
 namespace Drupal\mdm_order\EventSubscriber;
 
 use Drupal\commerce_order\Entity\OrderInterface;
+use Drupal\commerce_order\Event\OrderEvent;
+use Drupal\commerce_order\OrderRefresh;
 use Drupal\commerce_payment\Entity\PaymentGateway;
 use Drupal\commerce_payment\Entity\PaymentInterface;
 use Drupal\Core\Site\Settings;
@@ -44,6 +46,7 @@ class OrderEventSubscriber implements EventSubscriberInterface
     return [
       'commerce_order.place.post_transition' => ['orderCompleteHandler', -100],
       'commerce_order.cancel.post_transition' => ['orderCancelHandler', -100],
+      'commerce_order.commerce_order.presave' => ['updateOrder', -100],
     ];
   }
 
@@ -181,5 +184,35 @@ class OrderEventSubscriber implements EventSubscriberInterface
         // Handle API error
       }
     }
+  }
+
+  public function updateOrder(OrderEvent $event) {
+    $order = $event->getOrder();
+    $coupon_ids = [];
+    foreach ($order->get('coupons') as $coupon_item) {
+      if ($coupon_item->target_id) {
+        $coupon_ids[] = $coupon_item->target_id;
+      }
+    }
+
+    $coupon_storage = \Drupal::entityTypeManager()->getStorage('commerce_promotion_coupon');
+    /** @var \Drupal\commerce_promotion\Entity\Coupon[] $coupons */
+    $coupons = $coupon_storage->loadMultiple($coupon_ids);
+    /** @var OrderRefresh $refresh */
+    $refresh = \Drupal::service('commerce_order.order_refresh');
+
+    if (empty($coupon_ids)) {
+      $order->set('coupons', []);
+      $refresh->refresh($order);
+      return;
+    }
+
+    foreach ($coupons as $coupon) {
+      $promotion = $coupon->getPromotion();
+      if ($promotion->applies($order, $coupon)) {
+        $promotion->apply($order, ['coupon' => $coupon]);
+      }
+    }
+    $refresh->refresh($order);
   }
 }
