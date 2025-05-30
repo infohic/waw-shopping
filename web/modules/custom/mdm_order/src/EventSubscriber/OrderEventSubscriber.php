@@ -201,10 +201,17 @@ class OrderEventSubscriber implements EventSubscriberInterface
     /** @var OrderRefresh $refresh */
     $refresh = \Drupal::service('commerce_order.order_refresh');
 
+    $shipping_adjustments = [];
+    if ($order->getAdjustments()) {
+      foreach ($order->getAdjustments() as $adjustment_orig) {
+        $shipping_adjustments[] = $adjustment_orig;
+        $order->removeAdjustment($adjustment_orig);
+      }
+    }
+
     if (empty($coupon_ids)) {
       $order->set('coupons', []);
       $refresh->refresh($order);
-      return;
     }
 
     foreach ($coupons as $coupon) {
@@ -213,6 +220,14 @@ class OrderEventSubscriber implements EventSubscriberInterface
         $promotion->apply($order, ['coupon' => $coupon]);
       }
     }
+
     $refresh->refresh($order);
+
+    foreach ($order->getAdjustments() as $adjustment) {
+      $order->removeAdjustment($adjustment);
+    }
+    foreach ($shipping_adjustments as $shipping_adjustment) {
+      $order->addAdjustment($shipping_adjustment);
+    }
   }
 }
