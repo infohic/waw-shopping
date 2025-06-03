@@ -5,6 +5,7 @@ use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_product\Entity\ProductInterface;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\commerce_shipping\Entity\Shipment;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Theme\ThemeSettings;
@@ -14,6 +15,9 @@ use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Url;
+use Drupal\mdm_rest\Helpers\UserHelper;
+use Drupal\profile\Entity\Profile;
+use Drupal\user\Entity\User;
 use Drupal\views_infinite_scroll\Plugin\views\pager\InfiniteScroll;
 use Drupal\commerce_order\PriceCalculatorInterface;
 use Drupal\commerce_store\Entity\Store;
@@ -442,15 +446,18 @@ function maison_preprocess_commerce_order_total_summary(&$variables) {
   $discount_amount = 0;
   foreach ($order_items as $order_item) {
     $purchased_entity = $order_item->getPurchasedEntity();
-    if ($order_item->getUnitPrice()) {
-      $unit_price = $order_item->getUnitPrice();
-      if (isset($unit_price)) {
-        $unit_price_number = $unit_price->getNumber();
-        $unit_price_currency = $unit_price->getCurrencyCode();
+    if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
+      $quantity = $order_item->getQuantity();
+      if ($order_item->getUnitPrice()) {
+        $unit_price = $order_item->getUnitPrice();
+        if (isset($unit_price)) {
+          $unit_price_number = $unit_price->getNumber();
+          $unit_price_currency = $unit_price->getCurrencyCode();
+        }
       }
-    }
-    if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
-      $discount_amount += $purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number;
+      if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
+        $discount_amount += ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity;
+      }
     }
   }
   if (isset($discount_amount, $unit_price_currency)) {
