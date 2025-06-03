@@ -93,18 +93,18 @@
                   cartForm.find('.order-total-line__total .order-total-line-value').text("0");
                 }
                 if (response.adjustment !== null) {
-                  cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text(response.adjustment);
-                  cartForm.find('.order-total-line__adjustment .order-total-line-value').text(response.adjustment);
+                  cartBlockFooter.find('.order-total-line__adjustment--tax .order-total-line-value').text(response.adjustment);
+                  cartForm.find('.order-total-line__adjustment--tax .order-total-line-value').text(response.adjustment);
                 } else {
-                  cartBlockFooter.find('.order-total-line__adjustment .order-total-line-value').text("0");
-                  cartForm.find('.order-total-line__adjustment .order-total-line-value').text("0");
+                  cartBlockFooter.find('.order-total-line__adjustment--tax .order-total-line-value').text("0");
+                  cartForm.find('.order-total-line__adjustment--tax .order-total-line-value').text("0");
                 }
-                if (response.discount !== null) {
+                if (response.discount) {
                   cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text(response.discount);
                   cartForm.find('.order-total-line__discount .order-total-line-value').text(response.discount);
                 } else {
-                  cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text("0");
-                  cartForm.find('.order-total-line__discount .order-total-line-value').text("0");
+                  cartBlockFooter.find('.order-total-line__discount').remove();
+                  cartForm.find('.order-total-line__discount').remove();
                 }
                 if (response.quantity_item !== null && response.quantity_item > 0) {
                   $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);

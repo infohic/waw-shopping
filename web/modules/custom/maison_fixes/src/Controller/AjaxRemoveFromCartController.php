@@ -71,15 +71,17 @@ class AjaxRemoveFromCartController {
 
               $purchased_entity = $item_adjust->getPurchasedEntity();
               if ($order_item_id !== $item_adjust->get('order_item_id')->getValue()["0"]["value"]) {
-                if ($item_adjust->getUnitPrice()) {
-                  $unit_price = $item_adjust->getUnitPrice();
-                  if (isset($unit_price)) {
-                    $unit_price_number = $unit_price->getNumber();
-                    $unit_price_currency = $unit_price->getCurrencyCode();
+                if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
+                  if ($item_adjust->getUnitPrice()) {
+                    $unit_price = $item_adjust->getUnitPrice();
+                    if (isset($unit_price)) {
+                      $unit_price_number = $unit_price->getNumber();
+                      $unit_price_currency = $unit_price->getCurrencyCode();
+                    }
                   }
-                }
-                if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
-                  $discount_amount += $purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number;
+                  if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
+                    $discount_amount += $purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number;
+                  }
                 }
               }
             }
@@ -89,7 +91,7 @@ class AjaxRemoveFromCartController {
             $adjustment_difference = $adjustment_sum - $adjustment_num;
             $adjustment_formatted = $currency_formatter->format($adjustment_difference, $adjustment_currency);
           } else {
-            $discount_amount = NULL;
+            $discount_amount = null;
             $formatted_price = NULL;
             $adjustment_formatted = NULL;
           }
@@ -101,7 +103,7 @@ class AjaxRemoveFromCartController {
             'quantity_item' => $quantity_new,
             'total_price' => $formatted_price,
             'adjustment' => $adjustment_formatted,
-            'discount' => $discount_amount,
+            'discount' => $discount_amount ?? null,
           ]);
 
           $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');

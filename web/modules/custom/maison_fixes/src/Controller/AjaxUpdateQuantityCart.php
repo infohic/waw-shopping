@@ -38,7 +38,7 @@ class AjaxUpdateQuantityCart extends ControllerBase {
         $order_items = $cart->get('order_items')->referencedEntities();
         $order_item = NULL;
         foreach ($order_items as $item) {
-          if ($item->id() == $product_id) {
+          if ($item->id() === $product_id) {
             $order_item = $item;
             $order_item->setQuantity($quantity);
             $order_item->save();
@@ -64,9 +64,27 @@ class AjaxUpdateQuantityCart extends ControllerBase {
           $adjustment_formatted = $currency_formatter->format($adjustment_sum, $total_price->getCurrencyCode());
 
           $quantity_sum = NULL;
+          $discount_amount = 0;
           foreach ($order_items as $item_adjust) {
             $quantity_item = $item_adjust->getQuantity();
             $quantity_sum = $quantity_item + $quantity_sum;
+
+            $purchased_entity = $item_adjust->getPurchasedEntity();
+            if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
+              if ($item_adjust->getUnitPrice()) {
+                $unit_price = $item_adjust->getUnitPrice();
+                if (isset($unit_price)) {
+                  $unit_price_number = $unit_price->getNumber();
+                  $unit_price_currency = $unit_price->getCurrencyCode();
+                }
+              }
+              if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
+                $discount_amount += ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity_item;
+              }
+            }
+          }
+          if (isset($discount_amount, $unit_price_currency)) {
+            $discount_amount = $currency_formatter->format($discount_amount, $unit_price_currency);
           }
         }
 
@@ -76,6 +94,7 @@ class AjaxUpdateQuantityCart extends ControllerBase {
           'quantity_update_item' => $quantity,
           'total_price' => $formatted_price,
           'adjustment' => $adjustment_formatted,
+          'discount' => $discount_amount,
         ]);
 
         $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');
