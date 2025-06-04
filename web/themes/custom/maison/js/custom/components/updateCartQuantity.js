@@ -109,8 +109,8 @@
                 cartForm.find('.order-total-line__adjustment--tax .order-total-line-value').text(response.adjustment);
               }
               if (response.discount !== null) {
-                cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text(response.discount);
-                cartForm.find('.order-total-line__discount .order-total-line-value').text(response.discount);
+                cartBlockFooter.find('.order-total-line__discount .order-total-line-value').text("-" + response.discount);
+                cartForm.find('.order-total-line__discount .order-total-line-value').text("-" + response.discount);
               }
               if (response.quantity_item !== null && response.quantity_item > 0) {
                 $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);

@@ -6,6 +6,7 @@ use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
 use Drupal\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\maison_fixes\Helpers\Order\DiscountCalculation;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -54,7 +55,8 @@ class AjaxUpdateQuantityCart extends ControllerBase {
         if ($cart->getTotalPrice() !== NULL) {
           $total_price = $cart->getTotalPrice();
           $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
-          $formatted_price = $currency_formatter->format($total_price->getNumber(), $total_price->getCurrencyCode());
+          $currency_code = $total_price->getCurrencyCode();
+          $formatted_price = $currency_formatter->format($total_price->getNumber(), $currency_code);
 
           $adjustment_sum = NULL;
           $adjustments = $cart->collectAdjustments();
@@ -69,22 +71,10 @@ class AjaxUpdateQuantityCart extends ControllerBase {
             $quantity_item = $item_adjust->getQuantity();
             $quantity_sum = $quantity_item + $quantity_sum;
 
-            $purchased_entity = $item_adjust->getPurchasedEntity();
-            if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
-              if ($item_adjust->getUnitPrice()) {
-                $unit_price = $item_adjust->getUnitPrice();
-                if (isset($unit_price)) {
-                  $unit_price_number = $unit_price->getNumber();
-                  $unit_price_currency = $unit_price->getCurrencyCode();
-                }
-              }
-              if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
-                $discount_amount += ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity_item;
-              }
-            }
+            $discount_amount += DiscountCalculation::calculate($item_adjust, $quantity_item);
           }
-          if (isset($discount_amount, $unit_price_currency)) {
-            $discount_amount = $currency_formatter->format($discount_amount, $unit_price_currency);
+          if (isset($discount_amount, $currency_code)) {
+            $discount_amount = $currency_formatter->format($discount_amount, $currency_code);
           }
         }
 
