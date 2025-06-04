@@ -15,6 +15,7 @@ use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Url;
+use Drupal\maison_fixes\Helpers\Order\DiscountCalculation;
 use Drupal\mdm_rest\Helpers\UserHelper;
 use Drupal\profile\Entity\Profile;
 use Drupal\user\Entity\User;
@@ -445,20 +446,12 @@ function maison_preprocess_commerce_order_total_summary(&$variables) {
 
   $discount_amount = 0;
   foreach ($order_items as $order_item) {
-    $purchased_entity = $order_item->getPurchasedEntity();
-    if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
-      $quantity = $order_item->getQuantity();
-      if ($order_item->getUnitPrice()) {
-        $unit_price = $order_item->getUnitPrice();
-        if (isset($unit_price)) {
-          $unit_price_number = $unit_price->getNumber();
-          $unit_price_currency = $unit_price->getCurrencyCode();
-        }
-      }
-      if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
-        $discount_amount += ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity;
-      }
+    $quantity = $order_item->getQuantity();
+    $unit_price = $order_item->getUnitPrice();
+    if (isset($unit_price)) {
+      $unit_price_currency = $unit_price->getCurrencyCode();
     }
+    $discount_amount += DiscountCalculation::calculate($order_item, $quantity);
   }
   if (isset($discount_amount, $unit_price_currency)) {
     $currency_formatter = \Drupal::service('commerce_price.currency_formatter');

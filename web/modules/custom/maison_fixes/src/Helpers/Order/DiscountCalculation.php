@@ -1,0 +1,23 @@
+<?php
+
+namespace Drupal\maison_fixes\Helpers\Order;
+
+use Drupal\commerce_order\Entity\OrderInterface;
+
+class DiscountCalculation {
+  public static function calculate($order_item, $quantity) {
+    $purchased_entity = $order_item->getPurchasedEntity();
+    if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
+      if ($order_item->getUnitPrice()) {
+        $unit_price = $order_item->getUnitPrice();
+        if (isset($unit_price)) {
+          $unit_price_number = $unit_price->getNumber();
+        }
+      }
+      if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
+        $discount_amount = ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity;
+      }
+    }
+    return $discount_amount ?? null;
+  }
+}

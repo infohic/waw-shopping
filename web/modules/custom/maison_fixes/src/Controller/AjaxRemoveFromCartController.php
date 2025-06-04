@@ -8,6 +8,7 @@ use Drupal\commerce_store\Entity\Store;
 use Drupal\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\HtmlCommand;
+use Drupal\maison_fixes\Helpers\Order\DiscountCalculation;
 use Drupal\views\Views;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -41,7 +42,7 @@ class AjaxRemoveFromCartController {
         $order_items = $cart->get('order_items')->referencedEntities();
         $order_item = NULL;
         foreach ($order_items as $item) {
-          if ($item->id() == $order_item_id) {
+          if ($item->id() === $order_item_id) {
             $order_item = $item;
             break;
           }
@@ -54,42 +55,27 @@ class AjaxRemoveFromCartController {
             $total_price = $cart->getTotalPrice();
             $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
             $formatted_price = $currency_formatter->format($total_price->getNumber(), $total_price->getCurrencyCode());
-            $adjustment = $order_item->getAdjustments();
-            $adjustment_amount = $adjustment[0]->getAmount();
-            $adjustment_num = $adjustment_amount->getNumber();
-            $adjustment_currency = $adjustment_amount->getCurrencyCode();
+            $order_items = $cart->get('order_items')->referencedEntities();
             $adjustment_sum = NULL;
+            $adjustments = $cart->collectAdjustments();
+            foreach ($adjustments as $adjustment) {
+              $adjustment_sum += $adjustment->getAmount()->getNumber();
+            }
+
             $quantity_sum = NULL;
             $discount_amount = 0;
             foreach ($order_items as $item_adjust) {
               $quantity = $item_adjust->getQuantity();
               $quantity_sum = $quantity + $quantity_sum;
-              $adjustment_item = $item_adjust->getAdjustments();
-              $adjustment_item_amount = $adjustment_item[0]->getAmount();
-              $adjustment_item_num = $adjustment_item_amount->getNumber();
-              $adjustment_sum = $adjustment_item_num + $adjustment_sum;
 
-              $purchased_entity = $item_adjust->getPurchasedEntity();
               if ($order_item_id !== $item_adjust->get('order_item_id')->getValue()["0"]["value"]) {
-                if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
-                  if ($item_adjust->getUnitPrice()) {
-                    $unit_price = $item_adjust->getUnitPrice();
-                    if (isset($unit_price)) {
-                      $unit_price_number = $unit_price->getNumber();
-                      $unit_price_currency = $unit_price->getCurrencyCode();
-                    }
-                  }
-                  if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
-                    $discount_amount += $purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number;
-                  }
-                }
+                $discount_amount += DiscountCalculation::calculate($item_adjust, $quantity);
               }
             }
-            if (isset($discount_amount, $unit_price_currency)) {
-              $discount_amount = $currency_formatter->format($discount_amount, $unit_price_currency);
+            if (isset($discount_amount)) {
+              $discount_amount = $currency_formatter->format($discount_amount, $total_price->getCurrencyCode());
             }
-            $adjustment_difference = $adjustment_sum - $adjustment_num;
-            $adjustment_formatted = $currency_formatter->format($adjustment_difference, $adjustment_currency);
+            $adjustment_formatted = $currency_formatter->format($adjustment_sum, $total_price->getCurrencyCode());
           } else {
             $discount_amount = null;
             $formatted_price = NULL;
