@@ -63,7 +63,7 @@ class AjaxRemoveFromCartController {
             }
 
             $quantity_sum = NULL;
-            $discount_amount = 0;
+            $discount_amount = NULL;
             foreach ($order_items as $item_adjust) {
               $quantity = $item_adjust->getQuantity();
               $quantity_sum = $quantity + $quantity_sum;
@@ -72,7 +72,7 @@ class AjaxRemoveFromCartController {
                 $discount_amount += DiscountCalculation::calculate($item_adjust, $quantity);
               }
             }
-            if (isset($discount_amount)) {
+            if (isset($discount_amount) && $discount_amount !== 0) {
               $discount_amount = $currency_formatter->format($discount_amount, $total_price->getCurrencyCode());
             }
             $adjustment_formatted = $currency_formatter->format($adjustment_sum, $total_price->getCurrencyCode());
