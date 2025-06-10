@@ -60,6 +60,9 @@
         $(once('deleteOrderItem', this)).each(function() {
           var $button = $(this);
           var $row = $button.closest('tr');
+          if (!$row.length) {
+            $row = $button.closest('.cart-item-block');
+          }
           var orderItemId = $row.find('.views-field-order-item-id').text().trim();
 
           // Show throbber while processing AJAX request.

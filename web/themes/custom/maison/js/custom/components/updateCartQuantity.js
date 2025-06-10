@@ -6,7 +6,7 @@
 
       //Change quantity max value (shouldn't be more than in stock it's)
       function quantityStock() {
-        $('.stock', context).each(function () {
+        $('.stock-block', context).each(function () {
           const stock = $(this);
           const stockValue = stock.find('.qty-stock').text().trim();
           const stockValueProd = stock.find('.field__item').text().trim();
@@ -14,7 +14,11 @@
           if (quantityFieldProd.length) {
             quantityFieldProd.attr('max', stockValueProd);
           }
-          const quantityField = stock.closest('tr').find('.views-field-edit-quantity input');
+
+          var quantityField = stock.closest('tr').find('.views-field-edit-quantity input');
+          if (!quantityField.length) {
+            quantityField = stock.closest('.cart-item-block').find('.views-field-edit-quantity input');
+          }
           if (quantityField.length) {
             quantityField.attr('max', stockValue);
           }
@@ -30,6 +34,9 @@
       $(once('quantity-handlers', context.querySelectorAll('.minus, .plus'))).on('click', function (event) {
         const button = event.currentTarget;
         var row = button.closest('tr');
+        if (!row) {
+          row = button.closest('.cart-item-block');
+        }
         var $row = $(row);
         var orderItemId = $row.find('.views-field-order-item-id').text().trim();
 

@@ -84,14 +84,6 @@ content:
         class: ''
     weight: 0
     region: content
-  title:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 1
-    region: content
 hidden:
   add_to_cart_link: true
   add_to_wishlist_link: true
@@ -155,6 +147,7 @@ hidden:
   sku: true
   suppliername: true
   timestamp: true
+  title: true
   typofpro: true
   use: true
   volume: true
