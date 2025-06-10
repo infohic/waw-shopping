@@ -293,11 +293,11 @@ td.views-field-edit-quantity {
   }
   .views-field-quantity {
     position: absolute;
-    margin-top: 10px;
+    top: 0;
     background-color: rgba(0, 0, 0, .6);
     color: #fff;
     border-radius: 20px;
-    left: 100px;
+    left: 85px;
     width: 50px;
     padding: 5px 10px;
     z-index: 1;
@@ -345,15 +345,19 @@ td.views-field-edit-quantity {
     transform: translateX(100%);
     transition: transform 0.5s ease;
     .cart-block--contents__inner {
-      padding-top: 55px;
       padding-bottom: 0;
       .cart-block--contents__items {
-        height: calc(100svh - 271px);
-        max-height: 100%;
-        overflow: auto;
+        max-height: none;
+        overflow: hidden;
         .cart-block {
-          padding: 15px;
-
+          .view-content {
+            height: calc(100svh - 271px);
+            max-height: 100%;
+            overflow: auto;
+            &::-webkit-scrollbar-thumb {
+              background-color: #f4f4f4;
+            }
+          }
           .variation-checkout {
             display: flex;
             align-items: center;
@@ -382,20 +386,7 @@ td.views-field-edit-quantity {
             background: #f4f4f4;
             z-index: 10;
           }
-          tbody tr:first-child {
-            border-top: none;
-          }
-          tbody tr {
-            border-top: 2px solid #ebebeb;
-            border-bottom: 2px solid #ebebeb;
-          }
-          tbody tr:last-child {
-            border-bottom: none;
-          }
         }
-      }
-      .cart-block--contents__items::-webkit-scrollbar-thumb {
-        background-color: #f4f4f4;
       }
       .cart-block-checkout-links {
         position: fixed;
@@ -426,44 +417,82 @@ td.views-field-edit-quantity {
       }
     }
   }
-  .order-total-line__adjustment--promotion,
-  .order-total-line__discount {
-    .order-total-line-value {
-      color: rgb(237, 85, 127);
+  .mycart-title {
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ebebeb;
+    font-size: 18px;
+    line-height: 24px;
+    color: #111;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .cart-item-block {
+    display: flex;
+    position: relative;
+    height: 100%;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 2px solid #ebebeb;
+  }
+  .cart-item-block:nth-last-child(4) {
+    border-bottom: none;
+  }
+  .view-content.row {
+    margin: 0;
+  }
+  .image-remove-button-block {
+    position: relative;
+    .delete-order-item {
+      display: block;
+      background: none;
+      color: #b5b5b5;
+      padding: 0;
+      font-size: 14px;
+      text-transform: none;
+      width: 100%;
+      transition: color 2ms;
+      margin: 0;
+
+      &:hover {
+        color: #e50000;
+      }
+      &:focus {
+        border: none !important;
+      }
+    }
+    .field--name-field-image {
+      position: relative;
+      img {
+        max-width: none;
+      }
     }
   }
-  .order-total-line {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 15px;
-    color: #383739;
+  .title-quantity {
+    position: relative;
+    padding-left: 15px;
+    width: 100%;
   }
   .views-field-unit-price__number {
-    position: absolute;
+    font-size: 16px;
+  }
+  .quantity-price-block {
     display: flex;
-    align-items: end;
-    right: 0;
-    padding: 7px 0;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title-quantity-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     height: 100%;
-    max-height: 162px;
-  }
-  .order-total-line__adjustment--shipping {
-    display: none;
-  }
-  .views-table {
-    position: relative;
-  }
-  .views-field-edit-quantity {
-    position: relative;
     .js-form-type-number {
-      position: absolute;
-      right: 163px;
+      margin: 0;
     }
     .number-wrapper {
       border: none;
       display: flex;
-      justify-content: center;
-      min-width: 150px;
+      padding: 0;
       .minus, .plus {
         display: flex;
         justify-content: center;
@@ -479,11 +508,31 @@ td.views-field-edit-quantity {
           background-color: #ebebeb;
         }
       }
-
       .plus {
         padding-top: 3px;
       }
     }
+  }
+  .order-total-line__adjustment--promotion,
+  .order-total-line__discount {
+    .order-total-line-value {
+      color: rgb(237, 85, 127);
+    }
+  }
+  .order-total-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    color: #383739;
+  }
+  .order-total-line__adjustment--shipping {
+    display: none;
+  }
+  .views-table {
+    position: relative;
+  }
+  .views-field-edit-quantity {
+    position: relative;
   }
   .stock {
     position: absolute;
@@ -494,9 +543,6 @@ td.views-field-edit-quantity {
     padding: 0;
   }
   .stock-block {
-    position: absolute;
-    left: 195px;
-    bottom: 0;
     display: flex;
     color: rgb(237, 85, 127);
     gap: 5px;
@@ -509,36 +555,6 @@ td.views-field-edit-quantity {
   }
   input[value="Save"] {
     display: none;
-  }
-  tr {
-    position: relative;
-    height: 100%;
-  }
-  .field--name-field-image {
-    position: relative;
-  }
-  td.views-field-remove-button {
-    padding: 0;
-    input {
-      display: block;
-      background: none;
-      color: #b5b5b5;
-      padding: 0;
-      position: absolute;
-      bottom: -28px;
-      font-size: 14px;
-      text-transform: none;
-      width: 100%;
-      text-align: center;
-      transition: color 2ms;
-
-      &:hover {
-        color: #e50000;
-      }
-    }
-  }
-  td.views-field-remove-button input:focus {
-    border: none !important;
   }
 }
 
@@ -579,9 +595,6 @@ td.views-field-edit-quantity {
     }
   }
   .block-commerce-cart {
-    thead {
-      display: block;
-    }
     .variation-image {
       img {
         max-width: 111px;
@@ -593,14 +606,6 @@ td.views-field-edit-quantity {
     .views-field-purchased-entity {
       display: table-cell;
       padding: 25px 1px;
-    }
-    td .field--name-field-image {
-      float: left;
-      margin-right: 15px;
-    }
-    td .field--name-title {
-      text-align: left;
-      margin-left: 10px;
     }
   }
 }
@@ -720,28 +725,26 @@ td.views-field-edit-quantity {
       }
     }
     .views-field-edit-quantity {
-      padding: 0;
-      .js-form-type-number {
-        top: 100px;
-        right: 0;
-        width: 100vw;
-      }
       input {
         width: 35px;
       }
-      .number-wrapper {
-        position: absolute;
-        left: 140px;
-      }
-    }
-    .stock-block {
-      left: 169px;
-      bottom: -12px;
     }
   }
   .view-commerce-cart-form {
     .views-field-total-price__number {
       max-height: 120px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .block-commerce-cart {
+    .image-remove-button-block .field--name-field-image img {
+      width: 70px;
+      height: 70px;
+    }
+    .views-field-quantity {
+      left: 48px;
     }
   }
 }

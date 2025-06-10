@@ -141,6 +141,10 @@ img {
   background-color: #2eabe3;
 }
 
+.color_field__swatch--circle {
+  border-radius: 5px !important;
+}
+
 @media (max-width: 991px) {
   .sort-in-shop {
     display: none;

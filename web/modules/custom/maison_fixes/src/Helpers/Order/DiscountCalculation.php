@@ -2,8 +2,6 @@
 
 namespace Drupal\maison_fixes\Helpers\Order;
 
-use Drupal\commerce_order\Entity\OrderInterface;
-
 class DiscountCalculation {
   public static function calculate($order_item, $quantity) {
     $purchased_entity = $order_item->getPurchasedEntity();

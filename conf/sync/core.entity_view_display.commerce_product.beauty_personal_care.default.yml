@@ -20,13 +20,21 @@ targetEntityType: commerce_product
 bundle: beauty_personal_care
 mode: default
 content:
+  field_brand:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
   field_categories:
     type: entity_reference_label
     label: inline
     settings:
       link: true
     third_party_settings: {  }
-    weight: 3
+    weight: 1
     region: content
   field_parent_code:
     type: string
@@ -34,7 +42,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 4
+    weight: 2
     region: content
   overall_rating:
     type: commerce_product_review_overall_rating_stars
@@ -46,7 +54,7 @@ content:
     third_party_settings:
       field_formatter_class:
         class: ''
-    weight: 1
+    weight: 5
     region: content
   title:
     type: string
@@ -72,7 +80,7 @@ content:
         class: ''
       ds:
         ds_limit: ''
-    weight: 2
+    weight: 3
     region: content
 hidden:
   add_to_cart_link: true
@@ -81,7 +89,6 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
-  field_brand: true
   field_upsale: true
   langcode: true
   search_api_excerpt: true
