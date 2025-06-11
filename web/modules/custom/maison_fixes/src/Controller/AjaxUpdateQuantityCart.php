@@ -29,6 +29,7 @@ class AjaxUpdateQuantityCart extends ControllerBase {
 
   public function updateCartQuantity(Request $request) {
     $data = json_decode($request->getContent(), TRUE);
+    $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
 
     if (isset($data['product_id'], $data['quantity'])) {
       $product_id = $data['product_id'];
@@ -43,6 +44,7 @@ class AjaxUpdateQuantityCart extends ControllerBase {
             $order_item = $item;
             $order_item->setQuantity($quantity);
             $order_item->save();
+            $formatted_total_item_price = $currency_formatter->format($order_item->getTotalPrice()->getNumber(), $order_item->getTotalPrice()->getCurrencyCode());
             break;
           }
         }
@@ -54,7 +56,6 @@ class AjaxUpdateQuantityCart extends ControllerBase {
 
         if ($cart->getTotalPrice() !== NULL) {
           $total_price = $cart->getTotalPrice();
-          $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
           $currency_code = $total_price->getCurrencyCode();
           $formatted_price = $currency_formatter->format($total_price->getNumber(), $currency_code);
 
@@ -85,6 +86,7 @@ class AjaxUpdateQuantityCart extends ControllerBase {
           'total_price' => $formatted_price,
           'adjustment' => $adjustment_formatted,
           'discount' => $discount_amount,
+          'total_item_price' => $formatted_total_item_price,
         ]);
 
         $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');
