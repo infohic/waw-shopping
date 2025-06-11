@@ -1,0 +1,147 @@
+uuid: f65caf4a-d935-47e0-b3ec-480395f9d125
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.outdoor
+    - core.entity_view_mode.commerce_product_variation.cart_form
+    - field.field.commerce_product_variation.outdoor.attribute_capacity
+    - field.field.commerce_product_variation.outdoor.attribute_color
+    - field.field.commerce_product_variation.outdoor.attribute_size
+    - field.field.commerce_product_variation.outdoor.capacity
+    - field.field.commerce_product_variation.outdoor.color
+    - field.field.commerce_product_variation.outdoor.costprice
+    - field.field.commerce_product_variation.outdoor.description
+    - field.field.commerce_product_variation.outdoor.discountamount
+    - field.field.commerce_product_variation.outdoor.discountpercent
+    - field.field.commerce_product_variation.outdoor.field_brand
+    - field.field.commerce_product_variation.outdoor.field_category
+    - field.field.commerce_product_variation.outdoor.field_collection
+    - field.field.commerce_product_variation.outdoor.field_cost_price
+    - field.field.commerce_product_variation.outdoor.field_discount_amount
+    - field.field.commerce_product_variation.outdoor.field_final_price
+    - field.field.commerce_product_variation.outdoor.field_gallery
+    - field.field.commerce_product_variation.outdoor.field_image
+    - field.field.commerce_product_variation.outdoor.field_out_of_stock
+    - field.field.commerce_product_variation.outdoor.field_price_original
+    - field.field.commerce_product_variation.outdoor.field_promo_end_date
+    - field.field.commerce_product_variation.outdoor.field_stock
+    - field.field.commerce_product_variation.outdoor.field_supplier
+    - field.field.commerce_product_variation.outdoor.field_video
+    - field.field.commerce_product_variation.outdoor.imageready
+    - field.field.commerce_product_variation.outdoor.manufacturer
+    - field.field.commerce_product_variation.outdoor.materialiomi
+    - field.field.commerce_product_variation.outdoor.metadescription
+    - field.field.commerce_product_variation.outdoor.metakeywords
+    - field.field.commerce_product_variation.outdoor.metatitle
+    - field.field.commerce_product_variation.outdoor.name
+    - field.field.commerce_product_variation.outdoor.onsale
+    - field.field.commerce_product_variation.outdoor.pritaxexc
+    - field.field.commerce_product_variation.outdoor.proenddat
+    - field.field.commerce_product_variation.outdoor.proendhou
+    - field.field.commerce_product_variation.outdoor.prostahou
+    - field.field.commerce_product_variation.outdoor.pstadat
+    - field.field.commerce_product_variation.outdoor.quantity
+    - field.field.commerce_product_variation.outdoor.reatopub
+    - field.field.commerce_product_variation.outdoor.salemessage
+    - field.field.commerce_product_variation.outdoor.shodes
+    - field.field.commerce_product_variation.outdoor.size
+    - field.field.commerce_product_variation.outdoor.sizews
+    - field.field.commerce_product_variation.outdoor.suppliername
+    - field.field.commerce_product_variation.outdoor.suppliersku
+    - field.field.commerce_product_variation.outdoor.timestamp
+    - field.field.commerce_product_variation.outdoor.wawcategory
+    - field.field.commerce_product_variation.outdoor.weight
+    - field.field.commerce_product_variation.outdoor.weightgeneral
+    - field.field.commerce_product_variation.outdoor.youvidid
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.outdoor.cart_form
+targetEntityType: commerce_product_variation
+bundle: outdoor
+mode: cart_form
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_size: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  imageready: true
+  langcode: true
+  list_price: true
+  manufacturer: true
+  materialiomi: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  onsale: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sizews: true
+  sku: true
+  suppliername: true
+  suppliersku: true
+  timestamp: true
+  wawcategory: true
+  weight: true
+  weightgeneral: true
+  youvidid: true
