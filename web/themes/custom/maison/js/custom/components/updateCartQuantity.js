@@ -122,6 +122,15 @@
               if (response.quantity_item !== null && response.quantity_item > 0) {
                 $('.cart--cart-block').find('.cart-block--summary__count').text(response.quantity_item);
               }
+              $(".views-field-order-item-id").each(function () {
+                const text = $(this).text().trim();
+                if (text === productId) {
+                  if (response.total_item_price !== null) {
+                    $(this).closest(".cart-item-block").find(".views-field-unit-price__number").text(response.total_item_price);
+                    $(this).closest("tr").find(".views-field-total-price__number").text(response.total_item_price);
+                  }
+                }
+              });
             } else {
               console.error(response.message);
             }
