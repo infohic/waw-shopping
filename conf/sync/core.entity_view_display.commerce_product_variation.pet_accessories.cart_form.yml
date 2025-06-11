@@ -1,0 +1,193 @@
+uuid: 8b9da27c-8670-4841-a84c-a2552de8444b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - core.entity_view_mode.commerce_product_variation.cart_form
+    - field.field.commerce_product_variation.pet_accessories.attribute_capacity
+    - field.field.commerce_product_variation.pet_accessories.attribute_color
+    - field.field.commerce_product_variation.pet_accessories.attribute_net_weight
+    - field.field.commerce_product_variation.pet_accessories.attribute_size
+    - field.field.commerce_product_variation.pet_accessories.benefits
+    - field.field.commerce_product_variation.pet_accessories.brandname
+    - field.field.commerce_product_variation.pet_accessories.capacity
+    - field.field.commerce_product_variation.pet_accessories.color
+    - field.field.commerce_product_variation.pet_accessories.costprice
+    - field.field.commerce_product_variation.pet_accessories.depth
+    - field.field.commerce_product_variation.pet_accessories.description
+    - field.field.commerce_product_variation.pet_accessories.discountamount
+    - field.field.commerce_product_variation.pet_accessories.discountpercent
+    - field.field.commerce_product_variation.pet_accessories.field_brand
+    - field.field.commerce_product_variation.pet_accessories.field_category
+    - field.field.commerce_product_variation.pet_accessories.field_collection
+    - field.field.commerce_product_variation.pet_accessories.field_cost_price
+    - field.field.commerce_product_variation.pet_accessories.field_discount_amount
+    - field.field.commerce_product_variation.pet_accessories.field_final_price
+    - field.field.commerce_product_variation.pet_accessories.field_gallery
+    - field.field.commerce_product_variation.pet_accessories.field_image
+    - field.field.commerce_product_variation.pet_accessories.field_out_of_stock
+    - field.field.commerce_product_variation.pet_accessories.field_price_original
+    - field.field.commerce_product_variation.pet_accessories.field_promo_end_date
+    - field.field.commerce_product_variation.pet_accessories.field_stock
+    - field.field.commerce_product_variation.pet_accessories.field_supplier
+    - field.field.commerce_product_variation.pet_accessories.field_video
+    - field.field.commerce_product_variation.pet_accessories.for
+    - field.field.commerce_product_variation.pet_accessories.grossweight
+    - field.field.commerce_product_variation.pet_accessories.height
+    - field.field.commerce_product_variation.pet_accessories.imageready
+    - field.field.commerce_product_variation.pet_accessories.metadescription
+    - field.field.commerce_product_variation.pet_accessories.metakeywords
+    - field.field.commerce_product_variation.pet_accessories.metatitle
+    - field.field.commerce_product_variation.pet_accessories.name
+    - field.field.commerce_product_variation.pet_accessories.netweight
+    - field.field.commerce_product_variation.pet_accessories.onsale
+    - field.field.commerce_product_variation.pet_accessories.packing
+    - field.field.commerce_product_variation.pet_accessories.pritaxexc
+    - field.field.commerce_product_variation.pet_accessories.productingredients
+    - field.field.commerce_product_variation.pet_accessories.proenddat
+    - field.field.commerce_product_variation.pet_accessories.proendhou
+    - field.field.commerce_product_variation.pet_accessories.prostahou
+    - field.field.commerce_product_variation.pet_accessories.pstadat
+    - field.field.commerce_product_variation.pet_accessories.quantity
+    - field.field.commerce_product_variation.pet_accessories.reatopub
+    - field.field.commerce_product_variation.pet_accessories.salemessage
+    - field.field.commerce_product_variation.pet_accessories.shodes
+    - field.field.commerce_product_variation.pet_accessories.size
+    - field.field.commerce_product_variation.pet_accessories.suppliersku
+    - field.field.commerce_product_variation.pet_accessories.timestamp
+    - field.field.commerce_product_variation.pet_accessories.use
+    - field.field.commerce_product_variation.pet_accessories.volume
+    - field.field.commerce_product_variation.pet_accessories.wawpetsuppliername
+    - field.field.commerce_product_variation.pet_accessories.weight
+    - field.field.commerce_product_variation.pet_accessories.width
+    - field.field.commerce_product_variation.pet_accessories.wpbreedsize
+    - field.field.commerce_product_variation.pet_accessories.wpfeature
+    - field.field.commerce_product_variation.pet_accessories.wpflavourcontains
+    - field.field.commerce_product_variation.pet_accessories.wpfoodform
+    - field.field.commerce_product_variation.pet_accessories.wpfoodtexture
+    - field.field.commerce_product_variation.pet_accessories.wphealthfeature
+    - field.field.commerce_product_variation.pet_accessories.wplifestage
+    - field.field.commerce_product_variation.pet_accessories.wpmaterial
+    - field.field.commerce_product_variation.pet_accessories.wppackagingtype
+    - field.field.commerce_product_variation.pet_accessories.wppetbreed
+    - field.field.commerce_product_variation.pet_accessories.wppettype
+    - field.field.commerce_product_variation.pet_accessories.wpproducttype
+    - field.field.commerce_product_variation.pet_accessories.wpshape
+    - field.field.commerce_product_variation.pet_accessories.wpsize
+    - field.field.commerce_product_variation.pet_accessories.wpspecialdiet
+    - field.field.commerce_product_variation.pet_accessories.youvidid
+    - image.style.webp_
+  module:
+    - field_formatter_class
+    - image
+id: commerce_product_variation.pet_accessories.cart_form
+targetEntityType: commerce_product_variation
+bundle: pet_accessories
+mode: cart_form
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: webp_
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      field_formatter_class:
+        class: ''
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  add_to_cart_link: true
+  add_to_wishlist_link: true
+  attribute_capacity: true
+  attribute_color: true
+  attribute_net_weight: true
+  attribute_size: true
+  benefits: true
+  brandname: true
+  capacity: true
+  color: true
+  commerce_variation_cart_form: true
+  costprice: true
+  depth: true
+  description: true
+  discountamount: true
+  discountpercent: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_brand: true
+  field_category: true
+  field_collection: true
+  field_cost_price: true
+  field_discount_amount: true
+  field_final_price: true
+  field_gallery: true
+  field_out_of_stock: true
+  field_price_original: true
+  field_promo_end_date: true
+  field_stock: true
+  field_supplier: true
+  field_video: true
+  for: true
+  grossweight: true
+  height: true
+  imageready: true
+  langcode: true
+  list_price: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
+  netweight: true
+  onsale: true
+  packing: true
+  price: true
+  pritaxexc: true
+  product_id: true
+  productingredients: true
+  proenddat: true
+  proendhou: true
+  prostahou: true
+  pstadat: true
+  quantity: true
+  reatopub: true
+  salemessage: true
+  search_api_excerpt: true
+  shodes: true
+  size: true
+  sku: true
+  suppliersku: true
+  timestamp: true
+  use: true
+  volume: true
+  wawpetsuppliername: true
+  weight: true
+  width: true
+  wpbreedsize: true
+  wpfeature: true
+  wpflavourcontains: true
+  wpfoodform: true
+  wpfoodtexture: true
+  wphealthfeature: true
+  wplifestage: true
+  wpmaterial: true
+  wppackagingtype: true
+  wppetbreed: true
+  wppettype: true
+  wpproducttype: true
+  wpshape: true
+  wpsize: true
+  wpspecialdiet: true
+  youvidid: true

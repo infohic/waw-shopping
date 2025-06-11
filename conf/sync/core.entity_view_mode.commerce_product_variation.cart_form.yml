@@ -1,0 +1,11 @@
+uuid: 9549c81a-1d51-462b-bc5c-92dddde523bb
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.cart_form
+label: 'Cart form'
+description: ''
+targetEntityType: commerce_product_variation
+cache: true
