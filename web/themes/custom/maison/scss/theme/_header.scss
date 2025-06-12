@@ -45,7 +45,7 @@
 .logo-img {
   text-align: center;
   img {
-    width: 167px;
+    width: 145px;
   }
 }
 .menu--main,
@@ -625,14 +625,14 @@ ul.sf-menu .sf-with-ul {
   .block-commerce-cart {
     margin: 10px;
     .fa-shopping-cart, .fa-heart {
-      font-size: 18px;
+      font-size: 21px;
     }
   }
   .menu--account {
     margin: 10px;
     padding-right: 0;
     ul.menu .menu-item--expanded a {
-      font-size: 18px;
+      font-size: 21px;
     }
   }
   .login-cart-block {
@@ -655,6 +655,6 @@ ul.sf-menu .sf-with-ul {
 
 @media (max-width: 480px) {
   .logo-img img {
-    width: 137px;
+    width: 110px;
   }
 }
