@@ -4,7 +4,7 @@
 
   Drupal.behaviors.variationAjaxFix = {
     attach: function (context, settings) {
-      if ($(document).find('.path-shop').length > 0 || $(document).find('.path-taxonomy').length > 0) {
+      if ($(document).find('.path-shop').length > 0 || $(document).find('.path-taxonomy').length > 0 || $(document).find('.path-frontpage').length > 0) {
         $(once('variationAjaxFix', '.attribute-widgets input', context)).each(function () {
           $(this).on('click', function (e) {
             e.preventDefault();
