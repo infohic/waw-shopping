@@ -169,6 +169,14 @@
   .field--name-field-image {
     position: relative;
   }
+  thead {
+    .views-field-nothing {
+      display: none;
+    }
+  }
+  .quantity-price-mobile-block {
+    display: none;
+  }
 }
 td.wishlist-item__action_remove {
   input {
@@ -578,11 +586,6 @@ td.views-field-edit-quantity {
         width: 100%;
       }
     }
-    .views-field-edit-quantity {
-      .number-wrapper {
-        z-index: 2;
-      }
-    }
   }
   td {
     .field--name-field-image {
@@ -640,19 +643,6 @@ td.views-field-edit-quantity {
     .views-field-unit-price__number {
       display: none;
     }
-    .views-field-edit-quantity {
-      .number-wrapper {
-        position: absolute;
-        right: 0;
-        padding: 17px 12px;
-        .quantity-edit-input {
-          width: 45px;
-        }
-      }
-      .form-item {
-        margin: 10px 0;
-      }
-    }
     .views-field-total-price__number {
       position: absolute;
       right: 0;
@@ -671,37 +661,61 @@ td.views-field-edit-quantity {
       .variation-cart {
         display: flex;
       }
-      .field--name-title {
-        display: block;
-        text-align: left;
-        width: 60%;
-        padding: 0;
-      }
-    }
-    td .field--name-field-image {
-      display: block;
-      margin-right: 15px;
-      width: 40%;
     }
     tbody tr {
       position: relative;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: none;
+
+      &:last-child {
+        border-bottom: 2px solid #ebebeb;
+      }
       td {
         display: table-cell;
       }
+      td.stock {
+        display: none;
+      }
+      .views-field-total-price__number {
+        display: none;
+      }
+      .views-field-edit-quantity {
+        display: none;
+      }
+      .field--name-title {
+        padding: 0;
+        text-align: left;
+      }
     }
-    .views-field-edit-quantity {
+    .quantity-price-block {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      font-size: 16px;
+      .form-type-number {
+        margin: 0;
+        width: 130px;
+      }
+      .number-input {
+        width: 45px;
+      }
+    }
+    .quantity-price-mobile-block {
       display: block;
-      width: 130px;
-      text-align: right;
+      padding: 5px 0;
+      .number-wrapper {
+        padding: 20px 0 0;
+      }
     }
-    td.views-field-edit-quantity {
-      float: left;
-      padding: 0 0 0 10px;
+    .field--name-field-image {
+      img {
+        max-width: none;
+        width: 90px;
+      }
     }
-  }
-  td.views-field-total-price__number {
-    float: right;
-    padding: 30px;
   }
   td {
     .field--name-title {
@@ -733,18 +747,6 @@ td.views-field-edit-quantity {
   .view-commerce-cart-form {
     .views-field-total-price__number {
       max-height: 120px;
-    }
-  }
-}
-
-@media (max-width: 360px) {
-  .block-commerce-cart {
-    .image-remove-button-block .field--name-field-image img {
-      width: 70px;
-      height: 70px;
-    }
-    .views-field-quantity {
-      left: 48px;
     }
   }
 }
