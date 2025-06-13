@@ -5,7 +5,7 @@ namespace Drupal\maison_fixes\Helpers\Order;
 class DiscountCalculation {
   public static function calculate($order_item, $quantity) {
     $purchased_entity = $order_item->getPurchasedEntity();
-    if (isset($purchased_entity->get('onsale')->getValue()["0"]["value"])) {
+    if ($purchased_entity->get('onsale')->getValue()["0"]["value"] !== "No") {
       if ($order_item->getUnitPrice()) {
         $unit_price = $order_item->getUnitPrice();
         if (isset($unit_price)) {
