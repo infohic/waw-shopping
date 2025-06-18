@@ -16,6 +16,9 @@ class DiscountCalculation {
       if (isset($purchased_entity->get('field_final_price')->getValue()[0]["number"], $unit_price_number)) {
         $discount_amount = ($purchased_entity->get('field_final_price')->getValue()[0]["number"] - $unit_price_number)*$quantity;
         $discount_amount = round($discount_amount, 2);
+        if ($discount_amount === 0.00) {
+          $discount_amount = null;
+        }
       }
     }
     return $discount_amount ?? null;

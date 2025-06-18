@@ -80,13 +80,12 @@ class AjaxRemoveFromCartController {
             $discount_amount = null;
             $formatted_price = NULL;
             $adjustment_formatted = NULL;
+            $quantity_sum = NULL;
           }
-          $quantity_removed_item = $order_item->getQuantity();
-          $quantity_new = $quantity_sum - $quantity_removed_item;
 
           $response = new JsonResponse([
             'status' => 'success',
-            'quantity_item' => $quantity_new,
+            'quantity_item' => $quantity_sum,
             'total_price' => $formatted_price,
             'adjustment' => $adjustment_formatted,
             'discount' => $discount_amount ?? null,
