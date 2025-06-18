@@ -278,9 +278,12 @@ display:
     display_options:
       display_extenders:
         metatag_display_extender:
-          metatags: {  }
+          metatags:
+            title: 'Brands on WAW shopping'
+            description: 'Shop Brands on WAW shopping'
           tokenize: false
         simple_sitemap_display_extender: {  }
+        views_dynamic_fields_and_filters: {  }
       block_description: Brands
     cache_metadata:
       max-age: -1
