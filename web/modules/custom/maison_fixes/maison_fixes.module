@@ -319,3 +319,12 @@ function maison_fixes_preprocess_page(&$variables) {
   // Attach the add_to_cart library.
   $variables['#attached']['library'][] = 'maison_fixes/add_to_cart';
 }
+
+function maison_fixes_form_alter(&$alter) {
+  //Remove default values from Shipping profile
+  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["given_name"] = "";
+  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["family_name"] = "";
+  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["address_line1"] = "";
+  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["locality"] = "";
+  $alter["shipping_information"]["shipping_profile"]["field_phone"]["widget"][0]["value"]["#default_value"] = "";
+}
