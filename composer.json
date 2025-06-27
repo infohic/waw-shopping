@@ -290,7 +290,8 @@
         "jsanahuja/jqueryinstagramfeed": "^1.4",
         "kenwheeler/slick": "^1.6",
         "mglaman/composer-drupal-lenient": "^1.0",
-        "phpoffice/phpspreadsheet": "^1.16"
+        "phpoffice/phpspreadsheet": "^1.16",
+        "tecnickcom/tcpdf": "~6"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -388,6 +389,9 @@
             },
             "drupal/commerce_stock": {
                 "Field widget doesn't allow to set initial stock level if purchasable entity hasn't been created": "https://www.drupal.org/files/issues/2024-05-14/commerce-stock-single-store-alter-access-check.patch"
+            },
+            "drupal/entity_print": {
+                "Disable TCPDF header/footer by default": "web/modules/patches/entity_print-tcpdf-disable-header-footer.patch"
             }
         },
         "drupal-core-project-message": {

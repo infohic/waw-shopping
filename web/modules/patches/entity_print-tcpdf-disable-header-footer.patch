@@ -1,0 +1,13 @@
+diff --git a/src/Plugin/EntityPrint/PrintEngine/TcPdfv1.php b/src/Plugin/EntityPrint/PrintEngine/TcPdfv1.php
+index aaaaaaaaa..bbbbbbbb 100644
+--- a/src/Plugin/EntityPrint/PrintEngine/TcPdfv1.php
++++ b/src/Plugin/EntityPrint/PrintEngine/TcPdfv1.php
+@@ -86,4 +86,7 @@
+  public function addPage($content) {
+-    $this->tcpdf->AddPage($this->configuration['default_paper_orientation'], $this->configuration['default_paper_size']);
++    // Disable default header and footer lines
++    $this->tcpdf->setPrintHeader(false);
++    $this->tcpdf->setPrintFooter(false);
++    $this->tcpdf->AddPage($this->configuration['default_paper_orientation'], $this->configuration['default_paper_size']);
+     $this->tcpdf->writeHTML($content);
+  }

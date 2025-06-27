@@ -458,3 +458,33 @@ function maison_preprocess_commerce_order_total_summary(&$variables) {
     $variables['discount_amount'] = $currency_formatter->format($discount_amount, $unit_price_currency);
   }
 }
+
+function maison_preprocess_commerce_invoice(array &$variables) {
+  $invoice = $variables['elements']['#commerce_invoice'];
+  if ($invoice->getBillingProfile()) {
+    $invoice = $variables['invoice_entity'];
+    if ($invoice->getBillingProfile()) {
+      $profile = $invoice->getBillingProfile();
+      $address = $profile->get('address')->first();
+      if ($address) {
+        $address_lines = [
+          $address->given_name . ' ' . $address->family_name,
+          $address->address_line1,
+          $address->address_line2,
+          $address->locality,
+          $address->country_code,
+        ];
+        $formatted_address = implode('<br>', array_filter($address_lines));
+        $phone = '';
+        if ($profile->hasField('field_phone') && !$profile->get('field_phone')->isEmpty()) {
+          $phone = $profile->get('field_phone')->value;
+        }
+
+        $variables['invoice']['billing_information'] = $formatted_address;
+        if (!empty($phone)) {
+          $variables['invoice']['billing_information'] .= '<br>Phone: ' . $phone;
+        }
+      }
+    }
+  }
+}

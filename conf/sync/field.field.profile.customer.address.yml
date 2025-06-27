@@ -22,35 +22,33 @@ default_value:
     langcode: null
     country_code: LB
     administrative_area: null
-    locality: ''
+    locality: City
     dependent_locality: null
-    postal_code: ''
+    postal_code: null
     sorting_code: null
-    address_line1: ''
+    address_line1: Address
     address_line2: ''
     address_line3: null
     organization: ''
-    given_name: ''
+    given_name: 'First name'
     additional_name: null
-    family_name: ''
+    family_name: 'Last name'
 default_value_callback: ''
 settings:
   available_countries: {  }
   langcode_override: ''
   field_overrides:
     givenName:
-      override: optional
+      override: required
     familyName:
-      override: optional
+      override: required
     addressLine1:
-      override: optional
+      override: required
     addressLine2:
       override: optional
     addressLine3:
       override: hidden
     postalCode:
       override: hidden
-    locality:
-      override: optional
   fields: {  }
 field_type: address
