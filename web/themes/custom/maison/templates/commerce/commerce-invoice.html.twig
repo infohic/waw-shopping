@@ -18,166 +18,187 @@
  * @ingroup themeable
  */
 #}
-<table class="fullwidth">
-  <tr>
-    <td style="vertical-align: middle">
-      {% if (logo_url) %}
-        <img src="{{ logo_url }}" alt="logo"/>
-      {% endif %}
-    </td>
-    <td style="vertical-align: bottom">
-      <table class="invoice-table">
-        <tbody>
-        <tr>
-          <td>{{ 'Invoice'|t }}</td>
-          <td>{{ invoice_entity.getInvoiceNumber }}</td>
-        </tr>
-        <tr>
-          <td>{{ 'Date'|t }}</td>
-          <td>{{ invoice_entity.getInvoiceDateTime|format_date('html_date') }}</td>
-        </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
-<div class="invoice-header">
-  <table class="table-container fullwidth">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>{{ 'Invoice'|t }} {{ invoice_entity.getInvoiceNumber }}</title>
+    <style>
+      @font-face {
+        font-family: 'Amiri';
+        src: url('../fonts/Amiri-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+      body {
+        font-family: "Amiri", sans-serif;
+      }
+      {{ include(directory ~ '/css/commerce_invoice.entityprint.css') }}
+    </style>
+  </head>
+
+  <body>
+  <table class="fullwidth">
     <tr>
-      <td>
-        {% if (invoice.billing_information) %}
-          <div class="billing-information">
-            <h3>{{ 'Shipping Address'|t }}</h3>
-            {{ invoice.billing_information }}
-          </div>
+      <td style="vertical-align: middle">
+        {% if (logo_url) %}
+          <img src="{{ logo_url }}" style="width: 150px" alt="logo"/>
         {% endif %}
       </td>
-      <td>
-        {% if (invoice.billing_information) %}
-          <div class="billing-information">
-            <h3>{{ 'Billing Address'|t }}</h3>
-            {{ invoice.billing_information }}
-          </div>
-        {% endif %}
-      </td>
-    </tr>
-  </table>
-</div>
-<div class="invoice-items-container">
-  <table class="invoice-items">
-    <thead>
-    <tr>
-      <th>{{ 'SKU'|t }}</th>
-      <th>{{ 'Product'|t }}</th>
-      <th>{{ 'Unit price (Tax excl.)'|t }}</th>
-      <th>{{ 'Qty'|t }}</th>
-      <th>{{ 'Total (Tax excl.)'|t }}</th>
-    </tr>
-    </thead>
-    <tbody>
-    {% block invoice_items %}
-      {% for invoice_item in invoice_entity.getItems %}
-
-        {% set price = invoice_item.getOrderItem.getPurchasedEntity.getPrice.number %}
-        {% set quantity = invoice_item.getQuantity|number_format %}
-        {% set total = price * quantity %}
-
-        {# Format the total using commerce_price_format #}
-        {{ total }}
-        <tr>
-          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.get('sku').value }}</td>
-          <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
-          <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
-          <td>{{ invoice_item.getQuantity|number_format }}</td>
-          <td>${{ total }}</td>
-        </tr>
-      {% endfor %}
-    {% endblock %}
-    </tbody>
-  </table>
-</div>
-<div class="invoice-totals-container">
-  <table class="table-container fullwidth">
-    <tr>
-      <td>
-        <table class="invoice-items">
-          <tbody>
-          <tr>
-            <th>{{ 'Payment Method'|t }}</th>
-            <td>{{ invoice_entity.getPaymentMethod|default('Cash on Delivery') }}</td>
-            <td>{{ invoice_entity.getTotalPrice|commerce_price_format }}</td>
-          </tr>
-          </tbody>
-        </table>
-        <table class="invoice-items">
-          <tbody>
-          <tr>
-            <th>{{ 'Payment Status'|t }}</th>
-            <td>{{ invoice_entity.getInvoiceState|default('Canceled') }}</td>
-          </tr>
-          </tbody>
-        </table>
-      </td>
-      <td>
+      <td style="vertical-align: bottom">
         <table class="invoice-table">
           <tbody>
           <tr>
-            <td>
-              {{ 'Products (Tax excl.)'|t }}
-            </td>
-            <td>
-              {{ invoice_entity.getSubtotalPrice|commerce_price_format }}
-            </td>
+            <td class="invoice-td">{{ 'Invoice'|t }}</td>
+            <td>{{ invoice_entity.getInvoiceNumber }}</td>
           </tr>
           <tr>
-            <td>
-              {{ 'Shipping (Tax excl.)'|t }}
-            </td>
-            <td>
-              {{ invoice_entity.getShippingTaxExcluded|commerce_price_format }}
-            </td>
-          </tr>
-          {% for adjustment in totals.adjustments %}
-            {% if adjustment.type != 'shipping' %}
-            <tr>
-              <td style="white-space: normal;">
-                {{ adjustment.label }}
-              </td>
-              <td>
-                {{ adjustment.total|commerce_price_format }}
-              </td>
-            </tr>
-            {% endif %}
-          {% endfor %}
-          <tr>
-            <td>
-              {{ 'Total (Tax excl.)'|t }}
-            </td>
-            <td>
-              {{ invoice_entity.getTaxExcludedPrice|commerce_price_format }}
-            </td>
-          </tr>
-          <tr class="invoice-total">
-            <td>
-              {{ 'Total'|t }}
-            </td>
-            <td>
-              {{ invoice_entity.getTotalPrice|commerce_price_format }}
-            </td>
+            <td class="invoice-td">{{ 'Date'|t }}</td>
+            <td>{{ invoice_entity.getInvoiceDateTime|format_date('html_date') }}</td>
           </tr>
           </tbody>
         </table>
       </td>
     </tr>
   </table>
-</div>
-{% if (payment_terms) %}
-  <div class="invoice-payment-terms">
-    {{ payment_terms }}
+  <div class="invoice-header">
+    <table class="table-container fullwidth">
+      <tr>
+        <td style="padding: 0; margin: 0;">
+          {% if (invoice.billing_information) %}
+            <div class="billing-information">
+              <h3 style="margin: 0; padding: 0;">{{ 'Shipping Address'|t }}</h3>
+              <div class="billing-inf-block" style="padding: 0; margin: 0; line-height: 1.2;">{{ invoice.billing_information|raw }}</div>
+            </div>
+          {% endif %}
+        </td>
+        <td style="padding: 0; margin: 0;">
+          {% if (invoice.billing_information) %}
+            <div class="billing-information">
+              <h3>{{ 'Billing Address'|t }}</h3>
+              <div class="billing-inf-block" style=" border-spacing: 0">{{ invoice.billing_information|raw }}</div>
+            </div>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
   </div>
-{% endif %}
-{% if (footer_text) %}
-  <div style="text-align: center; font-size: 10px;" class="invoice-footer">
-    {{ footer_text }}
+  <div class="invoice-items-container">
+    <table class="invoice-items">
+      <thead>
+      <tr>
+        <th>{{ 'SKU'|t }}</th>
+        <th>{{ 'Product'|t }}</th>
+        <th>{{ 'Unit price (Tax excl.)'|t }}</th>
+        <th>{{ 'Qty'|t }}</th>
+        <th>{{ 'Total (Tax excl.)'|t }}</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% block invoice_items %}
+        {% for invoice_item in invoice_entity.getItems %}
+
+          {% set price = invoice_item.getOrderItem.getPurchasedEntity.getPrice.number %}
+          {% set quantity = invoice_item.getQuantity|number_format %}
+          {% set total = price * quantity %}
+
+          {# Format the total using commerce_price_format #}
+          <tr>
+            <td>{{ invoice_item.getOrderItem.getPurchasedEntity.get('sku').value }}</td>
+            <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
+            <td>{{ invoice_item.getOrderItem.getPurchasedEntity.getPrice|commerce_price_format }}</td>
+            <td>{{ invoice_item.getQuantity|number_format }}</td>
+            <td>${{ total }}</td>
+          </tr>
+        {% endfor %}
+      {% endblock %}
+      </tbody>
+    </table>
   </div>
-{% endif %}
+  <div class="invoice-totals-container">
+    <table class="table-container fullwidth">
+      <tr>
+        <td>
+          <table class="invoice-items">
+            <tbody>
+            <tr>
+              <th>{{ 'Payment Method'|t }}</th>
+              <td>{{ invoice_entity.getPaymentMethod|default('Cash on Delivery') }}</td>
+              <td>{{ invoice_entity.getTotalPrice|commerce_price_format }}</td>
+            </tr>
+            </tbody>
+          </table>
+          <table class="invoice-items">
+            <tbody>
+            <tr>
+              <th>{{ 'Payment Status'|t }}</th>
+              <td>{{ invoice_entity.getInvoiceState|default('Canceled') }}</td>
+            </tr>
+            </tbody>
+          </table>
+        </td>
+        <td>
+          <table class="invoice-table">
+            <tbody>
+            <tr>
+              <td class="invoice-td">
+                {{ 'Products (Tax excl.)'|t }}
+              </td>
+              <td>
+                {{ invoice_entity.getSubtotalPrice|commerce_price_format }}
+              </td>
+            </tr>
+            <tr>
+              <td class="invoice-td">
+                {{ 'Shipping (Tax excl.)'|t }}
+              </td>
+              <td>
+                {{ invoice_entity.getShippingTaxExcluded|commerce_price_format }}
+              </td>
+            </tr>
+            {% for adjustment in totals.adjustments %}
+              {% if adjustment.type != 'shipping' %}
+                <tr>
+                  <td class="invoice-td" style="white-space: normal;">
+                    {{ adjustment.label }}
+                  </td>
+                  <td>
+                    {{ adjustment.total|commerce_price_format }}
+                  </td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+            <tr>
+              <td class="invoice-td">
+                {{ 'Total (Tax excl.)'|t }}
+              </td>
+              <td>
+                {{ invoice_entity.getTaxExcludedPrice|commerce_price_format }}
+              </td>
+            </tr>
+            <tr class="invoice-total">
+              <td class="invoice-td">
+                {{ 'Total'|t }}
+              </td>
+              <td>
+                {{ invoice_entity.getTotalPrice|commerce_price_format }}
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+  {% if (payment_terms) %}
+    <div class="invoice-payment-terms">
+      {{ payment_terms }}
+    </div>
+  {% endif %}
+  {% if (footer_text) %}
+    <div style="text-align: center; font-size: 10px;" class="invoice-footer">
+      {{ footer_text }}
+    </div>
+  {% endif %}
+  </body>
+</html>

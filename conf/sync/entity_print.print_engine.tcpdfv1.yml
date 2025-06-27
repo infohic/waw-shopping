@@ -1,0 +1,8 @@
+uuid: 6cce785c-f909-4572-9bdf-d299a7409b20
+langcode: en
+status: true
+dependencies: {  }
+id: tcpdfv1
+settings:
+  default_paper_size: A4
+  default_paper_orientation: portrait
