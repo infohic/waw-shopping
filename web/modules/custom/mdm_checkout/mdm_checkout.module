@@ -22,8 +22,16 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
       '#weight' => -1,
     ];
 
-    //checkout submit
-    $form['actions']['checkout']['#value'] = t('Proceed to checkout');
+    //Proceed to checkout button
+    $checkout_url = '/checkout';
+
+    $form['actions']['checkout'] = [
+      '#type' => 'markup',
+      '#markup' => '<a data-drupal-selector="edit-checkout" id="edit-checkout" class="button button--checkout js-form-submit form-submit" href="' . $checkout_url . '">' . t('Proceed to checkout') . '</a>',
+      '#weight' => 10,
+    ];
+
+    unset($form['actions']['submit']);
   }
 }
 
