@@ -71,10 +71,12 @@ class AjaxAddToCartController extends ControllerBase
     $trusted_host = Settings::get('host');
 
     if ($http_origin === $trusted_host) {
+      $stock_service = \Drupal::service('commerce_stock.service_manager');
       $product_variation_id = $request->request->get('variation_id');
 
       // Load the product variation.
       $product_variation = ProductVariation::load($product_variation_id);
+      $available_stock = $stock_service->getStockLevel($product_variation, 'default');
 
       // Load the current user's cart.
       $store = Store::load(1);
@@ -82,6 +84,20 @@ class AjaxAddToCartController extends ControllerBase
       $cart = $this->cartProvider->getCart('default', $store, $current_user->getAccount());
       if (!$cart) {
         $cart = $this->cartProvider->createCart('default', $store, $current_user->getAccount());
+      }
+
+      $current_quantity = 0;
+      foreach ($cart->getItems() as $item) {
+        if ((int) $item->getPurchasedEntityId() === (int) $product_variation_id) {
+          $current_quantity += (int) $item->getQuantity();
+        }
+      }
+
+      if ($current_quantity >= $available_stock) {
+        return new JsonResponse([
+          'status' => 'error',
+          'message' => t('Only @stock items available in stock.', ['@stock' => $available_stock]),
+        ]);
       }
 
       // Add the product variation to the cart.

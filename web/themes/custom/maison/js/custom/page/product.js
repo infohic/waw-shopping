@@ -41,8 +41,12 @@
               Drupal.attachBehaviors($('.cart--cart-block')[0], Drupal.settings);
 
               // Add a message after overlay-links div
-              $button.closest('.product-wrapper').find('.overlay-links').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
-              $button.closest('.mirror-paragraph').find('.container-buttons').after('<div class="messages messages--status add-to-cart-message">Product added to cart.</div>');
+              showCartMessage($button.closest('.product-wrapper').find('.overlay-links').parent(), 'Product added to cart.', 'status');
+              showCartMessage($button.closest('.mirror-paragraph').find('.container-buttons').parent(), 'Product added to cart.', 'status');
+            } else if (response.status === 'error' && response.message) {
+              // Custom stock error message
+              showCartMessage($button.closest('.product-wrapper').find('.overlay-links').parent(), response.message, 'error');
+              showCartMessage($button.closest('.product-wrapper').find('.container-buttons').parent(), response.message, 'error');
             } else {
               alert('An error occurred while adding the product to the cart 1.');
             }
@@ -154,6 +158,20 @@
             }
           }
         });
+      }
+
+      //Animation to show message
+      function showCartMessage($container, message, type = 'status') {
+        $container.find('.add-to-cart-message').remove();
+
+        const $msg = $('<div class="messages messages--' + type + ' add-to-cart-message">' + message + '</div>');
+        $container.append($msg);
+
+        setTimeout(function () {
+          $msg.fadeOut(500, function () {
+            $(this).remove();
+          });
+        }, 3000);
       }
     }
   };
