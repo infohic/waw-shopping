@@ -188,6 +188,9 @@ class ProductVariationCustom extends ProductVariation
 
   public function getGalleryUrls()
   {
+    if (!$this->hasField('field_gallery')) {
+      return [];
+    }
     $gallery_field = $this->get('field_gallery');
     $gallery_urls = [];
     if (count($gallery_field) > 0) {
@@ -219,7 +222,10 @@ class ProductVariationCustom extends ProductVariation
 
   public function getWeight()
   {
-    return $this->weight->getValue();
+    if ($this->hasField('weight')) {
+      return $this->weight->getValue();
+    }
+    return null;
   }
 
   public function getCapacity()
@@ -244,8 +250,16 @@ class ProductVariationCustom extends ProductVariation
   {
     if ($this->hasField('attribute_scent') && $this->getAttributeValue('attribute_scent')) {
       $scent = $this->getAttributeValue('attribute_scent');
-      $scent_image = \Drupal::entityTypeManager()->getStorage('file')->load($scent->field_image->target_id);
-      return $scent_image->uri->url;
+
+      // Check if the field_image and target_id exist
+      if (!empty($scent->field_image) && !empty($scent->field_image->target_id)) {
+        $scent_image = \Drupal::entityTypeManager()->getStorage('file')->load($scent->field_image->target_id);
+
+        // Ensure the file entity is loaded before accessing properties
+        if ($scent_image && !empty($scent_image->uri)) {
+          return $scent_image->uri->url;
+        }
+      }
     }
     return null;
   }
