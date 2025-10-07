@@ -95,14 +95,41 @@ function maison_user_link_alter(&$variables) {
 function maison_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   if ($form_id == 'commerce_checkout_flow_multistep_default') {
     $form['#validate'][] = 'custom_email_validation';
+    $form['#validate'][] = 'maison_validate_shipping_phone';
 
     $config = \Drupal::configFactory()->get('mail_login.settings');
     if (!empty($login_title = $config->get('mail_login_username_title'))) {
       $form["login"]["returning_customer"]["name"]["#title"] = $login_title;
     }
   }
-}
+    // Target the user registration form.
+  if ($form_id === 'user_register_form') {
+    if (isset($form['field_telephone']['widget'][0]['value'])) {
+      // Add HTML5 pattern attributes.
+      $form['field_telephone']['widget'][0]['value']['#attributes']['pattern'] = '^[0-9]+$';
+      $form['field_telephone']['widget'][0]['value']['#attributes']['title'] = t('Please enter only numbers.');
+      $form['field_telephone']['widget'][0]['value']['#attributes']['maxlength'] = 15;
+      $form['field_telephone']['widget'][0]['value']['#attributes']['minlength'] = 7;
 
+      // Attach custom validation callback.
+      $form['#validate'][] = 'maison_user_validate_phone_field';
+    }
+  }
+}
+/**
+ * Custom validation for the phone field.
+ */
+function maison_user_validate_phone_field(array &$form, FormStateInterface $form_state) {
+  $phone = $form_state->getValue(['field_telephone', 0, 'value']);
+
+  if (!preg_match('/^[0-9]+$/', $phone)) {
+    $form_state->setErrorByName('field_telephone', t('Phone number must contain only digits.'));
+  }
+
+  if (strlen($phone) < 7 || strlen($phone) > 15) {
+    $form_state->setErrorByName('field_telephone', t('Phone number must be between 7 and 15 digits.'));
+  }
+}
 ///**
 // * Implements hook_cron().
 // * @throws \Drupal\Core\Entity\EntityStorageException
@@ -164,4 +191,25 @@ function custom_email_validation($form, FormStateInterface $form_state) {
     }
   }
 }
+/**
+ * Custom validation callback for the shipping phone field.
+ */
+function maison_validate_shipping_phone(array &$form, FormStateInterface $form_state) {
+  // Extract phone value from nested array.
+  $phone = $form_state->getValue(['shipping_information', 'shipping_profile', 'field_phone', 0, 'value']);
+
+  // If phone exists, validate it.
+  if (!empty($phone)) {
+    // Only digits allowed.
+    if (!preg_match('/^[0-9]+$/', $phone)) {
+      $form_state->setErrorByName('shipping_information][shipping_profile][field_phone', t('Phone number must contain only digits.'));
+    }
+
+    // Check length.
+    if (strlen($phone) < 7 || strlen($phone) > 15) {
+      $form_state->setErrorByName('shipping_information][shipping_profile][field_phone', t('Phone number must be between 7 and 15 digits.'));
+    }
+  }
+}
+
 
