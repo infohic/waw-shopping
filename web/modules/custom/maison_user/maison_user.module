@@ -116,7 +116,20 @@ function maison_user_form_alter(&$form, FormStateInterface $form_state, $form_id
     }
   }
 }
+/**
+ * Custom validation for the phone field.
+ */
+function maison_user_validate_phone_field(array &$form, FormStateInterface $form_state) {
+  $phone = $form_state->getValue(['field_telephone', 0, 'value']);
 
+  if (!preg_match('/^[0-9]+$/', $phone)) {
+    $form_state->setErrorByName('field_telephone', t('Phone number must contain only digits.'));
+  }
+
+  if (strlen($phone) < 7 || strlen($phone) > 15) {
+    $form_state->setErrorByName('field_telephone', t('Phone number must be between 7 and 15 digits.'));
+  }
+}
 ///**
 // * Implements hook_cron().
 // * @throws \Drupal\Core\Entity\EntityStorageException
