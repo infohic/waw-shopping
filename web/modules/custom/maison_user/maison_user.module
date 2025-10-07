@@ -192,22 +192,22 @@ function custom_email_validation($form, FormStateInterface $form_state) {
   }
 }
 /**
- * Custom validation callback for the shipping phone field.
+ * Validate shipping phone field (nested field).
  */
 function maison_validate_shipping_phone(array &$form, FormStateInterface $form_state) {
-  // Extract phone value from nested array.
   $phone = $form_state->getValue(['shipping_information', 'shipping_profile', 'field_phone', 0, 'value']);
 
-  // If phone exists, validate it.
   if (!empty($phone)) {
-    // Only digits allowed.
+    $shipping_element = &$form['shipping_information']['shipping_profile']['field_phone']['widget'][0]['value'];
+
+    // Only digits.
     if (!preg_match('/^[0-9]+$/', $phone)) {
-      $form_state->setErrorByName('shipping_information][shipping_profile][field_phone', t('Phone number must contain only digits.'));
+      $form_state->setError($shipping_element, t('Phone number must contain only digits.'));
     }
 
-    // Check length.
+    // Length validation.
     if (strlen($phone) < 7 || strlen($phone) > 15) {
-      $form_state->setErrorByName('shipping_information][shipping_profile][field_phone', t('Phone number must be between 7 and 15 digits.'));
+      $form_state->setError($shipping_element, t('Phone number must be between 7 and 15 digits.'));
     }
   }
 }
