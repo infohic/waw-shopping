@@ -191,23 +191,36 @@ function custom_email_validation($form, FormStateInterface $form_state) {
     }
   }
 }
-/**
- * Validate shipping phone field (nested field).
- */
 function maison_validate_shipping_phone(array &$form, FormStateInterface $form_state) {
+  // Shipping phone.
   $phone = $form_state->getValue(['shipping_information', 'shipping_profile', 'field_phone', 0, 'value']);
-
   if (!empty($phone)) {
-    $shipping_element = &$form['shipping_information']['shipping_profile']['field_phone']['widget'][0]['value'];
+    if (isset($form['shipping_information']['shipping_profile']['field_phone']['widget'][0]['value'])) {
+      $element = &$form['shipping_information']['shipping_profile']['field_phone']['widget'][0]['value'];
 
-    // Only digits.
-    if (!preg_match('/^[0-9]+$/', $phone)) {
-      $form_state->setError($shipping_element, t('Phone number must contain only digits.'));
+      if (!preg_match('/^[0-9]+$/', $phone)) {
+        $form_state->setError($element, t('Phone number must contain only digits.'));
+      }
+
+      if (strlen($phone) < 7 || strlen($phone) > 15) {
+        $form_state->setError($element, t('Phone number must be between 7 and 15 digits.'));
+      }
     }
+  }
 
-    // Length validation.
-    if (strlen($phone) < 7 || strlen($phone) > 15) {
-      $form_state->setError($shipping_element, t('Phone number must be between 7 and 15 digits.'));
+  // Billing phone (if exists).
+  $billing_phone = $form_state->getValue(['billing_information', 'billing_profile', 'field_phone', 0, 'value']);
+  if (!empty($billing_phone)) {
+    if (isset($form['billing_information']['billing_profile']['field_phone']['widget'][0]['value'])) {
+      $element = &$form['billing_information']['billing_profile']['field_phone']['widget'][0]['value'];
+
+      if (!preg_match('/^[0-9]+$/', $billing_phone)) {
+        $form_state->setError($element, t('Billing phone must contain only digits.'));
+      }
+
+      if (strlen($billing_phone) < 7 || strlen($billing_phone) > 15) {
+        $form_state->setError($element, t('Billing phone must be between 7 and 15 digits.'));
+      }
     }
   }
 }
