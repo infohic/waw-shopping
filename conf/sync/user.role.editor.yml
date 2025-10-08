@@ -3,10 +3,21 @@ langcode: en
 status: true
 dependencies:
   module:
+    - commerce
+    - commerce_order
     - file
+    - system
+    - toolbar
 id: editor
 label: 'Editorial board'
 weight: 3
 is_admin: null
 permissions:
+  - 'access administration pages'
+  - 'access commerce administration pages'
+  - 'access commerce_order overview'
+  - 'access toolbar'
   - 'delete own files'
+  - 'view commerce_order'
+  - 'view default commerce_order'
+  - 'view the administration theme'

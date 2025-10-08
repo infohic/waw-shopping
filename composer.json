@@ -345,6 +345,9 @@
             ]
         },
         "patches": {
+            "drupal/core": {
+                "Fix getError() warnings for invalid #parents": "web/modules/patches/form-state-error.patch"
+            },
             "drupal/search_api": {
                 "Fix search index API issue": "web/modules/patches/search_api.patch",
                 "Declaration of Drupal\\search_api_solr\\Plugin\\search_api\\backend\\SearchApiSolrBackend::__sleep() must be compatible": "https://www.drupal.org/files/issues/2024-06-18/type_declaration.patch"
