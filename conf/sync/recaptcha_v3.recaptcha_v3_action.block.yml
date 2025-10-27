@@ -1,8 +1,0 @@
-uuid: 23e1d03e-e227-41f3-9887-c35e3c9d3ba9
-langcode: en
-status: true
-dependencies: {  }
-id: block
-label: Block
-threshold: 0.5
-challenge: recaptcha/reCAPTCHA
