@@ -19,7 +19,23 @@ class SlideDataBuilder extends DataBuilder
   {
     parent::__construct();
     $fileUrlGenerator = \Drupal::service('file_url_generator');
-    $imageSrc = DataHelper::getImageAbsoluteSrc($slide->field_image);
+     if (!$slide->field_image->isEmpty()) {
+  $file = $slide->field_image->entity;
+  $uri = $file->getFileUri();
+
+  // Get the file URL generator service
+  $file_url_generator = \Drupal::service('file_url_generator');
+  $imageSrc = $file_url_generator->generateString($uri);
+
+  // Fallback: ensure only path if somehow absolute returned
+  if (strpos($imageSrc, 'http') === 0) {
+    $parsed = parse_url($imageSrc);
+    $imageSrc = $parsed['path'] ?? $imageSrc;
+  }
+} else {
+  $imageSrc = null;
+}
+
 
     $videoLink = $slide->field_video->getString();
     $videoFileID = $slide->field_video_file->target_id;

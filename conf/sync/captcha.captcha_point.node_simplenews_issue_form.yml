@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 formId: node_simplenews_issue_form
-captchaType: captcha/Math
+captchaType: recaptcha_v3/block
 label: node_simplenews_issue_form

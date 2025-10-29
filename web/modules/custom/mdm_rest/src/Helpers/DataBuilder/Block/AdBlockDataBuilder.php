@@ -14,8 +14,20 @@ class AdBlockDataBuilder extends DataBuilder
   {
     parent::__construct();
 
-    $imageSrc = DataHelper::getImageAbsoluteSrc($adblock->field_image);
+   if (!$adblock->field_image->isEmpty()) {
+   $file = $adblock->field_image->entity;
+   $uri = $file->getFileUri();
 
+   // Use the new file URL generator service (Drupal 10 way)
+   $file_url_generator = \Drupal::service('file_url_generator');
+   $imageSrc = $file_url_generator->generateString($uri);
+   if (strpos($imageSrc, 'http') === 0) {
+     $parsed = parse_url($imageSrc);
+     $imageSrc = $parsed['path'] ?? $imageSrc;
+   }
+  } else {
+  $imageSrc = null;
+  }
     if($adblock->field_slide_link) {
       [
         'linkType' => $linkType,
