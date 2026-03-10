@@ -20,6 +20,30 @@
  * @ingroup themeable
  */
 #}
+
+{% set first_name = '' %}
+{% set last_name = '' %}
+
+{% if order_entity.get('shipments')|length > 0 %}
+  {% set shipping_profile = order_entity.get('shipments')|first.entity.getShippingProfile %}
+  {% if shipping_profile and shipping_profile.hasField('address') and not shipping_profile.get('address').isEmpty %}
+    {% set address = shipping_profile.get('address')|first %}
+    {% set first_name = address.given_name %}
+    {% set last_name = address.family_name %}
+  {% endif %}
+{% endif %}
+
+{% if first_name == '' and order_entity.getBillingProfile %}
+  {% set billing_profile = order_entity.getBillingProfile %}
+  {% if billing_profile.hasField('address') and not billing_profile.get('address').isEmpty %}
+    {% set address = billing_profile.get('address')|first %}
+    {% set first_name = address.given_name %}
+    {% set last_name = address.family_name %}
+  {% endif %}
+{% endif %}
+
+{% set full_name = (first_name ~ ' ' ~ last_name)|trim %}
+
 <table style="margin: 15px auto 0 auto; max-width: 768px; font-family: arial,sans-serif">
   <tbody>
   <tr>
@@ -40,7 +64,7 @@
         </tr>
         <tr>
           <td style="font-weight: bold; padding-top:15px; padding-bottom: 15px; text-align: left; border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc">
-            <p>{{ "Dear @customer,"|t({'@customer': order_entity.getCustomer.getDisplayName}) }}<br>
+            <p>{{ "Dear @name,"|t({'@name': full_name}) }}<br>
             {{ "Thank you for choosing WAW SHOPPING for your needs! Your order is confirmed, and we're already working diligently to prepare your treasures for a journey to your doorstep."|t }}<br><br>
             {{ 'Order #@number details:'|t({'@number': order_entity.getOrderNumber}) }}</p>
           </td>
