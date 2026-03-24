@@ -54,7 +54,11 @@ class PaymentMethodsResource extends ResourceBase
         $countryCode = $address[0]['country_code'] ?? null;
 
         if (in_array($countryCode, $allowedCountries)) {
+          /** @var $gateway \Drupal\commerce_payment\Entity\PaymentGateway */
           foreach ($paymentGateways as $name => $gateway) {
+            if ($gateway->status() === FALSE) {
+              continue;
+            }
             if ($name === "manual" && $countryCode !== "LB") {
               continue;
             }
