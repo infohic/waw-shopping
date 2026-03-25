@@ -1,0 +1,11 @@
+_core:
+  default_config_hash: ae8AQLsAFXvfcLPmE4YUBcxThAqf7psqRTHzhccslls
+langcode: en
+site_key: 6Lc0NlsqAAAAAKYJaSbuCc99-Bm1PmNuzKcISw0v
+secret_key: 6Lc0NlsqAAAAAFB4HPxOa7gu_B5tPu2F1q3DJJWw
+hide_badge: false
+verify_hostname: false
+default_challenge: recaptcha/reCAPTCHA
+error_message: 'Antibot verification failed.'
+cacheable: false
+library_use_recaptcha_net: false
