@@ -1,12 +1,6 @@
 name: Locker
 description: 'Uses session to forbid site access, unless you login to gain access to the site.'
-# core: 8.x
 type: module
 package: Other
 configure: locker.settings
-
-# Information added by Drupal.org packaging script on 2018-11-20
-version: '8.x-1.0'
-core_version_requirement: ^8 || ^9 || ^10
-project: 'locker'
-datestamp: 1542714190
+core_version_requirement: ^11

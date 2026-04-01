@@ -1,5 +1,5 @@
 <?php
-
+use Symfony\Component\HttpFoundation\RedirectResponse;
 /**
  * Cart form markup
  *
@@ -34,7 +34,6 @@ function mdm_checkout_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $f
     unset($form['actions']['submit']);
   }
 }
-
 /**
  * Implements hook_form_BASE_FORM_ID_alter().
  */

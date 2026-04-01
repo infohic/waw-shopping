@@ -5,6 +5,9 @@ namespace Drupal\mdm_rest\Entity;
 use Drupal\commerce\Entity\CommerceContentEntityBase;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\taxonomy\Entity\Term;
+use Drupal\file\Entity\File;
+use Drupal\Core\Url;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 
 class ProductVariationCustom extends ProductVariation
 {
@@ -179,12 +182,39 @@ class ProductVariationCustom extends ProductVariation
     return null;
   }
 
-  public function getImageUrl()
-  {
-    $image_field = $this->get('field_image');
-    $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
-    return $image->uri->url;
-  }
+  /**
+   * Get the image URL of the product variation.
+   *
+   * @return string|null
+   *   The URL of the image, or NULL if no image is available.
+   */
+  /**
+   * Get the image URL of the product variation.
+   *
+   * @return string|null
+   *   The URL of the image, or NULL if no image is available.
+   */
+public function getImageUrl(): ?string {
+    $image_field = $this->get('field_image')->first();
+
+    if ($image_field && !empty($image_field->target_id)) {
+        $file = \Drupal::entityTypeManager()->getStorage('file')->load($image_field->target_id);
+
+        if ($file instanceof \Drupal\file\Entity\File) {
+            // Use the FileUrlGenerator service to get absolute URL
+            $file_url_generator = \Drupal::service('file_url_generator');
+            $absolute_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+
+            // Convert absolute URL to relative path
+            $path = parse_url($absolute_url, PHP_URL_PATH);
+            return $path;
+        }
+    }
+
+    return NULL;
+}
+
+
 
   public function getGalleryUrls()
   {

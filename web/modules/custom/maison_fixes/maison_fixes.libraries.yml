@@ -5,3 +5,12 @@ admin_styling:
       css/admin-styling.css: {}
   js:
     js/order.js: { }
+exposed_form_autosubmit:
+  version: 1.x
+  js:
+    js/exposed-form-autosubmit.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupal.ajax
+    

@@ -5,15 +5,13 @@ maison_fixes.ajax_add:
     _title: 'Add to Cart'
   requirements:
     _permission: 'access content'
-
 maison_fixes.ajax_remove:
   path: '/maison_fixes/ajax/remove'
   defaults:
-    _controller: 'maison_fixes.ajax_remove_from_cart_controller:remove'
+    _controller: '\Drupal\maison_fixes\Controller\AjaxRemoveFromCartController:remove'
     _title: 'Remove item from cart'
   requirements:
     _permission: 'access content'
-
 maison_fixes.update_cart_quantity:
   path: '/maison_fixes/ajax/updateCartQuantity'
   defaults:
@@ -21,16 +19,6 @@ maison_fixes.update_cart_quantity:
     _title: 'Update Cart Quantity'
   requirements:
     _permission: 'access content'
-
-maison_fixes.custom_variation.load:
-  path: '/custom-variation/load'
-  defaults:
-    _controller: 'Drupal\maison_fixes\Controller\VariationController::loadVariation'
-    _title: 'Load Variation'
-  requirements:
-    _permission: 'access content'
-  methods: ['POST']
-
 maison_fixes.express_checkout:
   path: '/maison_fixes/express-checkout/{checkout_id}'
   defaults:
@@ -40,3 +28,12 @@ maison_fixes.express_checkout:
     _access: 'TRUE'
   options:
     no_cache: 'TRUE'
+maison_fixes.custom_variation.load:
+  path: '/custom-variation/load'
+  defaults:
+    _controller: 'Drupal\maison_fixes\Controller\VariationController::loadVariation'
+    _title: 'Load Variation'
+  requirements:
+    _permission: 'access content'
+  methods: ['POST']
+

@@ -56,6 +56,7 @@ class NotificationController extends ControllerBase {
         $additionalData['categoryId'] = $categoryId;
 
         $query = \Drupal::entityQuery('commerce_product_variation')
+          ->accessCheck(FALSE)
           ->condition('field_category', $categoryId)
           ->condition('status', 1)
           ->sort('changed' , 'DESC')
@@ -75,6 +76,7 @@ class NotificationController extends ControllerBase {
         $additionalData['brandId'] = $brandId;
 
         $query = \Drupal::entityQuery('commerce_product_variation')
+          ->accessCheck(FALSE)
           ->condition('field_brand', $brandId)
           ->condition('status', 1)
           ->sort('changed' , 'DESC')

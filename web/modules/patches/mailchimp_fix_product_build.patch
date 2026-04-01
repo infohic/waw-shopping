@@ -1,20 +1,22 @@
 diff --git a/modules/mailchimp_ecommerce_commerce/src/BatchSyncProducts.php b/modules/mailchimp_ecommerce_commerce/src/BatchSyncProducts.php
-index 8f453c3..f700939 100644
+index 8f453c3..2843ab7 100644
 --- a/modules/mailchimp_ecommerce_commerce/src/BatchSyncProducts.php
 +++ b/modules/mailchimp_ecommerce_commerce/src/BatchSyncProducts.php
-@@ -26,7 +26,9 @@ class BatchSyncProducts {
+@@ -26,7 +26,11 @@ class BatchSyncProducts {
        $product = Product::load($product_id);
  
        $title = (!empty($product->get('title')->value)) ? $product->get('title')->value : '';
 -      $description = (!empty($product->get('body')->value)) ? $product->get('body')->value : '';
-+      $variation_description = $product->getDefaultVariation()->get('shodes')->getValue();
-+      $variation_description = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
++      if (!empty($product->getDefaultVariation())) {
++        $variation_description = $product->getDefaultVariation()->get('shodes')->getValue();
++        $variation_description = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
++      }
 +      $description = (!empty($variation_description)) ? $variation_description : '';
        $type = (!empty($product->get('type')->value)) ? $product->get('type')->value : '';
  
        /** @var \Drupal\mailchimp_ecommerce\ProductHandler $product_handler */
 diff --git a/modules/mailchimp_ecommerce_commerce/src/EventSubscriber/ProductEventSubscriber.php b/modules/mailchimp_ecommerce_commerce/src/EventSubscriber/ProductEventSubscriber.php
-index fa5e807..49a94dd 100644
+index fa5e807..f0ae727 100644
 --- a/modules/mailchimp_ecommerce_commerce/src/EventSubscriber/ProductEventSubscriber.php
 +++ b/modules/mailchimp_ecommerce_commerce/src/EventSubscriber/ProductEventSubscriber.php
 @@ -40,7 +40,9 @@ class ProductEventSubscriber implements EventSubscriberInterface {
@@ -28,11 +30,31 @@ index fa5e807..49a94dd 100644
      // TODO Fix Type
      $type = (!empty($product->get('type')->value)) ? $product->get('type')->value : '';
  
+@@ -58,7 +60,9 @@ class ProductEventSubscriber implements EventSubscriberInterface {
+     $product = $event->getProduct();
+ 
+     $title = (!empty($product->get('title')->value)) ? $product->get('title')->value : '';
+-    $description = (!empty($product->get('body')->value)) ? $product->get('body')->value : '';
++    $variation_description = $product->getDefaultVariation()->get('shodes')->getValue();
++    $variation_description = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
++    $description = (!empty($variation_description)) ? $variation_description : '';
+     // TODO Fix Type
+     $type = (!empty($product->get('type')->value)) ? $product->get('type')->value : '';
+ 
 diff --git a/src/ProductHandler.php b/src/ProductHandler.php
-index 27bd522..b860850 100644
+index 27bd522..c4360d4 100644
 --- a/src/ProductHandler.php
 +++ b/src/ProductHandler.php
-@@ -164,12 +164,20 @@ class ProductHandler implements ProductHandlerInterface {
+@@ -2,6 +2,8 @@
+ 
+ namespace Drupal\mailchimp_ecommerce;
+ 
++use Drupal\Core\Site\Settings;
++use Drupal\Core\Url;
+ use Drupal\node\Entity\Node;
+ use Drupal\commerce_product\Entity\Product;
+ use Drupal\commerce_product\Entity\ProductVariation;
+@@ -164,12 +166,24 @@ class ProductHandler implements ProductHandlerInterface {
     */
    public function getProductImageUrl($product) {
      $image_url = '';
@@ -51,11 +73,24 @@ index 27bd522..b860850 100644
 +          $image_entity = $image_field->entity;
 +          $image_style = \Drupal::entityTypeManager()->getStorage('image_style')->load('webp_');
 +          if ($image_entity && $image_style) {
++            $host = Settings::get('host');
 +            $image_uri = $image_entity->getFileUri();
-+            $image_url = $image_style->buildUrl($image_uri);
++            $absolute_image_url = $image_style->buildUrl($image_uri);
++            $parsed_url = parse_url($absolute_image_url);
++            $image_url = isset($parsed_url['path']) ? $parsed_url['path'] : '';
++            $image_url = $host . $image_url;
 +          }
 +        }
 +      }
      }
  
      return $image_url;
+@@ -327,7 +341,7 @@ class ProductHandler implements ProductHandlerInterface {
+    *   The URL of the product.
+    */
+   public function buildProductUrl(Product $product) {
+-    global $base_url;
++    $base_url = Settings::get('host');
+ 
+     // Mailchimp will accept an empty string if no URL is available.
+     $full_url = '';

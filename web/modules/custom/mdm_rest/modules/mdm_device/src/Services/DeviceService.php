@@ -82,7 +82,7 @@ class DeviceService
     ];
 
     try {
-      $response = $this->googleApiClient->post('https://fcm.googleapis.com/v1/projects/waw-shopping-338809/messages:send', [
+      $response = $this->googleApiClient->post('https://fcm.googleapis.com/v1/projects/waw-pet/messages:send', [
         'json' => $payload,
       ]);
 

@@ -36,9 +36,15 @@ class BlocksHomePage extends ResourceBase
     $data = [];
 
     foreach ($fieldBlocks as $block) {
+     if (!$block->entity) {
+      continue;
+      }
       $blockEntity = $block->entity;
+  
       $blockData = [
-        'title' => $blockEntity->field_name->value,
+      'title' => $blockEntity->hasField('field_name') && !$blockEntity->get('field_name')->isEmpty()
+      ? $blockEntity->get('field_name')->value
+      : null,
         'type' => $blockEntity->getType(),
       ];
 

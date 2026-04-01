@@ -7,7 +7,8 @@ use Drupal\commerce_wishlist\Entity\WishlistType;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\Entity\EntityViewDisplay;
 use Drupal\Core\Form\FormStateInterface;
-
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\user\UserInterface;
 /**
  * Implements hook_preprocess_HOOK().
  */
@@ -28,12 +29,28 @@ function mdm_wishlist_preprocess_commerce_wishlist_user_form(&$variables)
       /** @var PriceCalculatorResult $prices */
       $prices = $commerce_price_calc->calculate($product_variation, 1, $context, $adjustment_types);
       $calculated_price = $prices->getCalculatedPrice();
-
+      $currency_code = $calculated_price->getCurrencyCode();
+      if ($calculated_price->getCurrencyCode() === 'AED') {
+        $aed_img = '<img class="aed-symbol" src="/themes/custom/bassam/images/dirham-currency-symbol.svg" alt="AED" style="height:1em; vertical-align:middle; margin-right:2px;">';
+        $formatted_price = $aed_img . $calculated_price->getNumber();
+      }
+      elseif ($calculated_price->getCurrencyCode() === 'SAR') {
+        $sar_img = '<img class="sar-symbol" src="/themes/custom/bassam/images/Saudi_Riyal_Symbol-2.svg" alt="SAR" style="height:1em; vertical-align:middle; margin-right:2px;">';
+        $formatted_price = $sar_img . $calculated_price->getNumber();
+      }
+      elseif ($calculated_price->getCurrencyCode() === 'USD') {
+        $usd = '$';
+        $formatted_price = $usd . $calculated_price->getNumber();
+      }
+      else {
+        // Use default currency formatter for all other currencies.
+        $formatted_price = $currency_code . ' ' . $calculated_price->getNumber();
+      }
       $variables['form']['items'][$key]['price'] = [
-          '#type' => 'inline_template',
-          '#template' => '{{ price|commerce_price_format }}',
-          '#context' => ['price' => $calculated_price],
-        ];
+        '#type' => 'inline_template',
+        '#template' => '{{ price|raw }}',
+        '#context' => ['price' => $formatted_price],
+      ];
       $stock_value = $product_variation->getQuantity();
       $stock_class = (int) $stock_value == '0' ? 'red' : 'green';
       $stock_state = (int) $stock_value == '0' ? 'Out of stock' : 'In stock';
@@ -116,4 +133,104 @@ function mdm_wishlist_form_commerce_order_item_pado_add_to_cart_form_alter(&$for
   // Add wishlist entity display as cache tag. So that on changing settings
   // or allow or disallow anonymous wishlist we can react on it.
   $form['#cache']['tags'][] = $default_wishlist_type->getConfigDependencyName();
+
+  if (!$user_is_anonymous) {
+    $form['actions']['wishlist']['#submit'] = ['mdm_wishlist_toggle_submit'];
+  }
+}
+
+function mdm_wishlist_toggle_submit(array &$form, FormStateInterface $form_state) {
+  $current_user = \Drupal::currentUser();
+  if ($current_user->isAnonymous()) {
+    commerce_wishlist_add_to_wishlist_form_submit($form, $form_state);
+    return;
+  }
+  $value = $form_state->getValue('purchased_entity');
+  $variation_id = null;
+  if (is_array($value) && isset($value[0]['target_id'])) {
+    $variation_id = $value[0]['target_id'];
+  }
+  elseif (is_array($value) && isset($value['target_id'])) {
+    $variation_id = $value['target_id'];
+  }
+  elseif (is_scalar($value)) {
+    $variation_id = $value;
+  }
+  if (!$variation_id) {
+    return;
+  }
+  $result = mdm_wishlist_toggle_for_user($current_user->id(), $variation_id, 1, 'default');
+  if (!empty($result['action'])) {
+    if ($result['action'] === 'added') {
+      \Drupal::messenger()->addStatus(t('Added to wishlist.'));
+    }
+    elseif ($result['action'] === 'removed') {
+      \Drupal::messenger()->addStatus(t('Removed from wishlist.'));
+    }
+  }
+}
+
+function mdm_wishlist_toggle_item($wishlist_id, $purchasable_id, $quantity = 1): array {
+  $etm = \Drupal::entityTypeManager();
+  $wishlist = $etm->getStorage('commerce_wishlist')->load($wishlist_id);
+  if (!$wishlist) {
+    throw new \InvalidArgumentException(sprintf('Wishlist %s not found.', $wishlist_id));
+  }
+  $item_storage = $etm->getStorage('commerce_wishlist_item');
+  $query = $item_storage->getQuery()->accessCheck(FALSE);
+  $definition = \Drupal::service('entity_field.manager')->getBaseFieldDefinitions('commerce_wishlist_item');
+  $wishlist_field = isset($definition['wishlist_id']) ? 'wishlist_id' : (isset($definition['wishlist']) ? 'wishlist' : 'wishlist');
+  $ids = $query
+    ->condition($wishlist_field, $wishlist->id())
+    ->condition('purchasable_entity', $purchasable_id)
+    ->execute();
+  if (!empty($ids)) {
+    $items = $item_storage->loadMultiple($ids);
+    $item_storage->delete($items);
+    return ['action' => 'removed', 'item_ids' => array_values($ids)];
+  }
+  $bundle_info = \Drupal::service('entity_type.bundle.info')->getBundleInfo('commerce_wishlist_item');
+  $item_bundle = array_key_first($bundle_info) ?? 'default';
+  $purchasable = $etm->getStorage('commerce_product_variation')->load($purchasable_id);
+  if (!$purchasable) {
+    throw new \InvalidArgumentException(sprintf('Purchasable entity %s not found.', $purchasable_id));
+  }
+  $item = $item_storage->create([
+    'type' => $item_bundle,
+    $wishlist_field => $wishlist->id(),
+    'purchasable_entity' => $purchasable->id(),
+    'quantity' => $quantity,
+  ]);
+  $item->save();
+  return ['action' => 'added', 'item_ids' => [$item->id()]];
+}
+
+
+function mdm_wishlist_toggle_for_user($account, $purchasable_id, $quantity = 1, $wishlist_bundle = 'default'): array {
+  $etm = \Drupal::entityTypeManager();
+  if (!$account instanceof UserInterface) {
+    $account = $etm->getStorage('user')->load((int) $account);
+  }
+  if (!$account) {
+    throw new \InvalidArgumentException('User not found.');
+  }
+  $wishlist_storage = $etm->getStorage('commerce_wishlist');
+  $ids = $wishlist_storage->getQuery()
+    ->condition('uid', $account->id())
+    ->condition('type', $wishlist_bundle)
+    ->accessCheck(FALSE)
+    ->range(0, 1)
+    ->execute();
+  if ($ids) {
+    $wishlist = $wishlist_storage->load(reset($ids));
+  }
+  else {
+    $wishlist = $wishlist_storage->create([
+      'type' => $wishlist_bundle,
+      'uid' => $account->id(),
+      'name' => t('My wishlist'),
+    ]);
+    $wishlist->save();
+  }
+  return mdm_wishlist_toggle_item($wishlist->id(), $purchasable_id, $quantity);
 }

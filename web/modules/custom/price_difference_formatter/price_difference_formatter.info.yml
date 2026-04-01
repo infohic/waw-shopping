@@ -1,0 +1,16 @@
+name: 'Price Difference Formatter'
+description: 'Extend commerce PriceCalculatedFormatter to show old price'
+package: Commerce
+
+type: module
+core_version_requirement: ^9 || ^10 || ^11
+
+dependencies:
+- commerce:commerce_order
+- commerce:commerce_product
+- commerce:commerce_promotion
+
+# Information added by Drupal.org packaging script on 2023-01-13
+version: '8.x-1.4'
+project: 'price_difference_formatter'
+datestamp: 1673629939

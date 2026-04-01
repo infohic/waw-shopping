@@ -19,6 +19,8 @@ use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Url;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\HtmlCommand;
 
 /**
  * Implements hook_help().
@@ -75,29 +77,45 @@ function mdm_product_page_theme()
 /**
  * Implements hook_entity_type_alter().
  */
-function mdm_product_page_entity_type_alter(array &$entity_types)
-{
-  // We get all form modes, for all entities, and loop through them.
+function mdm_product_page_entity_type_alter(array &$entity_types) {
+  // Get all form modes for all entities.
   $form_modes = \Drupal::service('entity_display.repository')->getAllFormModes();
-  foreach ($form_modes as $entity_type => $display_modes) {
-    if ($entity_type !== 'commerce_product_review') {
-      // We are only interested in adding a handler to the Node entity.
+
+  foreach ($form_modes as $entity_type_id => $display_modes) {
+
+    // Only target 'commerce_product_review'.
+    if ($entity_type_id !== 'commerce_product_review') {
       continue;
     }
 
-    $node_type = $entity_types[$entity_type];
+    // Make sure the entity type exists.
+    if (!isset($entity_types[$entity_type_id])) {
+      continue;
+    }
+
+    $entity_type = $entity_types[$entity_type_id];
+
     foreach ($display_modes as $machine_name => $form_display) {
+
+      // Only target 'short' form mode.
       if ($machine_name !== 'short') {
-        // We are only interested in adding this form mode to the definition.
         continue;
       }
-      // We get the default handler class. It will be enough for us.
-      $default_handler_class = $node_type->getHandlerClasses()['form']['default'];
-      // We set the form class, keyed by the machine name of our custom form mode.
-      $node_type->setFormClass($machine_name, $default_handler_class);
+
+      // Make sure the handler class exists before using it.
+      $handlers = $entity_type->getHandlerClasses();
+      if (!isset($handlers['form']['default'])) {
+        continue;
+      }
+
+      $default_handler_class = $handlers['form']['default'];
+
+      // Set the form class keyed by our custom form mode.
+      $entity_type->setFormClass($machine_name, $default_handler_class);
     }
   }
 }
+
 
 /**
  * Implements hook_preprocess_HOOK().
@@ -105,40 +123,62 @@ function mdm_product_page_entity_type_alter(array &$entity_types)
 function mdm_product_page_preprocess_breadcrumb(&$variables)
 {
   $breadcrumb = &$variables['breadcrumb'];
-  if ($breadcrumb[1]['text'] == 'Shop' && isset($breadcrumb[3])) {
-    unset($breadcrumb[2]);
-    $breadcrumb[5] = $breadcrumb[4];
-    $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
 
-    $url = explode('/', $breadcrumb[3]['url']);
-
-    preg_match('/(\d+)(?!.*\d)/', $url[3], $matches);
-    $category = Term::load(end($matches));
-    $label = $alias_cleaner->cleanString($category->label());
-
-    $variables['breadcrumb'][4]['text'] = $category->get('name')->value;
-    $variables['breadcrumb'][4]['url'] = '/shop/category/' . $label . '-' . $category->id();
-
-    $parent = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($category->id());
-    $parent = array_values($parent);
-    if (!empty($parent)) {
-      $parent_label = $alias_cleaner->cleanString($parent[0]->label());
-      $variables['breadcrumb'][3]['text'] = $parent[0]->get('name')->value;
-      $variables['breadcrumb'][3]['url'] = '/shop/category/' . $parent_label . '-' . $parent[0]->id();
-
-      $main = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($parent[0]->id());
-      $main = array_values($main);
-      if (!empty($main)) {
-        $main_label = $alias_cleaner->cleanString($main[0]->label());
-        $variables['breadcrumb'][2]['text'] = $main[0]->get('name')->value;
-        $variables['breadcrumb'][2]['url'] = '/shop/category/' . $main_label . '-' . $main[0]->id();
-      }
-    } else {
-      unset($breadcrumb[3]);
-    }
-
-    ksort($variables['breadcrumb']);
+  // Guard: ensure required indexes exist before accessing them
+  if (!isset($breadcrumb[1]['text'], $breadcrumb[3]) || $breadcrumb[1]['text'] !== 'Shop') {
+    return;
   }
+
+  unset($breadcrumb[2]);
+  $breadcrumb[5] = $breadcrumb[4] ?? NULL;
+  $alias_cleaner = \Drupal::service('pathauto.alias_cleaner');
+
+  $url = explode('/', $breadcrumb[3]['url'] ?? '');
+
+  // Guard: ensure URL segment exists before running regex
+  if (empty($url[3])) {
+    return;
+  }
+
+  preg_match('/(\d+)(?!.*\d)/', $url[3], $matches);
+
+  // Guard: ensure regex matched something
+  if (empty($matches)) {
+    return;
+  }
+
+  $category = Term::load(end($matches));
+
+  if (!$category) {
+    return;
+  }
+
+  $label = $alias_cleaner->cleanString($category->label());
+
+  $variables['breadcrumb'][4]['text'] = $category->get('name')->value;
+  $variables['breadcrumb'][4]['url'] = '/shop/category/' . $label . '-' . $category->id();
+
+  $parent = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($category->id());
+  $parent = array_values($parent);
+
+  if (!empty($parent)) {
+    $parent_label = $alias_cleaner->cleanString($parent[0]->label());
+    $variables['breadcrumb'][3]['text'] = $parent[0]->get('name')->value;
+    $variables['breadcrumb'][3]['url'] = '/shop/category/' . $parent_label . '-' . $parent[0]->id();
+
+    $main = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($parent[0]->id());
+    $main = array_values($main);
+
+    if (!empty($main)) {
+      $main_label = $alias_cleaner->cleanString($main[0]->label());
+      $variables['breadcrumb'][2]['text'] = $main[0]->get('name')->value;
+      $variables['breadcrumb'][2]['url'] = '/shop/category/' . $main_label . '-' . $main[0]->id();
+    }
+  } else {
+    unset($breadcrumb[3]);
+  }
+
+  ksort($variables['breadcrumb']);
 }
 
 /**
@@ -146,11 +186,45 @@ function mdm_product_page_preprocess_breadcrumb(&$variables)
  */
 function mdm_product_page_form_commerce_order_item_add_to_cart_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
+  $form['actions']['submit']['#ajax']['callback'] = 'mdm_product_page_custom_cart_ajax';
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_material']);
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_occasion']);
   unset($form['purchased_entity']['widget'][0]['attributes']['attribute_style']);
 }
 
+
+
+function mdm_product_page_custom_cart_ajax(array &$form, FormStateInterface $form_state) {
+
+  $response = new AjaxResponse();
+
+  // Build cart block manually
+  $block_manager = \Drupal::service('plugin.manager.block');
+  $plugin = $block_manager->createInstance('commerce_cart', []);
+
+  $build = $plugin->build();
+
+  // Remove lazy builders recursively
+  $removeLazy = function (&$element) use (&$removeLazy) {
+    if (is_array($element)) {
+      unset($element['#lazy_builder']);
+      unset($element['#create_placeholder']);
+      foreach ($element as &$child) {
+        $removeLazy($child);
+      }
+    }
+  };
+
+  $removeLazy($build);
+
+  $build['#cache']['max-age'] = 0;
+
+  $html = \Drupal::service('renderer')->renderRoot($build);
+
+  $response->addCommand(new HtmlCommand('.cart--cart-block', $html));
+
+  return $response;
+}
 /**
  * Remove duplicates from Related products
  * Implements hook_views_pre_render().
@@ -386,54 +460,4 @@ function mdm_product_page_commerce_stock_enforcement_add_to_cart_form_custom_val
 
     $form_state->setError($form, $message);
   }
-}
-
-// The next 3 functions creating custom token with query
-/**
- * Implements hook_token_info().
- */
-function mdm_product_page_token_info() {
-  $info = array();
-
-  // Define your custom tokens here.
-  $info['tokens']['custom']['current_url_with_query'] = array(
-    'name' => t('Current URL with query'),
-    'description' => t('Current URL with query'),
-  );
-
-  return $info;
-}
-
-/**
- * Implements hook_tokens().
- */
-function mdm_product_page_tokens($type, $tokens, array $data = [], array $options = []) {
-  $replacements = array();
-
-  // Handle replacement logic for each custom token.
-  if ($type === 'custom') {
-    foreach ($tokens as $name => $original) {
-      switch ($name) {
-        case 'current_url_with_query':
-          // Implement logic to generate token value.
-          $replacements[$original] = _mdm_product_page_generate_value();
-          break;
-      }
-    }
-  }
-
-  return $replacements;
-}
-
-/**
- * Helper function to generate token value.
- */
-function _mdm_product_page_generate_value() {
-  // Implement logic to generate the token value.
-  $current_url = \Drupal::service('path.current')->getPath();
-  $query_params = \Drupal::request()->query->all();
-  return Url::fromUserInput($current_url, [
-    'query' => $query_params,
-    'absolute' => TRUE,
-  ])->toString();
 }

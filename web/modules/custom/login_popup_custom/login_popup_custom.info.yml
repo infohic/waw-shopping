@@ -1,10 +1,5 @@
 name: Login Popup Custom
 type: module
-description: This module gives the provision to get the login form in a popup.
-core_version_requirement: ^8 || ^9 || ^10
-package: Login
-
-# Information added by Drupal.org packaging script on 2023-04-28
-version: '2.1.0'
-project: 'login_popup_custom'
-datestamp: 1682693259
+description: Login popup block
+package: Custom
+core_version_requirement: ^10 || ^11

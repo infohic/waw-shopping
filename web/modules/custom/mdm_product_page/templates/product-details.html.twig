@@ -1,96 +1,138 @@
 {#
 /**
-* @file
-* Default theme implementation to display a block.
-*
-* @see template_preprocess_block()
-*
-* @ingroup themeable
-*/
+ * @file
+ * Default theme implementation to display a block.
+ */
 #}
+
 {% set classes = [
   'clear-both',
 ] %}
+
 {{ attach_library('commerce_product_review/rateitjs') }}
 
 <section{{ attributes.addClass(classes) }}>
+
   <ul class="nav nav-tabs" id="myTab" role="tablist">
+
     <li class="nav-item product-tab waves-effect waves-light">
-      <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-         aria-selected="true">{{ "Description"|t }}</a>
+      <a
+        class="nav-link active"
+        id="home-tab"
+        data-bs-toggle="tab"
+        href="#home"
+        role="tab"
+        aria-controls="home"
+        aria-selected="true">
+        {{ "Description"|t }}
+      </a>
     </li>
-    {% if product_variation.use is not empty %}
-      <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="advice-tab" data-toggle="tab" href="#advice" role="tab" aria-controls="advice"
-           aria-selected="false">{{ "How To Use"|t }}</a>
-      </li>
-    {% endif %}
+
     {% if product_variation.productingredients is not empty %}
       <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="fit-tab" data-toggle="tab" href="#fit" role="tab" aria-controls="fit"
-           aria-selected="false">{{ "Ingredients"|t }}</a>
+        <a
+          class="nav-link"
+          id="ingredients-tab"
+          data-bs-toggle="tab"
+          href="#ingredients"
+          role="tab"
+          aria-controls="ingredients"
+          aria-selected="false">
+          {{ "Product Ingredients"|t }}
+        </a>
       </li>
     {% endif %}
-    {% if product.field_delivery is not empty %}
-      <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="delivery-tab" data-toggle="tab" href="#delivery" role="tab" aria-controls="delivery"
-           aria-selected="false">{{ "Delivery & Returns"|t }}</a>
-      </li>
-    {% endif %}
+
     {% if product_variation.wpfeedingguide is not empty %}
       <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="guide-tab" data-toggle="tab" href="#guide" role="tab" aria-controls="guide"
-           aria-selected="false">{{ "Feeding Guide"|t }}</a>
+        <a
+          class="nav-link"
+          id="guide-tab"
+          data-bs-toggle="tab"
+          href="#guide"
+          role="tab"
+          aria-controls="guide"
+          aria-selected="false">
+          {{ "Feeding Guide"|t }}
+        </a>
       </li>
     {% endif %}
+
     {% if product_variation.wpguaranteedanalysis is not empty %}
       <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="analysis-tab" data-toggle="tab" href="#analysis" role="tab" aria-controls="analysis"
-           aria-selected="false">{{ "Guaranteed Analysis	"|t }}</a>
+        <a
+          class="nav-link"
+          id="analysis-tab"
+          data-bs-toggle="tab"
+          href="#analysis"
+          role="tab"
+          aria-controls="analysis"
+          aria-selected="false">
+          {{ "Guaranteed Analysis"|t }}
+        </a>
       </li>
     {% endif %}
+
     {% if product_variation.wpnutritionalinfo is not empty %}
       <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="nutritional-tab" data-toggle="tab" href="#nutritional" role="tab" aria-controls="nutritional"
-           aria-selected="false">{{ "Nutritional Info"|t }}</a>
+        <a
+          class="nav-link"
+          id="nutritional-tab"
+          data-bs-toggle="tab"
+          href="#nutritional"
+          role="tab"
+          aria-controls="nutritional"
+          aria-selected="false">
+          {{ "Nutritional Info"|t }}
+        </a>
       </li>
     {% endif %}
+
     {% if review.display_review %}
       <li class="nav-item product-tab waves-effect waves-light">
-        <a class="nav-link" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review"
-           aria-selected="false">{{ 'Review'|t }}
+        <a
+          class="nav-link"
+          id="review-tab"
+          data-bs-toggle="tab"
+          href="#review"
+          role="tab"
+          aria-controls="review"
+          aria-selected="false">
+          {{ 'Review'|t }}
           {% if review.count %}<span>({{ review.count }})</span>{% endif %}
         </a>
       </li>
     {% endif %}
+
   </ul>
 
   <div class="tab-content container-fluid" id="myTabContent">
-    <div class="tab-pane fade active show" id="home" role="tabpanel" aria-labelledby="home-tab">
+
+    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
       {{ product_variation.description|view("default") }}
     </div>
-    <div class="tab-pane fade" id="advice" role="tabpanel" aria-labelledby="advice-tab">
-      {{ product_variation.use|view("default") }}
-    </div>
-    <div class="tab-pane fade" id="fit" role="tabpanel" aria-labelledby="fit-tab">
+
+    <div class="tab-pane fade" id="ingredients" role="tabpanel" aria-labelledby="ingredients-tab">
       {{ product_variation.productingredients|view("default") }}
     </div>
-    <div class="tab-pane fade" id="delivery" role="tabpanel" aria-labelledby="delivery-tab">
-      {{ product.field_delivery|view("default") }}
-    </div>
+
     <div class="tab-pane fade" id="guide" role="tabpanel" aria-labelledby="guide-tab">
       {{ product_variation.wpfeedingguide|view("default") }}
     </div>
+
     <div class="tab-pane fade" id="analysis" role="tabpanel" aria-labelledby="analysis-tab">
       {{ product_variation.wpguaranteedanalysis|view("default") }}
     </div>
+
     <div class="tab-pane fade" id="nutritional" role="tabpanel" aria-labelledby="nutritional-tab">
       {{ product_variation.wpnutritionalinfo|view("default") }}
     </div>
+
     <div class="tab-pane fade" id="review" role="tabpanel" aria-labelledby="review-tab">
       {{ review.list }}
       {{ review.form }}
     </div>
+
   </div>
 
 </section>

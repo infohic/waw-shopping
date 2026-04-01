@@ -3,8 +3,6 @@
 namespace Drupal\mdm_order\EventSubscriber;
 
 use Drupal\commerce_order\Entity\OrderInterface;
-use Drupal\commerce_order\Event\OrderEvent;
-use Drupal\commerce_order\OrderRefresh;
 use Drupal\commerce_payment\Entity\PaymentGateway;
 use Drupal\commerce_payment\Entity\PaymentInterface;
 use Drupal\Core\Site\Settings;
@@ -46,7 +44,6 @@ class OrderEventSubscriber implements EventSubscriberInterface
     return [
       'commerce_order.place.post_transition' => ['orderCompleteHandler', -100],
       'commerce_order.cancel.post_transition' => ['orderCancelHandler', -100],
-      'commerce_order.commerce_order.presave' => ['updateOrder', -100],
     ];
   }
 
@@ -106,7 +103,8 @@ class OrderEventSubscriber implements EventSubscriberInterface
         'headers' => $headers,
         'form_params' => [
           'sku' => $sku,
-          'quantity' => $quantity
+          'quantity' => $quantity,
+          'channel' => 'wawpet'
         ],
       ]);
 
@@ -175,6 +173,7 @@ class OrderEventSubscriber implements EventSubscriberInterface
         'form_params' => [
           'sku' => $sku,
           'quantity' => $quantity,
+          'channel' => 'wawpet'
         ],
       ]);
 
@@ -183,51 +182,6 @@ class OrderEventSubscriber implements EventSubscriberInterface
       } else {
         // Handle API error
       }
-    }
-  }
-
-  public function updateOrder(OrderEvent $event) {
-    $order = $event->getOrder();
-    $coupon_ids = [];
-    foreach ($order->get('coupons') as $coupon_item) {
-      if ($coupon_item->target_id) {
-        $coupon_ids[] = $coupon_item->target_id;
-      }
-    }
-
-    $coupon_storage = \Drupal::entityTypeManager()->getStorage('commerce_promotion_coupon');
-    /** @var \Drupal\commerce_promotion\Entity\Coupon[] $coupons */
-    $coupons = $coupon_storage->loadMultiple($coupon_ids);
-    /** @var OrderRefresh $refresh */
-    $refresh = \Drupal::service('commerce_order.order_refresh');
-
-    $shipping_adjustments = [];
-    if ($order->getAdjustments()) {
-      foreach ($order->getAdjustments() as $adjustment_orig) {
-        $shipping_adjustments[] = $adjustment_orig;
-        $order->removeAdjustment($adjustment_orig);
-      }
-    }
-
-    if (empty($coupon_ids)) {
-      $order->set('coupons', []);
-      $refresh->refresh($order);
-    }
-
-    foreach ($coupons as $coupon) {
-      $promotion = $coupon->getPromotion();
-      if ($promotion->applies($order, $coupon)) {
-        $promotion->apply($order, ['coupon' => $coupon]);
-      }
-    }
-
-    $refresh->refresh($order);
-
-    foreach ($order->getAdjustments() as $adjustment) {
-      $order->removeAdjustment($adjustment);
-    }
-    foreach ($shipping_adjustments as $shipping_adjustment) {
-      $order->addAdjustment($shipping_adjustment);
     }
   }
 }

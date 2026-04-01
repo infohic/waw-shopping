@@ -1,0 +1,251 @@
+diff --git a/src/DataFetcherPluginBase.php b/src/DataFetcherPluginBase.php
+index 3d7975a..99c813a 100644
+--- a/src/DataFetcherPluginBase.php
++++ b/src/DataFetcherPluginBase.php
+@@ -24,11 +24,4 @@ abstract class DataFetcherPluginBase extends PluginBase implements DataFetcherPl
+     return new static($configuration, $plugin_id, $plugin_definition);
+   }
+ 
+-  /**
+-   * {@inheritdoc}
+-   */
+-  public function getNextUrls(string $url): array {
+-    return [];
+-  }
+-
+ }
+diff --git a/src/DataFetcherPluginInterface.php b/src/DataFetcherPluginInterface.php
+index ad10e91..e22bcf0 100644
+--- a/src/DataFetcherPluginInterface.php
++++ b/src/DataFetcherPluginInterface.php
+@@ -51,17 +51,4 @@ interface DataFetcherPluginInterface {
+    */
+   public function getResponse(string $url): ResponseInterface;
+ 
+-  /**
+-   * Collect next urls from the metadata of a paged response.
+-   *
+-   * Examples of this include HTTP headers and file naming conventions.
+-   *
+-   * @param string $url
+-   *   URL of the resource to check for pager metadata.
+-   *
+-   * @return array
+-   *   Array of URIs.
+-   */
+-  public function getNextUrls(string $url): array;
+-
+ }
+diff --git a/src/Plugin/migrate_plus/data_fetcher/Http.php b/src/Plugin/migrate_plus/data_fetcher/Http.php
+index 36d4623..93a9d4e 100644
+--- a/src/Plugin/migrate_plus/data_fetcher/Http.php
++++ b/src/Plugin/migrate_plus/data_fetcher/Http.php
+@@ -141,25 +141,4 @@ class Http extends DataFetcherPluginBase implements ContainerFactoryPluginInterf
+     return (string) $this->getResponse($url)->getBody();
+   }
+ 
+-  /**
+-   * {@inheritdoc}
+-   */
+-  public function getNextUrls(string $url): array {
+-    $next_urls = [];
+-
+-    $headers = $this->getResponse($url)->getHeader('Link');
+-    if (!empty($headers)) {
+-      $headers = explode(',', $headers[0]);
+-      foreach ($headers as $header) {
+-        $matches = [];
+-        preg_match('/^<(.*)>; rel="next"$/', trim($header), $matches);
+-        if (!empty($matches) && !empty($matches[1])) {
+-          $next_urls[] = $matches[1];
+-        }
+-      }
+-    }
+-
+-    return array_merge(parent::getNextUrls($url), $next_urls);
+-  }
+-
+ }
+diff --git a/src/Plugin/migrate_plus/data_parser/Json.php b/src/Plugin/migrate_plus/data_parser/Json.php
+index 51b5a1d..55d3b84 100644
+--- a/src/Plugin/migrate_plus/data_parser/Json.php
++++ b/src/Plugin/migrate_plus/data_parser/Json.php
+@@ -19,6 +19,7 @@ use Drupal\migrate_plus\DataParserPluginBase;
+   id: 'json',
+   title: new TranslatableMarkup('JSON')
+ )]
++
+ class Json extends DataParserPluginBase implements ContainerFactoryPluginInterface {
+ 
+   /**
+@@ -164,170 +165,4 @@ class Json extends DataParserPluginBase implements ContainerFactoryPluginInterfa
+     }
+   }
+ 
+-  /**
+-   * {@inheritdoc}
+-   */
+-  protected function getNextUrls(string $url): array {
+-    $next_urls = [];
+-
+-    // If a pager selector is provided, get the data from the source.
+-    $selector_data = NULL;
+-    if (!empty($this->configuration['pager']['selector'])) {
+-      $selector_data = $this->getSourceData($url, $this->configuration['pager']['selector']);
+-    }
+-
+-    // Logic for each type of pager.
+-    switch ($this->configuration['pager']['type']) {
+-      case 'urls':
+-        if (NULL !== $selector_data) {
+-          if (is_array($selector_data)) {
+-            $next_urls = $selector_data;
+-          }
+-          elseif (filter_var($selector_data, FILTER_VALIDATE_URL)) {
+-            $next_urls[] = $selector_data;
+-          }
+-        }
+-
+-        return $next_urls;
+-
+-      case 'cursor':
+-        if (NULL !== $selector_data && is_scalar($selector_data)) {
+-          // Just use 'cursor' as a default parameter key if not provided.
+-          $key = !empty($this->configuration['pager']['key']) ? $this->configuration['pager']['key'] : 'cursor';
+-          // Parse the url, replace the cursor param value, and rebuild the url.
+-          $path = UrlHelper::parse($url);
+-          $path['query'][$key] = $selector_data;
+-          $next_urls[] = Url::fromUri($path['path'], [
+-            'query' => $path['query'],
+-            'fragment' => $path['fragment'],
+-          ])->toString();
+-        }
+-
+-        return $next_urls;
+-
+-      case 'page':
+-        if (NULL !== $selector_data && is_scalar($selector_data)) {
+-          // Just use 'page' as a default parameter key if not provided.
+-          $key = !empty($this->configuration['pager']['key']) ? $this->configuration['pager']['key'] : 'page';
+-          // Define the max page to generate.
+-          $max = $selector_data + 1;
+-          if (!empty($this->configuration['pager']['selector_max'])) {
+-            $max = $this->getSourceData($url, $this->configuration['pager']['selector_max']);
+-          }
+-
+-          // Parse the url and replace the page param value and rebuild the url.
+-          $path = UrlHelper::parse($url);
+-          for ($page = $selector_data + 1; $page < $max; ++$page) {
+-            $path['query'][$key] = $page;
+-            $next_urls[] = Url::fromUri($path['path'], [
+-              'query' => $path['query'],
+-              'fragment' => $path['fragment'],
+-            ])->toString();
+-          }
+-        }
+-
+-        return $next_urls;
+-
+-      case 'paginator':
+-        // The first pass uses the endpoint's default size.
+-        // @todo Handle first URL set page size on first pass.
+-        if (!isset($this->configuration['pager']['default_num_items'])) {
+-          throw new MigrateException('Pager "default_num_items" must be configured.');
+-        }
+-        $num_items = $this->configuration['pager']['default_num_items'];
+-
+-        // Use 'page' as a default page parameter key if not provided.
+-        $page_key = !empty($this->configuration['pager']['page_key']) ? $this->configuration['pager']['page_key'] : 'page';
+-
+-        // Set default paginator type.
+-        $paginator_type_options = ['page_number', 'starting_item'];
+-        $paginator_type = $paginator_type_options[0];
+-        // Check configured paginator type.
+-        if (!empty($this->configuration['pager']['paginator_type'])) {
+-          if (!in_array($this->configuration['pager']['paginator_type'], $paginator_type_options)) {
+-            // Not set to one of the two available options.
+-            throw new MigrateException(
+-              'Pager "paginator_type" must be configured as either "page_number" or "starting_item" ("page_number" is default).'
+-            );
+-          }
+-          $paginator_type = $this->configuration['pager']['paginator_type'];
+-        }
+-
+-        // Use 'pagesize' as a default page parameter key if not provided.
+-        $size_key = !empty($this->configuration['pager']['size_key']) ? $this->configuration['pager']['size_key'] : 'pagesize';
+-
+-        // Parse the url.
+-        $path = UrlHelper::parse($url);
+-
+-        $curr_page = !empty($path['query'][$page_key]) ? $path['query'][$page_key] : 0;
+-
+-        // @todo Use core's QueryBase and pager.
+-        // @see contrib module external_entities \Entity\Query\External\Query.php for example.
+-        $next_start = $curr_page + $num_items;
+-        $next_end = $num_items;
+-        // Use "page_number" when the pager uses page numbers to determine
+-        // the item to start at, use "starting_item" when the pager uses the
+-        // item number to start at.
+-        if ($paginator_type === 'page_number') {
+-          $next_start = $curr_page + 1;
+-        }
+-
+-        // Replace the paginator param value.
+-        $path['query'][$page_key] = $next_start;
+-        // Replace the size param value.
+-        $path['query'][$size_key] = $next_end;
+-
+-        // If we have a selector that tells us the number of rows returned in
+-        // the current request, use that to decide if we should add the next
+-        // url to the array.
+-        if (NULL !== $selector_data) {
+-          if (is_scalar($selector_data)) {
+-            // If we have a numeric number of rows and the current page is still
+-            // a full page (i.e. the number of items, $selector_data, in this
+-            // page equals the number of items configured, $num_items), advance
+-            // to the next page.
+-            if ($selector_data == $num_items) {
+-              $next_urls[] = Url::fromUri($path['path'], [
+-                'query' => $path['query'],
+-                'fragment' => $path['fragment'],
+-              ])->toString();
+-            }
+-          }
+-          else {
+-            // If we have an array of rows.
+-            if (count($selector_data) > 0) {
+-              $next_urls[] = Url::fromUri($path['path'], [
+-                'query' => $path['query'],
+-                'fragment' => $path['fragment'],
+-              ])->toString();
+-            }
+-          }
+-        }
+-        else {
+-          // Rebuild the url.
+-          $next_urls[] = Url::fromUri($path['path'], [
+-            'query' => $path['query'],
+-            'fragment' => $path['fragment'],
+-          ])->toString();
+-
+-          // Service may return 404 for last page, ensure next_urls are valid.
+-          foreach ($next_urls as $key => $next_url) {
+-            try {
+-              $response = $this->getDataFetcherPlugin()->getResponse($next_url);
+-              if ($response->getStatusCode() !== 200) {
+-                unset($next_urls[$key]);
+-              }
+-            }
+-            catch (\Exception) {
+-              unset($next_urls[$key]);
+-            }
+-          }
+-        }
+-
+-        return $next_urls;
+-    }
+-
+-    return array_merge(parent::getNextUrls($url), $next_urls);
+-  }
+-
+ }

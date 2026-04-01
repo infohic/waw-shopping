@@ -7,11 +7,48 @@ use Drupal\Component\Plugin\Exception\PluginNotFoundException;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Element\FormElementInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\maison_fixes\ProductHelper;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\Logger\RfcLogLevel;
+use Drupal\commerce_order\Entity\OrderInterface;
+use Drupal\commerce_log\Entity\Log;
+use Drupal\views\Plugin\views\query\QueryInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
 
 function maison_fixes_views_pre_render(ViewExecutable $view) {
+  if ($view->id() == 'commerce_orders') {
+    // Loop through each result (order row) in the view.
+    foreach ($view->result as $row) {
+      // Ensure the order is loaded.
+      $order = $row->_entity;
 
+      if ($order instanceof OrderInterface) {
+        // Fetch the latest commerce log for this order.
+        $log_storage = \Drupal::entityTypeManager()->getStorage('commerce_log');
+        $log_ids = $log_storage->getQuery()
+          ->condition('source_entity_id', $order->id())
+          ->condition('source_entity_type', 'commerce_order')
+          ->sort('created', 'DESC')
+          ->range(0, 1)
+          ->accessCheck(FALSE)
+          ->execute();
+
+        // If a log is found, add the admin comment to the row.
+        if (!empty($log_ids)) {
+          $log = Log::load(reset($log_ids));
+          $params = $log->get('params')->getValue();
+          if (isset($params[0]['comment'])) {
+            $order->set('field_admin_comment', $params[0]['comment']);
+            $order->save();
+          }
+        }
+      }
+    }
+  }
   if ($view->id() == 'products' && $view->current_display == 'block_1') {
     $site_settings = Drupal::service('site_settings.loader');
     $my_value = $site_settings->loadByFieldset('texts');
@@ -34,6 +71,33 @@ function maison_fixes_views_pre_render(ViewExecutable $view) {
 }
 
 /**
+ * Implements hook_form_alter() to enable AJAX auto-submit for sorting.
+ */
+function maison_fixes_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $view_ids = ['shop'];
+
+  if ($form_id === 'views_exposed_form') {
+    $view = $form_state->get('view');
+
+    if ($view && in_array($view->id(), $view_ids)) {
+      // Disable caching for the exposed form.
+      $form['#cache'] = ['max-age' => 0];
+
+      // Make sure sort_by exists.
+      if (isset($form['sort_by'])) {
+
+        // Wrap the sort_by element itself in a flex container for label + select, aligned to end.
+        $form['sort_by']['#prefix'] = '<div class="d-flex align-items-center justify-content-end">';
+        $form['sort_by']['#suffix'] = '</div>';
+
+        // Optional: Add a label span before the select.
+        $form['sort_by']['#title_display'] = 'none';
+        $form['sort_by']['#prefix'] .= '<span class="me-2">Sort by:</span>';
+      }
+    }
+  }
+}
+/**
  * Implements hook_form_FORM_ID_alter().
  */
 function maison_fixes_form_contact_message_feedback_form_alter(&$form, FormStateInterface $form_state, $form_id)
@@ -43,7 +107,6 @@ function maison_fixes_form_contact_message_feedback_form_alter(&$form, FormState
   unset($form['actions']['preview']);
   $form['actions']['submit']['#value'] = t('Send');
 }
-
 /**
  * Implements hook_form_FORM_ID_alter().
  */
@@ -55,10 +118,27 @@ function maison_fixes_form_commerce_currency_resolver_select_form_alter(&$form, 
   }
   $form['currency']['#options'] = $options;
 }
-
+/**
+ * Implements hook_preprocess_block().
+ */
+function maison_fixes_preprocess_superfish(&$variables) {
+  //Sort Shop by brand menu through code
+  if ($variables["element"]["#menu_name"] === "main") {
+    $tree = $variables["element"]["#tree"];
+    foreach ($tree as $tree_link) {
+      if (isset($tree_link->link) && $tree_link->link->getPluginId() === "taxonomy_menu.menu_link:taxonomy_menu.menu_link.brands.258") {
+        if (isset($tree_link->subtree)) {
+          $subtree = &$tree_link->subtree;
+          uasort($subtree, function ($a, $b) {
+            return strcmp($a->link->getTitle(), $b->link->getTitle());
+          });
+        }
+      }
+    }
+  }
+}
 function maison_fixes_preprocess_superfish_menu_items(array &$variables) {
   template_preprocess_superfish_menu_items($variables);
-
   foreach ($variables['menu_items'] as &$menu_item) {
     $category = $menu_item['link']['#title']->__toString();
     $terms = Drupal::entityTypeManager()
@@ -131,6 +211,10 @@ function maison_fixes_entity_presave(EntityInterface $entity) {
 function maison_fixes_token_info()
 {
   $info = [];
+  $info['custom:current_url_with_query'] = array(
+    'name' => t('Current URL with query string'),
+    'description' => t('Returns the current URL with the query string.'),
+  );
   $info['types']['product_variation_group'] = [
     'name' => t('Product Variation Group'),
     'description' => t('Product variation Group')
@@ -169,7 +253,19 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
 {
   $replacements = [];
 
+  // Check if it's our custom token type
+  if ($type == 'custom') {
+    $current_url = \Drupal::request()->getRequestUri();
+
+    // Replace the custom token with the full URL including query string
+    foreach ($tokens as $name => $original) {
+      if ($name === 'current_url_with_query') {
+        $replacements[$original] = $current_url;
+      }
+    }
+  }
   switch ($type) {
+
     case 'current-page':
 
       $product_variation = ProductHelper::getDefaultVariation();
@@ -186,8 +282,10 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
           if (strpos($name, '?_') !== false) {
             $title = explode('?_', $name);
             $title = end($title);
-            $replacements[$original] = $product_variation->get($title)->value;
-            break;
+            if ($product_variation->hasField($title) && !$product_variation->get($title)->isEmpty()) {
+              $replacements[$original] = $product_variation->get($title)->value;
+              break;
+            }  
           }
         }
       }
@@ -233,6 +331,7 @@ function maison_fixes_tokens($type, $tokens, array $data, array $options, \Drupa
 function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant)
 {
   if ($sitemap_variant->label() == 'Products') {
+    $host = Settings::get('host');
     $links = [];
 
     $variations = Drupal::entityTypeManager()
@@ -245,8 +344,9 @@ function maison_fixes_simple_sitemap_links_alter(array &$links, $sitemap_variant
         $changed = $variation->get('changed')->value;
         $datetime = new DateTime("@$changed");
         $changed = $datetime->format('c');
-        $url = $variation->toUrl('canonical', ['absolute' => TRUE]);
+        $url = $variation->toUrl('canonical', ['absolute' => FALSE]);
         $url = $url->toString();
+        $url = $host . $url;
         $sitemap_variation = [
           'lastmod' => $changed,
           'priority' => '0.5',
@@ -311,6 +411,41 @@ function maison_fixes_page_attachments(array &$attachments) {
     $attachments['#attached']['library'][] = 'maison_fixes/admin_styling';
   }
 }
+/**
+ * Implements hook_preprocess_commerce_order().
+ */
+function maison_fixes_preprocess_commerce_order(array &$variables) {
+  $order = $variables['elements']['#commerce_order'];
+
+  // Query to fetch the latest Commerce Log entry for this order.
+  $query = \Drupal::entityQuery('commerce_log')
+    ->accessCheck(FALSE)
+    ->condition('source_entity_id', $order->id())
+    ->condition('source_entity_type', 'commerce_order')
+    ->sort('created', 'DESC')
+    ->range(0, 1)
+    ->accessCheck(FALSE);
+
+  // Execute the query.
+  $log_ids = $query->execute();
+
+  // Check if any log entries are found.
+  if (!empty($log_ids)) {
+    // Load the latest log entry.
+    $log = \Drupal\commerce_log\Entity\Log::load(reset($log_ids));
+    $params = $log->get('params')->getValue();
+
+    // Initialize the admin comment.
+    $admin_comment = '';
+
+    // Check if the comment is set in the log's params.
+    if (isset($params[0]['comment'])) {
+      $admin_comment = $params[0]['comment'];
+    }
+    // Add the comment to the order variables so it can be displayed in the view.
+    $variables['order']['admin_comment'] = $admin_comment;
+  }
+}
 
 /**
  * Implements hook_preprocess_HOOK() for page templates.
@@ -319,12 +454,24 @@ function maison_fixes_preprocess_page(&$variables) {
   // Attach the add_to_cart library.
   $variables['#attached']['library'][] = 'maison_fixes/add_to_cart';
 }
+/**
+ * Implements hook_views_pre_view().
+ */
+function maison_fixes_views_pre_view(\Drupal\views\ViewExecutable $view, $display_id, &$args) {
+  if ($view->id() === 'shop') {
+    $view->display_handler->setOption('cache', [
+      'type' => 'none',
+    ]);
+  }
+}
 
 function maison_fixes_form_alter(&$alter) {
   //Remove default values from Shipping profile
-  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["given_name"] = "";
-  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["family_name"] = "";
-  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["address_line1"] = "";
-  $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["locality"] = "";
-  $alter["shipping_information"]["shipping_profile"]["field_phone"]["widget"][0]["value"]["#default_value"] = "";
+  if (isset($alter["#step_id"]) && $alter["#step_id"] === "order_information") {
+    $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["given_name"] = "";
+    $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["family_name"] = "";
+    $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["address_line1"] = "";
+    $alter["shipping_information"]["shipping_profile"]["address"]["widget"][0]["address"]["#default_value"]["locality"] = "";
+    $alter["shipping_information"]["shipping_profile"]["field_phone"]["widget"][0]["value"]["#default_value"] = "";
+  }
 }
