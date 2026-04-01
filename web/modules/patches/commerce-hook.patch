@@ -1,0 +1,33 @@
+diff --git a/src/Hook/CommerceHooks.php b/src/Hook/CommerceHooks.php
+index 2338879..2886636 100644
+--- a/src/Hook/CommerceHooks.php
++++ b/src/Hook/CommerceHooks.php
+@@ -21,8 +21,8 @@ class CommerceHooks {
+    *
+    * @param \Drupal\Core\Field\FieldTypePluginManagerInterface $fieldTypeManager
+    *   The field type plugin manager.
+-   * @param \Drupal\commerce\InboxMessageFetcherInterface $inboxMessageFetcher
+-   *   The inbox message fetcher.
++  //  * @param \Drupal\commerce\InboxMessageFetcherInterface $inboxMessageFetcher
++  //  *   The inbox message fetcher.
+    * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
+    *   The module handler.
+    * @param \Drupal\Core\Render\RendererInterface $renderer
+@@ -30,7 +30,7 @@ class CommerceHooks {
+    */
+   public function __construct(
+     protected readonly FieldTypePluginManagerInterface $fieldTypeManager,
+-    protected readonly InboxMessageFetcherInterface $inboxMessageFetcher,
++    // protected readonly InboxMessageFetcherInterface $inboxMessageFetcher,
+     protected readonly ModuleHandlerInterface $moduleHandler,
+     protected readonly RendererInterface $renderer,
+   ) {
+@@ -41,7 +41,7 @@ class CommerceHooks {
+    */
+   #[Hook('cron')]
+   public function cron(): void {
+-    $this->inboxMessageFetcher->fetch();
++    // $this->inboxMessageFetcher->fetch();
+   }
+ 
+   /**

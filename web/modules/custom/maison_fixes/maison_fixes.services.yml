@@ -8,11 +8,3 @@ services:
     class: \Drupal\maison_fixes\Commands\DeleteFiles
     tags:
       - { name: drush.command }
-
-  maison_fixes.promotion_checker:
-    class: Drupal\maison_fixes\Services\PromotionChecker
-    arguments: ['@datetime.time']
-
-  maison_fixes.ajax_remove_from_cart_controller:
-    class: Drupal\maison_fixes\Controller\AjaxRemoveFromCartController
-    arguments: ['@commerce_cart.cart_manager', '@commerce_cart.cart_provider']

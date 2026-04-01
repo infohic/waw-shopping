@@ -1,0 +1,19 @@
+{
+    "name": "drupal/commerce_product_feeds",
+    "type": "drupal-module",
+    "description": "Provides product feeds to external services, e.g. Google or Facebook.",
+    "homepage": "http://drupal.org/project/commerce_product_feeds",
+    "license": "GPL-2.0+",
+    "require": {
+        "drupal/commerce": "^2.4 || ^3.0",
+        "ext-libxml": "*",
+        "ext-simplexml": "*"
+    },
+    "extra": {
+        "drush": {
+            "services": {
+                "drush.services.yml": "^9"
+            }
+        }
+    }
+}

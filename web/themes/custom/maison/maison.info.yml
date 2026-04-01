@@ -1,7 +1,7 @@
 name: Maison du mec
 type: theme
 description: 'Custom theme Maison du mec'
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 dependencies:
   - "classy:classy"
 libraries:

@@ -2,31 +2,53 @@
 
 namespace Drupal\maison_fixes\Controller;
 
+use Drupal\maison_fixes\Helpers\Order\DiscountCalculation;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Drupal\Core\Controller\ControllerBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
-use Drupal\commerce_store\Entity\Store;
-use Drupal\Component\DependencyInjection\ContainerInterface;
-use Drupal\Core\Ajax\AjaxResponse;
-use Drupal\Core\Ajax\HtmlCommand;
-use Drupal\maison_fixes\Helpers\Order\DiscountCalculation;
-use Drupal\views\Views;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
- * Handles AJAX requests for removing items from the cart.
+ * Class AjaxAddToCartController.
  */
-class AjaxRemoveFromCartController {
+class AjaxRemoveFromCartController extends ControllerBase
+{
 
+  /**
+   * The cart manager.
+   *
+   * @var CartManagerInterface
+   */
   protected $cartManager;
+
+  /**
+   * The cart provider.
+   *
+   * @var CartProviderInterface
+   */
   protected $cartProvider;
 
-  public function __construct(CartManagerInterface $cart_manager, CartProviderInterface $cart_provider) {
+  /**
+   * Constructs a new AjaxAddToCartController object.
+   *
+   * @param CartManagerInterface $cart_manager
+   *   The cart manager.
+   * @param CartProviderInterface $cart_provider
+   *   The cart provider.
+   */
+  public function __construct(CartManagerInterface $cart_manager, CartProviderInterface $cart_provider)
+  {
     $this->cartManager = $cart_manager;
     $this->cartProvider = $cart_provider;
   }
 
-  public static function create(ContainerInterface $container) {
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container)
+  {
     return new static(
       $container->get('commerce_cart.cart_manager'),
       $container->get('commerce_cart.cart_provider')
@@ -80,7 +102,7 @@ class AjaxRemoveFromCartController {
             $discount_amount = null;
             $formatted_price = NULL;
             $adjustment_formatted = NULL;
-            $quantity_sum = NULL;
+            $quantity_sum = null;
           }
 
           $response = new JsonResponse([

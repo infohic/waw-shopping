@@ -271,6 +271,7 @@ class ImportController extends ControllerBase
           // dd($pr);
           $prd = explode("|", $pr);
           $product_variation_id = \Drupal::entityQuery('commerce_product_variation')
+            ->accessCheck(FALSE)
             ->condition('sku', $prd[1])
             ->accessCheck(FALSE)
             ->range(0, 1);

@@ -10,9 +10,11 @@ use Drupal\commerce_product\Entity\ProductAttributeValue;
 use Drupal\commerce_product\Entity\ProductVariation;
 use Drupal\commerce_stock\StockTransactionsInterface;
 use Drupal\Component\Transliteration\TransliterationInterface;
-use Drupal\Core\Entity\EntityStorageException;
+use Drupal\Core\File\Exception\FileException;
+use Drupal\Core\File\Exception\InvalidStreamWrapperException;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
@@ -23,6 +25,7 @@ use Drupal\physical\Weight;
 use Drupal\physical\WeightUnit;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
+use GuzzleHttp\Exception\TransferException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Language\LanguageInterface;
 
@@ -97,9 +100,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected $existed_attributes = [
     'color' => 'color',
+    'netweight' => 'netweight',
     'capacity' => 'capacity',
-    'scent' => 'scent',
-    'size' => ['sizews', 'wpsize']
+    'size' => 'wpsize'
   ];
 
   /**
@@ -196,17 +199,10 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
    */
   protected function setVariationFields(array $value, ProductVariation $variation)
   {
-    $original_price = new Price(0, 'USD');
-    $discount_amount = new Price(0, 'USD');
-
-    $variation_id = $variation->id();
-
-    if ($value['attr']['ReaToPub']) {
-      $variation->set('status', $value['attr']['ReaToPub']);
-    } else {
+    if ($value['attr']['ReaToPub'] === NULL) {
       $variation->set('status', FALSE);
-      $variation->save();
-      return $variation_id;
+    } else {
+      $variation->set('status', $value['attr']['ReaToPub']);
     }
 
     if (!empty($value['images'])) {
@@ -217,38 +213,25 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $public_uri = 'public://products/' . $filename;
 
       $existing_file_ids = \Drupal::entityQuery('file')
+        ->accessCheck(FALSE)
         ->condition('uri', $public_uri)
-        ->accessCheck(false)
         ->execute();
 
       if (!empty($existing_file_ids)) {
         $file_id = reset($existing_file_ids);
         $file = File::load($file_id);
       } else {
-        $uri = system_retrieve_file($main_image_uri, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
-        if ($uri !== FALSE) {
-          $file = File::create([
-            'uri' => $uri,
-          ]);
-          $file->save();
-        } else {
-          $file_ids = \Drupal::entityQuery('file')
-            ->condition('uri', $this->default_image_url)
-            ->accessCheck(false)
-            ->execute();
+        $http_client = \Drupal::httpClient();
+        $file_repository = \Drupal::service('file.repository');
 
-          if (!empty($file_ids)) {
-            // Load the existing file
-            $file_id = reset($file_ids);
-            $file = File::load($file_id);
-          } else {
-            $uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
-            $file = File::create([
-              'uri' => $uri,
-            ]);
-            $file->save();
-          }
-        }
+        $response = $http_client->get($main_image_uri);
+        $data = $response->getBody()->getContents();
+
+        $file = $file_repository->writeData(
+          $data,
+          'public://products/' . $filename,
+          FileSystemInterface::EXISTS_REPLACE
+        );
       }
 
       $image_style_product_page = ImageStyle::load('webp_product_page_560x850');
@@ -265,7 +248,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       $variation->field_image->setValue([
         'target_id' => $file->id(),
-        'alt' => $value['attr']['Name'] ?? 'Title'
+        'alt' => $value['attr']['Name']
       ]);
 
       // Gallery images
@@ -279,38 +262,25 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             $gallery_public_uri = 'public://products/gallery/' . $gallery_filename;
 
             $existing_gallery_file_ids = \Drupal::entityQuery('file')
+              ->accessCheck(FALSE)
               ->condition('uri', $gallery_public_uri)
-              ->accessCheck(false)
               ->execute();
 
             if (!empty($existing_gallery_file_ids)) {
               $gallery_file_id = reset($existing_gallery_file_ids);
               $gallery_file = File::load($gallery_file_id);
             } else {
-              $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
-              if ($gallery_uri !== FALSE) {
-                $gallery_file = File::create([
-                  'uri' => $gallery_uri,
-                ]);
-                $gallery_file->save();
-              } else {
-                $gallery_file_ids = \Drupal::entityQuery('file')
-                  ->condition('uri', $this->default_image_url)
-                  ->accessCheck(false)
-                  ->execute();
+              $http_client = \Drupal::httpClient();
+              $file_repository = \Drupal::service('file.repository');
 
-                if (!empty($gallery_file_ids)) {
-                  // Load the existing file
-                  $gallery_file_id = reset($gallery_file_ids);
-                  $gallery_file = File::load($gallery_file_id);
-                } else {
-                  $gallery_uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
-                  $gallery_file = File::create([
-                    'uri' => $gallery_uri,
-                  ]);
-                  $gallery_file->save();
-                }
-              }
+              $response = $http_client->get($image);
+              $data = $response->getBody()->getContents();
+
+              $gallery_file = $file_repository->writeData(
+                $data,
+                'public://products/gallery/' . $gallery_filename,
+                FileSystemInterface::EXISTS_REPLACE
+              );
             }
 
             $product_small_gallery_uri = $image_style_product_small->buildUri($gallery_file->uri->value);
@@ -320,7 +290,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
             $gallery[$k] = [
               'target_id' => $gallery_file->id(),
-              'alt' => $value['attr']['Name'] ?? 'Title'
+              'alt' => $value['attr']['Name']
             ];
           }
         }
@@ -330,8 +300,8 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     } else {
       // Check if the file exists in the file_managed table
       $file_ids = \Drupal::entityQuery('file')
+        ->accessCheck(FALSE)
         ->condition('uri', $this->default_image_url)
-        ->accessCheck(false)
         ->execute();
 
       if (!empty($file_ids)) {
@@ -339,11 +309,17 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $file_id = reset($file_ids);
         $file = File::load($file_id);
       } else {
-        $uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
-        $file = File::create([
-          'uri' => $uri,
-        ]);
-        $file->save();
+        $http_client = \Drupal::httpClient();
+        $file_repository = \Drupal::service('file.repository');
+
+        $response = $http_client->get($this->default_image_url);
+        $data = $response->getBody()->getContents();
+
+        $file = $file_repository->writeData(
+          $data,
+          'public://products/default.png',
+          FileSystemInterface::EXISTS_REPLACE
+        );
       }
 
       // Load the image styles
@@ -376,8 +352,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Brand taxonomy
-    if (!empty($value['attr']['Manufacturer']) || !empty($value['attr']['BrandName'])) {
-      $brand_name = $value['attr']['Manufacturer'] ?? $value['attr']['BrandName'];
+    if ($value['attr']['BrandName']) {
       $vocabulary = Vocabulary::load('brands');
 
       $parent_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['name' => 'Shop By Brand']);
@@ -386,7 +361,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $brand_name,
+          'name' => $value['attr']['BrandName'],
           'vid' => $vocabulary->id(),
           'parent' => $parent_term->id(),
         ]);
@@ -394,7 +369,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       if (empty($term_exists)) {
         $term = Term::create([
           'vid' => $vocabulary->id(),
-          'name' => $brand_name,
+          'name' => $value['attr']['BrandName'],
           'parent' => $parent_term->id(),
         ]);
         $term->save();
@@ -433,21 +408,20 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     // Setting Suppliers taxonomy
-    if (!empty($value['attr']['SupplierName']) || !empty($value['attr']['wawpetsuppliername'])) {
-      $supplier_name = $value['attr']['SupplierName'] ?? $value['attr']['wawpetsuppliername'];
+    if ($value['attr']['wawpetsuppliername']) {
       $suppliers_vocabulary = Vocabulary::load('suppliers');
 
       $suppliers_term_exists = \Drupal::entityTypeManager()
         ->getStorage('taxonomy_term')
         ->loadByProperties([
-          'name' => $supplier_name,
+          'name' => $value['attr']['wawpetsuppliername'],
           'vid' => $suppliers_vocabulary->id()
         ]);
 
       if (empty($suppliers_term_exists)) {
         $supplier_term = Term::create([
           'vid' => $suppliers_vocabulary->id(),
-          'name' => $supplier_name,
+          'name' => $value['attr']['wawpetsuppliername'],
           'parent' => 0,
         ]);
         $supplier_term->save();
@@ -483,6 +457,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         if ($fieldName == 'price') {
           $attribute = new Price((string)$attribute, 'USD');
           $variation->set('field_final_price', $attribute);
+          continue;
+        }
+        if (!$variation || !$variation->hasField('field_cost_price')) {
           continue;
         }
         if ($fieldName == 'costprice') {
@@ -530,8 +507,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
 
         //variation attributes
-        $machine_name = $this->arraySearchRecursive($fieldName, $this->existed_attributes);
-
+        $machine_name = array_search($fieldName, $this->existed_attributes);
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
           if ($machine_name === 'netweight') {
             $attribute = (float) $attribute;
@@ -544,25 +520,19 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           }
 
           if ($machine_name === 'capacity') {
-            $attribute = (int) $attribute;
-            if ($attribute < 1000) {
+            $attribute = (float) $attribute;
+            if ($attribute < 1) {
+              $attribute = $attribute * 1000;
               $attribute = $attribute . ' ml';
             } else {
-              $attribute = $attribute / 1000;
               $attribute = $attribute . ' l';
             }
           }
 
           // Retrieve or create attribute value
-          if ($machine_name === 'color') {
-            $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute), $value['attr']['color_hex']);
-          } else {
-            $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute));
-          }
+          $attribute_value = $this->createOrRetrieveAttributeValue($machine_name, trim($attribute));
           $variation->set("attribute_$machine_name", $attribute_value->id());
           continue;
-        } elseif ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute == null) {
-          $variation->set("attribute_$machine_name", null);
         }
 
         $variation->set($fieldName, $attribute);
@@ -596,9 +566,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
 
     //set title
-    $temp_title = $value['attr']['Name'] ?? 'Title';
+    $temp_title = $value['attr']['Name'];
     if ($temp_title) {
       $title = $temp_title;
+    } else {
+      $title = 'Title';
     }
 
     $variation->set('title', trim(strip_tags($title)));
@@ -606,16 +578,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     // Setting 1 loyalty point per currency point for each variation
 //    $variation->set('field_loyalty_points', new Price('1', 'USD'));
 
-    try {
-      $variation->save();
-    } catch (\Exception $exception) {
-      \Drupal::logger('variation_generate_cron')->error('Issue with saving variation with SKU: @sku. Message: @message, data: @data', [
-        '@sku' => $value['sku'],
-        '@message' => $exception->getMessage(),
-        '@data' => print_r($variation->toArray(), TRUE),
-      ]);
-      return $variation_id;
-    }
+    $variation->save();
 
     /*
       TODO: To change import for multistore I see several options:
@@ -628,7 +591,7 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
 
     $stock_level = intval($stock_service_manager->getStockLevel($variation));
-    if (empty($value['attr']['Quantity'])) {
+    if (!$value['attr']['Quantity']) {
       $value['attr']['Quantity'] = 0;
     }
     $stock_difference = (int)$value['attr']['Quantity'] - $stock_level;
@@ -637,14 +600,14 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $stock_service_manager->createTransaction($variation, 1, '', $stock_difference, 0, 'USD', StockTransactionsInterface::STOCK_IN, ['data' => []]);
     }
 
-    if (!empty($value['attr']['Quantity']) && (int)$value['attr']['Quantity'] === 0) {
+    if ((int)$value['attr']['Quantity'] === 0) {
       $variation->set('field_out_of_stock', 'Out of stock');
     } else {
       $variation->set('field_out_of_stock', NULL);
     }
 
     $variation->save();
-    return $variation_id;
+    return $variation->id();
   }
 
   /**
@@ -694,8 +657,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
   {
     $vid = null;
     $query = \Drupal::entityQuery('commerce_product_variation')
+      ->accessCheck(FALSE)
       ->condition('sku', $sku, '=');
-    $vids = $query->accessCheck(false)->execute();
+    $vids = $query->execute();
 
     if (is_array($vids)) {
       $vid = array_pop($vids);
@@ -712,43 +676,25 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
   /**
    * {@inheritdoc}
-   * @throws EntityStorageException
    */
-  protected function createOrRetrieveAttributeValue($attribute_name, $value, $hexcode = null) {
+  protected function createOrRetrieveAttributeValue($attribute_name, $value) {
     $attribute = ProductAttribute::load($attribute_name);
 
     // Check existing attribute values
-    if ($attribute_name === 'color' && $hexcode !== null) {
-      $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
-        'attribute' => $attribute->id(),
-        'name' => $value,
-        'field_color' => $hexcode
-      ]);
-    } else {
-      $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
-        'attribute' => $attribute->id(),
-        'name' => $value
-      ]);
-    }
+    $attribute_value = \Drupal::entityTypeManager()->getStorage('commerce_product_attribute_value')->loadByProperties([
+      'attribute' => $attribute->id(),
+      'name' => $value,
+    ]);
 
     if (!empty($attribute_value)) {
       return reset($attribute_value);
     }
 
     // Create new attribute value if it does not exist
-    if ($attribute_name === 'color' && $hexcode !== null) {
-      $new_attribute_value = ProductAttributeValue::create([
-        'attribute' => $attribute->id(),
-        'name' => $value,
-        'field_color' => $hexcode
-      ]);
-    } else {
-      $new_attribute_value = ProductAttributeValue::create([
-        'attribute' => $attribute->id(),
-        'name' => $value
-      ]);
-    }
-
+    $new_attribute_value = ProductAttributeValue::create([
+      'attribute' => $attribute->id(),
+      'name' => $value,
+    ]);
     $new_attribute_value->save();
 
     return $new_attribute_value;
@@ -765,24 +711,4 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     return preg_replace('/_+/', '_', $new_value);
   }
 
-  /**
-   * {@inheritdoc}
-   */
-  protected function arraySearchRecursive($needle, $haystack) {
-    foreach ($haystack as $key => $value) {
-      if (is_array($value)) {
-        if (in_array($needle, $value)) {
-          return $key;
-        }
-      } else {
-        if ($value === $needle) {
-          return $key;
-        }
-      }
-    }
-    return false;
-  }
 }
-
-
-

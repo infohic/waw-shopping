@@ -1,0 +1,49 @@
+services:
+  commerce_product_feeds.serializer:
+    class: Drupal\commerce_product_feeds\Serializer\Serializer
+    arguments: [{ }, { }]
+    calls:
+      - [setFallbackNormalizer, ['@serializer']]
+  cache.commerce_product_feeds_normalized:
+    class: Drupal\Core\Cache\CacheBackendInterface
+    tags:
+      - { name: cache.bin }
+    factory: cache_factory:get
+    arguments: [commerce_product_feeds_normalized]
+  commerce_product_feeds.product_normalizer:
+    class: Drupal\commerce_product_feeds\Normalizer\CommerceProductNormalizer
+    arguments: ['@commerce_product_feeds.cache', '@event_dispatcher', '@entity_type.manager']
+    tags:
+      - { name: commerce_product_feeds_normalizer }
+  commerce_product_feeds.product_variation_normalizer:
+    class: Drupal\commerce_product_feeds\Normalizer\CommerceProductVariationNormalizer
+    arguments: ['@commerce_product_feeds.cache', '@event_dispatcher', '@commerce_price.currency_formatter', '@date.formatter']
+    tags:
+      - { name: commerce_product_feeds_normalizer }
+  commerce_product_feeds.product_collection_normalizer:
+    class: Drupal\commerce_product_feeds\Normalizer\CommerceProductCollectionNormalizer
+    arguments: ['@date.formatter', '@datetime.time']
+    tags:
+      - { name: commerce_product_feeds_normalizer }
+  commerce_product_feeds.cache:
+    class: Drupal\commerce_product_feeds\Normalizer\Cache\NormalizedValueCacher
+    arguments:
+      - '@cache.commerce_product_feeds_normalized'
+      - '@datetime.time'
+  commerce_product_feeds.encoder.xml_atom:
+    class: Drupal\commerce_product_feeds\Encoder\AtomXmlEncoder
+    tags:
+      - { name: commerce_product_feeds_encoder, format: xml_atom }
+  commerce_product_feeds.generator:
+    class: Drupal\commerce_product_feeds\FeedGenerator
+    arguments:
+      - '@commerce_product_feeds.serializer'
+      - '@event_dispatcher'
+      - '@entity_type.manager'
+      - '@account_switcher'
+      - '@config.factory'
+      - '@logger.channel.commerce_product_feeds'
+
+  logger.channel.commerce_product_feeds:
+    parent: logger.channel_base
+    arguments: ['commerce_product_feeds']

@@ -323,14 +323,6 @@ function maison_preprocess_commerce_product(&$variable)
 {
   $product = $variable['product_entity'];
   $variable['product_id'] = $product->id();
-  if ($product instanceof ProductInterface) {
-    $variations = $product->getVariations();
-    foreach ($variations as $variation) {
-      if ($variation instanceof ProductVariationInterface) {
-        \Drupal::service('maison_fixes.promotion_checker')->updateVariationPrice($variation);
-      }
-    }
-  }
 
   if (isset($variable["product"]["variation_field_price_original"][0]["#calculated_price"], $variable["product"]["variation_price"][0]["#final_price"])) {
     $raw_price = $variable["product"]["variation_price"][0]["#final_price"];

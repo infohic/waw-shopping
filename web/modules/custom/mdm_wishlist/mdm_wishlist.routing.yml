@@ -1,0 +1,18 @@
+mdm_wishlist.toggle:
+  path: '/wishlist/toggle/{variation}'
+  defaults:
+    _controller: '\Drupal\mdm_wishlist\Controller\WishlistToggleController::toggle'
+  requirements:
+    _permission: 'access wishlist'
+  options:
+    no_cache: 'TRUE'
+
+mdm_wishlist.toggle_ajax:
+  path: '/wishlist/toggle/{variation}/ajax'
+  defaults:
+    _controller: '\Drupal\mdm_wishlist\Controller\WishlistToggleController::toggleAjax'
+    _format: 'json'
+  requirements:
+    _permission: 'access wishlist'
+  options:
+    no_cache: 'TRUE'

@@ -41,17 +41,27 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
 
     // TODO: Add multistore. Now it works only for first store in the list
     $store = array_shift($stores);
-//    $adjustment_types = ['tax' => 'tax'];
+//    $adjustment_types = array("tax" => "tax");
     $context = new Context(\Drupal::currentUser(), Store::load($store->id()));
     /** @var PriceCalculatorResult $prices */
     $prices = $commerce_price_calc->calculate($variation, 1, $context);
     $calculated_price = $prices->getCalculatedPrice()->getNumber() . ' ' . $prices->getCalculatedPrice()->getCurrencyCode();
 
-    $image_field = $variation->field_image;
-    $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]->target_id);
+    $image = NULL;
+    if (!$variation->get('field_image')->isEmpty()) {
+      $image_field = $variation->get('field_image')->getValue();
+      if (!empty($image_field[0]['target_id'])) {
+        $image = \Drupal::entityTypeManager()->getStorage('file')->load($image_field[0]['target_id']);
+      }
+    }
 
-    $variation_description = $variation->get('shodes')->getValue();
-    $variation_description = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description[0]['value'])));
+    $variation_description = '';
+    if ($variation->hasField('shodes') && !$variation->get('shodes')->isEmpty()) {
+      $variation_description_value = $variation->get('shodes')->first()?->value;
+      if (is_string($variation_description_value)) {
+        $variation_description = trim(preg_replace('/\s+/', ' ', strip_tags($variation_description_value)));
+      }
+    }
 
     $stock_service_manager = \Drupal::service('commerce_stock.service_manager');
     $stock = intval($stock_service_manager->getStockLevel($variation));
@@ -67,11 +77,8 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
     });
     $category_names = [];
     foreach ($categories as $key => $category) {
-      $category_exists = Term::load($category['target_id']);
-      if ($category_exists) {
-        $category_name = $category_exists->getName();
-        $category_names[$key] = $category_name;
-      }
+      $category_name = Term::load($category['target_id'])->getName();
+      $category_names[$key] = $category_name;
     }
     $category_names = implode(' > ', $category_names);
 
@@ -79,15 +86,14 @@ class ProductFeedsEventSubscriber implements EventSubscriberInterface {
     $feed_data['g:id'] = $variation->getSku();
     $feed_data['g:link'] = str_replace('http://default', $host, $feed_data['g:link']);
     $feed_data['g:price'] = $calculated_price;
-    $feed_data['g:image_link'] = $host . $image->uri->url;
+    if ($image) {
+      $feed_data['g:image_link'] = $host . $image->uri->url;
+    }
     $feed_data['g:availability'] = $stock_status;
     $feed_data['g:description'] = $variation_description;
     $feed_data['g:brand'] = $variation->get('manufacturer')->getString();
     $feed_data['g:condition'] = 'new';
     $feed_data['g:product_type'] = $category_names;
-    if ($variation->get('onsale')->value) {
-      $feed_data['g:custom_label_1'] = 'on sale';
-    }
 
 
     unset($feed_data['id']);

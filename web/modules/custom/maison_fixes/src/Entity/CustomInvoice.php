@@ -2,6 +2,10 @@
 
 namespace Drupal\maison_fixes\Entity;
 
+if (!class_exists('\Drupal\commerce_invoice\Entity\Invoice')) {
+  return;
+}
+
 use Drupal\commerce_invoice\Entity\Invoice as BaseInvoice;
 use Drupal\commerce_price\Price;
 

@@ -31,6 +31,7 @@ class ListColorsResource extends ResourceBase {
 
     if (is_int($category_id)) {
       $query = \Drupal::entityQuery('commerce_product_variation')
+        ->accessCheck(FALSE)
         ->condition('field_category', $category_id)
         ->condition('status', 1)
         ->accessCheck(false);

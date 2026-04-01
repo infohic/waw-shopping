@@ -1,0 +1,10 @@
+services:
+  commerce_product_feeds.generation.commands:
+    class: Drupal\commerce_product_feeds\Commands\GenerationCommands
+    arguments:
+      - '@commerce_product_feeds.generator'
+      - '@file_system'
+      - '@commerce_product_feeds.cache'
+      - '@logger.channel.commerce_product_feeds'
+    tags:
+      -  { name: drush.command }

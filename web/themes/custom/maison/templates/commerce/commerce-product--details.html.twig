@@ -21,7 +21,7 @@
 #}
 
 <article{{ attributes }}>
-  <div class="product-wrapper row">
+  <div class="g-0 product-wrapper row">
     <section class="gallery-section col-md-12">
       <div class="overlay-wrapper">
         <div class="overlay-links">
@@ -37,8 +37,8 @@
             <div class="gallery-image">
               {{ product.variation_field_gallery }}
             </div>
-            {% else %}
-              {{ product.variation_field_image }}
+          {% else %}
+            {{ product.variation_field_image }}
           {% endif %}
         </div>
       </div>
@@ -69,9 +69,9 @@
         {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
           {{ product.variation_field_price_original }}
         {% endif %}
-          {{ product.variation_price }}
+        {{ product.variation_price }}
       </div>
-      <h3 class="product-title">{{ product.variation_title }}</h3>
+      <h3 class="product-title text-center d-block">{{ product.variation_title }}</h3>
       <div class="product-id" data-drupal-selector="{{ product_id }}">
         {{- product.variations -}}
       </div>

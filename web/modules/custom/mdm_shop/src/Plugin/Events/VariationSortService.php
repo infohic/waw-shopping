@@ -27,9 +27,9 @@ class VariationSortService {
     });
 
     usort($variations, function ($variationA, $variationB) {
-      // Sorting based on attribute_capacity (numeric sort)
-      $labelA = $variationA->get('attribute_capacity')->entity ? $variationA->get('attribute_capacity')->entity->label() : '';
-      $labelB = $variationB->get('attribute_capacity')->entity ? $variationB->get('attribute_capacity')->entity->label() : '';
+      // Sorting based on attribute_weight (numeric sort)
+      $labelA = $variationA->get('attribute_netweight')->entity ? $variationA->get('attribute_netweight')->entity->label() : '';
+      $labelB = $variationB->get('attribute_netweight')->entity ? $variationB->get('attribute_netweight')->entity->label() : '';
       preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
       preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
       $numericValueA = isset($matchesA[0]) ? (float) $matchesA[0] : 0;

@@ -1,0 +1,28 @@
+diff --git a/src/Plugin/migrate_plus/data_parser/Json.php b/src/Plugin/migrate_plus/data_parser/Json.php
+index 51b5a1d..1ed09d7 100644
+--- a/src/Plugin/migrate_plus/data_parser/Json.php
++++ b/src/Plugin/migrate_plus/data_parser/Json.php
+@@ -228,6 +228,23 @@ class Json extends DataParserPluginBase implements ContainerFactoryPluginInterfa
+ 
+         return $next_urls;
+ 
++      case 'maxpage':
++        if (!empty($this->configuration['pager']['selector'])) {
++          $path = $this->configuration['urls'][0];
++          $data = $this->sourceData["data"];
++          $num = $data['current_page'];
++          $num++;
++          if ($num <= $data['number_pages']) {
++            $path = UrlHelper::parse($path);
++            $new_path = $path['path'] . '/' . $num;
++            $next_urls[] = Url::fromUri($new_path, [
++              'query' => $path['query'],
++              'fragment' => $path['fragment'],
++            ])->toString();
++          }
++        }
++        return $next_urls;
++
+       case 'paginator':
+         // The first pass uses the endpoint's default size.
+         // @todo Handle first URL set page size on first pass.

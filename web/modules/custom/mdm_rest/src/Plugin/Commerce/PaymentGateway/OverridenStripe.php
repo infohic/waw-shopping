@@ -32,7 +32,7 @@ class OverridenStripe extends Stripe implements StripeInterface
   /**
    * {@inheritdoc}
    */
-  public function buildConfigurationForm(array $form, FormStateInterface $form_state)
+  public function buildConfigurationForm(array $form, FormStateInterface $form_state) : array
   {
     $form = parent::buildConfigurationForm($form, $form_state);
     $default_image_id = $this->configuration['payment_gateway_image'] ?? NULL;
@@ -66,7 +66,7 @@ class OverridenStripe extends Stripe implements StripeInterface
   /**
    * {@inheritdoc}
    */
-  public function submitConfigurationForm(array &$form, FormStateInterface $form_state)
+  public function submitConfigurationForm(array &$form, FormStateInterface $form_state) : void
   {
     parent::submitConfigurationForm($form, $form_state);
 

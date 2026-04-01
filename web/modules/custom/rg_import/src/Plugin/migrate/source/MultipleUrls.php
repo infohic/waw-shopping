@@ -38,7 +38,8 @@ class MultipleUrls extends SourcePluginExtension
         $configuration["domain"],
         $configuration["apiname"],
         $configuration["version"],
-        $configuration["inside_page"]
+        $configuration["inside_page"],
+        $configuration["query"]
       );
     }
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
@@ -83,7 +84,7 @@ class MultipleUrls extends SourcePluginExtension
   }
 
 
-  public function getUrlList($domain, $apiname, $version, $inside_page)
+  public function getUrlList($domain, $apiname, $version, $inside_page, $query)
   {
     $urls = [];
     $languages = \Drupal::languageManager()->getLanguages();
@@ -94,6 +95,7 @@ class MultipleUrls extends SourcePluginExtension
       $url .= '/' . $ln;
       $url .= '/' . $version;
       $url .= '/' . $inside_page;
+      $url .= $query;
       $urls[] = $url;
     }
     return $urls;

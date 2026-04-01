@@ -1,0 +1,45 @@
+diff --git a/src/CartHandler.php b/src/CartHandler.php
+index faf517e..2294ea6 100644
+--- a/src/CartHandler.php
++++ b/src/CartHandler.php
+@@ -175,23 +175,23 @@ class CartHandler implements CartHandlerInterface, ContainerInjectionInterface {
+    * @inheritdoc
+    */
+   public function updateCartLine($cart_id, $line_id, $product) {
+-    try {
+-      $store_id = $this->helper->getStoreId();
+-      if (empty($store_id)) {
+-        throw new \Exception('Cannot update a cart line without a store ID.');
+-      }
+-
+-      $this->mcEcommerce->updateCartLine($store_id, $cart_id, $line_id, $product);
+-    }
+-    catch (\Exception $e) {
+-      if ($e->getCode() == 404) {
+-        $this->mcEcommerce->addCartLine($store_id, $cart_id, $line_id, $product);
+-      }
+-      else {
+-        //mailchimp_ecommerce_log_error_message('Unable to update a cart line: ' . $e->getMessage());
+-        $this->messenger->addError($e->getMessage());
+-      }
+-    }
++    // try {
++    //   $store_id = $this->helper->getStoreId();
++    //   if (empty($store_id)) {
++    //     throw new \Exception('Cannot update a cart line without a store ID.');
++    //   }
++
++    //   $this->mcEcommerce->updateCartLine($store_id, $cart_id, $line_id, $product);
++    // }
++    // catch (\Exception $e) {
++    //   if ($e->getCode() == 404) {
++    //     $this->mcEcommerce->addCartLine($store_id, $cart_id, $line_id, $product);
++    //   }
++    //   else {
++    //     //mailchimp_ecommerce_log_error_message('Unable to update a cart line: ' . $e->getMessage());
++    //     $this->messenger->addError($e->getMessage());
++    //   }
++    // }
+   }
+ 
+   /**

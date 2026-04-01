@@ -73,9 +73,22 @@ class AjaxAddToCartController extends ControllerBase
     if ($http_origin === $trusted_host) {
       $stock_service = \Drupal::service('commerce_stock.service_manager');
       $product_variation_id = $request->request->get('variation_id');
+      if (!$product_variation_id) {
+        return new JsonResponse([
+          'status' => 'error',
+          'message' => t('No product variation specified.'),
+        ]);
+      }
 
       // Load the product variation.
       $product_variation = ProductVariation::load($product_variation_id);
+      if (!$product_variation) {
+        return new JsonResponse([
+          'status' => 'error',
+          'message' => t('Invalid product variation.'),
+        ]);
+      }
+
       $available_stock = $stock_service->getStockLevel($product_variation, 'default');
 
       // Load the current user's cart.
@@ -113,20 +126,18 @@ class AjaxAddToCartController extends ControllerBase
       }
       $cart_block = reset($cart_blocks);
       $build = $cart_block->getPlugin()->build();
-      $response = new AjaxResponse();
-      $response->addCommand(new HtmlCommand('.cart--cart-block', \Drupal::service('renderer')->render($build)));
-      $commands = $response->getCommands();
-      $commands = reset($commands);
-      $html = $commands['data'];
-
-      // Return a JSON response.
-      return new JsonResponse(['status' => 'success', 'cart_block_html' => $html]);
+      // Force full rendering including lazy builders
+      $html = \Drupal::service('renderer')->renderRoot($build);
+        
+        return new JsonResponse([
+          'status' => 'success',
+          'cart_block_html' => $html,
+        ]);
     }
 
     return new JsonResponse(['status' => 'error']);
   }
-
-  /**
+    /**
    * Redirects to the order information page for the given checkout ID.
    *
    * @param string $checkout_id
@@ -136,19 +147,31 @@ class AjaxAddToCartController extends ControllerBase
    *   Redirects to the order information page or login page.
    */
   public function redirectToOrder($checkout_id) {
-    // Log the checkout ID for debugging.
-    \Drupal::logger('maison_fixes')->notice('Redirecting checkout ID: ' . $checkout_id);
-
-    // Check if the user is anonymous.
     $current_user = \Drupal::currentUser();
+    $session = \Drupal::service('session');
+    $express_checkout = $session->get('express_checkout');  // Get the flag from session
 
-    if ($current_user->isAnonymous()) {
-      // Use TrustedRedirectResponse for better security.
-      $url = '/checkout/' . $checkout_id . '/order_information';
-      return new TrustedRedirectResponse($url);
+    // Debugging to see if express_checkout flag is set in session
+    \Drupal::logger('express_checkout')->notice('express_checkout from session: ' . $express_checkout);
+
+    if ($express_checkout === '1') {
+        // If express_checkout flag is set in session
+        if ($current_user->isAnonymous()) {
+            // Redirect anonymous users to the order information page
+            $url = '/checkout/' . $checkout_id . '/order_information';
+            return new TrustedRedirectResponse($url);
+        }
+
+        // Redirect logged-in users to the order information page
+        return $this->redirect('commerce_checkout.form', ['commerce_order' => $checkout_id, 'step' => 'order_information']);
     }
 
-    // Redirect logged-in users to the order information page.
-    return $this->redirect('commerce_checkout.form', ['commerce_order' => $checkout_id, 'step' => 'order_information']);
-  }
+    // If express_checkout flag is not set, redirect to a default page or show a message
+    // Ensure we return a valid response here, for example, redirect to the checkout page
+    return $this->redirect('commerce_checkout.form', ['commerce_order' => $checkout_id, 'step' => 'summary']); // Or any default step you'd like
+}
+
+
+
+
 }

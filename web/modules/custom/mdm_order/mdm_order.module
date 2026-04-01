@@ -6,6 +6,10 @@ use Drupal\commerce_order\OrderRefreshInterface;
 use Drupal\commerce_payment\Entity\PaymentGateway;
 use Drupal\commerce_price\Price;
 use Drupal\commerce_product\Entity\ProductVariation;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\file\Entity\File;
+use Drupal\commerce_order\Entity\OrderItemInterface;
+use Drupal\Core\Render\Element;
 
 /**
  * Implements hook_cron().
@@ -14,6 +18,7 @@ use Drupal\commerce_product\Entity\ProductVariation;
  */
 function mdm_order_cron() {
   $query = \Drupal::entityQuery('commerce_order')
+    ->accessCheck(FALSE)
     ->condition('cart', 0)->accessCheck(false);
   $order_ids = $query->execute();
 
@@ -40,7 +45,8 @@ function mdm_order_cron() {
       if (!$line_item->getPurchasedEntity()) {
         $title = $line_item->getTitle();
         $query = \Drupal::entityQuery('commerce_product_variation')
-          ->condition('title', $title)->accessCheck(false);
+          ->accessCheck(FALSE)
+          ->condition('title', $title);
 
         $result = $query->execute();
         $result = reset($result);
@@ -78,12 +84,63 @@ function mdm_order_modify_order_refresh(OrderRefreshInterface $order_refresh, Or
     $purchased_entity = $order_item->getPurchasedEntity();
     if ($purchased_entity) {
       /** @var Price $cost_price */
-      $cost_price = $purchased_entity->get('field_cost_price')->getValue();
-      $cost_price = new Price($cost_price[0]['number'], $cost_price[0]['currency_code']);
-      $cost_price ? $order_item->set('field_cost_price', $cost_price) : $order_item->set('field_cost_price', NULL);
-      $order_item->save();
+      
+     if ($purchased_entity && $purchased_entity->hasField('field_cost_price')) {
+        $cost_price = $purchased_entity->get('field_cost_price')->getValue();
+        $cost_price = new Price($cost_price[0]['number'], $cost_price[0]['currency_code']);
+        $cost_price ? $order_item->set('field_cost_price', $cost_price) : $order_item->set('field_cost_price', NULL);
+        $order_item->save();
+      }  
     }
 
 //    $order_refresh->refresh($order);
+  }
+}
+function mdm_order_preprocess_commerce_order_receipt(array &$vars) {
+  /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+  $order = $vars['order_entity'];
+  $vars['order_item_images'] = [];
+
+  foreach ($order->getItems() as $order_item) {
+    if (!$order_item instanceof OrderItemInterface) {
+      continue;
+    }
+
+    $variation = $order_item->getPurchasedEntity();
+    if (!$variation) {
+      continue;
+    }
+
+    $file = NULL;
+
+    // Try product image first
+    if (method_exists($variation, 'getProduct')) {
+      $product = $variation->getProduct();
+      if ($product && $product->hasField('field_image') && !$product->get('field_image')->isEmpty()) {
+        $file = $product->get('field_image')->first()->entity;
+      }
+    }
+
+    // Fallback to variation image
+    if (!$file && $variation->hasField('field_image') && !$variation->get('field_image')->isEmpty()) {
+      $file = $variation->get('field_image')->first()->entity;
+    }
+
+    if ($file instanceof File) {
+      $image_style = ImageStyle::load('thumbnail');
+      if ($image_style) {
+      $image_url = $image_style->buildUrl($file->getFileUri());
+
+
+        $vars['order_item_images'][] = $image_url;
+      } else {
+        // Image style 'thumbnail' not found - fallback to file URL
+        $file_url = file_create_url($file->getFileUri());
+        $vars['order_item_images'][] = $file_url;
+      }
+    } else {
+      // No image available - preserve array length for Twig index match
+      $vars['order_item_images'][] = NULL;
+    }
   }
 }

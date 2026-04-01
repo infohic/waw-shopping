@@ -49,9 +49,6 @@ class ShippingMethods extends ResourceBase
 
     $shipment = OrderHelper::prepareOrderForPaymentProcess($order, $profileId);
 
-//    $target_currency = \Drupal::service('commerce_currency_resolver.current_currency')->getCurrency();
-//    $amount = \Drupal::service('commerce_currency_resolver.calculator')->priceConversion($amount, $target_currency);
-
     /** @var ShippingMethodStorage $storage */
     $storage = \Drupal::entityTypeManager()->getStorage('commerce_shipping_method');
     $shippingMethods = $storage->loadMultipleForShipment($shipment);
