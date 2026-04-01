@@ -6,6 +6,8 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\mdm_rest\Helpers\DataBuilder\Product\ProductDataBuilder;
 use Drupal\mdm_rest\Helpers\DataHelper;
 use Drupal\taxonomy\Entity\Term;
+use Drupal\file\Entity\File;
+use Drupal\Core\Logger\RfcLogLevel;
 
 function mdm_rest_theme() {
   return [
@@ -28,6 +30,7 @@ function mdm_rest_entity_type_alter(array &$entity_types){
   if (isset($entity_types['commerce_product_variation'])) {
     $entity_types['commerce_product_variation']->setClass("Drupal\mdm_rest\Entity\ProductVariationCustom");
   }
+
   if (isset($entity_types['user'])) {
     $entity_types['user']->setClass("Drupal\mdm_rest\Entity\UserCustom");
   }
@@ -62,8 +65,41 @@ function mdm_rest_cron() {
   $termDataAll = [];
   foreach ($terms as $key => $term) {
     $term_obj = $term_storage->load($term->tid);
-    $image = DataHelper::getImageAbsoluteSrc($term_obj->field_image);
-
+    $image = '';
+    
+    if ($term_obj && !$term_obj->get('field_image')->isEmpty()) {
+      /** @var \Drupal\file\Entity\File $file */
+      $file = $term_obj->get('field_image')->entity;
+    
+      if ($file instanceof File) {
+        // Use the Drupal file URL generator service.
+        $file_url_generator = \Drupal::service('file_url_generator');
+        $uri = $file->getFileUri();
+    
+        // Generate the file URL.
+        $image = $file_url_generator->generateString($uri);
+    
+        // Convert absolute URL (https://example.com/sites/...) → /sites/...
+        if (strpos($image, 'http') === 0) {
+          $parsed = parse_url($image);
+          $image = $parsed['path'] ?? $image;
+        }
+    
+        // Log the image path for debugging.
+        \Drupal::logger('mdm_rest')->log(
+          RfcLogLevel::NOTICE,
+          'Term @tid image path: @path',
+          [
+            '@tid' => $term_obj->id(),
+            '@path' => $image,
+          ]
+        );
+      }
+    }
+    else {
+      // Log when no image is found.
+      \Drupal::logger('mdm_rest')->notice('No image found for term @tid.', ['@tid' => $term_obj->id()]);
+    }
     // Load all variations related to the current term.
     $query = $entity_storage->getQuery()
       ->condition('field_category', $term->tid)
@@ -82,6 +118,7 @@ function mdm_rest_cron() {
         "product_ids" => [],
         "subcategories" => []
       ];
+
 
       foreach ($variations as $variation) {
         $variation = ProductVariation::load($variation->id());
@@ -277,25 +314,56 @@ function mdm_rest_module_implements_alter(&$implementations, $hook) {
  * Save the response data as a JSON file in the public directory.
  */
 function save_response_as_json_file($response, $file) {
-  $json_data = json_encode($response, JSON_PRETTY_PRINT);
+  $converted_urls = [];
+
+  // 🔒 Sanitize any absolute URLs → relative paths.
+  if (is_array($response)) {
+    array_walk_recursive($response, function (&$value) use (&$converted_urls) {
+      if (is_string($value) && preg_match('#^https?://#', $value)) {
+        $parsed = parse_url($value);
+        if (!empty($parsed['path'])) {
+          $old = $value;
+          $value = $parsed['path'];
+          $converted_urls[] = ['old' => $old, 'new' => $value];
+        }
+      }
+    });
+  }
+
+  // Log up to first 5 conversions for debugging.
+  if (!empty($converted_urls)) {
+    $sample = array_slice($converted_urls, 0, 5);
+    foreach ($sample as $pair) {
+      \Drupal::logger('mdm_rest')->notice('Converted URL → relative path: @old → @new', [
+        '@old' => $pair['old'],
+        '@new' => $pair['new'],
+      ]);
+    }
+
+  } else {
+    \Drupal::logger('mdm_rest')->notice('No absolute URLs found to convert in file: @file', ['@file' => $file]);
+  }
+
+  // Encode JSON.
+  $json_data = json_encode($response, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 
   $file_path = 'public://json/' . $file;
-
   $file_system = \Drupal::service('file_system');
-
   $directory = dirname($file_path);
+
+  // Ensure directory exists.
   if (!$file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
-    \Drupal::logger('mdm_rest')->error('Failed to create directory: @directory', ['@directory' => $directory]);
     return FALSE;
   }
 
   try {
+    // Save file and log success.
     $file_system->saveData($json_data, $file_path, FileSystemInterface::EXISTS_REPLACE);
-    \Drupal::logger('mdm_rest')->info('JSON file saved successfully: @file', ['@file' => $file_path]);
     return TRUE;
   }
-  catch (Exception $e) {
-    \Drupal::logger('mdm_rest')->error('Failed to save JSON file: @message', ['@message' => $e->getMessage()]);
+  catch (\Exception $e) {
     return FALSE;
   }
 }
+
+
