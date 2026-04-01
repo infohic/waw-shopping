@@ -33,7 +33,10 @@ class ProductSource extends SourcePluginExtension
    * {@inheritdoc}
    */
   public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration) {
-    if (!is_array($configuration['urls'])) {
+  if (method_exists($migration, 'setTrackLastImported')) { 
+    $migration->setTrackLastImported(TRUE);
+   }
+  if (!is_array($configuration['urls'])) {
       $destination = $migration->getDestinationConfiguration();
       $configuration['urls'] = $this->getUrlList(
         $configuration['domain'],
