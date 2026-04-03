@@ -3,6 +3,7 @@
 namespace Drupal\rg_import\Plugin\migrate\source;
 
 use Drupal\migrate\Plugin\MigrationInterface;
+use Drupal\migrate_plus\DataParserPluginManager;
 use Drupal\migrate_plus\Plugin\migrate\source\Url;
 
 /**
@@ -12,14 +13,13 @@ use Drupal\migrate_plus\Plugin\migrate\source\Url;
  *   id = "product_list_source"
  * )
  */
-class ProductListSource extends Url
-{
+class ProductListSource extends Url {
+
   /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration) {
-    
-    if (method_exists($migration, 'setTrackLastImported')) { 
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration, DataParserPluginManager $parserPluginManager) {
+   if (method_exists($migration, 'setTrackLastImported')) { 
     $migration->setTrackLastImported(TRUE);
    }
 
@@ -33,7 +33,8 @@ class ProductListSource extends Url
       }
       $configuration['urls'] = [$configuration['urls'] . '/' . $last_imported . '?site=shopping'];
     }
-    parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
+
+    parent::__construct($configuration, $plugin_id, $plugin_definition, $migration, $parserPluginManager);
 
     $this->sourceUrls = $configuration['urls'];
   }
@@ -53,8 +54,9 @@ class ProductListSource extends Url
   private function ifProductsExist($migration) {
     $bundle = $migration->pluginDefinition["process"]["type"]["default_value"];
     $query = \Drupal::entityQuery('commerce_product_variation');
+    $query->accessCheck(FALSE);
     $query->condition('type', $bundle);
-    $entity_ids = $query->accessCheck(false)->execute();
+    $entity_ids = $query->execute();
     return !empty($entity_ids);
   }
 
