@@ -18,7 +18,10 @@ class ProductListSource extends Url
    * {@inheritdoc}
    */
   public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration) {
+    
+    if (method_exists($migration, 'setTrackLastImported')) { 
     $migration->setTrackLastImported(TRUE);
+   }
 
     if (!is_array($configuration['urls'])) {
       if ($configuration["updates_only"] && $this->ifProductsExist($migration)) {
