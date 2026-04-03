@@ -1,0 +1,18 @@
+diff --git a/src/Plugin/views/style/Table.php b/src/Plugin/views/style/Table.php
+index 7b49f85..d2fd287 100644
+--- a/src/Plugin/views/style/Table.php
++++ b/src/Plugin/views/style/Table.php
+@@ -856,7 +856,12 @@ class Table extends ViewsTable {
+           $custom_format = preg_match('/number_format\((.*)\)/', substr($custom_formula, $start_pos), $matches, PREG_OFFSET_CAPTURE);
+           $custom_delimiters = str_getcsv($matches[1][0], ',', "'");
+           // Check if arguments are set, otherwise use dot for default decimal.
+-          $rendered_values[] = number_format($new_value, $custom_delimiters[0] ?? 0, $custom_delimiters[1] ?? '.', $custom_delimiters[2] ?? '');
++          $rendered_values[] = number_format(
++          $new_value,
++          (int) ($custom_delimiters[0] ?? 0),
++          $custom_delimiters[1] ?? '.',
++          $custom_delimiters[2] ?? ''
++        );
+         }
+         else {
+           $rendered_values[] = $new_value;
