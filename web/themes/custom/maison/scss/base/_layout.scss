@@ -16,6 +16,11 @@ div#edit-shipping-information-shipping-profile-address-0-address-country-code {
 .top-header #views-exposed-form-shop-page-1 span.me-2 {
   display: none;
 }
+.facets-checkbox:checked {
+    background-color: #2eabe3;
+    border: none;
+}
+
 .block h2 {
   margin: 30px 0 30px 0;
   text-align: center;

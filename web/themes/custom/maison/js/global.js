@@ -247,7 +247,7 @@
       $(document).ready(function () {
         let lastScrollTop = 0;
         let isHeaderFixed = false;
-        const header = $('.top-header');
+        const header = $('.top-header'); 
         const breadcrumbs = $('.breadcrumbs');
         const headerParent = header.parent();
         const breadcrumbsParent = breadcrumbs.parent();
@@ -277,14 +277,26 @@
           }
 
           //Fixed Breadcrumb to top
-          if (scrollTop > (headerHeight)) {
-            breadcrumbsParent.css('height', breadcrumbsHeight);
-            breadcrumbs.addClass('breadcrumbs-fixed');
-            breadcrumbs.css('top', headerTopHeight);
-            setTimeout(() => {
-              breadcrumbs.css('padding-top', toollbarPadding);
-            }, 10);
-          }
+        if (scrollTop > headerTopHeight) {
+          breadcrumbsParent.css('height', breadcrumbsHeight);
+
+          breadcrumbs.addClass('breadcrumbs-fixed');
+
+          // 👇 Correct top position (header already fixed)
+          breadcrumbs.css({
+            top: header.outerHeight(),
+            width: '100%',
+            left: 0
+          });
+
+        } else {
+          breadcrumbs.removeClass('breadcrumbs-fixed');
+          breadcrumbs.css({
+            top: '',
+            paddingTop: ''
+          });
+          breadcrumbsParent.css('height', 'auto');
+        }
           if (scrollTop <= (headerHeight)) {
             breadcrumbs.removeClass('breadcrumbs-fixed');
             breadcrumbs.removeClass('breadcrumbs-scroll');
