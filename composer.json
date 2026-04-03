@@ -359,6 +359,9 @@
         },
         "enable-patching": true,
         "patches": {
+            "drupal/views_aggregator": {
+                "Fix number format": "web/modules/patches/aggregator.patch"
+            },
             "drupal/entity_reference_revisions": {
                 "Fix paragraph parent relation": "web/modules/patches/paragraph-views.patch"
             },
