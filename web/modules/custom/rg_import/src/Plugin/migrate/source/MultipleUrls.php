@@ -35,11 +35,11 @@ class MultipleUrls extends SourcePluginExtension
   public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration) {
     if (!is_array($configuration['urls'])) {
       $configuration['urls'] = $this->getUrlList(
-        $configuration["domain"],
-        $configuration["apiname"],
-        $configuration["version"],
-        $configuration["inside_page"],
-        $configuration["query"]
+      $configuration["domain"] ?? '',
+      $configuration["apiname"] ?? '',
+      $configuration["version"] ?? '',
+      $configuration["inside_page"] ?? '',
+      $configuration["query"] ?? ''
       );
     }
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
