@@ -301,6 +301,7 @@
         "kenwheeler/slick": "^1.6",
         "mglaman/composer-drupal-lenient": "^1.0",
         "phpoffice/phpspreadsheet": "^1.6",
+        "sainsburys/guzzle-oauth2-plugin": "^1.1",
         "tecnickcom/tcpdf": "~6"
     },
     "conflict": {
