@@ -292,6 +292,7 @@
         "drush/drush": "^13",
         "facets/jquery-ui-slider-pips": "^1.11",
         "facets/jquery-ui-touch-punch": "^1.11",
+        "firebase/php-jwt": "^6.0",
         "fortawesome/font-awesome": "^5.15",
         "gjunge/jquery.rateit": "^1.1",
         "google/auth": "^1.42",
@@ -301,7 +302,7 @@
         "kenwheeler/slick": "^1.6",
         "mglaman/composer-drupal-lenient": "^1.0",
         "phpoffice/phpspreadsheet": "^1.6",
-        "sainsburys/guzzle-oauth2-plugin": "^1.1",
+        "sainsburys/guzzle-oauth2-plugin": "^3.0",
         "tecnickcom/tcpdf": "~6"
     },
     "conflict": {
