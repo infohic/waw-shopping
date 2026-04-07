@@ -225,7 +225,15 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $file_id = reset($existing_file_ids);
         $file = File::load($file_id);
       } else {
-        $uri = system_retrieve_file($main_image_uri, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+        $data = file_get_contents($main_image_uri);
+        $uri = FALSE;
+
+        if ($data !== FALSE) {
+            $directory = 'public://products';
+            \Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
+          $uri = 'public://products/' . basename(parse_url($main_image_uri, PHP_URL_PATH));
+          file_put_contents(\Drupal::service('file_system')->realpath($uri), $data);
+        }
         if ($uri !== FALSE) {
           $file = File::create([
             'uri' => $uri,
@@ -242,7 +250,26 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
             $file_id = reset($file_ids);
             $file = File::load($file_id);
           } else {
-            $uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+            
+         $data = file_get_contents($this->default_image_url);
+            $uri = FALSE;
+
+            if ($data !== FALSE) {
+              $directory = 'public://products';
+              $file_system = \Drupal::service('file_system');
+
+              $file_system->prepareDirectory(
+                $directory,
+                FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS
+              );
+
+              $filename = basename(parse_url($this->default_image_url, PHP_URL_PATH));
+              $uri = $directory . '/' . $filename;
+
+              $real_path = $file_system->realpath($directory) . '/' . $filename;
+
+              file_put_contents($real_path, $data);
+            }
             $file = File::create([
               'uri' => $uri,
             ]);
@@ -287,7 +314,23 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
               $gallery_file_id = reset($existing_gallery_file_ids);
               $gallery_file = File::load($gallery_file_id);
             } else {
-              $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
+              $data = file_get_contents($image);
+              $gallery_uri = FALSE;
+
+              if ($data !== FALSE) {
+                $directory = 'public://products/gallery';
+                $file_system = \Drupal::service('file_system');
+
+                $file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+
+                $filename = basename(parse_url($image, PHP_URL_PATH));
+                $gallery_uri = $directory . '/' . $filename;
+
+                $real_path = $file_system->realpath($directory) . '/' . $filename;
+
+                file_put_contents($real_path, $data);
+              }
+              // $gallery_uri = system_retrieve_file($image, 'public://products/gallery', FALSE, FileSystemInterface::EXISTS_REPLACE);
               if ($gallery_uri !== FALSE) {
                 $gallery_file = File::create([
                   'uri' => $gallery_uri,
@@ -304,7 +347,26 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
                   $gallery_file_id = reset($gallery_file_ids);
                   $gallery_file = File::load($gallery_file_id);
                 } else {
-                  $gallery_uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+                  $data = file_get_contents($this->default_image_url);
+                  $gallery_uri = FALSE;
+
+                  if ($data !== FALSE) {
+                    $directory = 'public://products';
+                    $file_system = \Drupal::service('file_system');
+
+                    $file_system->prepareDirectory(
+                      $directory,
+                      FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS
+                    );
+
+                    $filename = basename(parse_url($this->default_image_url, PHP_URL_PATH));
+                    $gallery_uri = $directory . '/' . $filename;
+
+                    $real_path = $file_system->realpath($directory) . '/' . $filename;
+
+                    file_put_contents($real_path, $data);
+                  }
+                //  $gallery_uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
                   $gallery_file = File::create([
                     'uri' => $gallery_uri,
                   ]);
@@ -339,7 +401,26 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $file_id = reset($file_ids);
         $file = File::load($file_id);
       } else {
-        $uri = system_retrieve_file($this->default_image_url, 'public://products', FALSE, FileSystemInterface::EXISTS_REPLACE);
+        $data = file_get_contents($this->default_image_url);
+        $uri = FALSE;
+
+        if ($data !== FALSE) {
+          $directory = 'public://products';
+          $file_system = \Drupal::service('file_system');
+
+          $file_system->prepareDirectory(
+            $directory,
+            FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS
+          );
+
+          $filename = basename(parse_url($this->default_image_url, PHP_URL_PATH));
+          $uri = $directory . '/' . $filename;
+
+          $real_path = $file_system->realpath($directory) . '/' . $filename;
+
+          file_put_contents($real_path, $data);
+        }
+   
         $file = File::create([
           'uri' => $uri,
         ]);
