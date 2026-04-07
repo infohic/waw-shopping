@@ -35,6 +35,7 @@ function _awesome_batch(array $migrations, array &$context)
     }
 
     if (strpos($migration_id, 'sku') || strpos($migration_id, 'page')) {
+      $migration->setTrackLastImported(TRUE);
       $migration->getIdMap()->prepareUpdate();
     }
 

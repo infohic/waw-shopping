@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "830b36aaed2c06a085904abf39b50660",
+    "content-hash": "7fb6df5df3bac358d6ed0f350fb3240a",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2250,17 +2250,17 @@
         },
         {
             "name": "drupal/block_exclude_pages",
-            "version": "2.2.0",
+            "version": "2.2.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/block_exclude_pages.git",
-                "reference": "2.2.0"
+                "reference": "2.2.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/block_exclude_pages-2.2.0.zip",
-                "reference": "2.2.0",
-                "shasum": "47105dff225bbd2e6a4ec5b744a124e18235a5eb"
+                "url": "https://ftp.drupal.org/files/projects/block_exclude_pages-2.2.2.zip",
+                "reference": "2.2.2",
+                "shasum": "1346f61d078f138a6330a393245fd2532951bd50"
             },
             "require": {
                 "drupal/core": "^10 || ^11"
@@ -2268,8 +2268,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.2.0",
-                    "datestamp": "1761149215",
+                    "version": "2.2.2",
+                    "datestamp": "1775533544",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -5831,11 +5831,17 @@
         },
         {
             "name": "drupal/facets",
-            "version": "dev-2.0.x",
+            "version": "2.0.10",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/facets.git",
-                "reference": "3326a041fc9ddb1ab5a3ed086d5508ed5c0557ec"
+                "reference": "2.0.10"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/facets-2.0.10.zip",
+                "reference": "2.0.10",
+                "shasum": "d7deeefd5a0c96c5f3715e236a4b766aaade945c"
             },
             "require": {
                 "drupal/core": "^10 || ^11"
@@ -5854,15 +5860,12 @@
             },
             "type": "drupal-module",
             "extra": {
-                "branch-alias": {
-                    "dev-2.0.x": "2.0.x-dev"
-                },
                 "drupal": {
-                    "version": "2.0.10+1-dev",
-                    "datestamp": "1760628177",
+                    "version": "2.0.10",
+                    "datestamp": "1756314567",
                     "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Dev releases are not covered by Drupal security advisories."
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
                     }
                 }
             },
@@ -12485,16 +12488,16 @@
         },
         {
             "name": "itamair/geophp",
-            "version": "1.10",
+            "version": "1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itamair/geoPHP.git",
-                "reference": "7403410f7252e4d0ce128a705ba8b40613195e16"
+                "reference": "e0f87ad0e45f3898892a8f3bc02e8717c01554fb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itamair/geoPHP/zipball/7403410f7252e4d0ce128a705ba8b40613195e16",
-                "reference": "7403410f7252e4d0ce128a705ba8b40613195e16",
+                "url": "https://api.github.com/repos/itamair/geoPHP/zipball/e0f87ad0e45f3898892a8f3bc02e8717c01554fb",
+                "reference": "e0f87ad0e45f3898892a8f3bc02e8717c01554fb",
                 "shasum": ""
             },
             "require-dev": {
@@ -12526,9 +12529,9 @@
             "homepage": "https://github.com/itamair/geoPHP",
             "support": {
                 "issues": "https://github.com/itamair/geoPHP/issues",
-                "source": "https://github.com/itamair/geoPHP/tree/1.10"
+                "source": "https://github.com/itamair/geoPHP/tree/1.12"
             },
-            "time": "2026-03-09T17:22:59+00:00"
+            "time": "2026-04-02T10:02:52+00:00"
         },
         {
             "name": "jackmoore/colorbox",
@@ -18590,7 +18593,6 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "drupal/commerce_ajax_atc": 5,
-        "drupal/facets": 20,
         "drupal/migrate_file": 20,
         "drupal/search404": 5,
         "drupal/taxonomy_search_admin_form": 20,
