@@ -14,7 +14,7 @@ third_party_settings:
 id: category
 name: Category
 weight: 99
-min_count: 1
+min_count: 15
 missing: false
 missing_label: others
 url_alias: category
@@ -41,6 +41,7 @@ widget:
     soft_limit_settings:
       show_less_label: 'Show less'
       show_more_label: 'Show more'
+    disable_autosubmit: 0
 empty_behavior:
   behavior: none
 only_visible_when_facet_source_is_visible: true
