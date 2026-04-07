@@ -17,8 +17,16 @@ class VariationSortService {
 
     usort($variations, function ($variationA, $variationB) {
       // Sorting based on attribute_color (natural sort)
-      $labelA = $variationA->get('attribute_color')->entity ? $variationA->get('attribute_color')->entity->label() : '';
-      $labelB = $variationB->get('attribute_color')->entity ? $variationB->get('attribute_color')->entity->label() : '';
+      $labelA = '';
+      $labelB = '';
+
+      if ($variationA->hasField('attribute_netweight') && !$variationA->get('attribute_netweight')->isEmpty()) {
+        $labelA = $variationA->get('attribute_netweight')->entity->label();
+      }
+
+      if ($variationB->hasField('attribute_netweight') && !$variationB->get('attribute_netweight')->isEmpty()) {
+        $labelB = $variationB->get('attribute_netweight')->entity->label();
+      }
       $colorSort = strnatcmp($labelA, $labelB);
 
       if ($colorSort !== 0) {
@@ -28,8 +36,16 @@ class VariationSortService {
 
     usort($variations, function ($variationA, $variationB) {
       // Sorting based on attribute_weight (numeric sort)
-      $labelA = $variationA->get('attribute_netweight')->entity ? $variationA->get('attribute_netweight')->entity->label() : '';
-      $labelB = $variationB->get('attribute_netweight')->entity ? $variationB->get('attribute_netweight')->entity->label() : '';
+      $labelA = '';
+      $labelB = '';
+
+      if ($variationA->hasField('attribute_netweight') && !$variationA->get('attribute_netweight')->isEmpty()) {
+        $labelA = $variationA->get('attribute_netweight')->entity->label();
+      }
+
+      if ($variationB->hasField('attribute_netweight') && !$variationB->get('attribute_netweight')->isEmpty()) {
+        $labelB = $variationB->get('attribute_netweight')->entity->label();
+      }
       preg_match('/\d+(\.\d+)?/', $labelA, $matchesA);
       preg_match('/\d+(\.\d+)?/', $labelB, $matchesB);
       $numericValueA = isset($matchesA[0]) ? (float) $matchesA[0] : 0;
