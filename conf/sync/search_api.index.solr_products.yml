@@ -1,6 +1,6 @@
 uuid: 4276fa38-37e4-42b4-ae40-871b1863d258
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - field.storage.commerce_product_variation.attribute_capacity
@@ -296,13 +296,13 @@ processor_settings:
     title: true
     alt: true
     tags:
-      b: 2
-      em: 1
-      h1: 5
-      h2: 3
-      h3: 2
-      strong: 2
-      u: 1
+      b: 2.0
+      em: 1.0
+      h1: 5.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
+      u: 1.0
   ignore_character:
     weights:
       preprocess_index: -10
