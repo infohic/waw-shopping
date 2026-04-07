@@ -1,6 +1,0 @@
-services:
-  'Drush\Drupal\Migrate\MigrateRunnerHooks':
-    class: 'Drush\Drupal\Migrate\MigrateRunnerHooks'
-    arguments: ['@event_dispatcher']
-    public: true
-    autowire: true

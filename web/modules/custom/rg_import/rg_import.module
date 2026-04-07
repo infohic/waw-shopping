@@ -1,10 +1,10 @@
 <?php
 
+use Drupal\Core\Site\Settings;
 use Drupal\migrate\MigrateExecutable;
 use Drupal\migrate\MigrateMessage;
 use Drupal\migrate\Plugin\MigrationInterface;
 use Drupal\Core\Database\Database;
-use Drupal\Core\Extension\ModuleHandlerInterface;
 
 
 const STATUS_IMPORTED = 1;
@@ -89,65 +89,45 @@ function rg_import_update_9005(&$sandbox)
   $schema->changeField('product_sku', 'id', 'id', $id);
 }
 
+
+
 /**
  * Implements hook_cron().
  */
 function rg_import_cron() {
+  // Make an HTTP request to the custom akeneo script using \Drupal::httpClient()
+  $environment = Settings::get('environment');
 
+//  if ($environment === 'live') {
+//    $script_url = 'http://akeneo.hicmedia.com/customapi/scripts/import-lists.php';
+//
+//    $http_client = \Drupal::httpClient();
+//    $response = $http_client->get($script_url);
+//
+//    if ($response->getStatusCode() == 200) {
+//      \Drupal::logger('rg_import')->notice('Akeneo script executed successfully.');
+//    } else {
+//      \Drupal::logger('rg_import')->error('Failed to execute akeneo script. HTTP code: @code', ['@code' => $response->getStatusCode()]);
+//    }
+//  }
+
+  // Run main migrations
   $migration_ids = [
     'rgp_category',
+//    'rgp_collections',
     'rgp_color',
   ];
-
-  $migration_manager = \Drupal::service('plugin.manager.migration');
-  $event_dispatcher = \Drupal::service('event_dispatcher');
-
   foreach ($migration_ids as $migration_id) {
-
-    if (!$migration_manager->hasDefinition($migration_id)) {
-
-      \Drupal::logger('rg_import')->error(
-        'Migration not found: @id',
-        ['@id' => $migration_id]
-      );
-
-      continue;
+    $migration = \Drupal::service('plugin.manager.migration')->createInstance($migration_id);
+    if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
+      $migration->setStatus(MigrationInterface::STATUS_IDLE);
     }
-
-    try {
-
-      $migration = $migration_manager->createInstance($migration_id);
-
-      if ($migration->getStatus() != MigrationInterface::STATUS_IDLE) {
-        $migration->setStatus(MigrationInterface::STATUS_IDLE);
-      }
-
-      // prepare update if needed
-      if ($migration->getIdMap()) {
-        $migration->getIdMap()->prepareUpdate();
-      }
-
-    $message = new MigrateMessage();
-
-
-    $executable = new MigrateExecutable($migration, $message);
+    if ($migration_id == 'rgp_delete_sku') {
+      $migration->getIdMap()->prepareUpdate();
+    }
+    $executable = new MigrateExecutable($migration, new MigrateMessage());
     $executable->import();
-
-    }
-    catch (\Throwable $e) {
-
-      \Drupal::logger('rg_import')->error(
-        'Migration error @id: @msg',
-        [
-          '@id' => $migration_id,
-          '@msg' => $e->getMessage(),
-        ]
-      );
-
-    }
-
   }
-
 }
 
 /**
@@ -156,15 +136,4 @@ function rg_import_cron() {
 function rg_import_form_system_cron_settings_alter(&$form, &$form_state) {
   $options = [300, 600, 900, 3600, 10800, 21600, 43200, 86400, 604800];
   $form['cron']['interval']['#options'] = [0 => t('Never')] + array_map([\Drupal::service('date.formatter'), 'formatInterval'], array_combine($options, $options));
-}
-
-/**
- * Implements hook_module_implements_alter().
- *
- * Ensure Drush's migrate hooks are not invoked during normal cron runs.
- */
-function rg_import_module_implements_alter(array &$implementations, $hook) {
-  if ($hook === 'migrate_prepare_row' && isset($implementations['system'])) {
-    unset($implementations['system']);
-  }
 }

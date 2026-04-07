@@ -40,7 +40,7 @@ class ProductPage extends EntityContentBase
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration = NULL)
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition, ?MigrationInterface $migration = NULL)
   {
     return parent::create($container, $configuration, 'entity:' . static::$entityType, $plugin_definition, $migration);
   }
@@ -101,7 +101,6 @@ class ProductPage extends EntityContentBase
     // TODO: Check if delete old variations is needed on each import
     $this->deleteOldRelations($row, $vid);
     $query = \Drupal::entityQuery('commerce_product')
-      ->accessCheck(FALSE)
       ->condition('type', $this->configuration["default_bundle"])
       ->condition('field_parent_code', $field_parent_code);
     $query->accessCheck(FALSE);
@@ -130,10 +129,8 @@ class ProductPage extends EntityContentBase
   {
     //get all products with such variation
     $query = \Drupal::entityQuery('commerce_product')
-      ->accessCheck(FALSE)
       ->condition('variations', $vid);
-//      ->condition('field_range_cooker_collection', $variationCollection, '!=');
-    $pids = $query->execute();
+    $pids = $query->accessCheck(false)->execute();
 
     foreach ($pids as $value) {
       $product = Product::load($value);
