@@ -116,8 +116,11 @@ class ProductPage extends EntityContentBase
         $entity->delete();
       }
       $variation = ProductVariation::load($vid);
-      $variation->get('product_id')->setValue($entityId);
-      $variation->save();
+
+    if ($variation instanceof ProductVariation) {
+        $variation->get('product_id')->setValue($entityId);
+        $variation->save();
+      }
     }
 
     return $entityId;
