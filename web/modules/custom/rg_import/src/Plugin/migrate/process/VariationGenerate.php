@@ -614,15 +614,6 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         $machine_name = $this->arraySearchRecursive($fieldName, $this->existed_attributes);
 
         if ($machine_name && $variation->hasField("attribute_$machine_name") && $fieldName && $attribute !== null) {
-          if ($machine_name === 'netweight') {
-            $attribute = (float) $attribute;
-            if ($attribute < 1) {
-              $attribute = $attribute * 1000;
-              $attribute = $attribute . ' g';
-            } else {
-              $attribute = $attribute . ' kg';
-            }
-          }
 
           if ($machine_name === 'capacity') {
             $attribute = (int) $attribute;
