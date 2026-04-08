@@ -1,0 +1,24 @@
+uuid: 10e89ca1-6e3a-44a1-8e78-ad9def4cc806
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.gift_box
+    - field.storage.commerce_product.body
+  module:
+    - text
+id: commerce_product.gift_box.body
+field_name: body
+entity_type: commerce_product
+bundle: gift_box
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: null
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

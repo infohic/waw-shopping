@@ -1,0 +1,31 @@
+waw_build_box.page:
+  path: '/build-your-box'
+  defaults:
+    _controller: '\Drupal\waw_build_box\Controller\BuildBoxController::page'
+    _title: 'Build Your Own Box'
+  requirements:
+    _permission: 'access content'
+
+waw_build_box.config:
+  path: '/admin/config/waw/build-box'
+  defaults:
+    _form: '\Drupal\waw_build_box\Form\BuildBoxSettingsForm'
+    _title: 'WAW Build Box settings'
+  requirements:
+    _permission: 'administer waw build box'
+
+waw_build_box.catalog:
+  path: '/api/waw-build-box/catalog'
+  defaults:
+    _controller: '\Drupal\waw_build_box\Controller\BuildBoxApiController::catalog'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+
+waw_build_box.submit:
+  path: '/api/waw-build-box/submit'
+  defaults:
+    _controller: '\Drupal\waw_build_box\Controller\BuildBoxApiController::submit'
+  requirements:
+    _permission: 'access content'
+  methods: [POST]

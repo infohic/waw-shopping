@@ -1,0 +1,24 @@
+uuid: 063a6e96-8568-412b-a6e8-f5e8406e8e9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_attribute.capacity
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.attribute_capacity
+id: commerce_product_variation.gift_box.attribute_capacity
+field_name: attribute_capacity
+entity_type: commerce_product_variation
+bundle: gift_box
+label: Capacity
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product_attribute_value'
+  handler_settings:
+    target_bundles:
+      capacity: capacity
+field_type: entity_reference

@@ -1,0 +1,11 @@
+uuid: 8c749d0a-24fd-49fc-af1e-c14403ca2dd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.gift_box
+id: commerce_product.gift_box
+target_entity_type_id: commerce_product
+target_bundle: gift_box
+default_langcode: site_default
+language_alterable: false

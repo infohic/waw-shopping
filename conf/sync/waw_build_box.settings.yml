@@ -1,0 +1,11 @@
+_core:
+  default_config_hash: mlyrCC1x8TG-mU0s9eNH4QPBfGWYSl9O6AfRpA4V9KE
+store_id: '1'
+order_type: default
+delivery_fee: '8'
+currency: USD
+box_variation_ids:
+  - '43950'
+  - '43954'
+item_variation_ids:
+  - '43956'

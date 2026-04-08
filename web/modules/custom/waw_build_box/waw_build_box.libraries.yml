@@ -1,0 +1,11 @@
+build_box:
+  version: 1.x
+  css:
+    theme:
+      css/waw-build-box.css: {}
+  js:
+    js/waw-build-box.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

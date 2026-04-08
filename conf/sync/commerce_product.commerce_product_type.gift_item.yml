@@ -1,0 +1,13 @@
+uuid: dbb03502-ded5-43a4-b14d-91b55cde21e2
+langcode: en
+status: true
+dependencies: {  }
+id: gift_item
+label: 'Gift Item'
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - gift_item
+multipleVariations: true
+injectVariationFields: true

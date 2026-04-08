@@ -1,0 +1,11 @@
+uuid: 40c75c91-e04b-49de-95d1-81d7706f8ac0
+langcode: en
+status: true
+dependencies: {  }
+id: gift_item
+label: 'Gift Item'
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: false

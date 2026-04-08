@@ -1,0 +1,13 @@
+uuid: ee073033-81e4-4774-b2c6-7b8250ea3b3d
+langcode: en
+status: true
+dependencies: {  }
+id: gift_box
+label: 'Gift Box'
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - gift_box
+multipleVariations: true
+injectVariationFields: true

@@ -1,0 +1,8 @@
+services:
+  waw_build_box.catalog_builder:
+    class: Drupal\waw_build_box\Service\BuildBoxCatalogBuilder
+    arguments: ['@entity_type.manager', '@config.factory']
+
+  waw_build_box.cart_manager:
+    class: Drupal\waw_build_box\Service\BuildBoxCartManager
+    arguments: ['@entity_type.manager', '@commerce_cart.cart_manager', '@commerce_cart.cart_provider', '@current_user', '@config.factory']

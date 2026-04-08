@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * WAW Build Box module hooks.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function waw_build_box_theme($existing, $type, $theme, $path) {
+  return [
+    'waw_build_box_page' => [
+      'variables' => [],
+      'template' => 'waw-build-box-page',
+    ],
+  ];
+}
