@@ -24,6 +24,11 @@
   <div class="g-0 product-wrapper row">
     <section class="gallery-section col-md-12">
       <div class="overlay-wrapper">
+        {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
+        <div class="discount-block">
+          <div class="discount-label">Sale</div>
+        </div>
+        {% endif %}
         <div class="overlay-links">
           {% if user.isAuthenticated %}
             {{ product.variation_add_to_wishlist_link }}
@@ -42,11 +47,7 @@
           {% endif %}
         </div>
       </div>
-      {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
-        <div class="discount-block">
-          <div class="discount-label">Sale</div>
-        </div>
-      {% endif %}
+
     </section>
     <section class="product-info-section col-md-12">
       {% if product.variation_field_price_original|render|striptags|trim != product.variation_price|render|striptags|trim %}
