@@ -105,7 +105,13 @@
                 <div class="waw-box-grid">
                   ${state.boxes.map((box) => `
                     <button class="waw-box-card ${state.selectedBox && String(state.selectedBox.id) === String(box.id) ? 'is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
-                      <div class="waw-box-visual"></div>
+                      <div class="waw-box-visual">
+                        <div class="waw-box-icon">
+                          ${box.image
+                            ? `<img src="${esc(box.image)}" alt="${esc(box.name)}" class="waw-box-image">`
+                            : esc(box.icon)}
+                        </div>
+                      </div>
                       <div class="waw-box-meta">
                         <div>
                           <h3>${esc(box.name)}</h3>

@@ -33,13 +33,21 @@ class BuildBoxSettingsForm extends ConfigFormBase {
 
     $boxVariationOptions = [];
     $itemVariationOptions = [];
+
     foreach ($this->entityTypeManager->getStorage('commerce_product_variation')->loadMultiple() as $variation) {
       $label = $variation->label() . ' [' . $variation->getSku() . ']';
       if ($variation->bundle() === 'gift_box') {
         $boxVariationOptions[$variation->id()] = $label;
       }
-      if ($variation->bundle() === 'gift_item') {
-        $itemVariationOptions[$variation->id()] = $label;
+      elseif ($variation->hasField('field_category') && !$variation->get('field_category')->isEmpty()) {
+        // Only include variations whose field_category contains a term
+        // named exactly "Gift Item".
+        foreach ($variation->get('field_category')->referencedEntities() as $term) {
+          if ($term->label() === 'Gift Item') {
+            $itemVariationOptions[$variation->id()] = $label;
+            break;
+          }
+        }
       }
     }
 
@@ -87,12 +95,12 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#title' => $this->t('Gift item product variations'),
       '#options' => $itemVariationOptions,
       '#default_value' => $config->get('item_variation_ids') ?: [],
-      '#description' => $this->t('Only variations from the <code>gift_item</code> variation type are listed.'),
+      '#description' => $this->t('Only variations whose <code>field_category</code> includes the <em>Gift Item</em> taxonomy term are listed here.'),
     ];
     if (empty($itemVariationOptions)) {
       $form['item_variation_ids_help'] = [
         '#type' => 'markup',
-        '#markup' => '<div class="messages messages--warning">' . $this->t('No <code>gift_item</code> variations found. Create a gift_item variation type and add variations first.') . '</div>',
+        '#markup' => '<div class="messages messages--warning">' . $this->t('No variations with a category assigned were found. Add a <code>field_category</code> value to your product variations first.') . '</div>',
       ];
     }
 

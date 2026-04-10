@@ -5,6 +5,7 @@ namespace Drupal\waw_build_box\Service;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\taxonomy\Entity\Term;
 
 class BuildBoxCatalogBuilder {
 
@@ -25,18 +26,36 @@ class BuildBoxCatalogBuilder {
       'boxes' => $this->loadVariationData($boxIds),
       'products' => $this->loadVariationData($itemIds),
       'currency' => $config->get('currency') ?: 'USD',
-      'deliveryFee' => (float) ($config->get('delivery_fee') ?: 8),
+      'deliveryFee' => round((float) ($config->get('delivery_fee') ?: 8), 2),
     ];
   }
 
   protected function getCategories(array $variationIds): array {
     $categories = [];
     foreach ($this->loadVariationEntities($variationIds) as $variation) {
-      if ($variation->hasField('field_gift_category') && !$variation->get('field_gift_category')->isEmpty()) {
-        $categories[] = $variation->get('field_gift_category')->entity->label();
+      foreach ($this->getCategoryData($variation) as $cat) {
+        $categories[] = $cat['name'];
       }
     }
     return $categories;
+  }
+
+  /**
+   * Returns [['id' => tid, 'name' => term name], ...] from field_category.
+   */
+  protected function getCategoryData(ProductVariationInterface $variation): array {
+    $category_data = [];
+    if (!$variation->hasField('field_category') || $variation->get('field_category')->isEmpty()) {
+      return $category_data;
+    }
+    foreach ($variation->field_category->getValue() as $count => $category_info) {
+      $term = Term::load($category_info['target_id']);
+      if ($term) {
+        $category_data[$count]['id'] = $category_info['target_id'];
+        $category_data[$count]['name'] = $term->get('name')->value;
+      }
+    }
+    return array_values($category_data);
   }
 
   protected function loadVariationData(array $variationIds): array {
@@ -48,26 +67,50 @@ class BuildBoxCatalogBuilder {
       return [];
     }
     $entities = $this->entityTypeManager->getStorage('commerce_product_variation')->loadMultiple($variationIds);
-    // Return all selected variation entities. Some custom variation classes
-    // do not expose active/status in a consistent way.
     return array_values(array_filter($entities, fn($entity) => $entity instanceof ProductVariationInterface));
   }
 
   protected function normalizeVariation(ProductVariationInterface $variation): array {
     $price = $variation->getPrice();
+    $categories = $this->getCategoryData($variation);
     return [
       'id' => $variation->id(),
       'sku' => $variation->getSku(),
       'name' => $variation->label(),
-      'category' => $variation->hasField('field_gift_category') && !$variation->get('field_gift_category')->isEmpty() ? $variation->get('field_gift_category')->entity->label() : 'Extras',
-      'price' => (float) $price?->getNumber(),
+      'category' => !empty($categories) ? $categories[0]['name'] : 'Extras',
+      'categories' => $categories,
+      'price' => round((float) $price?->getNumber(), 2),
       'currency_code' => $price?->getCurrencyCode(),
+      'image' => $this->resolveImageUrl($variation),
       'icon' => $variation->hasField('field_box_icon') && !$variation->get('field_box_icon')->isEmpty() ? $variation->get('field_box_icon')->value : '🎁',
-      'desc' => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty() ? $variation->get('field_short_description')->value : '',
+      'desc' => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty() ? trim(preg_replace('/\s+/', ' ', strip_tags($variation->get('field_short_description')->value))) : '',
       'size' => $variation->hasField('attribute_box_size') && !$variation->get('attribute_box_size')->isEmpty() ? $variation->get('attribute_box_size')->entity->label() : '',
       'is_age_restricted' => $variation->hasField('field_age_restricted') && !$variation->get('field_age_restricted')->isEmpty() ? (bool) $variation->get('field_age_restricted')->value : FALSE,
       'is_box' => $variation->bundle() === 'gift_box',
     ];
+  }
+
+  /**
+   * Resolves field_image on a variation to an absolute public URL.
+   */
+  protected function resolveImageUrl(ProductVariationInterface $variation): string {
+    if (!$variation->hasField('field_image') || $variation->get('field_image')->isEmpty()) {
+      return '';
+    }
+    $value = $variation->get('field_image')->first();
+    if (!$value) {
+      return '';
+    }
+    $fid = $value->get('target_id')->getValue();
+    if (!$fid) {
+      return '';
+    }
+    /** @var \Drupal\file\Entity\File $file */
+    $file = $this->entityTypeManager->getStorage('file')->load($fid);
+    if (!$file) {
+      return '';
+    }
+    return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
   }
 
 }

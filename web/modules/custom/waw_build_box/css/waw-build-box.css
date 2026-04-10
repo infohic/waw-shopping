@@ -129,7 +129,25 @@
   border-radius: 20px;
 }
 
-.waw-box-visual { height: 120px; margin-bottom: 18px; }
+.waw-box-visual {
+  height: 120px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.waw-box-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+.waw-box-icon {
+  font-size: 48px;
+  line-height: 1;
+}
 .waw-product-icon {
   height: 112px;
   display: flex;

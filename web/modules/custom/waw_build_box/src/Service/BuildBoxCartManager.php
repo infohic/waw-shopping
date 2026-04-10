@@ -5,7 +5,6 @@ namespace Drupal\waw_build_box\Service;
 use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\CartProviderInterface;
 use Drupal\commerce_order\Entity\OrderInterface;
-use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
@@ -37,14 +36,14 @@ class BuildBoxCartManager {
     $selectedBoxId = $payload['selectedBox']['id'] ?? NULL;
     $itemIds = array_map(static fn ($item) => $item['id'] ?? NULL, $payload['cart'] ?? []);
     $itemIds = array_values(array_filter($itemIds));
-    // Validate unique IDs only, but keep product duplicates for quantity counting.
-    $uniqueVariationIds = array_values(array_unique(array_merge([$selectedBoxId], $itemIds)));
 
     if (!$selectedBoxId || empty($itemIds)) {
       return ['status' => 'error', 'message' => 'Please select a box and at least one item.'];
     }
 
+    $uniqueVariationIds = array_values(array_unique(array_merge([$selectedBoxId], $itemIds)));
     $variations = $this->entityTypeManager->getStorage('commerce_product_variation')->loadMultiple($uniqueVariationIds);
+
     foreach ($uniqueVariationIds as $variationId) {
       if (empty($variations[$variationId])) {
         return ['status' => 'error', 'message' => 'One or more selected products are unavailable.'];
@@ -57,40 +56,31 @@ class BuildBoxCartManager {
       }
     }
 
-    $cart = $this->cartProvider->getCart($orderType, $store, $this->currentUser) ?: $this->cartProvider->createCart($orderType, $store, $this->currentUser);
+    $cart = $this->cartProvider->getCart($orderType, $store, $this->currentUser)
+      ?: $this->cartProvider->createCart($orderType, $store, $this->currentUser);
 
-    // Add selected box as its own line item (quantity 1).
+    // Use Commerce's own createOrderItem() so the order item type, title,
+    // unit_price and purchased_entity are all resolved through the standard
+    // Commerce pipeline — exactly the same as a normal add-to-cart. This is
+    // why the cart view renders correctly for other products but not ours:
+    // manual OrderItem::create() bypasses the resolver chain entirely.
     $selectedBox = $variations[$selectedBoxId] ?? NULL;
     if ($selectedBox) {
-      $orderItem = OrderItem::create([
-        'type' => 'default',
-        'purchased_entity' => $selectedBox,
-        'quantity' => '1',
-        'title' => $selectedBox->label(),
-        'unit_price' => $selectedBox->getPrice(),
-      ]);
+      $orderItem = $this->cartManager->createOrderItem($selectedBox, 1);
       $this->mapBuildMetadata($orderItem, $payload);
-      $orderItem->save();
       $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
     }
 
-    // Group duplicate products from cart and add with quantity.
-    $variationQuantities = array_count_values(array_map('strval', $itemIds));
-    foreach ($variationQuantities as $variationId => $quantity) {
+    // Add each item individually at qty 1 so Commerce stock limits are
+    // respected. combine=TRUE lets Commerce merge identical variations itself.
+    foreach ($itemIds as $variationId) {
       $variation = $variations[$variationId] ?? NULL;
       if (!$variation) {
         continue;
       }
-      $orderItem = OrderItem::create([
-        'type' => 'default',
-        'purchased_entity' => $variation,
-        'quantity' => (string) $quantity,
-        'title' => $variation->label(),
-        'unit_price' => $variation->getPrice(),
-      ]);
+      $orderItem = $this->cartManager->createOrderItem($variation, 1);
       $this->mapBuildMetadata($orderItem, $payload);
-      $orderItem->save();
-      $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+      $this->cartManager->addOrderItem($cart, $orderItem, TRUE);
     }
 
     $this->attachOrderMetadata($cart, $payload);
