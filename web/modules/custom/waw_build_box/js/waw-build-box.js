@@ -6,6 +6,8 @@
         const settings = drupalSettings.wawBuildBox || {};
         const state = {
           currentStep: 0,
+          maxReachedStep: 0,
+          showErrors: false,
           steps: [],
           categories: [],
           boxes: [],
@@ -31,14 +33,8 @@
             credentials: 'same-origin',
             headers: { 'Accept': 'application/json' },
           });
-
-          try {
-            catalog = await response.json();
-          }
-          catch (e) {
-            catalog = null;
-          }
-
+          try { catalog = await response.json(); }
+          catch (e) { catalog = null; }
           if (!response.ok || !catalog || catalog.status === 'error') {
             throw new Error(catalog?.message || `Catalog request failed (${response.status})`);
           }
@@ -69,10 +65,7 @@
 
         const addToCart = (id) => {
           const item = state.products.find((product) => String(product.id) === String(id));
-          if (item) {
-            state.cart.push(item);
-            render();
-          }
+          if (item) { state.cart.push(item); render(); }
         };
 
         const removeFromCart = (index) => {
@@ -80,21 +73,55 @@
           render();
         };
 
-        const canGoNext = () => {
-          if (state.currentStep === 0) return !!state.selectedBox;
-          if (state.currentStep === 1) return state.cart.length > 0;
-          if (state.currentStep === 3 && hasRestrictedItems()) return !!state.ageConfirmed;
-          return true;
+        // ── Validation ──────────────────────────────────────────────────
+        const errors = {};
+
+        const todayISO = () => new Date().toISOString().split('T')[0];
+
+        const validateStep = (step) => {
+          ['selectedBox', 'cart', 'recipient', 'sender', 'giftMessage', 'deliveryDate', 'ageConfirmed'].forEach((k) => delete errors[k]);
+          let valid = true;
+
+          if (step === 0) {
+            if (!state.selectedBox) { errors.selectedBox = 'Please select a box to continue.'; valid = false; }
+          }
+          if (step === 1) {
+            if (!state.cart.length) { errors.cart = 'Please add at least one product to your box.'; valid = false; }
+          }
+          if (step === 2) {
+            if (!state.recipient.trim()) { errors.recipient = 'Recipient name is required.'; valid = false; }
+            if (!state.sender.trim()) { errors.sender = 'Sender name is required.'; valid = false; }
+            if (!state.giftMessage.trim()) { errors.giftMessage = 'Gift message is required.'; valid = false; }
+          }
+          if (step === 3) {
+            if (!state.deliveryDate) {
+              errors.deliveryDate = 'Please select a delivery date.'; valid = false;
+            } else if (state.deliveryDate < todayISO()) {
+              errors.deliveryDate = 'Delivery date must be today or a future date.'; valid = false;
+            }
+            if (hasRestrictedItems() && !state.ageConfirmed) {
+              errors.ageConfirmed = 'Age confirmation is required for restricted items.'; valid = false;
+            }
+          }
+          return valid;
         };
 
+        // ── Helpers ─────────────────────────────────────────────────────
         const esc = (value) => String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
+        const errMsg = (key) =>
+          (state.showErrors && errors[key])
+            ? `<span class="waw-field-error">${esc(errors[key])}</span>`
+            : '';
+
+        const errClass = (key) =>
+          (state.showErrors && errors[key]) ? 'waw-field--error' : '';
+
+        // ── Step renderer ───────────────────────────────────────────────
         const renderStep = () => {
+
           if (state.currentStep === 0) {
             return `
               <section class="waw-step-section">
@@ -107,9 +134,7 @@
                     <button class="waw-box-card ${state.selectedBox && String(state.selectedBox.id) === String(box.id) ? 'is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
                       <div class="waw-box-visual">
                         <div class="waw-box-icon">
-                          ${box.image
-                            ? `<img src="${esc(box.image)}" alt="${esc(box.name)}" class="waw-box-image">`
-                            : esc(box.icon)}
+                          ${box.image ? `<img src="${esc(box.image)}" alt="${esc(box.name)}" class="waw-box-image">` : esc(box.icon)}
                         </div>
                       </div>
                       <div class="waw-box-meta">
@@ -122,6 +147,7 @@
                     </button>
                   `).join('')}
                 </div>
+                ${errMsg('selectedBox')}
               </section>`;
           }
 
@@ -152,6 +178,7 @@
                     </article>
                   `).join('')}
                 </div>
+                ${errMsg('cart')}
               </section>`;
           }
 
@@ -164,9 +191,21 @@
                 </div>
                 <div class="waw-form-grid">
                   <div class="waw-form-stack">
-                    <label><span>Recipient name</span><input type="text" data-bind="recipient" value="${esc(state.recipient)}"></label>
-                    <label><span>From</span><input type="text" data-bind="sender" value="${esc(state.sender)}"></label>
-                    <label><span>Gift message</span><textarea data-bind="giftMessage">${esc(state.giftMessage)}</textarea></label>
+                    <label class="${errClass('recipient')}">
+                      <span>Recipient name <span class="waw-required">*</span></span>
+                      <input type="text" data-bind="recipient" value="${esc(state.recipient)}" required>
+                      ${errMsg('recipient')}
+                    </label>
+                    <label class="${errClass('sender')}">
+                      <span>From <span class="waw-required">*</span></span>
+                      <input type="text" data-bind="sender" value="${esc(state.sender)}" required>
+                      ${errMsg('sender')}
+                    </label>
+                    <label class="${errClass('giftMessage')}">
+                      <span>Gift message <span class="waw-required">*</span></span>
+                      <textarea data-bind="giftMessage" required>${esc(state.giftMessage)}</textarea>
+                      ${errMsg('giftMessage')}
+                    </label>
                   </div>
                   <div class="waw-side-stack">
                     <label class="waw-toggle"><span><strong>Voice message</strong><small>Add an emotional touch</small></span><input type="checkbox" data-bind-check="voiceMessage" ${state.voiceMessage ? 'checked' : ''}></label>
@@ -190,7 +229,11 @@
                 </div>
                 <div class="waw-form-grid">
                   <div class="waw-form-stack">
-                    <label><span>Delivery date</span><input type="date" data-bind="deliveryDate" value="${esc(state.deliveryDate)}"></label>
+                    <label class="${errClass('deliveryDate')}">
+                      <span>Delivery date <span class="waw-required">*</span></span>
+                      <input type="date" data-bind="deliveryDate" value="${esc(state.deliveryDate)}" min="${todayISO()}" required>
+                      ${errMsg('deliveryDate')}
+                    </label>
                     <div>
                       <span class="waw-field-label">Time slot</span>
                       <div class="waw-slot-grid">
@@ -200,10 +243,11 @@
                       </div>
                     </div>
                     ${hasRestrictedItems() ? `
-                      <label class="waw-toggle">
+                      <label class="waw-toggle ${errClass('ageConfirmed')}">
                         <span><strong>Age confirmation</strong><small>Required for alcohol or cigar items</small></span>
                         <input type="checkbox" data-bind-check="ageConfirmed" ${state.ageConfirmed ? 'checked' : ''}>
                       </label>
+                      ${errMsg('ageConfirmed')}
                     ` : ''}
                   </div>
                   <div class="waw-side-stack">
@@ -242,7 +286,11 @@
             </section>`;
         };
 
+        // ── Render ───────────────────────────────────────────────────────
         const render = () => {
+          // Keep errors in sync on every render so errMsg/errClass are accurate
+          validateStep(state.currentStep);
+
           root.innerHTML = `
             <div class="waw-build-box-layout">
               <div class="waw-main-panel">
@@ -254,7 +302,7 @@
                   </div>
                   <div class="waw-step-nav">
                     ${state.steps.map((step, index) => `
-                      <button class="waw-step-pill ${state.currentStep === index ? 'is-active' : ''}" data-action="goto-step" data-step="${index}">${index + 1}. ${esc(step)}</button>
+                      <button class="waw-step-pill ${state.currentStep === index ? 'is-active' : ''} ${index > state.maxReachedStep ? 'is-disabled' : ''}" data-action="goto-step" data-step="${index}" ${index > state.maxReachedStep ? 'disabled' : ''}>${index + 1}. ${esc(step)}</button>
                     `).join('')}
                   </div>
                 </div>
@@ -266,7 +314,7 @@
                     <div class="waw-footer-right">
                       <span>Step ${state.currentStep + 1} of ${state.steps.length}</span>
                       ${state.currentStep < state.steps.length - 1
-                        ? `<button class="waw-button waw-button--primary" data-action="next-step" ${canGoNext() ? '' : 'disabled'}>Continue</button>`
+                        ? `<button class="waw-button waw-button--primary" data-action="next-step">Continue</button>`
                         : `<button class="waw-button waw-button--primary" data-action="submit-order">Add to Cart</button>`}
                     </div>
                   </div>
@@ -322,9 +370,11 @@
           bindEvents();
         };
 
+        // ── Event binding ────────────────────────────────────────────────
         const bindEvents = () => {
           root.querySelectorAll('[data-action="goto-step"]').forEach((el) => {
             el.addEventListener('click', () => {
+              state.showErrors = false;
               state.currentStep = Number(el.dataset.step);
               render();
             });
@@ -354,19 +404,25 @@
 
           root.querySelector('[data-action="quick-add-chocolate"]')?.addEventListener('click', () => {
             const chocolate = state.products.find((product) => product.name === 'Chocolate');
-            if (chocolate) {
-              state.cart.push(chocolate);
-              render();
-            }
+            if (chocolate) { state.cart.push(chocolate); render(); }
           });
 
           root.querySelector('[data-action="prev-step"]')?.addEventListener('click', () => {
+            state.showErrors = false;
             if (state.currentStep > 0) state.currentStep -= 1;
             render();
           });
 
           root.querySelector('[data-action="next-step"]')?.addEventListener('click', () => {
-            if (canGoNext() && state.currentStep < state.steps.length - 1) state.currentStep += 1;
+            state.showErrors = true;
+            const valid = validateStep(state.currentStep);
+            if (valid && state.currentStep < state.steps.length - 1) {
+              state.showErrors = false;
+              state.currentStep += 1;
+              if (state.currentStep > state.maxReachedStep) {
+                state.maxReachedStep = state.currentStep;
+              }
+            }
             render();
           });
 
@@ -393,18 +449,9 @@
             el.addEventListener('click', async () => {
               if (el.dataset.submitting) return;
               const restricted = hasRestrictedItems();
-              if (!state.selectedBox) {
-                alert('Please select a box before continuing.');
-                return;
-              }
-              if (!state.cart.length) {
-                alert('Please add at least one product to your box.');
-                return;
-              }
-              if (restricted && !state.ageConfirmed) {
-                alert('Age confirmation is required for restricted items.');
-                return;
-              }
+              if (!state.selectedBox) { alert('Please select a box before continuing.'); return; }
+              if (!state.cart.length) { alert('Please add at least one product to your box.'); return; }
+              if (restricted && !state.ageConfirmed) { alert('Age confirmation is required for restricted items.'); return; }
 
               const payload = {
                 selectedBox: state.selectedBox,
@@ -421,33 +468,24 @@
                 total: total(),
               };
 
-              const submitResponse = await fetch(settings.submitEndpoint, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json',
-                },
-                body: JSON.stringify(payload),
-              });
-
               el.dataset.submitting = '1';
               el.disabled = true;
               el.textContent = 'Adding…';
 
+              const submitResponse = await fetch(settings.submitEndpoint, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload),
+              });
+
               let result = null;
               let fallbackText = null;
-              try {
-                result = await submitResponse.json();
-              }
+              try { result = await submitResponse.json(); }
               catch (e) {
                 result = null;
-                try {
-                  fallbackText = await submitResponse.text();
-                }
-                catch (e2) {
-                  fallbackText = null;
-                }
+                try { fallbackText = await submitResponse.text(); }
+                catch (e2) { fallbackText = null; }
               }
 
               if (submitResponse.ok && result?.status === 'ok' && result.checkout_url) {

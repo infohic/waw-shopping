@@ -203,6 +203,14 @@ field_settings:
     dependencies:
       module:
         - commerce_product
+  type:
+    label: 'Variations » Product variation » Product variation type'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:type'
+    type: string
+    dependencies:
+      module:
+        - commerce_product
   typofpro:
     label: 'Variations » Product variation » Type of product'
     datasource_id: 'entity:commerce_product'
@@ -239,11 +247,11 @@ processor_settings:
     title: true
     alt: true
     tags:
-      b: 2
-      h1: 5
-      h2: 3
-      h3: 2
-      strong: 2
+      b: 2.0
+      h1: 5.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
   ignore_character:
     weights:
       preprocess_index: -10

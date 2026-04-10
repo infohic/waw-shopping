@@ -90,6 +90,13 @@
   border-color: #111;
 }
 
+.waw-step-pill.is-disabled,
+.waw-step-pill[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .waw-content-card,
 .waw-preview-card,
 .waw-summary-card,
@@ -271,4 +278,31 @@
   .waw-form-grid,
   .waw-slot-grid,
   .waw-preview-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Validation errors ─────────────────────────────────────────── */
+.waw-required {
+  color: #c0392b;
+  margin-left: 2px;
+}
+
+.waw-field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.waw-field--error input,
+.waw-field--error textarea {
+  border-color: #c0392b !important;
+  background: #fff5f5;
+}
+
+.waw-field--error.waw-toggle {
+  border: 1px solid #c0392b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff5f5;
 }
