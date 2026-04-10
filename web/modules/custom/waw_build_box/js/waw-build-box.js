@@ -391,6 +391,7 @@
 
           root.querySelectorAll('[data-action="submit-order"]').forEach((el) => {
             el.addEventListener('click', async () => {
+              if (el.dataset.submitting) return;
               const restricted = hasRestrictedItems();
               if (!state.selectedBox) {
                 alert('Please select a box before continuing.');
@@ -430,6 +431,10 @@
                 body: JSON.stringify(payload),
               });
 
+              el.dataset.submitting = '1';
+              el.disabled = true;
+              el.textContent = 'Adding…';
+
               let result = null;
               let fallbackText = null;
               try {
@@ -449,6 +454,9 @@
                 window.location.href = result.checkout_url;
                 return;
               }
+              delete el.dataset.submitting;
+              el.disabled = false;
+              el.textContent = 'Add to Cart';
               alert(result?.message || fallbackText || 'Unable to add to cart');
             });
           });

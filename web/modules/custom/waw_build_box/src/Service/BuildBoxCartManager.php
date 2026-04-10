@@ -68,7 +68,7 @@ class BuildBoxCartManager {
     if ($selectedBox) {
       $orderItem = $this->cartManager->createOrderItem($selectedBox, 1);
       $this->mapBuildMetadata($orderItem, $payload);
-      $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+      $this->cartManager->addOrderItem($cart, $orderItem, TRUE);
     }
 
     // Add each item individually at qty 1 so Commerce stock limits are
