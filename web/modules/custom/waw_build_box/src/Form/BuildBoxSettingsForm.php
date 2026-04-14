@@ -33,23 +33,36 @@ class BuildBoxSettingsForm extends ConfigFormBase {
 
     $boxVariationOptions = [];
     $itemVariationOptions = [];
+    $autoGiftVariationIds = [];
 
     foreach ($this->entityTypeManager->getStorage('commerce_product_variation')->loadMultiple() as $variation) {
       $label = $variation->label() . ' [' . $variation->getSku() . ']';
+
       if ($variation->bundle() === 'gift_box') {
         $boxVariationOptions[$variation->id()] = $label;
       }
-      elseif ($variation->hasField('field_category') && !$variation->get('field_category')->isEmpty()) {
-        // Only include variations whose field_category contains a term
-        // named exactly "Gift Item".
-        foreach ($variation->get('field_category')->referencedEntities() as $term) {
-          if ($term->label() === 'Gift Item') {
-            $itemVariationOptions[$variation->id()] = $label;
-            break;
+      else {
+        // Auto-detect via field_enable_as_gift boolean field
+        if ($variation->hasField('field_enable_as_gift') && !$variation->get('field_enable_as_gift')->isEmpty() && (bool) $variation->get('field_enable_as_gift')->value === TRUE) {
+          $itemVariationOptions[$variation->id()] = $label . ' 🎁';
+          $autoGiftVariationIds[] = $variation->id();
+        }
+        elseif ($variation->hasField('field_category') && !$variation->get('field_category')->isEmpty()) {
+          // Fallback: also include variations with Gift Item category
+          foreach ($variation->get('field_category')->referencedEntities() as $term) {
+            if ($term->label() === 'Gift Item') {
+              $itemVariationOptions[$variation->id()] = $label;
+              break;
+            }
           }
         }
       }
     }
+
+    // Merge saved config IDs with auto-detected gift IDs so newly enabled
+    // variations appear pre-checked without requiring manual admin action.
+    $savedItemIds = $config->get('item_variation_ids') ?: [];
+    $defaultItemIds = array_values(array_unique(array_merge($savedItemIds, $autoGiftVariationIds)));
 
     $form['store_id'] = [
       '#type' => 'select',
@@ -94,13 +107,20 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Gift item product variations'),
       '#options' => $itemVariationOptions,
-      '#default_value' => $config->get('item_variation_ids') ?: [],
-      '#description' => $this->t('Only variations whose <code>field_category</code> includes the <em>Gift Item</em> taxonomy term are listed here.'),
+      '#default_value' => $defaultItemIds,
+      '#description' => $this->t('Variations with <code>field_enable_as_gift</code> checked are automatically pre-selected (marked 🎁). You can still manually check/uncheck any variation here.'),
     ];
     if (empty($itemVariationOptions)) {
       $form['item_variation_ids_help'] = [
         '#type' => 'markup',
-        '#markup' => '<div class="messages messages--warning">' . $this->t('No variations with a category assigned were found. Add a <code>field_category</code> value to your product variations first.') . '</div>',
+        '#markup' => '<div class="messages messages--warning">' . $this->t('No gift item variations found. Either enable the <code>field_enable_as_gift</code> checkbox on a product variation, or assign a <em>Gift Item</em> category term to a variation.') . '</div>',
+      ];
+    }
+    if (!empty($autoGiftVariationIds)) {
+      $form['item_variation_ids_auto_notice'] = [
+        '#type' => 'markup',
+        '#markup' => '<div class="messages messages--status">' . $this->t('@count variation(s) automatically pre-selected because <code>field_enable_as_gift</code> is checked on them (marked 🎁).', ['@count' => count($autoGiftVariationIds)]) . '</div>',
+        '#weight' => $form['item_variation_ids']['#weight'] ?? 0,
       ];
     }
 

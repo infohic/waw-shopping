@@ -537,7 +537,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"stock-block\">\r\n  <div class=\"stock-avaible\">Avaible</div>\r\n  <div class=\"qty-stock\">{{field_stock}}</div>\r\n</div>"
+            text: "<div class=\"stock-block\">\r\n  <div class=\"stock-avaible\">Available</div>\r\n  <div class=\"qty-stock\">{{field_stock}}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
