@@ -1,0 +1,23 @@
+uuid: 82ccbbe3-7754-44ba-940c-66147e5a46c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.toys_games
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.toys_games.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: toys_games
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

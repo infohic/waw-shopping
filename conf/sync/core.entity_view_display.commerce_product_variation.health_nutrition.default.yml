@@ -18,6 +18,7 @@ dependencies:
     - field.field.commerce_product_variation.health_nutrition.field_collection
     - field.field.commerce_product_variation.health_nutrition.field_cost_price
     - field.field.commerce_product_variation.health_nutrition.field_discount_amount
+    - field.field.commerce_product_variation.health_nutrition.field_enable_as_gift
     - field.field.commerce_product_variation.health_nutrition.field_final_price
     - field.field.commerce_product_variation.health_nutrition.field_gallery
     - field.field.commerce_product_variation.health_nutrition.field_image
@@ -27,6 +28,7 @@ dependencies:
     - field.field.commerce_product_variation.health_nutrition.field_stock
     - field.field.commerce_product_variation.health_nutrition.field_supplier
     - field.field.commerce_product_variation.health_nutrition.field_video
+    - field.field.commerce_product_variation.health_nutrition.field_volume_unit
     - field.field.commerce_product_variation.health_nutrition.imageready
     - field.field.commerce_product_variation.health_nutrition.manufacturer
     - field.field.commerce_product_variation.health_nutrition.materialiomi
@@ -90,6 +92,16 @@ content:
       field_formatter_class:
         class: ''
     weight: 5
+    region: content
+  field_enable_as_gift:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 16
     region: content
   field_gallery:
     type: image
@@ -155,6 +167,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 10
+    region: content
+  field_volume_unit:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 17
     region: content
   onsale:
     type: string

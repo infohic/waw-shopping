@@ -1,0 +1,23 @@
+uuid: 4e67d34f-b175-4005-b13d-9d99952b1af9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.smart_entry
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.smart_entry.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: smart_entry
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

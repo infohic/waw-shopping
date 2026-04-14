@@ -7,7 +7,6 @@ label: Fragrances
 traits: {  }
 locked: false
 description: ''
-variationType: null
 variationTypes:
   - fragrances
 multipleVariations: true

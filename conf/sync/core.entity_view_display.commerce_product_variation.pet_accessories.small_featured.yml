@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.field_collection
     - field.field.commerce_product_variation.pet_accessories.field_cost_price
     - field.field.commerce_product_variation.pet_accessories.field_discount_amount
+    - field.field.commerce_product_variation.pet_accessories.field_enable_as_gift
     - field.field.commerce_product_variation.pet_accessories.field_final_price
     - field.field.commerce_product_variation.pet_accessories.field_gallery
     - field.field.commerce_product_variation.pet_accessories.field_image
@@ -126,6 +127,7 @@ hidden:
   field_category: true
   field_collection: true
   field_cost_price: true
+  field_enable_as_gift: true
   field_final_price: true
   field_gallery: true
   field_image: true

@@ -1,0 +1,21 @@
+uuid: c7083feb-d3a8-4f6d-b8bb-027da66f5315
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.health_nutrition
+    - field.storage.commerce_product_variation.field_enable_as_gift
+id: commerce_product_variation.health_nutrition.field_enable_as_gift
+field_name: field_enable_as_gift
+entity_type: commerce_product_variation
+bundle: health_nutrition
+label: 'Enable as gift'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

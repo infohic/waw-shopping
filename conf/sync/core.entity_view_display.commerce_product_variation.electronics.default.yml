@@ -76,6 +76,7 @@ dependencies:
     - field.field.commerce_product_variation.electronics.field_collection
     - field.field.commerce_product_variation.electronics.field_cost_price
     - field.field.commerce_product_variation.electronics.field_discount_amount
+    - field.field.commerce_product_variation.electronics.field_enable_as_gift
     - field.field.commerce_product_variation.electronics.field_final_price
     - field.field.commerce_product_variation.electronics.field_gallery
     - field.field.commerce_product_variation.electronics.field_image
@@ -85,6 +86,7 @@ dependencies:
     - field.field.commerce_product_variation.electronics.field_stock
     - field.field.commerce_product_variation.electronics.field_supplier
     - field.field.commerce_product_variation.electronics.field_video
+    - field.field.commerce_product_variation.electronics.field_volume_unit
     - field.field.commerce_product_variation.electronics.fieofvie
     - field.field.commerce_product_variation.electronics.finderscope
     - field.field.commerce_product_variation.electronics.flamemtyp
@@ -284,6 +286,16 @@ content:
         class: ''
     weight: 15
     region: content
+  field_enable_as_gift:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 16
+    region: content
   field_final_price:
     type: commerce_price_default
     label: above
@@ -375,6 +387,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 10
+    region: content
+  field_volume_unit:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 17
     region: content
   onsale:
     type: string

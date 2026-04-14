@@ -27,6 +27,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.field_collection
     - field.field.commerce_product_variation.beauty_personal_care.field_cost_price
     - field.field.commerce_product_variation.beauty_personal_care.field_discount_amount
+    - field.field.commerce_product_variation.beauty_personal_care.field_enable_as_gift
     - field.field.commerce_product_variation.beauty_personal_care.field_final_price
     - field.field.commerce_product_variation.beauty_personal_care.field_gallery
     - field.field.commerce_product_variation.beauty_personal_care.field_image
@@ -36,6 +37,7 @@ dependencies:
     - field.field.commerce_product_variation.beauty_personal_care.field_stock
     - field.field.commerce_product_variation.beauty_personal_care.field_supplier
     - field.field.commerce_product_variation.beauty_personal_care.field_video
+    - field.field.commerce_product_variation.beauty_personal_care.field_volume_unit
     - field.field.commerce_product_variation.beauty_personal_care.for
     - field.field.commerce_product_variation.beauty_personal_care.height
     - field.field.commerce_product_variation.beauty_personal_care.imageready
@@ -180,6 +182,7 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_out_of_stock: true
   field_price_original: true
@@ -187,6 +190,7 @@ hidden:
   field_stock: true
   field_supplier: true
   field_video: true
+  field_volume_unit: true
   for: true
   height: true
   imageready: true

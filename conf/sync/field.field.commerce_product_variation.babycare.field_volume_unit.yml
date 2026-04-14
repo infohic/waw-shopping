@@ -1,0 +1,23 @@
+uuid: 804319d1-7c98-4442-b4d5-cacc566b812e
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.babycare
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.babycare.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: babycare
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

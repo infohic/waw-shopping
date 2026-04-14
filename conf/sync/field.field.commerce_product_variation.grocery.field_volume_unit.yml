@@ -1,0 +1,23 @@
+uuid: 4ce4797c-d3bc-476a-ab17-27b08a5e00ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.grocery
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.grocery.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: grocery
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

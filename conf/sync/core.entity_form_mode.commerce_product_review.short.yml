@@ -6,6 +6,6 @@ dependencies:
     - commerce_product_review
 id: commerce_product_review.short
 label: Short
-description: ''
+description: null
 targetEntityType: commerce_product_review
 cache: true

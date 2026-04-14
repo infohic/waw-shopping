@@ -21,6 +21,7 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.field_collection
     - field.field.commerce_product_variation.smart_entry.field_cost_price
     - field.field.commerce_product_variation.smart_entry.field_discount_amount
+    - field.field.commerce_product_variation.smart_entry.field_enable_as_gift
     - field.field.commerce_product_variation.smart_entry.field_final_price
     - field.field.commerce_product_variation.smart_entry.field_gallery
     - field.field.commerce_product_variation.smart_entry.field_image
@@ -30,6 +31,7 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.field_stock
     - field.field.commerce_product_variation.smart_entry.field_supplier
     - field.field.commerce_product_variation.smart_entry.field_video
+    - field.field.commerce_product_variation.smart_entry.field_volume_unit
     - field.field.commerce_product_variation.smart_entry.grossweight
     - field.field.commerce_product_variation.smart_entry.height
     - field.field.commerce_product_variation.smart_entry.imageready
@@ -124,6 +126,7 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_gallery: true
   field_image: true
@@ -133,6 +136,7 @@ hidden:
   field_stock: true
   field_supplier: true
   field_video: true
+  field_volume_unit: true
   grossweight: true
   height: true
   imageready: true

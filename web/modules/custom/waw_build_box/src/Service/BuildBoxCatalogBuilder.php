@@ -87,6 +87,9 @@ class BuildBoxCatalogBuilder {
       'size' => $variation->hasField('attribute_box_size') && !$variation->get('attribute_box_size')->isEmpty() ? $variation->get('attribute_box_size')->entity->label() : '',
       'is_age_restricted' => $variation->hasField('field_age_restricted') && !$variation->get('field_age_restricted')->isEmpty() ? (bool) $variation->get('field_age_restricted')->value : FALSE,
       'is_box' => $variation->bundle() === 'gift_box',
+      // New fields added to product variation type
+      'enable_as_gift' => $variation->hasField('field_enable_as_gift') && !$variation->get('field_enable_as_gift')->isEmpty() ? (bool) $variation->get('field_enable_as_gift')->value : FALSE,
+      'volume_unit' => $variation->hasField('field_volume_unit') && !$variation->get('field_volume_unit')->isEmpty() ? (float) $variation->get('field_volume_unit')->value : NULL,
     ];
   }
 

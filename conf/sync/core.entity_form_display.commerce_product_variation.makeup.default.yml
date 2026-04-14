@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_collection
     - field.field.commerce_product_variation.makeup.field_cost_price
     - field.field.commerce_product_variation.makeup.field_discount_amount
+    - field.field.commerce_product_variation.makeup.field_enable_as_gift
     - field.field.commerce_product_variation.makeup.field_final_price
     - field.field.commerce_product_variation.makeup.field_gallery
     - field.field.commerce_product_variation.makeup.field_image
@@ -32,6 +33,7 @@ dependencies:
     - field.field.commerce_product_variation.makeup.field_stock
     - field.field.commerce_product_variation.makeup.field_supplier
     - field.field.commerce_product_variation.makeup.field_video
+    - field.field.commerce_product_variation.makeup.field_volume_unit
     - field.field.commerce_product_variation.makeup.finish
     - field.field.commerce_product_variation.makeup.height
     - field.field.commerce_product_variation.makeup.imageready
@@ -227,6 +229,13 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_enable_as_gift:
+    type: boolean_checkbox
+    weight: 43
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_final_price:
     type: commerce_price_default
     weight: 58
@@ -300,6 +309,13 @@ content:
       file_extensions: 'mp4 ogv webm'
       max_filesize: ''
       uri_scheme: public
+    third_party_settings: {  }
+  field_volume_unit:
+    type: number
+    weight: 44
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   finish:
     type: text_textarea

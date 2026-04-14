@@ -1,0 +1,21 @@
+uuid: e6084b64-2b9b-410e-b3a2-9a01903d68da
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.toys_games
+    - field.storage.commerce_product_variation.field_enable_as_gift
+id: commerce_product_variation.toys_games.field_enable_as_gift
+field_name: field_enable_as_gift
+entity_type: commerce_product_variation
+bundle: toys_games
+label: 'Enable as gift'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

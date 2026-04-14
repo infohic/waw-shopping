@@ -196,7 +196,7 @@
         "drupal/commerce_stock_local": "^3.0",
         "drupal/commerce_stripe": "^2.2",
         "drupal/commerce_variation_cart_form": "^1.5",
-        "drupal/commerce_wishlist": "*",
+        "drupal/commerce_wishlist": "^3.0@RC",
         "drupal/config_devel": "^1.11",
         "drupal/config_ignore": "^3.3",
         "drupal/core-composer-scaffold": "^11",
@@ -370,6 +370,9 @@
             "drupal/commerce": {
                 "commerce hook message fetcher": "web/modules/patches/commerce-hook.patch",
                 "Hiding payment methods until address is filled": "web/modules/patches/payment_methods_hide.patch"
+            },
+            "drupal/commerce_wishlist": {
+                "wishlist assertion error": "https://www.drupal.org/files/issues/2025-03-29/d11_compatible_commerce_wishlist.patch"
             },
             "drupal/facets": {
                 "session not set fix": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",

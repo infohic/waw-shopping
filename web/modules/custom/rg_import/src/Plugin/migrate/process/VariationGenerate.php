@@ -596,6 +596,16 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $attribute = new Weight($attribute[0], WeightUnit::KILOGRAM);
           $variation->set('weight', $attribute);
         }
+        // Boolean field
+        if ($fieldName == 'enable_as_gift') {
+          $variation->set('field_enable_as_gift', (bool) filter_var($attribute, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+          continue;
+        }
+        // Numeric field
+        if ($fieldName == 'volume_unit') {
+          $variation->set('field_volume_unit', is_numeric($attribute) ? (float) $attribute : NULL);
+          continue;
+        }
         if ($fieldName == 'proenddat') {
           $promo_end_date = $attribute;
           $end_date_time = new DateTime($promo_end_date, new DateTimeZone('UTC'));
@@ -658,6 +668,19 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       $variation->set('salemessage', $value['attr']['SaleMessage']);
     } else {
       $variation->set('salemessage', NULL);
+    }
+     // Enable As Gift
+    if (isset($value['attr']['Enable_As_Gift'])) {
+      $variation->set('field_enable_as_gift', (bool) filter_var($value['attr']['Enable_As_Gift'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+    } else {
+      $variation->set('field_enable_as_gift', FALSE);
+    }
+
+    // Volume Unit
+    if (isset($value['attr']['Volume_Unit']) && is_numeric($value['attr']['Volume_Unit'])) {
+      $variation->set('field_volume_unit', (float) $value['attr']['Volume_Unit']);
+    } else {
+      $variation->set('field_volume_unit', NULL);
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {

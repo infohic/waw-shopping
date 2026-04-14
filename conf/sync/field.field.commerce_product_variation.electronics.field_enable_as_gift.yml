@@ -1,0 +1,21 @@
+uuid: 65124e0c-0e08-4ffc-9a57-8eed69e40f8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.electronics
+    - field.storage.commerce_product_variation.field_enable_as_gift
+id: commerce_product_variation.electronics.field_enable_as_gift
+field_name: field_enable_as_gift
+entity_type: commerce_product_variation
+bundle: electronics
+label: 'Enable as gift'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

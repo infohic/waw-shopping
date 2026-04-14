@@ -19,6 +19,7 @@ dependencies:
     - field.field.commerce_product_variation.home_kitchen.field_collection
     - field.field.commerce_product_variation.home_kitchen.field_cost_price
     - field.field.commerce_product_variation.home_kitchen.field_discount_amount
+    - field.field.commerce_product_variation.home_kitchen.field_enable_as_gift
     - field.field.commerce_product_variation.home_kitchen.field_final_price
     - field.field.commerce_product_variation.home_kitchen.field_gallery
     - field.field.commerce_product_variation.home_kitchen.field_image
@@ -28,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.home_kitchen.field_stock
     - field.field.commerce_product_variation.home_kitchen.field_supplier
     - field.field.commerce_product_variation.home_kitchen.field_video
+    - field.field.commerce_product_variation.home_kitchen.field_volume_unit
     - field.field.commerce_product_variation.home_kitchen.imageready
     - field.field.commerce_product_variation.home_kitchen.manufacturer
     - field.field.commerce_product_variation.home_kitchen.materialiomi
@@ -97,6 +99,7 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_gallery: true
   field_out_of_stock: true
@@ -105,6 +108,7 @@ hidden:
   field_stock: true
   field_supplier: true
   field_video: true
+  field_volume_unit: true
   imageready: true
   langcode: true
   list_price: true

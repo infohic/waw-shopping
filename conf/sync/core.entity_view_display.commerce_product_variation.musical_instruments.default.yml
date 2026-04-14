@@ -18,6 +18,7 @@ dependencies:
     - field.field.commerce_product_variation.musical_instruments.field_collection
     - field.field.commerce_product_variation.musical_instruments.field_cost_price
     - field.field.commerce_product_variation.musical_instruments.field_discount_amount
+    - field.field.commerce_product_variation.musical_instruments.field_enable_as_gift
     - field.field.commerce_product_variation.musical_instruments.field_final_price
     - field.field.commerce_product_variation.musical_instruments.field_gallery
     - field.field.commerce_product_variation.musical_instruments.field_image
@@ -91,6 +92,16 @@ content:
       field_formatter_class:
         class: ''
     weight: 5
+    region: content
+  field_enable_as_gift:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 16
     region: content
   field_gallery:
     type: image

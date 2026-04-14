@@ -7,7 +7,6 @@ label: 'Tech and Computer'
 traits: {  }
 locked: false
 description: ''
-variationType: null
 variationTypes:
   - tech_computer
 multipleVariations: true

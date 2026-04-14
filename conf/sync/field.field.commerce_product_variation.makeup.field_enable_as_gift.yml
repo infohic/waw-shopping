@@ -1,0 +1,21 @@
+uuid: a68a9274-9501-4c66-9729-3e6ae5940185
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.makeup
+    - field.storage.commerce_product_variation.field_enable_as_gift
+id: commerce_product_variation.makeup.field_enable_as_gift
+field_name: field_enable_as_gift
+entity_type: commerce_product_variation
+bundle: makeup
+label: 'Enable as gift'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

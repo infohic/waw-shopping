@@ -48,10 +48,10 @@ configuration:
       step: complete
       weight: 9
     'order_fields:checkout':
+      display_label: 'Order fields'
       step: _disabled
       weight: 12
       wrapper_element: container
-      display_label: 'Order fields'
     payment_process:
       step: payment
       weight: 6

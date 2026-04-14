@@ -30,6 +30,7 @@ label: Default
 traits: {  }
 locked: false
 workflow: order_custom
+showOrderEditLinks: null
 numberPattern: continue_from_waw_shopping
 refresh_mode: customer
 refresh_frequency: 300

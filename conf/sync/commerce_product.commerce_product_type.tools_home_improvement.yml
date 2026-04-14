@@ -7,7 +7,6 @@ label: 'Tools and Home Improvement'
 traits: {  }
 locked: false
 description: ''
-variationType: null
 variationTypes:
   - tools_home_improvement
 multipleVariations: true

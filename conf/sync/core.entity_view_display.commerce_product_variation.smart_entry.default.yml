@@ -20,6 +20,7 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.field_collection
     - field.field.commerce_product_variation.smart_entry.field_cost_price
     - field.field.commerce_product_variation.smart_entry.field_discount_amount
+    - field.field.commerce_product_variation.smart_entry.field_enable_as_gift
     - field.field.commerce_product_variation.smart_entry.field_final_price
     - field.field.commerce_product_variation.smart_entry.field_gallery
     - field.field.commerce_product_variation.smart_entry.field_image
@@ -29,6 +30,7 @@ dependencies:
     - field.field.commerce_product_variation.smart_entry.field_stock
     - field.field.commerce_product_variation.smart_entry.field_supplier
     - field.field.commerce_product_variation.smart_entry.field_video
+    - field.field.commerce_product_variation.smart_entry.field_volume_unit
     - field.field.commerce_product_variation.smart_entry.grossweight
     - field.field.commerce_product_variation.smart_entry.height
     - field.field.commerce_product_variation.smart_entry.imageready
@@ -138,6 +140,16 @@ content:
         class: ''
     weight: 6
     region: content
+  field_enable_as_gift:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 16
+    region: content
   field_final_price:
     type: commerce_price_default
     label: hidden
@@ -235,6 +247,15 @@ content:
       related_videos: false
     third_party_settings: {  }
     weight: 12
+    region: content
+  field_volume_unit:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 17
     region: content
   price:
     type: price_difference_formatter

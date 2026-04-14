@@ -1,0 +1,23 @@
+uuid: 9f9e4aa1-f82c-4bf6-a147-c7b01756f043
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tech_computer
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.tech_computer.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: tech_computer
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

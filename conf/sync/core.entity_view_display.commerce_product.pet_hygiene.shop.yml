@@ -47,9 +47,9 @@ content:
     type: commerce_product_review_overall_rating_stars
     label: above
     settings:
-      show_overview_link: true
       show_review_form_link: false
       empty_text: ''
+      show_overview_link: true
     third_party_settings:
       field_formatter_class:
         class: ''

@@ -22,6 +22,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_accessories.field_collection
     - field.field.commerce_product_variation.pet_accessories.field_cost_price
     - field.field.commerce_product_variation.pet_accessories.field_discount_amount
+    - field.field.commerce_product_variation.pet_accessories.field_enable_as_gift
     - field.field.commerce_product_variation.pet_accessories.field_final_price
     - field.field.commerce_product_variation.pet_accessories.field_gallery
     - field.field.commerce_product_variation.pet_accessories.field_image
@@ -186,6 +187,13 @@ content:
     weight: 13
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_enable_as_gift:
+    type: boolean_checkbox
+    weight: 43
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_final_price:
     type: commerce_price_default

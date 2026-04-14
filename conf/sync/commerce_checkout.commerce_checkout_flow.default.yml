@@ -59,10 +59,10 @@ configuration:
       weight: 8
       view: commerce_checkout_order_summary
     'order_fields:checkout':
+      display_label: 'Additional information'
       step: _sidebar
       weight: 9
       wrapper_element: fieldset
-      display_label: 'Additional information'
     stripe_review:
       step: _disabled
       weight: 10

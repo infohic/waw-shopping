@@ -19,6 +19,7 @@ dependencies:
     - field.field.commerce_product_variation.outdoor.field_collection
     - field.field.commerce_product_variation.outdoor.field_cost_price
     - field.field.commerce_product_variation.outdoor.field_discount_amount
+    - field.field.commerce_product_variation.outdoor.field_enable_as_gift
     - field.field.commerce_product_variation.outdoor.field_final_price
     - field.field.commerce_product_variation.outdoor.field_gallery
     - field.field.commerce_product_variation.outdoor.field_image
@@ -28,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.outdoor.field_stock
     - field.field.commerce_product_variation.outdoor.field_supplier
     - field.field.commerce_product_variation.outdoor.field_video
+    - field.field.commerce_product_variation.outdoor.field_volume_unit
     - field.field.commerce_product_variation.outdoor.imageready
     - field.field.commerce_product_variation.outdoor.manufacturer
     - field.field.commerce_product_variation.outdoor.materialiomi
@@ -217,10 +219,12 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_promo_end_date: true
   field_supplier: true
   field_video: true
+  field_volume_unit: true
   imageready: true
   langcode: true
   list_price: true

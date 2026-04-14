@@ -1,0 +1,23 @@
+uuid: 1d0e0a0b-ad60-47c3-beba-b444db636a25
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.fragrances
+    - field.storage.commerce_product_variation.field_volume_unit
+id: commerce_product_variation.fragrances.field_volume_unit
+field_name: field_volume_unit
+entity_type: commerce_product_variation
+bundle: fragrances
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

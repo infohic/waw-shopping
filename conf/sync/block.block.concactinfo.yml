@@ -24,8 +24,6 @@ settings:
   label: 'Contact info'
   label_display: visible
   provider: block_content
-  status: true
-  info: ''
   view_mode: full
 visibility:
   request_path:

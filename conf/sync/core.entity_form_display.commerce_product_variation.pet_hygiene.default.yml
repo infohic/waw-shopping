@@ -24,6 +24,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.field_collection
     - field.field.commerce_product_variation.pet_hygiene.field_cost_price
     - field.field.commerce_product_variation.pet_hygiene.field_discount_amount
+    - field.field.commerce_product_variation.pet_hygiene.field_enable_as_gift
     - field.field.commerce_product_variation.pet_hygiene.field_final_price
     - field.field.commerce_product_variation.pet_hygiene.field_gallery
     - field.field.commerce_product_variation.pet_hygiene.field_image
@@ -33,6 +34,7 @@ dependencies:
     - field.field.commerce_product_variation.pet_hygiene.field_stock
     - field.field.commerce_product_variation.pet_hygiene.field_supplier
     - field.field.commerce_product_variation.pet_hygiene.field_video
+    - field.field.commerce_product_variation.pet_hygiene.field_volume_unit
     - field.field.commerce_product_variation.pet_hygiene.for
     - field.field.commerce_product_variation.pet_hygiene.grossweight
     - field.field.commerce_product_variation.pet_hygiene.height
@@ -189,6 +191,13 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_enable_as_gift:
+    type: boolean_checkbox
+    weight: 43
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_final_price:
     type: commerce_price_default
     weight: 3
@@ -261,6 +270,13 @@ content:
         youtube: youtube
       file_directory: 'video-thumbnails/[date:custom:Y]-[date:custom:m]'
       uri_scheme: public
+    third_party_settings: {  }
+  field_volume_unit:
+    type: number
+    weight: 44
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   for:
     type: string_textfield

@@ -7,7 +7,6 @@ label: 'Make Up'
 traits: {  }
 locked: false
 description: ''
-variationType: null
 variationTypes:
   - makeup
 multipleVariations: true

@@ -23,6 +23,7 @@ dependencies:
     - field.field.commerce_product_variation.fashion.field_collection
     - field.field.commerce_product_variation.fashion.field_cost_price
     - field.field.commerce_product_variation.fashion.field_discount_amount
+    - field.field.commerce_product_variation.fashion.field_enable_as_gift
     - field.field.commerce_product_variation.fashion.field_final_price
     - field.field.commerce_product_variation.fashion.field_gallery
     - field.field.commerce_product_variation.fashion.field_image
@@ -121,6 +122,7 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_gallery: true
   field_out_of_stock: true

@@ -1,0 +1,21 @@
+uuid: 9f604b10-7046-42e2-b544-c09388ed6d52
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.pet_accessories
+    - field.storage.commerce_product_variation.field_enable_as_gift
+id: commerce_product_variation.pet_accessories.field_enable_as_gift
+field_name: field_enable_as_gift
+entity_type: commerce_product_variation
+bundle: pet_accessories
+label: 'Enable as gift'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

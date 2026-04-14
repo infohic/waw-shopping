@@ -19,6 +19,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.field_collection
     - field.field.commerce_product_variation.grocery.field_cost_price
     - field.field.commerce_product_variation.grocery.field_discount_amount
+    - field.field.commerce_product_variation.grocery.field_enable_as_gift
     - field.field.commerce_product_variation.grocery.field_final_price
     - field.field.commerce_product_variation.grocery.field_gallery
     - field.field.commerce_product_variation.grocery.field_image
@@ -28,6 +29,7 @@ dependencies:
     - field.field.commerce_product_variation.grocery.field_stock
     - field.field.commerce_product_variation.grocery.field_supplier
     - field.field.commerce_product_variation.grocery.field_video
+    - field.field.commerce_product_variation.grocery.field_volume_unit
     - field.field.commerce_product_variation.grocery.imageready
     - field.field.commerce_product_variation.grocery.manufacturer
     - field.field.commerce_product_variation.grocery.materialiomi
@@ -101,6 +103,7 @@ hidden:
   field_collection: true
   field_cost_price: true
   field_discount_amount: true
+  field_enable_as_gift: true
   field_final_price: true
   field_gallery: true
   field_image: true
@@ -109,6 +112,7 @@ hidden:
   field_stock: true
   field_supplier: true
   field_video: true
+  field_volume_unit: true
   imageready: true
   langcode: true
   list_price: true

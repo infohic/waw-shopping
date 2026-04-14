@@ -7,7 +7,6 @@ label: 'Musical Instruments'
 traits: {  }
 locked: false
 description: ''
-variationType: null
 variationTypes:
   - musical_instruments
 multipleVariations: true

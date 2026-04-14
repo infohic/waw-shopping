@@ -166,11 +166,16 @@
                 <div class="waw-product-grid">
                   ${filteredProducts().map((item) => `
                     <article class="waw-product-card">
-                      <div class="waw-product-icon">${esc(item.icon)}</div>
+                      <div class="waw-product-image-wrap">
+                        ${item.image
+                          ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image">`
+                          : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
+                        ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
+                      </div>
                       <div class="waw-product-head">
                         <div>
                           <h3>${esc(item.name)}</h3>
-                          <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}</p>
+                          <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
                         </div>
                         <span>${esc(item.currency_code || state.currency)} ${esc(item.price)}</span>
                       </div>

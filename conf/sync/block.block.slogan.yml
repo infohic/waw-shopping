@@ -11,8 +11,8 @@ dependencies:
     - maison
 third_party_settings:
   block_classes:
-    content_class: mx-5
     block_class: mt-5
+    content_class: mx-5
 id: slogan
 theme: maison
 region: footer
@@ -24,7 +24,5 @@ settings:
   label: Slogan
   label_display: '0'
   provider: block_content
-  status: true
-  info: ''
   view_mode: full
 visibility: {  }
