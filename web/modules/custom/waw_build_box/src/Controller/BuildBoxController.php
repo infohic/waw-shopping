@@ -26,7 +26,7 @@ class BuildBoxController extends ControllerBase {
           'wawBuildBox' => [
             'catalogEndpoint' => '/api/waw-build-box/catalog',
             'submitEndpoint' => '/api/waw-build-box/submit',
-            'currency' => $config->get('currency') ?: 'USD',
+            'currency' => $config->get('currency') ?: '$',
             'deliveryFee' => (float) ($config->get('delivery_fee') ?: 8),
           ],
         ],

@@ -87,7 +87,7 @@ class BuildBoxSettingsForm extends ConfigFormBase {
     $form['currency'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Currency'),
-      '#default_value' => $config->get('currency') ?? 'USD',
+      '#default_value' => $config->get('currency') ?? '$',
       '#required' => TRUE,
     ];
     $form['box_variation_ids'] = [

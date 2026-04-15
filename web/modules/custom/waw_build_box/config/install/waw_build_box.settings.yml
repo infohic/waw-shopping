@@ -1,6 +1,6 @@
 store_id: null
 order_type: 'default'
 delivery_fee: 8
-currency: 'USD'
+currency: '$'
 box_variation_ids: []
 item_variation_ids: []

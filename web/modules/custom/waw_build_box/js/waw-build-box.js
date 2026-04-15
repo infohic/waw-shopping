@@ -24,7 +24,7 @@
           voiceMessage: true,
           ageConfirmed: false,
           deliveryFee: settings.deliveryFee || 8,
-          currency: settings.currency || 'USD',
+          currency: settings.currency || '$',
         };
 
         let catalog = null;
@@ -302,7 +302,6 @@
                 <div class="waw-header">
                   <div>
                     <p class="waw-eyebrow">WAW Gifts</p>
-                    <h1>Build Your Own Box</h1>
                     <p class="waw-subtitle">Drupal Commerce connected experience</p>
                   </div>
                   <div class="waw-step-nav">

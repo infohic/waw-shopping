@@ -25,7 +25,7 @@ class BuildBoxCatalogBuilder {
       'categories' => array_values(array_unique(array_merge(['All'], $this->getCategories($itemIds)))),
       'boxes' => $this->loadVariationData($boxIds),
       'products' => $this->loadVariationData($itemIds),
-      'currency' => $config->get('currency') ?: 'USD',
+      'currency' => $config->get('currency') ?: '$',
       'deliveryFee' => round((float) ($config->get('delivery_fee') ?: 8), 2),
     ];
   }
@@ -71,7 +71,21 @@ class BuildBoxCatalogBuilder {
   }
 
   protected function normalizeVariation(ProductVariationInterface $variation): array {
-    $price = $variation->getPrice();
+    // Use field_final_price (sale/promo price) if available, fall back to base price
+    $price = NULL;
+    if ($variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $price_item = $variation->get('field_final_price')->first();
+      if ($price_item) {
+        $price = new \Drupal\commerce_price\Price(
+          $price_item->get('number')->getValue(),
+          $price_item->get('currency_code')->getValue()
+        );
+      }
+    }
+    // Fallback to the standard commerce price
+    if ($price === NULL) {
+      $price = $variation->getPrice();
+    }
     $categories = $this->getCategoryData($variation);
     return [
       'id' => $variation->id(),
