@@ -1,0 +1,191 @@
+{#
+/**
+ * @file
+ * WAW Build Box override of views-view-table.html.twig for
+ * commerce_checkout_order_summary.
+ *
+ * Renders gift-box order items inside a visually distinct grouped section,
+ * separate from regular cart items — mirroring the cart form layout.
+ *
+ * Available variables (injected by waw_build_box_preprocess_views_view_table):
+ *   - waw_has_gift_box:  boolean, TRUE when the order contains build-box items.
+ *   - waw_gift_rows:     keyed array of rendered table rows for gift items.
+ *   - waw_regular_rows:  keyed array of rendered table rows for regular items.
+ *   - rows, columns, header, caption, etc. — standard views table variables.
+ */
+#}
+
+{# ── Gift Box group ───────────────────────────────────────────────────── #}
+{% if waw_has_gift_box %}
+  <div class="waw-checkout-gift-group">
+
+    <div class="waw-checkout-gift-group-header">
+      <span class="waw-checkout-gift-tag">🎁 {{ 'Gift Box'|t }}</span>
+      <div class="waw-checkout-gift-group-meta">
+        <strong>{{ 'Build Your Own Box'|t }}</strong>
+        <span>{{ 'These items are part of your curated gift box.'|t }}</span>
+      </div>
+    </div>
+
+    <table{{ attributes.addClass('waw-checkout-gift-table') }}>
+      {% if caption %}
+        <caption>{{ caption }}</caption>
+      {% endif %}
+
+      {% if headers %}
+        <thead>
+          <tr>
+            {% for key, column in headers %}
+              {% if column.default_classes %}
+                {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field', 'views-field-' ~ fields[key]])}) %}
+              {% endif %}
+              <th{{ column.attributes }}>{{- column.content -}}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+      {% endif %}
+
+      <tbody>
+        {# The gift box container row itself #}
+        {% for key, row in waw_gift_rows %}
+          {% if view.result[key].waw_build_box_is_box %}
+            <tr class="waw-checkout-gift-box-row">
+              {% for column in row.columns %}
+                {% if column.default_classes %}
+                  {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field'])}) %}
+                {% endif %}
+                <td{{ column.attributes }}>
+                  {% if column.wrapper_element %}
+                    <{{ column.wrapper_element }}>
+                    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                    </{{ column.wrapper_element }}>
+                  {% else %}
+                    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endif %}
+        {% endfor %}
+
+        {# Divider label before gift item rows #}
+        {% set has_items = false %}
+        {% for key, row in waw_gift_rows %}
+          {% if not view.result[key].waw_build_box_is_box %}{% set has_items = true %}{% endif %}
+        {% endfor %}
+        {% if has_items %}
+          <tr class="waw-checkout-gift-items-label-row">
+            <td colspan="{{ headers|length }}" class="waw-checkout-gift-items-label">
+              {{ 'Box Items'|t }}
+            </td>
+          </tr>
+        {% endif %}
+
+        {# Individual gift item rows #}
+        {% for key, row in waw_gift_rows %}
+          {% if not view.result[key].waw_build_box_is_box %}
+            <tr class="waw-checkout-gift-item-row">
+              {% for column in row.columns %}
+                {% if column.default_classes %}
+                  {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field'])}) %}
+                {% endif %}
+                <td{{ column.attributes }}>
+                  {% if column.wrapper_element %}
+                    <{{ column.wrapper_element }}>
+                    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                    </{{ column.wrapper_element }}>
+                  {% else %}
+                    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>{# /.waw-checkout-gift-group #}
+{% endif %}
+
+{# ── Regular (non-gift) items ─────────────────────────────────────────── #}
+{% if waw_regular_rows %}
+  <table{{ attributes.addClass('waw-checkout-regular-items') }}>
+    {% if caption %}
+      <caption>{{ caption }}</caption>
+    {% endif %}
+
+    {% if headers %}
+      <thead>
+        <tr>
+          {% for key, column in headers %}
+            {% if column.default_classes %}
+              {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field', 'views-field-' ~ fields[key]])}) %}
+            {% endif %}
+            <th{{ column.attributes }}>{{- column.content -}}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+    {% endif %}
+
+    <tbody>
+      {% for key, row in waw_regular_rows %}
+        <tr{{ row.attributes }}>
+          {% for column in row.columns %}
+            {% if column.default_classes %}
+              {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field'])}) %}
+            {% endif %}
+            <td{{ column.attributes }}>
+              {% if column.wrapper_element %}
+                <{{ column.wrapper_element }}>
+                {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                </{{ column.wrapper_element }}>
+              {% else %}
+                {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+{# ── Fallback: no grouping data at all (pure regular-only cart) ───────── #}
+{% if not waw_has_gift_box and not waw_regular_rows %}
+  <table{{ attributes }}>
+    {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+    {% if headers %}
+      <thead>
+        <tr>
+          {% for key, column in headers %}
+            {% if column.default_classes %}
+              {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field', 'views-field-' ~ fields[key]])}) %}
+            {% endif %}
+            <th{{ column.attributes }}>{{- column.content -}}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+    {% endif %}
+    <tbody>
+      {% for row in rows %}
+        <tr{{ row.attributes }}>
+          {% for column in row.columns %}
+            {% if column.default_classes %}
+              {%- set column = column|merge({'attributes': column.attributes.addClass(['views-field'])}) %}
+            {% endif %}
+            <td{{ column.attributes }}>
+              {% if column.wrapper_element %}
+                <{{ column.wrapper_element }}>
+                {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                </{{ column.wrapper_element }}>
+              {% else %}
+                {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

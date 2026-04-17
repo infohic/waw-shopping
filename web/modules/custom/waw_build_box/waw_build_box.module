@@ -6,6 +6,21 @@
  */
 
 /**
+ * Implements hook_theme_suggestions_views_view_table_alter().
+ *
+ * Adds a view-id–specific suggestion so Drupal auto-discovers:
+ *   views-view-table--commerce-cart-form.html.twig
+ *   views-view-table--commerce-checkout-order-summary.html.twig
+ * for the two views this module customises.
+ */
+function waw_build_box_theme_suggestions_views_view_table_alter(array &$suggestions, array $variables) {
+  $view = $variables['view'] ?? NULL;
+  if ($view && in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
+    $suggestions[] = 'views_view_table__' . $view->id();
+  }
+}
+
+/**
  * Implements hook_theme().
  */
 function waw_build_box_theme($existing, $type, $theme, $path) {
@@ -15,4 +30,123 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
       'template' => 'waw-build-box-page',
     ],
   ];
+}
+
+/**
+ * Implements hook_views_pre_render().
+ *
+ * Marks order items that belong to a WAW Build Box so the cart and checkout
+ * views can render them inside a distinct "Gift Box" group.
+ *
+ * Identification rules:
+ *  - waw_build_box_is_box = TRUE  → the variation bundle is 'gift_box'
+ *                                    (the physical gift box product itself).
+ *  - waw_build_box_item   = TRUE  → the variation has field_enable_as_gift = 1
+ *                                    AND the parent order carries a
+ *                                    field_build_box_payload (meaning the item
+ *                                    was added through the Build Your Own Box
+ *                                    flow, not as a standalone purchase).
+ *
+ * Regular cart items (no payload on the order, field_enable_as_gift = 0 or
+ * absent, bundle ≠ 'gift_box') are left untouched and render normally.
+ */
+function waw_build_box_views_pre_render(\Drupal\views\ViewExecutable $view) {
+  // Only act on Commerce cart or checkout order-item views.
+  if (!in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
+    return;
+  }
+
+  foreach ($view->result as $row) {
+    /** @var \Drupal\commerce_order\Entity\OrderItemInterface|null $order_item */
+    $order_item = $row->_entity ?? NULL;
+    if (!$order_item || !($order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface)) {
+      continue;
+    }
+
+    $purchased = $order_item->getPurchasedEntity();
+
+    // ── 1. Is this the gift box container? ──────────────────────────────
+    // The gift box is its own product variation bundle called 'gift_box'.
+    $is_box = $purchased && $purchased->bundle() === 'gift_box';
+     dd($is_box);
+    // ── 2. Is this a gift box item? ──────────────────────────────────────
+    // Gift items are regular product variations that have the
+    // field_enable_as_gift checkbox checked AND were added through the Build
+ 
+    // Your Own Box flow (identified by field_build_box_payload on the order).
+    $is_gift_item = FALSE;
+    if (!$is_box && $purchased) {
+      $has_enable_as_gift = $purchased->hasField('field_enable_as_gift')
+        && !$purchased->get('field_enable_as_gift')->isEmpty()
+        && (bool) $purchased->get('field_enable_as_gift')->value;
+
+      if ($has_enable_as_gift) {
+        $order = $order_item->getOrder();
+        $has_payload = $order
+          && $order->hasField('field_build_box_payload')
+          && !$order->get('field_build_box_payload')->isEmpty();
+
+        $is_gift_item = $has_payload;
+      }
+    }
+    // ── Annotate the result row ──────────────────────────────────────────
+    // waw_build_box_item  = TRUE for both the box itself and its items
+    //                       (controls which section the row lands in).
+    // waw_build_box_is_box = TRUE only for the box container row
+    //                        (controls the sub-row styling / label).
+    $row->waw_build_box_is_box  = $is_box;
+    $row->waw_build_box_item    = $is_box || $is_gift_item;
+
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view_table().
+ *
+ * Injects a waw_build_box_groups variable so the cart table Twig template
+ * can render a grouped layout: one "Gift Box" section (full-width, distinct
+ * styling) and one regular section for non-gift items.
+ */
+function waw_build_box_preprocess_views_view_table(&$variables) {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || !in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
+    return;
+  }
+
+  $gift_rows = [];
+  $regular_rows = [];
+
+  foreach ($variables['rows'] as $key => $row) {
+    $result_row = $view->result[$key] ?? NULL;
+    if ($result_row && !empty($result_row->waw_build_box_item)) {
+      $gift_rows[$key] = $row;
+      // Tag the rendered row with a CSS class so theming is possible even
+      // without a fully custom template.
+      $is_box = !empty($result_row->waw_build_box_is_box);
+      $variables['rows'][$key]['attributes']->addClass(
+        $is_box ? 'waw-gift-box-row waw-gift-group-row' : 'waw-gift-item-row waw-gift-group-row'
+      );
+    }
+    else {
+      $regular_rows[$key] = $row;
+    }
+  }
+
+  $variables['waw_gift_rows']    = $gift_rows;
+  $variables['waw_regular_rows'] = $regular_rows;
+  $variables['waw_has_gift_box'] = !empty($gift_rows);
+
+}
+
+/**
+ * Implements hook_preprocess_commerce_cart_form().
+ *
+ * Passes grouped-row info to the cart form template so it can render the
+ * "Gift Box" banner and separator without touching core templates.
+ */
+function waw_build_box_preprocess_commerce_cart_form(&$variables) {
+  // Nothing extra needed here — the table preprocessor above already
+  // annotates the rows. This hook exists as a placeholder for future
+  // cart-level metadata (e.g., showing the recipient name at the top of
+  // the gift group).
 }

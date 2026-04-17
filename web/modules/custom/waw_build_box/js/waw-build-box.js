@@ -275,10 +275,32 @@
                 <h2>Review your gift</h2>
                 <p>Final premium review before checkout.</p>
               </div>
+
+              <div class="waw-giftbox-section">
+                <div class="waw-giftbox-section-header">
+                  <span class="waw-giftbox-badge">🎁 Gift Box</span>
+                  <strong>${esc(state.selectedBox?.name || '')}</strong>
+                  <span class="waw-giftbox-section-price">${esc(state.currency)} ${esc(state.selectedBox?.price || 0)}</span>
+                </div>
+                <div class="waw-giftbox-items-row">
+                  ${state.cart.length ? state.cart.map((item, index) => `
+                    <div class="waw-giftbox-item-card">
+                      <div class="waw-giftbox-item-img-wrap">
+                        ${item.image
+                          ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-giftbox-item-img">`
+                          : `<span class="waw-giftbox-item-icon">${esc(item.icon)}</span>`}
+                      </div>
+                      <div class="waw-giftbox-item-meta">
+                        <span class="waw-giftbox-item-name">${esc(item.name)}</span>
+                        <span class="waw-giftbox-item-price">${esc(state.currency)} ${esc(item.price)}</span>
+                      </div>
+                    </div>
+                  `).join('') : '<p class="waw-empty-note">No items added.</p>'}
+                </div>
+              </div>
+
               <div class="waw-review-grid">
                 <div class="waw-review-card">
-                  <div><small>Selected box</small><strong>${esc(state.selectedBox?.name || '')}</strong></div>
-                  <div><small>Items</small><p>${state.cart.map((item) => `${esc(item.icon)} ${esc(item.name)}`).join(', ')}</p></div>
                   <div><small>Message</small><p>${esc(state.giftMessage)}</p></div>
                   <div><small>Delivery</small><p>${esc(state.deliveryDate)} · ${esc(state.timeSlot)}</p></div>
                 </div>
@@ -333,13 +355,22 @@
                   </div>
                   <div class="waw-preview-box">
                     <div class="waw-preview-inner">
+                      ${state.selectedBox?.image ? `
+                        <div class="waw-preview-box-img-wrap">
+                          <img src="${esc(state.selectedBox.image)}" alt="${esc(state.selectedBox.name)}" class="waw-preview-box-img">
+                        </div>` : ''}
                       <div class="waw-preview-meta">
                         <strong>${esc(state.selectedBox?.name || '')}</strong>
                         <span>${esc(state.selectedBox?.size || '')}</span>
                       </div>
                       <div class="waw-preview-grid">
                         ${state.cart.length
-                          ? state.cart.slice(0, 6).map((item) => `<div class="waw-preview-item">${esc(item.icon)}</div>`).join('')
+                          ? state.cart.slice(0, 6).map((item) => `
+                            <div class="waw-preview-item">
+                              ${item.image
+                                ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-preview-product-img">`
+                                : `<span class="waw-preview-item-icon">${esc(item.icon)}</span>`}
+                            </div>`).join('')
                           : '<div class="waw-preview-empty">Add items to fill your box</div>'}
                       </div>
                     </div>
@@ -348,13 +379,28 @@
 
                 <div class="waw-summary-card">
                   <h3>Your selections</h3>
-                  <div class="waw-summary-row"><span>Box</span><span>${esc(state.currency)} ${esc(state.selectedBox?.price || 0)}</span></div>
-                  ${state.cart.map((item, index) => `
-                    <div class="waw-summary-row">
-                      <button class="waw-summary-item" data-action="remove-product" data-index="${index}">${esc(item.icon)} ${esc(item.name)}</button>
-                      <span>${esc(state.currency)} ${esc(item.price)}</span>
+                  ${state.selectedBox ? `
+                    <div class="waw-summary-giftbox-group">
+                      <div class="waw-summary-giftbox-header">
+                        <span class="waw-summary-giftbox-label">🎁 Gift Box</span>
+                        <span class="waw-summary-giftbox-name">${esc(state.selectedBox.name)}</span>
+                        <span>${esc(state.currency)} ${esc(state.selectedBox.price)}</span>
+                      </div>
+                      ${state.cart.length ? `
+                        <div class="waw-summary-giftbox-items">
+                          ${state.cart.map((item, index) => `
+                            <div class="waw-summary-row waw-summary-row--boxitem">
+                              <button class="waw-summary-item" data-action="remove-product" data-index="${index}">
+                                ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-summary-item-img">` : `<span>${esc(item.icon)}</span>`}
+                                ${esc(item.name)}
+                              </button>
+                              <span>${esc(state.currency)} ${esc(item.price)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : '<p class="waw-empty-note waw-empty-note--indent">No items added yet</p>'}
                     </div>
-                  `).join('') || '<p class="waw-empty-note">No items added yet</p>'}
+                  ` : '<p class="waw-empty-note">No box selected</p>'}
                 </div>
 
                 <div class="waw-upsell-card">

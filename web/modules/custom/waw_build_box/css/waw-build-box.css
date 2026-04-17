@@ -797,3 +797,465 @@
   padding: 10px 12px;
   background: #fff5f5;
 }
+
+/* ── Gift Box Section — Review Step (full width) ─────────────────── */
+.waw-giftbox-section {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
+  border: 1.5px solid #f5d98a;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 4px;
+  box-sizing: border-box;
+}
+
+.waw-giftbox-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0d080;
+  flex-wrap: wrap;
+}
+
+.waw-giftbox-badge {
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.waw-giftbox-section-header strong {
+  font-size: 17px;
+  flex: 1;
+}
+
+.waw-giftbox-section-price {
+  font-weight: 600;
+  font-size: 15px;
+  color: #555;
+}
+
+.waw-giftbox-items-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.waw-giftbox-item-card {
+  display: flex;
+  flex-direction: column;
+  width: 130px;
+  background: #fff;
+  border: 1px solid #ece8d8;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  flex-shrink: 0;
+}
+
+.waw-giftbox-item-img-wrap {
+  width: 100%;
+  height: 100px;
+  background: #f5f5f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.waw-giftbox-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.waw-giftbox-item-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.waw-giftbox-item-meta {
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.waw-giftbox-item-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #222;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.waw-giftbox-item-price {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+/* ── Summary sidebar — Gift Box group ─────────────────────────────── */
+.waw-summary-giftbox-group {
+  border: 1.5px solid #f5d98a;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  background: #fffdf4;
+}
+
+.waw-summary-giftbox-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #fffbee 0%, #fff5cc 100%);
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0d880;
+  flex-wrap: wrap;
+}
+
+.waw-summary-giftbox-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9a7a00;
+  background: #ffeea3;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.waw-summary-giftbox-name {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  color: #222;
+}
+
+.waw-summary-giftbox-header > span:last-child {
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+}
+
+.waw-summary-giftbox-items {
+  padding: 8px 0;
+}
+
+.waw-summary-row--boxitem {
+  padding: 6px 14px;
+}
+
+.waw-summary-row--boxitem .waw-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  text-align: left;
+}
+
+.waw-summary-item-img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.waw-empty-note--indent {
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+/* ── Live Preview — box image & product images ──────────────────────── */
+.waw-preview-box-img-wrap {
+  width: 100%;
+  height: 90px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: #f0f0f0;
+}
+
+.waw-preview-box-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.waw-preview-item {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f5f5f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border: 1px solid #eee;
+}
+
+.waw-preview-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.waw-preview-item-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Cart & Checkout — Gift Box grouped layout
+   ========================================================================== */
+
+/* ── Shared gift-group wrapper (cart) ───────────────────────────────────── */
+.waw-cart-gift-group {
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
+  border: 1.5px solid #f5d98a;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.waw-cart-gift-group-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0d080;
+  flex-wrap: wrap;
+}
+
+.waw-gift-tag {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.waw-cart-gift-group-header > div:last-child h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.waw-cart-gift-group-header > div:last-child p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Gift box container row — slightly bolder weight */
+tr.waw-gift-box-row td {
+  font-weight: 600;
+  background: rgba(255, 245, 200, 0.45);
+}
+
+/* "Box Items" sub-header divider */
+td.waw-cart-gift-items-label {
+  padding: 6px 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9a7a00;
+  border-top: 1px dashed #f0d080;
+}
+
+/* Gift item rows — indented feel */
+tr.waw-gift-item-row td {
+  font-size: 13px;
+  padding-left: 12px;
+  color: #444;
+  border-top: none;
+}
+
+/* Regular-items table (cart) — sits below the gift group as normal */
+table.waw-cart-regular-items {
+  width: 100%;
+}
+
+/* ── Checkout order-summary gift group ──────────────────────────────────── */
+.waw-checkout-gift-group {
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
+  border: 1.5px solid #f5d98a;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.waw-checkout-gift-group-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0d080;
+  flex-wrap: wrap;
+}
+
+.waw-checkout-gift-tag {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.waw-checkout-gift-group-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.waw-checkout-gift-group-meta strong {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.waw-checkout-gift-group-meta span {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Table inside checkout gift group */
+table.waw-checkout-gift-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Gift box container row */
+tr.waw-checkout-gift-box-row td {
+  font-weight: 600;
+  background: rgba(255, 245, 200, 0.4);
+  padding: 8px 6px;
+}
+
+/* "Box Items" divider row */
+tr.waw-checkout-gift-items-label-row td.waw-checkout-gift-items-label {
+  padding: 6px 0 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9a7a00;
+  border-top: 1px dashed #f0d080;
+}
+
+/* Individual gift item rows */
+tr.waw-checkout-gift-item-row td {
+  font-size: 12px;
+  padding: 6px 6px 6px 14px;
+  color: #555;
+}
+
+/* Regular items table (checkout) */
+table.waw-checkout-regular-items {
+  width: 100%;
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .waw-cart-gift-group,
+  .waw-checkout-gift-group {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .waw-cart-gift-group-header,
+  .waw-checkout-gift-group-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* ── "Other Items" header shown when both groups co-exist (cart) ──────── */
+.waw-cart-regular-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+
+.waw-regular-tag {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #444;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Gift table inside the group wrapper — full width, collapse borders */
+.waw-cart-gift-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Make the gift group header flex row on wider screens */
+.waw-cart-gift-group-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.waw-cart-gift-group-meta strong {
+  font-size: 15px;
+  color: #1a1a1a;
+}
+
+.waw-cart-gift-group-meta span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Label row divider inside gift table */
+tr.waw-cart-gift-items-label-row td.waw-cart-gift-items-label {
+  padding: 6px 0 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9a7a00;
+  border-top: 1px dashed #f0d080;
+}
