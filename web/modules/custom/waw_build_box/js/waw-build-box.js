@@ -213,7 +213,6 @@
                     </label>
                   </div>
                   <div class="waw-side-stack">
-                    <label class="waw-toggle"><span><strong>Voice message</strong><small>Add an emotional touch</small></span><input type="checkbox" data-bind-check="voiceMessage" ${state.voiceMessage ? 'checked' : ''}></label>
                     <label class="waw-toggle"><span><strong>Surprise mode</strong><small>Hide product details on delivery</small></span><input type="checkbox" data-bind-check="surpriseMode" ${state.surpriseMode ? 'checked' : ''}></label>
                     <div class="waw-card-preview">
                       <p>To ${esc(state.recipient)},</p>
@@ -401,12 +400,6 @@
                       ` : '<p class="waw-empty-note waw-empty-note--indent">No items added yet</p>'}
                     </div>
                   ` : '<p class="waw-empty-note">No box selected</p>'}
-                </div>
-
-                <div class="waw-upsell-card">
-                  <p>✨ Recommended add-on</p>
-                  <small>Most customers add chocolate for a more complete gift.</small>
-                  <button class="waw-button waw-button--primary waw-button--full" data-action="quick-add-chocolate">Add Chocolate</button>
                 </div>
 
                 <div class="waw-total-card">

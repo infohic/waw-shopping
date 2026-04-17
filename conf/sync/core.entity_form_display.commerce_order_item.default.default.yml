@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - commerce_order.commerce_order_item_type.default
+    - field.field.commerce_order_item.default.field_build_box_group
     - field.field.commerce_order_item.default.field_cost_price
   module:
     - commerce_order
@@ -18,6 +19,14 @@ targetEntityType: commerce_order_item
 bundle: default
 mode: default
 content:
+  field_build_box_group:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_cost_price:
     type: commerce_price_default
     weight: 3

@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_order.commerce_order_item_type.default
     - core.entity_form_mode.commerce_order_item.add_to_cart
+    - field.field.commerce_order_item.default.field_build_box_group
     - field.field.commerce_order_item.default.field_cost_price
   module:
     - commerce_product
@@ -35,6 +36,7 @@ content:
 hidden:
   adjustments: true
   created: true
+  field_build_box_group: true
   field_cost_price: true
   status: true
   total_price: true
