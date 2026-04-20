@@ -15,7 +15,6 @@ function waw_build_box_views_pre_render(ViewExecutable $view) {
   foreach ($view->result as $row) {
 
     $order_item = $row->_relationship_entities['order_items'] ?? NULL;
-    
 
     if (!$order_item instanceof OrderItemInterface) {
       continue;
@@ -40,8 +39,8 @@ function waw_build_box_views_pre_render(ViewExecutable $view) {
     }
 
     $row->waw_group_id = $group_id;
-    $row->waw_is_box = $is_box;
-    $row->waw_is_gift = ($is_box || $is_gift_item);
+    $row->waw_is_box   = $is_box;
+    $row->waw_is_gift  = ($is_box || $is_gift_item);
   }
 }
 
@@ -52,30 +51,17 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
   return [
     'waw_build_box_page' => [
       'variables' => [],
-      'template' => 'waw-build-box-page',
-      'path' => $path . '/templates',
+      'template'  => 'waw-build-box-page',
+      'path'      => $path . '/templates',
     ],
-    'views_view_table__commerce_cart_custom' => [
-      'render element' => 'elements',
-      'base hook' => 'views_view_table',
-      'template' => 'views-view-table--commerce-cart-custom',
-      'path' => $path . '/templates',
-    ],
-
   ];
 }
-/**
- * Implements hook_theme_suggestions_views_view_table_alter().
- */
-function waw_build_box_theme_suggestions_views_view_table_alter(array &$suggestions, array $variables) {
-  $view = $variables['view'];
 
-  if ($view->id() === 'commerce_cart_form') {
-    $suggestions[] = 'views_view_table__commerce_cart_custom';
-  }
-}
 /**
  * Implements hook_preprocess_views_view_table().
+ *
+ * Adds CSS classes directly to the rows array (by reference) so the active
+ * theme's own table template picks them up. We never override the template.
  */
 function waw_build_box_preprocess_views_view_table(&$variables) {
 
@@ -85,10 +71,10 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
     return;
   }
 
-  $groups = [];
+  $groups  = [];
   $regular = [];
 
-  foreach ($variables['rows'] as $key => $row) {
+  foreach ($variables['rows'] as $key => &$row) {
 
     if (!isset($view->result[$key])) {
       continue;
@@ -101,27 +87,28 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
       $gid = $result->waw_group_id;
 
       if (!isset($groups[$gid])) {
-        $groups[$gid] = [
-          'box' => [],
-          'items' => [],
-        ];
+        $groups[$gid] = ['box' => [], 'items' => []];
       }
 
+      // Modify by reference so classes appear in the rendered output.
+      $row['attributes']->addClass('waw-gift-row');
+
       if (!empty($result->waw_is_box)) {
-        $groups[$gid]['box'][$key] = $row;
+        $row['attributes']->addClass('waw-gift-box-row');
+        $groups[$gid]['box'][$key] = $key;
       }
       else {
-        $groups[$gid]['items'][$key] = $row;
+        $row['attributes']->addClass('waw-gift-item-row');
+        $groups[$gid]['items'][$key] = $key;
       }
     }
     else {
-      $regular[$key] = $row;
+      $regular[$key] = $key;
     }
   }
+  unset($row); // Break the reference.
 
-  $variables['waw_gift_groups'] = $groups;
+  $variables['waw_gift_groups']  = $groups;
   $variables['waw_regular_rows'] = $regular;
   $variables['waw_has_gift_box'] = !empty($groups);
-
-
 }

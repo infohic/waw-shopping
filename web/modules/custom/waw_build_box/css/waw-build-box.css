@@ -1264,3 +1264,22 @@ tr.waw-cart-gift-items-label-row td.waw-cart-gift-items-label {
 .waw-cart-gift-group-header{display:flex;justify-content:space-between;align-items:center;padding:16px;font-weight:700;cursor:pointer}
 .waw-edit-box-link{font-size:14px;text-decoration:none}
 .waw-regular-products-separator{margin:24px 0 12px;padding-top:12px;border-top:2px dashed #ccc;font-weight:700}
+
+/* ── Gift row: force remove button visible regardless of theme CSS ── */
+tr.waw-gift-row td.views-field-remove-button,
+tr.waw-gift-box-row td.views-field-remove-button,
+tr.waw-gift-item-row td.views-field-remove-button {
+  display: table-cell !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+tr.waw-gift-row td.views-field-remove-button input.delete-order-item,
+tr.waw-gift-box-row td.views-field-remove-button input.delete-order-item,
+tr.waw-gift-item-row td.views-field-remove-button input.delete-order-item {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}

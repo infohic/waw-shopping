@@ -8,6 +8,7 @@ use Drupal\commerce_order\Entity\OrderInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\Url;
 
 class BuildBoxCartManager {
 
@@ -82,6 +83,8 @@ class BuildBoxCartManager {
       'status' => 'ok',
       'message' => 'Box added to cart',
       'cart_id' => $cart->id(),
+      'cart_url' => Url::fromRoute('commerce_cart.page')->toString(),
+      'checkout_url' => Url::fromRoute('commerce_checkout.form', ['commerce_order' => $cart->id(), 'step' => 'order_information'])->toString(),
     ];
   }
 

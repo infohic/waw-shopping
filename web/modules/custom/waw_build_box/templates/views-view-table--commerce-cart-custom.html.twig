@@ -1,96 +1,10 @@
-{% set allowed_fields = [
-  'remove_button',
-  'purchased_entity',
-  'purchased_entity_2',
-  'purchased_entity_1',
-  'unit_price__number',
-  'edit_quantity',
-  'total_price__number'
-] %}
+{#
+  This template is intentionally NOT registered via hook_theme() and NOT
+  suggested via hook_theme_suggestions_alter(). It exists only as a fallback
+  reference. The active theme's own cart table template is used instead so
+  that the Remove button, AJAX, and column layout all work exactly as the
+  theme intended.
 
-{% if waw_has_gift_box %}
-
-  {% for gid, group in waw_gift_groups %}
-    <h3>🎁 Gift Box</h3>
-
-    <table{{ attributes }}>
-      {% if header %}
-        <thead>
-          <tr>
-            {% for key, column in header %}
-              {% if key in allowed_fields %}
-                <th{{ column.attributes }}>
-                  {{ column.content }}
-                </th>
-              {% endif %}
-            {% endfor %}
-          </tr>
-        </thead>
-      {% endif %}
-
-      <tbody>
-
-        {% for row in group.box %}
-          <tr{{ row.attributes }}>
-            {% for key, column in row.columns %}
-              {% if key in allowed_fields %}
-                <td{{ column.attributes }}>
-                  {{ column.content }}
-                </td>
-              {% endif %}
-            {% endfor %}
-          </tr>
-        {% endfor %}
-
-        {% for row in group.items %}
-          <tr{{ row.attributes.addClass('gift-box-child') }}>
-            {% for key, column in row.columns %}
-              {% if key in allowed_fields %}
-                <td{{ column.attributes }}>
-                  {{ column.content }}
-                </td>
-              {% endif %}
-            {% endfor %}
-          </tr>
-        {% endfor %}
-
-      </tbody>
-    </table>
-  {% endfor %}
-
-{% endif %}
-
-{% if waw_regular_rows %}
-  <h3>Other Items</h3>
-
-  <table{{ attributes }}>
-    {% if header %}
-      <thead>
-        <tr>
-          {% for key, column in header %}
-            {% if key in allowed_fields %}
-              <th{{ column.attributes }}>
-                {{ column.content }}
-              </th>
-            {% endif %}
-          {% endfor %}
-        </tr>
-      </thead>
-    {% endif %}
-
-    <tbody>
-      {% for row in waw_regular_rows %}
-        <tr{{ row.attributes }}>
-          {% for key, column in row.columns %}
-            {% if key in allowed_fields %}
-              <td{{ column.attributes }}>
-                {{ column.content }}
-              </td>
-            {% endif %}
-          {% endfor %}
-        </tr>
-      {% endfor %}
-    </tbody>
-
-  </table>
-{% endif %}
+  Row-level classes (waw-gift-row, waw-gift-box-row, waw-gift-item-row) are
+  added in PHP preprocess so themes can style gift box groups via CSS.
+#}

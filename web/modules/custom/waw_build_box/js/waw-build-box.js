@@ -306,7 +306,7 @@
                 <div class="waw-checkout-card">
                   <small>Ready to send</small>
                   <strong>${esc(state.currency)} ${esc(total())}</strong>
-                  <button class="waw-button waw-button--light" data-action="submit-order">Proceed to Checkout</button>
+                  <button class="waw-button waw-button--light" data-action="proceed-to-checkout">Proceed to Checkout</button>
                 </div>
               </div>
             </section>`;
@@ -488,58 +488,67 @@
             });
           });
 
-          root.querySelectorAll('[data-action="submit-order"]').forEach((el) => {
-            el.addEventListener('click', async () => {
-              if (el.dataset.submitting) return;
-              const restricted = hasRestrictedItems();
-              if (!state.selectedBox) { alert('Please select a box before continuing.'); return; }
-              if (!state.cart.length) { alert('Please add at least one product to your box.'); return; }
-              if (restricted && !state.ageConfirmed) { alert('Age confirmation is required for restricted items.'); return; }
+          const submitToCart = async (el, redirectTo) => {
+            if (el.dataset.submitting) return;
+            if (!state.selectedBox) { alert('Please select a box before continuing.'); return; }
+            if (!state.cart.length) { alert('Please add at least one product to your box.'); return; }
+            if (hasRestrictedItems() && !state.ageConfirmed) { alert('Age confirmation is required for restricted items.'); return; }
 
-              const payload = {
-                selectedBox: state.selectedBox,
-                cart: state.cart,
-                recipient: state.recipient,
-                sender: state.sender,
-                giftMessage: state.giftMessage,
-                deliveryDate: state.deliveryDate,
-                timeSlot: state.timeSlot,
-                surpriseMode: state.surpriseMode,
-                voiceMessage: state.voiceMessage,
-                ageConfirmed: state.ageConfirmed,
-                subtotal: subtotal(),
-                total: total(),
-              };
+            const payload = {
+              selectedBox: state.selectedBox,
+              cart: state.cart,
+              recipient: state.recipient,
+              sender: state.sender,
+              giftMessage: state.giftMessage,
+              deliveryDate: state.deliveryDate,
+              timeSlot: state.timeSlot,
+              surpriseMode: state.surpriseMode,
+              voiceMessage: state.voiceMessage,
+              ageConfirmed: state.ageConfirmed,
+              subtotal: subtotal(),
+              total: total(),
+            };
 
-              el.dataset.submitting = '1';
-              el.disabled = true;
-              el.textContent = 'Adding…';
+            el.dataset.submitting = '1';
+            el.disabled = true;
+            const originalText = el.textContent;
+            el.textContent = 'Adding…';
 
+            let result = null;
+            let fallbackText = null;
+            try {
               const submitResponse = await fetch(settings.submitEndpoint, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(payload),
               });
-
-              let result = null;
-              let fallbackText = null;
               try { result = await submitResponse.json(); }
               catch (e) {
-                result = null;
-                try { fallbackText = await submitResponse.text(); }
-                catch (e2) { fallbackText = null; }
+                try { fallbackText = await submitResponse.text(); } catch (e2) {}
               }
+              if (submitResponse.ok && result?.status === 'ok') {
+                const url = redirectTo === 'checkout' ? result.checkout_url : result.cart_url;
+                if (url) { window.location.href = url; return; }
+              }
+            } catch (e) {
+              fallbackText = e.message;
+            }
 
-              if (submitResponse.ok && result?.status === 'ok' && result.checkout_url) {
-                window.location.href = result.checkout_url;
-                return;
-              }
-              delete el.dataset.submitting;
-              el.disabled = false;
-              el.textContent = 'Add to Cart';
-              alert(result?.message || fallbackText || 'Unable to add to cart');
-            });
+            delete el.dataset.submitting;
+            el.disabled = false;
+            el.textContent = originalText;
+            alert(result?.message || fallbackText || 'Unable to add to cart.');
+          };
+
+          // "Add to Cart" footer button → go to /cart
+          root.querySelectorAll('[data-action="submit-order"]').forEach((el) => {
+            el.addEventListener('click', () => submitToCart(el, 'cart'));
+          });
+
+          // "Proceed to Checkout" review button → go to /checkout/{id}
+          root.querySelectorAll('[data-action="proceed-to-checkout"]').forEach((el) => {
+            el.addEventListener('click', () => submitToCart(el, 'checkout'));
           });
         };
 
