@@ -596,13 +596,14 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
           $attribute = new Weight($attribute[0], WeightUnit::KILOGRAM);
           $variation->set('weight', $attribute);
         }
-        // Boolean field
-        if ($fieldName == 'enable_as_gift') {
-          $variation->set('field_enable_as_gift', (bool) filter_var($attribute, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+        // Gift box boolean from API field EnaAsGif
+        if ($fieldName == 'enaasgif') {
+          $variation->set('field_enable_as_gift', (bool) $attribute);
           continue;
         }
-        // Numeric field
-        if ($fieldName == 'volume_unit') {
+
+        // Volume unit from API field VolumeUnit
+        if ($fieldName == 'volumeunit') {
           $variation->set('field_volume_unit', is_numeric($attribute) ? (float) $attribute : NULL);
           continue;
         }
@@ -669,16 +670,16 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     } else {
       $variation->set('salemessage', NULL);
     }
-     // Enable As Gift
-    if (isset($value['attr']['Enable_As_Gift'])) {
-      $variation->set('field_enable_as_gift', (bool) filter_var($value['attr']['Enable_As_Gift'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+    // Enable As Gift
+    if (isset($value['attr']['EnaAsGif'])) {
+      $variation->set('field_enable_as_gift', (bool) $value['attr']['EnaAsGif']);
     } else {
       $variation->set('field_enable_as_gift', FALSE);
     }
 
     // Volume Unit
-    if (isset($value['attr']['Volume_Unit']) && is_numeric($value['attr']['Volume_Unit'])) {
-      $variation->set('field_volume_unit', (float) $value['attr']['Volume_Unit']);
+    if (isset($value['attr']['VolumeUnit']) && is_numeric($value['attr']['VolumeUnit'])) {
+      $variation->set('field_volume_unit', (float) $value['attr']['VolumeUnit']);
     } else {
       $variation->set('field_volume_unit', NULL);
     }

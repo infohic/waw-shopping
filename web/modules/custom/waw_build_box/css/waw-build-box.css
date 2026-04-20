@@ -1410,13 +1410,3 @@ table.waw-cart-header-table th {
   .waw-checkout-gift-item-rows { padding-left: 12px; padding-right: 12px; }
   .waw-checkout-gift-item-rows { padding-left: 20px; }
 }
-.waw-other-items-heading {
-  font-size: 25px;
-  font-weight: 700;
-  color: #1f2d3d;
-}
-waw-checkout-gift-header {
-  font-size: 25px;
-  font-weight: 700;
-  color: #1f2d3d;
-}
