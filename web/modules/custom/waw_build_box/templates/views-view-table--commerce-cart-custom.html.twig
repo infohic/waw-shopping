@@ -1,10 +1,149 @@
-{#
-  This template is intentionally NOT registered via hook_theme() and NOT
-  suggested via hook_theme_suggestions_alter(). It exists only as a fallback
-  reference. The active theme's own cart table template is used instead so
-  that the Remove button, AJAX, and column layout all work exactly as the
-  theme intended.
+{%- set classes = [
+  'cols-' ~ header|length,
+  responsive ? 'responsive-enabled' : '',
+  sticky ? 'sticky-enabled' : '',
+] -%}
 
-  Row-level classes (waw-gift-row, waw-gift-box-row, waw-gift-item-row) are
-  added in PHP preprocess so themes can style gift box groups via CSS.
-#}
+{% if waw_has_gift_box %}
+  {% for gid, group in waw_gift_groups %}
+
+    <div class="waw-cart-gift-group">
+      <div class="waw-cart-gift-group-header">🎁 {{ 'Gift Box'|t }}</div>
+
+      <table{{ attributes.addClass(classes) }}>
+        {% if header %}
+          <thead>
+            <tr>
+              {% for key, column in header %}
+                {% if column.default_classes %}
+                  {% set column_classes = ['views-field', 'views-field-' ~ key] %}
+                {% endif %}
+                <th{{ column.attributes.addClass(column_classes) }}>
+                  {% if column.wrapper_element %}
+                    <{{ column.wrapper_element }}>
+                  {% endif %}
+                  {% if column.url %}
+                    <a href="{{ column.url }}" title="{{ column.title }}">{{ column.label }}</a><span class="tablesort-indicator"></span>
+                  {% else %}
+                    {{ column.label }}
+                  {% endif %}
+                  {% if column.wrapper_element %}
+                    </{{ column.wrapper_element }}>
+                  {% endif %}
+                </th>
+              {% endfor %}
+            </tr>
+          </thead>
+        {% endif %}
+        <tbody>
+          {% for row in group.box %}
+            <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
+              {% for key, column in row.columns %}
+                {% if column.default_classes %}
+                  {% set column_classes = ['views-field'] %}
+                  {% for field in column.fields %}
+                    {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
+                  {% endfor %}
+                {% endif %}
+                <td{{ column.attributes.addClass(column_classes) }}>
+                  {% if column.wrapper_element %}
+                    <{{ column.wrapper_element }}>
+                  {% endif %}
+                  {% for content in column.content %}
+                    {{ content.separator }}{{ content.field_output }}
+                  {% endfor %}
+                  {% if column.wrapper_element %}
+                    </{{ column.wrapper_element }}>
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+
+          {% for row in group.items %}
+            <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
+              {% for key, column in row.columns %}
+                {% if column.default_classes %}
+                  {% set column_classes = ['views-field'] %}
+                  {% for field in column.fields %}
+                    {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
+                  {% endfor %}
+                {% endif %}
+                <td{{ column.attributes.addClass(column_classes) }}>
+                  {% if column.wrapper_element %}
+                    <{{ column.wrapper_element }}>
+                  {% endif %}
+                  {% for content in column.content %}
+                    {{ content.separator }}{{ content.field_output }}
+                  {% endfor %}
+                  {% if column.wrapper_element %}
+                    </{{ column.wrapper_element }}>
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  {% endfor %}
+{% endif %}
+
+{% if waw_regular_rows %}
+  {% if waw_has_gift_box %}
+    <h3 class="waw-other-items-heading">{{ 'Other Items'|t }}</h3>
+  {% endif %}
+
+  <table{{ attributes.addClass(classes) }}>
+    {% if header %}
+      <thead>
+        <tr>
+          {% for key, column in header %}
+            {% if column.default_classes %}
+              {% set column_classes = ['views-field', 'views-field-' ~ key] %}
+            {% endif %}
+            <th{{ column.attributes.addClass(column_classes) }}>
+              {% if column.wrapper_element %}
+                <{{ column.wrapper_element }}>
+              {% endif %}
+              {% if column.url %}
+                <a href="{{ column.url }}" title="{{ column.title }}">{{ column.label }}</a><span class="tablesort-indicator"></span>
+              {% else %}
+                {{ column.label }}
+              {% endif %}
+              {% if column.wrapper_element %}
+                </{{ column.wrapper_element }}>
+              {% endif %}
+            </th>
+          {% endfor %}
+        </tr>
+      </thead>
+    {% endif %}
+    <tbody>
+      {% for row in waw_regular_rows %}
+        <tr{{ row.attributes }}>
+          {% for key, column in row.columns %}
+            {% if column.default_classes %}
+              {% set column_classes = ['views-field'] %}
+              {% for field in column.fields %}
+                {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
+              {% endfor %}
+            {% endif %}
+            <td{{ column.attributes.addClass(column_classes) }}>
+              {% if column.wrapper_element %}
+                <{{ column.wrapper_element }}>
+              {% endif %}
+              {% for content in column.content %}
+                {{ content.separator }}{{ content.field_output }}
+              {% endfor %}
+              {% if column.wrapper_element %}
+                </{{ column.wrapper_element }}>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

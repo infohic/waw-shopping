@@ -7,40 +7,30 @@ use Drupal\commerce_order\Entity\OrderItemInterface;
  * Implements hook_views_pre_render().
  */
 function waw_build_box_views_pre_render(ViewExecutable $view) {
-
   if (!in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
     return;
   }
-
   foreach ($view->result as $row) {
-
     $order_item = $row->_relationship_entities['order_items'] ?? NULL;
-
     if (!$order_item instanceof OrderItemInterface) {
       continue;
     }
-
     $purchased = $order_item->getPurchasedEntity();
     if (!$purchased) {
       continue;
     }
-
     $is_box = $purchased->bundle() === 'gift_box';
-
     $is_gift_item =
       $purchased->hasField('field_enable_as_gift') &&
       !$purchased->get('field_enable_as_gift')->isEmpty() &&
       (bool) $purchased->get('field_enable_as_gift')->value;
-
     $group_id = NULL;
-
     if ($order_item->hasField('field_build_box_group') && !$order_item->get('field_build_box_group')->isEmpty()) {
       $group_id = $order_item->get('field_build_box_group')->value;
     }
-
     $row->waw_group_id = $group_id;
-    $row->waw_is_box   = $is_box;
-    $row->waw_is_gift  = ($is_box || $is_gift_item);
+    $row->waw_is_box = $is_box;
+    $row->waw_is_gift = ($is_box || $is_gift_item);
   }
 }
 
@@ -51,64 +41,102 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
   return [
     'waw_build_box_page' => [
       'variables' => [],
-      'template'  => 'waw-build-box-page',
-      'path'      => $path . '/templates',
+      'template' => 'waw-build-box-page',
+      'path' => $path . '/templates',
+    ],
+    // Cart page — table style view.
+    'views_view_table__commerce_cart_custom' => [
+      'render element' => 'elements',
+      'base hook' => 'views_view_table',
+      'template' => 'views-view-table--commerce-cart-custom',
+      'path' => $path . '/templates',
+    ],
+    // Checkout summary — unformatted style view.
+    'views_view_unformatted__commerce_checkout_custom' => [
+      'render element' => 'elements',
+      'base hook' => 'views_view_unformatted',
+      'template' => 'views-view-unformatted--commerce-checkout-custom',
+      'path' => $path . '/templates',
     ],
   ];
 }
 
 /**
+ * Implements hook_theme_suggestions_views_view_table_alter().
+ */
+function waw_build_box_theme_suggestions_views_view_table_alter(array &$suggestions, array $variables) {
+  $view = $variables['view'];
+  if ($view->id() === 'commerce_cart_form') {
+    $suggestions[] = 'views_view_table__commerce_cart_custom';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_views_view_unformatted_alter().
+ */
+function waw_build_box_theme_suggestions_views_view_unformatted_alter(array &$suggestions, array $variables) {
+  $view = $variables['view'] ?? NULL;
+  if ($view && $view->id() === 'commerce_checkout_order_summary') {
+    $suggestions[] = 'views_view_unformatted__commerce_checkout_custom';
+  }
+}
+
+/**
  * Implements hook_preprocess_views_view_table().
- *
- * Adds CSS classes directly to the rows array (by reference) so the active
- * theme's own table template picks them up. We never override the template.
+ * Groups cart rows into gift box groups and regular items.
  */
 function waw_build_box_preprocess_views_view_table(&$variables) {
-
   $view = $variables['view'] ?? NULL;
-
-  if (!$view || !in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
+  if (!$view || $view->id() !== 'commerce_cart_form') {
     return;
   }
-
-  $groups  = [];
-  $regular = [];
-
-  foreach ($variables['rows'] as $key => &$row) {
-
-    if (!isset($view->result[$key])) {
-      continue;
-    }
-
-    $result = $view->result[$key];
-
-    if (!empty($result->waw_group_id)) {
-
-      $gid = $result->waw_group_id;
-
-      if (!isset($groups[$gid])) {
-        $groups[$gid] = ['box' => [], 'items' => []];
-      }
-
-      // Modify by reference so classes appear in the rendered output.
-      $row['attributes']->addClass('waw-gift-row');
-
-      if (!empty($result->waw_is_box)) {
-        $row['attributes']->addClass('waw-gift-box-row');
-        $groups[$gid]['box'][$key] = $key;
-      }
-      else {
-        $row['attributes']->addClass('waw-gift-item-row');
-        $groups[$gid]['items'][$key] = $key;
-      }
-    }
-    else {
-      $regular[$key] = $key;
-    }
-  }
-  unset($row); // Break the reference.
-
+  [$groups, $regular] = _waw_build_box_group_rows($view, $variables['rows']);
   $variables['waw_gift_groups']  = $groups;
   $variables['waw_regular_rows'] = $regular;
   $variables['waw_has_gift_box'] = !empty($groups);
+}
+
+/**
+ * Implements hook_preprocess_views_view_unformatted().
+ * Groups checkout summary rows into gift box groups and regular items.
+ */
+function waw_build_box_preprocess_views_view_unformatted(&$variables) {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || $view->id() !== 'commerce_checkout_order_summary') {
+    return;
+  }
+  [$groups, $regular] = _waw_build_box_group_rows($view, $variables['rows']);
+  $variables['waw_gift_groups']  = $groups;
+  $variables['waw_regular_rows'] = $regular;
+  $variables['waw_has_gift_box'] = !empty($groups);
+}
+
+/**
+ * Helper: split view rows into gift groups and regular rows.
+ */
+function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
+  $groups  = [];
+  $regular = [];
+  foreach ($rows as $key => $row) {
+    if (!isset($view->result[$key])) {
+      continue;
+    }
+    $result = $view->result[$key];
+    if (!empty($result->waw_group_id)) {
+      $gid = $result->waw_group_id;
+      if (!isset($groups[$gid])) {
+        $groups[$gid] = ['box' => [], 'items' => []];
+      }
+      if (!empty($result->waw_is_box)) {
+        $groups[$gid]['box'][$key] = $row;
+      }
+      else {
+        $groups[$gid]['items'][$key] = $row;
+      }
+    }
+    else {
+      $regular[$key] = $row;
+    }
+  }
+  return [$groups, $regular];
 }
