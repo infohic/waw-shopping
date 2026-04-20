@@ -5,33 +5,35 @@
 ] -%}
 
 {#
-  Render one shared header row outside all tables, styled to span full width.
-  This avoids mutating column.attributes across multiple table loops.
+  Map field keys to display labels.
+  Labels are hardcoded because the View has column labels disabled.
 #}
-{% if header %}
-  <table class="waw-cart-header-table {{ classes|join(' ') }}">
-    <thead>
-      <tr>
-        {% for key, column in header %}
-          <th>
-            {%- if column.url -%}
-              <a href="{{ column.url }}" title="{{ column.title }}">{{ column.label }}</a>
-            {%- else -%}
-              {{ column.label }}
-            {%- endif -%}
-          </th>
-        {% endfor %}
-      </tr>
-    </thead>
-  </table>
-{% endif %}
+{% set field_labels = {
+  'purchased_entity':    'Product'|t,
+  'purchased_entity_1':  'Discount'|t,
+  'purchased_entity_2':  'Original Price'|t,
+  'unit_price__number':  'Final Price'|t,
+  'edit_quantity':       'Quantity'|t,
+  'total_price__number': 'Total'|t,
+} %}
+
+{# Capture thead once as a variable to reuse across all tables #}
+{% set thead %}
+<thead>
+  <tr>
+    {% for key, column in header %}
+      <th class="views-field views-field-{{ key }}">{{ field_labels[key] is defined ? field_labels[key] : column.label }}</th>
+    {% endfor %}
+  </tr>
+</thead>
+{% endset %}
 
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
-
     <div class="waw-cart-gift-group">
       <div class="waw-cart-gift-group-header">🎁 {{ 'Gift Box'|t }}</div>
       <table class="{{ classes|join(' ') }}">
+        {{ thead }}
         <tbody>
           {% for row in group.box %}
             <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
@@ -58,7 +60,6 @@
         </tbody>
       </table>
     </div>
-
   {% endfor %}
 {% endif %}
 
@@ -67,6 +68,7 @@
     <h3 class="waw-other-items-heading">{{ 'Other Items'|t }}</h3>
   {% endif %}
   <table class="{{ classes|join(' ') }}">
+    {{ thead }}
     <tbody>
       {% for row in waw_regular_rows %}
         <tr{{ row.attributes }}>

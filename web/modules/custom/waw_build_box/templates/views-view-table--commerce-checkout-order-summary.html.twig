@@ -1,0 +1,43 @@
+
+{% if waw_has_gift_box %}
+  {% for group_id, group in waw_gift_groups %}
+    <details class="waw-cart-gift-group" open>
+      <summary class="waw-cart-gift-group-header">
+        <span class="waw-gift-tag">🎁 {{ 'Gift Box'|t }} #{{ loop.index }}</span>
+        <a href="{{ path('waw_build_box.page') }}" class="waw-edit-box-link">{{ 'Edit Box'|t }}</a>
+      </summary>
+      <table class="waw-cart-gift-table cols-{{ headers|length }}">
+        {% if headers %}<thead><tr>{% for key, column in headers %}<th{{ column.attributes }}>{{ column.content }}</th>{% endfor %}</tr></thead>{% endif %}
+        <tbody>
+          {% for key,row in group.box_rows|merge(group.item_rows) %}
+            <tr{{ row.attributes }}>
+              {% for column in row.columns %}
+                <td{{ column.attributes }}>
+                  {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  {% endfor %}
+{% endif %}
+
+{% if waw_regular_rows %}
+<div class="waw-regular-products-group">
+  {% if waw_has_gift_box %}<div class="waw-regular-products-separator">{{ 'Other Items'|t }}</div>{% endif %}
+  <table{{ attributes }}>
+    {% if headers %}<thead><tr>{% for key, column in headers %}<th{{ column.attributes }}>{{ column.content }}</th>{% endfor %}</tr></thead>{% endif %}
+    <tbody>
+      {% for key,row in waw_regular_rows %}
+      <tr{{ row.attributes }}>
+        {% for column in row.columns %}
+        <td{{ column.attributes }}>{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
