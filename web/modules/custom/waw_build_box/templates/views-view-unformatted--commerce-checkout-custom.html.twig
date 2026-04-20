@@ -1,50 +1,42 @@
 {#
-  Checkout order summary — grouped view.
-
-  Variables available (set by waw_build_box_preprocess_views_view_unformatted()):
-    waw_has_gift_box   – TRUE when at least one gift-box group exists.
-    waw_gift_groups    – keyed array of groups; each group has:
-                           group.box   – rows whose product bundle is 'gift_box'
-                           group.items – rows that belong to the box (gift items)
-    waw_regular_rows   – rows that are NOT part of any gift-box group.
-
-  Each row (views_view_unformatted) exposes:
-    row.attributes  – HTML attributes for the row wrapper
-    row.content     – the rendered row output (already a render array / string)
+  Checkout order summary — groups gift box items under a heading,
+  then lists regular items. Row content is rendered exactly as
+  the stock views-view-unformatted.html.twig does it.
 #}
 
 {% if waw_has_gift_box %}
-  {% for group_id, group in waw_gift_groups %}
-    {% set merged_rows = group.box|merge(group.items) %}
+  {% for gid, group in waw_gift_groups %}
 
-    {% if merged_rows %}
-      <div class="waw-checkout-gift-group">
-        <div class="waw-checkout-gift-group-header">
-          <span class="waw-gift-tag">🎁 {{ 'Gift Box'|t }} #{{ loop.index }}</span>
+    <div class="waw-checkout-gift-group">
+      <div class="waw-checkout-gift-header">🎁 {{ 'Gift Box'|t }}</div>
+
+      {% for row in group.box %}
+        <div{{ row.attributes.addClass('views-row', 'waw-gift-box-row') }}>
+          {{ row.content }}
         </div>
+      {% endfor %}
 
-        {% for key, row in merged_rows %}
-          <div{{ row.attributes.addClass('waw-checkout-gift-row') }}>
-            {{ row.content }}
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
+      {% for row in group.items %}
+        <div{{ row.attributes.addClass('views-row', 'waw-gift-item-row') }}>
+          {{ row.content }}
+        </div>
+      {% endfor %}
+
+    </div>
+
   {% endfor %}
 {% endif %}
 
 {% if waw_regular_rows %}
-  <div class="waw-checkout-regular-group">
-    {% if waw_has_gift_box %}
-      <div class="waw-checkout-regular-separator">
-        {{ 'Other Items'|t }}
-      </div>
-    {% endif %}
 
-    {% for key, row in waw_regular_rows %}
-      <div{{ row.attributes }}>
-        {{ row.content }}
-      </div>
-    {% endfor %}
-  </div>
+  {% if waw_has_gift_box %}
+    <div class="waw-checkout-other-items-heading">{{ 'Other Items'|t }}</div>
+  {% endif %}
+
+  {% for row in waw_regular_rows %}
+    <div{{ row.attributes.addClass('views-row') }}>
+      {{ row.content }}
+    </div>
+  {% endfor %}
+
 {% endif %}

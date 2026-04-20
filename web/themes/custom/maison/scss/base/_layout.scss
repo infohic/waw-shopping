@@ -20,9 +20,12 @@ div#edit-shipping-information-shipping-profile-address-0-address-country-code {
     background-color: #2eabe3;
     border: none;
 }
-// .waw-gift-box-row .field.field--name-title.field--type-string.field--label-hidden.field__item {
-//     display: none;
-// }
+.views-field-purchased-entity-2 .field.field--name-title.field--type-string.field--label-hidden.field__item {
+    display: none;
+}
+.views-field-purchased-entity-1 .field.field--name-title.field--type-string.field--label-hidden.field__item {
+    display: none;
+}
 .waw-cart-gift-group-header {
     font-size: 30px;
 }

@@ -389,11 +389,14 @@
                         <div class="waw-summary-giftbox-items">
                           ${state.cart.map((item, index) => `
                             <div class="waw-summary-row waw-summary-row--boxitem">
-                              <button class="waw-summary-item" data-action="remove-product" data-index="${index}">
+                              <div class="waw-summary-item">
                                 ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-summary-item-img">` : `<span>${esc(item.icon)}</span>`}
-                                ${esc(item.name)}
-                              </button>
-                              <span>${esc(state.currency)} ${esc(item.price)}</span>
+                                <span class="waw-summary-item-name">${esc(item.name)}</span>
+                              </div>
+                              <div class="waw-summary-item-right">
+                                <span>${esc(state.currency)} ${esc(item.price)}</span>
+                                <button class="waw-summary-remove" data-action="remove-product" data-index="${index}" title="Remove">✕</button>
+                              </div>
                             </div>
                           `).join('')}
                         </div>
