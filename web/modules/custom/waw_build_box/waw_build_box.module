@@ -2,6 +2,7 @@
 
 use Drupal\views\ViewExecutable;
 use Drupal\commerce_order\Entity\OrderItemInterface;
+use Drupal\commerce_order\Entity\OrderItem;
 
 /**
  * Implements hook_views_pre_render().
@@ -139,4 +140,63 @@ function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
     }
   }
   return [$groups, $regular];
+}
+
+/**
+ * Implements hook_preprocess_commerce_order_total_summary().
+ *
+ * Calculates the discount amount across all order items and exposes it as
+ * $variables['discount_amount'] (formatted string) for the order-total
+ * summary template.  This mirrors the logic in the theme's
+ * maison_preprocess_commerce_order_total_summary() so the discount is
+ * available whether or not the theme hook fires first.
+ *
+ * The theme-level implementation remains authoritative; this module-level
+ * hook only sets the variable when it has not already been populated.
+ */
+function waw_build_box_preprocess_commerce_order_total_summary(&$variables) {
+  // Don't overwrite a value the theme already computed.
+  if (!empty($variables['discount_amount'])) {
+    return;
+  }
+
+  $order = $variables['order_entity'] ?? NULL;
+  if (!$order) {
+    return;
+  }
+
+  // Collect all order-item IDs from the order.
+  $order_item_refs = $order->get('order_items')->getValue();
+  $order_item_ids  = array_column($order_item_refs, 'target_id');
+  if (empty($order_item_ids)) {
+    return;
+  }
+
+  /** @var \Drupal\commerce_order\Entity\OrderItem[] $order_items */
+  $order_items = OrderItem::loadMultiple($order_item_ids);
+
+  $discount_amount   = 0;
+  $unit_price_currency = NULL;
+
+  foreach ($order_items as $order_item) {
+    $quantity   = $order_item->getQuantity();
+    $unit_price = $order_item->getUnitPrice();
+    if ($unit_price && !$unit_price_currency) {
+      $unit_price_currency = $unit_price->getCurrencyCode();
+    }
+    // DiscountCalculation is a theme-layer helper; guard the call so the
+    // module stays functional even when the class is not available.
+    if (class_exists('\Drupal\maison\Helpers\DiscountCalculation')) {
+      $discount_amount += \Drupal\maison\Helpers\DiscountCalculation::calculate($order_item, $quantity);
+    }
+  }
+
+  if ($discount_amount !== 0 && $unit_price_currency) {
+    /** @var \Drupal\commerce_price\CurrencyFormatterInterface $currency_formatter */
+    $currency_formatter = \Drupal::service('commerce_price.currency_formatter');
+    $variables['discount_amount'] = $currency_formatter->format(
+      (string) $discount_amount,
+      $unit_price_currency
+    );
+  }
 }
