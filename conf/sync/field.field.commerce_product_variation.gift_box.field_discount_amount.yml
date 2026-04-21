@@ -1,0 +1,23 @@
+uuid: f1e79047-bb1f-4d3f-b93c-25da9e97fdc0
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.field_discount_amount
+  module:
+    - commerce_price
+id: commerce_product_variation.gift_box.field_discount_amount
+field_name: field_discount_amount
+entity_type: commerce_product_variation
+bundle: gift_box
+label: 'Discount Amount'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_currencies: {  }
+  allow_negative: false
+field_type: commerce_price

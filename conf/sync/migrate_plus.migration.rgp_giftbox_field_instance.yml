@@ -1,0 +1,95 @@
+uuid: e6c40cdf-6bd6-4364-b317-44f3634e6623
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - rg_import
+_core:
+  default_config_hash: D3IYkL5AmX1_ZN5HFqQLFQjotzqavVrw7hSVmxfSYSQ
+id: rgp_giftbox_field_instance
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: giftbox
+label: 'Import fields instance'
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls: 'https://akeneo.hicmedia.com/customapi/api/en_US/V1/getGiftBoxAttributes'
+  item_selector: data
+  track_changes: true
+  authentication:
+    plugin: oauth2
+    grant_type: client_credentials
+    base_uri: 'https://akeneo.hicmedia.com'
+    token_url: /customapi/api/en_US/V1/GetToken
+    client_id: wawbeauty
+    client_secret: 'Sd[eW_d;YNN7'
+  fields:
+    -
+      name: code
+      label: 'Machine name'
+      selector: code
+    -
+      name: label
+      label: Name
+      selector: label
+    -
+      name: type
+      label: Type
+      selector: type
+    -
+      name: group_id
+      label: Group
+      selector: group_id
+    -
+      name: description
+      label: Description
+      selector: description
+  ids:
+    code:
+      type: string
+  constants:
+    entity_type: commerce_product_variation
+    bundle: gift_box
+    translatable: true
+process:
+  entity_type: constants/entity_type
+  machine_code:
+    -
+      plugin: machine_name
+      source: code
+    -
+      plugin: substr
+      start: 0
+      length: 32
+  field_name:
+    -
+      plugin: skip_on_value
+      source: code
+      method: row
+      value:
+        - sku
+        - title
+        - Price
+    -
+      plugin: default_value
+      source: '@machine_code'
+  bundle: constants/bundle
+  label: label
+  translatable: constants/translatable
+  description: description
+destination:
+  destination_module: rg_import
+  plugin: 'entity:field_config'
+  overwrite_properties:
+    - label
+    - description
+migration_dependencies:
+  required:
+    - rgp_giftbox_field_storage
+include: null

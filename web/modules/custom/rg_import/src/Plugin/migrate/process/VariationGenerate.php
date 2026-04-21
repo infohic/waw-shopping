@@ -388,7 +388,9 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
       }
 
-      $variation->field_gallery->setValue($gallery);
+      if ($variation->hasField('field_gallery')) {
+        $variation->set('field_gallery', $gallery);
+      }
     } else {
       // Check if the file exists in the file_managed table
       $file_ids = \Drupal::entityQuery('file')
@@ -429,11 +431,11 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
 
       // Load the image styles
       $image_style_product_page = ImageStyle::load('webp_product_page_560x850');
-      $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
-
-      // Create derivative if it doesn't exist
-      if (!file_exists($product_page_destination_uri)) {
-        $image_style_product_page->createDerivative($file->getFileUri(), $product_page_destination_uri);
+      if ($image_style_product_page) {
+        $product_page_destination_uri = $image_style_product_page->buildUri($file->uri->value);
+        if (!file_exists($product_page_destination_uri)) {
+          $image_style_product_page->createDerivative($file->uri->value, $product_page_destination_uri);
+        }
       }
 
       $image_style_product_small = ImageStyle::load('webp_');
@@ -445,10 +447,12 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
       }
 
       // Set the field_image value
-      $variation->field_image->setValue([
-        'target_id' => $file->id(),
-        'alt' => 'Image'
-      ]);
+      if ($variation->hasField('field_image')) {
+        $variation->set('field_image', [
+          'target_id' => $file->id(),
+          'alt' => $value['attr']['Name'] ?? 'Title',
+        ]);
+      }
     }
 
     $categories = $this->row->getDestinationProperty('field_categories');
@@ -598,13 +602,15 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
         }
         // Gift box boolean from API field EnaAsGif
         if ($fieldName == 'enaasgif') {
-          $variation->set('field_enable_as_gift', (bool) $attribute);
+          $fieldToSet = $variation->bundle() === 'gift_box' ? 'enaasgif' : 'field_enable_as_gift';
+          $variation->set($fieldToSet, (bool) $attribute);
           continue;
         }
 
         // Volume unit from API field VolumeUnit
         if ($fieldName == 'volumeunit') {
-          $variation->set('field_volume_unit', is_numeric($attribute) ? (float) $attribute : NULL);
+          $fieldToSet = $variation->bundle() === 'gift_box' ? 'volumeunit' : 'field_volume_unit';
+          $variation->set($fieldToSet, is_numeric($attribute) ? (float) $attribute : NULL);
           continue;
         }
         if ($fieldName == 'proenddat') {
@@ -672,16 +678,20 @@ class VariationGenerate extends ProcessPluginBase implements ContainerFactoryPlu
     }
     // Enable As Gift
     if (isset($value['attr']['EnaAsGif'])) {
-      $variation->set('field_enable_as_gift', (bool) $value['attr']['EnaAsGif']);
+      $fieldToSet = $variation->bundle() === 'gift_box' ? 'enaasgif' : 'field_enable_as_gift';
+      $variation->set($fieldToSet, (bool) $value['attr']['EnaAsGif']);
     } else {
-      $variation->set('field_enable_as_gift', FALSE);
+      $fieldToSet = $variation->bundle() === 'gift_box' ? 'enaasgif' : 'field_enable_as_gift';
+      $variation->set($fieldToSet, FALSE);
     }
 
     // Volume Unit
     if (isset($value['attr']['VolumeUnit']) && is_numeric($value['attr']['VolumeUnit'])) {
-      $variation->set('field_volume_unit', (float) $value['attr']['VolumeUnit']);
+      $fieldToSet = $variation->bundle() === 'gift_box' ? 'volumeunit' : 'field_volume_unit';
+      $variation->set($fieldToSet, (float) $value['attr']['VolumeUnit']);
     } else {
-      $variation->set('field_volume_unit', NULL);
+      $fieldToSet = $variation->bundle() === 'gift_box' ? 'volumeunit' : 'field_volume_unit';
+      $variation->set($fieldToSet, NULL);
     }
 
     if (isset($value['attr']['OnSale']) && $value['attr']['OnSale'] === 'Yes') {

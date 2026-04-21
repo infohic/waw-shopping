@@ -59,6 +59,11 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       }
     }
 
+    // Merge saved box IDs with ALL available box variation IDs so every
+    // box variation is pre-checked — including ones added after the last save.
+    $savedBoxIds = $config->get('box_variation_ids') ?: [];
+    $defaultBoxIds = array_values(array_unique(array_merge($savedBoxIds, array_keys($boxVariationOptions))));
+
     // Merge saved config IDs with auto-detected gift IDs so newly enabled
     // variations appear pre-checked without requiring manual admin action.
     $savedItemIds = $config->get('item_variation_ids') ?: [];
@@ -94,7 +99,7 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Box product variations'),
       '#options' => $boxVariationOptions,
-      '#default_value' => $config->get('box_variation_ids') ?: [],
+      '#default_value' => $defaultBoxIds,
       '#description' => $this->t('Only variations from the <code>gift_box</code> variation type are listed.'),
     ];
     if (empty($boxVariationOptions)) {

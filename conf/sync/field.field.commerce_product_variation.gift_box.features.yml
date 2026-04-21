@@ -1,0 +1,22 @@
+uuid: 62489bca-cd3f-40e1-88fb-b92c03df24af
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.features
+  module:
+    - text
+id: commerce_product_variation.gift_box.features
+field_name: features
+entity_type: commerce_product_variation
+bundle: gift_box
+label: Features
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

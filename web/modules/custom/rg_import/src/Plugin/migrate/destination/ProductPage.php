@@ -94,6 +94,9 @@ class ProductPage extends EntityContentBase
     $vid = $row->getDestinationProperty('variations');
 
     if ($field_parent_code === null) {
+      if (empty($vid)) {
+        return null;
+      }
       $variation = ProductVariation::load($vid);
       if (!$variation) {
         return null;

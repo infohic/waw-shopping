@@ -170,6 +170,7 @@ module:
   rg_import_electronics: 0
   rg_import_fashion: 0
   rg_import_fragrances: 0
+  rg_import_giftbox: 0
   rg_import_grocery: 0
   rg_import_haircare: 0
   rg_import_health_nutrition: 0

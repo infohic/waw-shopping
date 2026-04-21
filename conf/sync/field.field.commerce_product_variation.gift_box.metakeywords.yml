@@ -1,0 +1,22 @@
+uuid: f91102a4-b7e3-4a82-87b7-4e5c1c24fa36
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.metakeywords
+  module:
+    - text
+id: commerce_product_variation.gift_box.metakeywords
+field_name: metakeywords
+entity_type: commerce_product_variation
+bundle: gift_box
+label: 'Meta Keywords'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

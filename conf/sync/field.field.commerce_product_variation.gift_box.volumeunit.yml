@@ -1,0 +1,23 @@
+uuid: 14bc3d04-d505-4785-9565-a60655f1b690
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.volumeunit
+id: commerce_product_variation.gift_box.volumeunit
+field_name: volumeunit
+entity_type: commerce_product_variation
+bundle: gift_box
+label: 'Volume Unit'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

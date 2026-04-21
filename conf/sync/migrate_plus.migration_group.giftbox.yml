@@ -1,0 +1,10 @@
+uuid: 4b908bce-beec-49d0-ba71-30577231c967
+langcode: en
+status: true
+dependencies: {  }
+id: giftbox
+label: giftbox
+description: ''
+source_type: null
+module: null
+shared_configuration: null

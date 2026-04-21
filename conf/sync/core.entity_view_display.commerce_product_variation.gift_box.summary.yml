@@ -8,7 +8,25 @@ dependencies:
     - field.field.commerce_product_variation.gift_box.attribute_capacity
     - field.field.commerce_product_variation.gift_box.attribute_color
     - field.field.commerce_product_variation.gift_box.attribute_size
+    - field.field.commerce_product_variation.gift_box.description
+    - field.field.commerce_product_variation.gift_box.discountpercent
+    - field.field.commerce_product_variation.gift_box.enaasgif
+    - field.field.commerce_product_variation.gift_box.features
+    - field.field.commerce_product_variation.gift_box.field_category
+    - field.field.commerce_product_variation.gift_box.field_collection
+    - field.field.commerce_product_variation.gift_box.field_discount_amount
     - field.field.commerce_product_variation.gift_box.field_image
+    - field.field.commerce_product_variation.gift_box.field_out_of_stock
+    - field.field.commerce_product_variation.gift_box.field_promo_end_date
+    - field.field.commerce_product_variation.gift_box.imageready
+    - field.field.commerce_product_variation.gift_box.metadescription
+    - field.field.commerce_product_variation.gift_box.metakeywords
+    - field.field.commerce_product_variation.gift_box.metatitle
+    - field.field.commerce_product_variation.gift_box.name
+    - field.field.commerce_product_variation.gift_box.reatopub
+    - field.field.commerce_product_variation.gift_box.salemessage
+    - field.field.commerce_product_variation.gift_box.shodes
+    - field.field.commerce_product_variation.gift_box.volumeunit
     - field.field.commerce_product_variation.gift_box.weight
   module:
     - commerce_price
@@ -57,12 +75,30 @@ hidden:
   attribute_color: true
   attribute_size: true
   commerce_variation_cart_form: true
+  description: true
+  discountpercent: true
+  enaasgif: true
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  features: true
+  field_category: true
+  field_collection: true
+  field_discount_amount: true
+  field_out_of_stock: true
+  field_promo_end_date: true
+  imageready: true
   langcode: true
+  metadescription: true
+  metakeywords: true
+  metatitle: true
+  name: true
   product_id: true
+  reatopub: true
+  salemessage: true
   search_api_excerpt: true
+  shodes: true
   sku: true
   title: true
+  volumeunit: true
   weight: true

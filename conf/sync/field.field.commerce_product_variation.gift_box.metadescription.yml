@@ -1,0 +1,22 @@
+uuid: f729a327-b6c7-427f-b56d-f0ae023d8c69
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.metadescription
+  module:
+    - text
+id: commerce_product_variation.gift_box.metadescription
+field_name: metadescription
+entity_type: commerce_product_variation
+bundle: gift_box
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

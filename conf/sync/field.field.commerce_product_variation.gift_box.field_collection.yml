@@ -1,0 +1,29 @@
+uuid: f41ff9f2-98dd-4945-841f-7aede7fb972a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.gift_box
+    - field.storage.commerce_product_variation.field_collection
+    - taxonomy.vocabulary.product_collections
+id: commerce_product_variation.gift_box.field_collection
+field_name: field_collection
+entity_type: commerce_product_variation
+bundle: gift_box
+label: Collection
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_collections: product_collections
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
