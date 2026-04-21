@@ -440,7 +440,7 @@ function maison_preprocess_commerce_order_total_summary(&$variables) {
   foreach ($order_items as $order_item) {
     $quantity = $order_item->getQuantity();
     $unit_price = $order_item->getUnitPrice();
-    if (isset($unit_price)) {
+    if ($unit_price) {
       $unit_price_currency = $unit_price->getCurrencyCode();
     }
     $discount_amount += DiscountCalculation::calculate($order_item, $quantity);
