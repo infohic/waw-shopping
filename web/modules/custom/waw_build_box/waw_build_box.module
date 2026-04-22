@@ -103,40 +103,7 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
       continue;
     }
     $result->waw_product_label = $variation->label();
-    $image_url = '';
-    if ($variation->hasField('field_image') && !$variation->get('field_image')->isEmpty()) {
-      $file_field = $variation->get('field_image')->first();
-      if ($file_field) {
-        $fid = $file_field->get('target_id')->getValue();
-        $file = $fid ? \Drupal::entityTypeManager()->getStorage('file')->load($fid) : NULL;
-        if ($file) {
-          $file_uri = $file->getFileUri();
-          // Read the image style machine name directly from the View field config
-          // so we always use whatever style the admin has set, with no hardcoding.
-          $image_style_name = NULL;
-          $handler = $view->field['purchased_entity'] ?? NULL;
-          if ($handler) {
-            $options = $handler->options ?? [];
-            // The field formatter settings live under settings.image_style.
-            $image_style_name = $options['settings']['image_style']
-              ?? $options['type_settings']['image_style']
-              ?? NULL;
-          }
-          if ($image_style_name) {
-            $image_style = \Drupal::entityTypeManager()
-              ->getStorage('image_style')
-              ->load($image_style_name);
-            if ($image_style) {
-              $image_url = $image_style->buildUrl($file_uri);
-            }
-          }
-          // Fallback: raw absolute URL if no style is configured or found.
-          if (empty($image_url)) {
-            $image_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file_uri);
-          }
-        }
-      }
-    }
+    $image_url = _waw_build_box_resolve_image_url($variation);
     $result->waw_product_image = $image_url;
   }
 
@@ -206,4 +173,120 @@ function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
     }
   }
   return [$groups, $regular];
+}
+
+/**
+ * Resolves the best available image URL for a product variation.
+ *
+ * Tries, in order:
+ *  1. Common image field names on the variation itself
+ *     (field_image, field_images, field_product_image, field_thumbnail).
+ *  2. The same field names on the parent product entity.
+ *
+ * Returns a raw absolute URL — no image style is applied here so that
+ * the template can render the image at whatever size CSS dictates.
+ * Previously the code tried to read the image-style name from the View
+ * field handler options, but that lookup fails for gift_box variations
+ * because their display is configured separately in Manage Display, not
+ * in the View field formatter.  Rendering the original file and letting
+ * CSS constrain dimensions (max-width / max-height on .waw-product-thumb)
+ * is the correct approach.
+ */
+function _waw_build_box_resolve_image_url($variation): string {
+  $candidate_fields = [
+    'field_image',
+    'field_images',
+    'field_product_image',
+    'field_thumbnail',
+  ];
+
+  // 1. Try the variation itself.
+  foreach ($candidate_fields as $field_name) {
+    if ($variation->hasField($field_name) && !$variation->get($field_name)->isEmpty()) {
+      $url = _waw_build_box_image_field_to_url($variation->get($field_name));
+      if ($url) {
+        return $url;
+      }
+    }
+  }
+
+  // 2. Try the parent product.
+  if (method_exists($variation, 'getProduct')) {
+    $product = $variation->getProduct();
+    if ($product) {
+      foreach ($candidate_fields as $field_name) {
+        if ($product->hasField($field_name) && !$product->get($field_name)->isEmpty()) {
+          $url = _waw_build_box_image_field_to_url($product->get($field_name));
+          if ($url) {
+            return $url;
+          }
+        }
+      }
+    }
+  }
+
+  return '';
+}
+
+/**
+ * Converts an image (or entity-reference-to-media) field list to an absolute URL.
+ *
+ * Handles:
+ *  - image fields  (target_id points to a file entity)
+ *  - media entity-reference fields (target_id points to a media entity whose
+ *    field_media_image holds the file)
+ */
+function _waw_build_box_image_field_to_url($field_list): string {
+  $first = $field_list->first();
+  if (!$first) {
+    return '';
+  }
+
+  $file_url_generator = \Drupal::service('file_url_generator');
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  // ── Image field ──────────────────────────────────────────────────────────
+  // An image field stores target_id (file entity) + width/height etc.
+  if ($first->getDataDefinition()->getDataType() === 'field_item:image'
+      || $field_list->getFieldDefinition()->getType() === 'image') {
+    $fid = $first->get('target_id')->getValue();
+    if ($fid) {
+      $file = $entity_type_manager->getStorage('file')->load($fid);
+      if ($file) {
+        return $file_url_generator->generateAbsoluteString($file->getFileUri());
+      }
+    }
+    return '';
+  }
+
+  // ── Entity reference (possibly media) ────────────────────────────────────
+  if (method_exists($first, 'get') && $first->getDataDefinition()->getDataType() === 'field_item:entity_reference') {
+    $tid = $first->get('target_id')->getValue();
+    if (!$tid) {
+      return '';
+    }
+    $target_type = $field_list->getFieldDefinition()->getFieldStorageDefinition()->getSetting('target_type');
+    if ($target_type === 'media') {
+      $media = $entity_type_manager->getStorage('media')->load($tid);
+      if ($media) {
+        foreach (['field_media_image', 'field_image', 'thumbnail'] as $mf) {
+          if ($media->hasField($mf) && !$media->get($mf)->isEmpty()) {
+            $fid = $media->get($mf)->first()->get('target_id')->getValue();
+            $file = $fid ? $entity_type_manager->getStorage('file')->load($fid) : NULL;
+            if ($file) {
+              return $file_url_generator->generateAbsoluteString($file->getFileUri());
+            }
+          }
+        }
+      }
+    }
+    elseif ($target_type === 'file') {
+      $file = $entity_type_manager->getStorage('file')->load($tid);
+      if ($file) {
+        return $file_url_generator->generateAbsoluteString($file->getFileUri());
+      }
+    }
+  }
+
+  return '';
 }

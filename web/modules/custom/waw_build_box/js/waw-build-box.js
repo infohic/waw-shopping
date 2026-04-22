@@ -366,11 +366,12 @@
                       </div>
                       <div class="waw-preview-grid">
                         ${state.cart.length
-                          ? state.cart.slice(0, 6).map((item) => `
+                          ? state.cart.slice(0, 6).map((item, index) => `
                             <div class="waw-preview-item">
                               ${item.image
                                 ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-preview-product-img">`
                                 : `<span class="waw-preview-item-icon">${esc(item.icon)}</span>`}
+                              <button class="waw-preview-remove" data-action="remove-product" data-index="${index}" title="Remove ${esc(item.name)}">✕</button>
                             </div>`).join('')
                           : '<div class="waw-preview-empty">Add items to fill your box</div>'}
                       </div>
