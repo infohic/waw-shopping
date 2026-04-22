@@ -1452,3 +1452,41 @@ table.waw-cart-header-table th {
   color: #1a1a1a;
   line-height: 1.4;
 }
+
+/* Product info column: name stacked above the inline Remove link */
+.waw-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Inline "Remove" link — shown below product name, matches reference design */
+.waw-inline-remove {
+  display: block;
+}
+
+.waw-inline-remove input[type="submit"],
+.waw-inline-remove button,
+.waw-inline-remove a {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0.82rem !important;
+  color: #888 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  display: inline !important;
+  min-width: unset !important;
+  min-height: unset !important;
+}
+
+.waw-inline-remove input[type="submit"]:hover,
+.waw-inline-remove button:hover,
+.waw-inline-remove a:hover {
+  color: #c0392b !important;
+  text-decoration: underline !important;
+}

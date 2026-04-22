@@ -39,6 +39,9 @@
     {% endif %}
 
     {% if key == 'purchased_entity' %}
+      {# Grab the remove button from its own column so we can show it inline
+         below the product name — matching the reference design (Image 2). #}
+      {% set remove_col = row.columns['remove_button'] ?? row.columns['field_remove'] ?? null %}
       <td{{ column.attributes.addClass(column_classes).addClass('waw-product-cell') }}>
         <div class="waw-product-wrap">
           {% if result and result.waw_product_image %}
@@ -46,9 +49,20 @@
           {% else %}
             <span class="waw-product-thumb waw-product-thumb--empty"></span>
           {% endif %}
-          <span class="waw-product-name">{{ result ? result.waw_product_label : '' }}</span>
+          <div class="waw-product-info">
+            <span class="waw-product-name">{{ result ? result.waw_product_label : '' }}</span>
+            {% if remove_col %}
+              <span class="waw-inline-remove">
+                {% for content in remove_col.content %}{{ content.field_output }}{% endfor %}
+              </span>
+            {% endif %}
+          </div>
         </div>
       </td>
+
+    {% elseif key == 'remove_button' or key == 'field_remove' %}
+      {# Remove button is rendered inline inside the product cell above; suppress the standalone column. #}
+      <td{{ column.attributes.addClass(column_classes) }} style="display:none"></td>
 
     {% elseif key == 'purchased_entity_1' or key == 'purchased_entity_2' %}
       {# These columns were extra formatter fields on the View that dumped junk.
