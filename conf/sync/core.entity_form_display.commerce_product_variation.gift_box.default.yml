@@ -17,6 +17,7 @@ dependencies:
     - field.field.commerce_product_variation.gift_box.field_image
     - field.field.commerce_product_variation.gift_box.field_out_of_stock
     - field.field.commerce_product_variation.gift_box.field_promo_end_date
+    - field.field.commerce_product_variation.gift_box.field_stock
     - field.field.commerce_product_variation.gift_box.imageready
     - field.field.commerce_product_variation.gift_box.metadescription
     - field.field.commerce_product_variation.gift_box.metakeywords
@@ -30,6 +31,7 @@ dependencies:
     - image.style.thumbnail
   module:
     - commerce_price
+    - commerce_stock_field
     - image
     - physical
     - text
@@ -142,6 +144,15 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_stock:
+    type: commerce_stock_level_simple_transaction
+    weight: 23
+    region: content
+    settings:
+      step: '1'
+      custom_transaction_note: false
+      default_transaction_note: 'Transaction issued by stock level field.'
     third_party_settings: {  }
   imageready:
     type: string_textfield

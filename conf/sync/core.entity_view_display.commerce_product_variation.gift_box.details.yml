@@ -18,6 +18,7 @@ dependencies:
     - field.field.commerce_product_variation.gift_box.field_image
     - field.field.commerce_product_variation.gift_box.field_out_of_stock
     - field.field.commerce_product_variation.gift_box.field_promo_end_date
+    - field.field.commerce_product_variation.gift_box.field_stock
     - field.field.commerce_product_variation.gift_box.imageready
     - field.field.commerce_product_variation.gift_box.metadescription
     - field.field.commerce_product_variation.gift_box.metakeywords
@@ -31,6 +32,7 @@ dependencies:
     - responsive_image.styles.mobile_product
   module:
     - commerce_price
+    - commerce_stock_field
     - ds
     - field_formatter_class
     - responsive_image
@@ -72,6 +74,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 6
+    region: content
+  field_stock:
+    type: commerce_stock_level_simple
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
     region: content
   list_price:
     type: commerce_price_default
