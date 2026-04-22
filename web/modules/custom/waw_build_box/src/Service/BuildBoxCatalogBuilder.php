@@ -26,7 +26,6 @@ class BuildBoxCatalogBuilder {
       'boxes' => $this->loadVariationData($boxIds),
       'products' => $this->loadVariationData($itemIds),
       'currency' => $config->get('currency') ?: '$',
-      'deliveryFee' => round((float) ($config->get('delivery_fee') ?: 8), 2),
     ];
   }
 
@@ -94,7 +93,6 @@ class BuildBoxCatalogBuilder {
       'category' => !empty($categories) ? $categories[0]['name'] : 'Extras',
       'categories' => $categories,
       'price' => round((float) $price?->getNumber(), 2),
-      'currency_code' => $price?->getCurrencyCode(),
       'image' => $this->resolveImageUrl($variation),
       'icon' => $variation->hasField('field_box_icon') && !$variation->get('field_box_icon')->isEmpty() ? $variation->get('field_box_icon')->value : '🎁',
       'desc' => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty() ? trim(preg_replace('/\s+/', ' ', strip_tags($variation->get('field_short_description')->value))) : '',

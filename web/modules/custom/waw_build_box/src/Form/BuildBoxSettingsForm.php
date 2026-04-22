@@ -64,6 +64,10 @@ class BuildBoxSettingsForm extends ConfigFormBase {
     $savedItemIds = $config->get('item_variation_ids') ?: [];
     $defaultItemIds = array_values(array_unique(array_merge($savedItemIds, $autoGiftVariationIds)));
 
+    // Pre-select all box variations by default if nothing has been saved yet.
+    $savedBoxIds = $config->get('box_variation_ids') ?: [];
+    $defaultBoxIds = !empty($savedBoxIds) ? $savedBoxIds : array_keys($boxVariationOptions);
+
     $form['store_id'] = [
       '#type' => 'select',
       '#title' => $this->t('Commerce store'),
@@ -75,13 +79,6 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#type' => 'textfield',
       '#title' => $this->t('Order type'),
       '#default_value' => $config->get('order_type') ?: 'default',
-      '#required' => TRUE,
-    ];
-    $form['delivery_fee'] = [
-      '#type' => 'number',
-      '#title' => $this->t('Default delivery fee'),
-      '#default_value' => $config->get('delivery_fee') ?? 8,
-      '#step' => 0.01,
       '#required' => TRUE,
     ];
     $form['currency'] = [
@@ -96,7 +93,7 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#title' => $this->t('Delivery settings'),
       '#open' => TRUE,
     ];
-    $saved_slots = $config->get('delivery_slots') ?: ['10AM â 1PM', '1PM â 4PM', '4PM â 6PM', '6PM â 9PM'];
+    $saved_slots = $config->get('delivery_slots') ?: [];
     $form['delivery_section']['delivery_lead_days'] = [
       '#type' => 'select',
       '#title' => $this->t('Earliest delivery'),
@@ -121,8 +118,8 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Box product variations'),
       '#options' => $boxVariationOptions,
-      '#default_value' => $config->get('box_variation_ids') ?: [],
-      '#description' => $this->t('Only variations from the <code>gift_box</code> variation type are listed.'),
+      '#default_value' => $defaultBoxIds,
+      '#description' => $this->t('Only variations from the <code>gift_box</code> variation type are listed. All are pre-selected by default.'),
     ];
     if (empty($boxVariationOptions)) {
       $form['box_variation_ids_help'] = [
@@ -159,7 +156,6 @@ class BuildBoxSettingsForm extends ConfigFormBase {
     $this->configFactory->getEditable('waw_build_box.settings')
       ->set('store_id', $form_state->getValue('store_id'))
       ->set('order_type', $form_state->getValue('order_type'))
-      ->set('delivery_fee', $form_state->getValue('delivery_fee'))
       ->set('currency', $form_state->getValue('currency'))
       ->set('box_variation_ids', $cleanIds($form_state->getValue('box_variation_ids')))
       ->set('item_variation_ids', $cleanIds($form_state->getValue('item_variation_ids')))

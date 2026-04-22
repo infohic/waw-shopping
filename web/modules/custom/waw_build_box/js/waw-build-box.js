@@ -19,12 +19,11 @@
           sender: 'Hani',
           giftMessage: 'Happy Birthday! Sending you something special with love.',
           deliveryDate: '',
-          timeSlot: '6PM – 9PM',
+          timeSlot: '',
           ageConfirmed: false,
-          deliveryFee: settings.deliveryFee || 8,
           currency: settings.currency || '$',
           deliveryLeadDays: settings.deliveryLeadDays || 1,
-          deliverySlots: settings.deliverySlots || ['10AM – 1PM', '1PM – 4PM', '4PM – 6PM', '6PM – 9PM'],
+          deliverySlots: settings.deliverySlots || [],
         };
 
         let catalog = null;
@@ -51,7 +50,6 @@
         state.boxes = catalog.boxes || [];
         state.products = catalog.products || [];
         state.selectedBox = state.boxes[0] || null;
-        state.deliveryFee = catalog.deliveryFee || state.deliveryFee;
         state.currency = catalog.currency || state.currency;
 
         const filteredProducts = () => {
@@ -64,7 +62,7 @@
         };
 
         const subtotal = () => state.cart.reduce((sum, item) => sum + Number(item.price || 0), 0) + Number(state.selectedBox ? state.selectedBox.price : 0);
-        const total = () => subtotal() + Number(state.deliveryFee || 0);
+        const total = () => subtotal();
         const hasRestrictedItems = () => [state.selectedBox, ...state.cart].filter(Boolean).some((item) => !!item.is_age_restricted);
 
         const addToCart = (id) => {
@@ -151,7 +149,7 @@
                           <h3>${esc(box.name)}</h3>
                           <p>${esc(box.size)} · ${esc(box.desc)}</p>
                         </div>
-                        <span>${esc(box.currency_code || state.currency)} ${esc(box.price)}</span>
+                        <span>${esc(state.currency)} ${esc(box.price)}</span>
                       </div>
                     </button>
                   `).join('')}
@@ -186,7 +184,7 @@
                           <h3>${esc(item.name)}</h3>
                           <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
                         </div>
-                        <span>${esc(item.currency_code || state.currency)} ${esc(item.price)}</span>
+                        <span>${esc(state.currency)} ${esc(item.price)}</span>
                       </div>
                       <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
                     </article>
@@ -411,7 +409,6 @@
 
                 <div class="waw-total-card">
                   <div class="waw-summary-row"><span>Subtotal</span><span>${esc(state.currency)} ${esc(subtotal())}</span></div>
-                  <div class="waw-summary-row"><span>Delivery</span><span>${esc(state.currency)} ${esc(state.deliveryFee)}</span></div>
                   <div class="waw-summary-row waw-summary-row--total"><span>Total</span><strong>${esc(state.currency)} ${esc(total())}</strong></div>
                 </div>
               </aside>
