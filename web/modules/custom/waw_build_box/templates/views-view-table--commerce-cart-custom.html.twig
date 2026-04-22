@@ -4,87 +4,57 @@
   sticky ? 'sticky-enabled' : '',
 ] -%}
 
-{# Field labels #}
+{#
+  Map field keys to display labels.
+  Labels are hardcoded because the View has column labels disabled.
+#}
 {% set field_labels = {
   'purchased_entity':    'Product'|t,
+  'purchased_entity_1':  'Discount'|t',
   'purchased_entity_2':  'Original Price'|t,
-  'purchased_entity_1':  'Discount'|t,
   'unit_price__number':  'Final Price'|t,
   'edit_quantity':       'Quantity'|t,
   'total_price__number': 'Total'|t,
 } %}
 
-{# Desired display order #}
-{% set ordered_headers = [
-  'purchased_entity',
-  'purchased_entity_2',
-  'purchased_entity_1',
-  'unit_price__number',
-  'edit_quantity',
-  'total_price__number'
-] %}
-
-{# Reusable table header #}
+{# Capture thead once as a variable to reuse across all tables #}
 {% set thead %}
 <thead>
   <tr>
-    {% for field_key in ordered_headers %}
-      <th class="views-field views-field-{{ field_key }}">
-        {{ field_labels[field_key] }}
-      </th>
+    {% for key, column in header %}
+      <th class="views-field views-field-{{ key }}">{{ field_labels[key] is defined ? field_labels[key] : column.label }}</th>
     {% endfor %}
   </tr>
 </thead>
 {% endset %}
 
-{# Macro to render row columns in correct order #}
-{% macro render_row(row, ordered_headers) %}
-  {% for field_key in ordered_headers %}
-    {% if row.columns[field_key] is defined %}
-      {% set column = row.columns[field_key] %}
-
-      {% if column.default_classes %}
-        {% set column_classes = ['views-field'] %}
-        {% for field in column.fields %}
-          {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
-        {% endfor %}
-      {% else %}
-        {% set column_classes = [] %}
-      {% endif %}
-
-      <td{{ column.attributes.addClass(column_classes) }}>
-        {% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
-        {% for content in column.content %}
-          {{ content.separator }}{{ content.field_output }}
-        {% endfor %}
-        {% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
-      </td>
-    {% endif %}
-  {% endfor %}
-{% endmacro %}
-
-{% import _self as cart %}
-
-{# Gift box grouped rows #}
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
     <div class="waw-cart-gift-group">
-      <div class="waw-cart-gift-group-header">
-        🎁 {{ 'Gift Box'|t }}
-      </div>
-
+      <div class="waw-cart-gift-group-header">🎁 {{ 'Gift Box'|t }}</div>
       <table class="{{ classes|join(' ') }}">
         {{ thead }}
         <tbody>
           {% for row in group.box %}
             <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
-              {{ cart.render_row(row, ordered_headers) }}
+              {% for key, column in row.columns %}
+                {% if column.default_classes %}
+                  {% set column_classes = ['views-field'] %}
+                  {% for field in column.fields %}{% set column_classes = column_classes|merge(['views-field-' ~ field]) %}{% endfor %}
+                {% endif %}
+                <td{{ column.attributes.addClass(column_classes) }}>{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}</td>
+              {% endfor %}
             </tr>
           {% endfor %}
-
           {% for row in group.items %}
             <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
-              {{ cart.render_row(row, ordered_headers) }}
+              {% for key, column in row.columns %}
+                {% if column.default_classes %}
+                  {% set column_classes = ['views-field'] %}
+                  {% for field in column.fields %}{% set column_classes = column_classes|merge(['views-field-' ~ field]) %}{% endfor %}
+                {% endif %}
+                <td{{ column.attributes.addClass(column_classes) }}>{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}</td>
+              {% endfor %}
             </tr>
           {% endfor %}
         </tbody>
@@ -93,18 +63,22 @@
   {% endfor %}
 {% endif %}
 
-{# Regular non-gift products #}
 {% if waw_regular_rows %}
   {% if waw_has_gift_box %}
     <h3 class="waw-other-items-heading">{{ 'Other Items'|t }}</h3>
   {% endif %}
-
   <table class="{{ classes|join(' ') }}">
     {{ thead }}
     <tbody>
       {% for row in waw_regular_rows %}
         <tr{{ row.attributes }}>
-          {{ cart.render_row(row, ordered_headers) }}
+          {% for key, column in row.columns %}
+            {% if column.default_classes %}
+              {% set column_classes = ['views-field'] %}
+              {% for field in column.fields %}{% set column_classes = column_classes|merge(['views-field-' ~ field]) %}{% endfor %}
+            {% endif %}
+            <td{{ column.attributes.addClass(column_classes) }}>{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}</td>
+          {% endfor %}
         </tr>
       {% endfor %}
     </tbody>

@@ -5,8 +5,14 @@ order_type: default
 delivery_fee: '8'
 currency: USD
 box_variation_ids:
-  - '43950'
-  - '43954'
+  - '43957'
+  - '43958'
 item_variation_ids:
   - '35659'
   - '39760'
+delivery_lead_days: 1
+delivery_slots:
+  - '10AM - 1PM'
+  - '1PM - 4PM'
+  - '4PM - 6PM'
+  - '6PM - 9PM'

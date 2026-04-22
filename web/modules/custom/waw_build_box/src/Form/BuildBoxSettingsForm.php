@@ -59,11 +59,6 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       }
     }
 
-    // Merge saved box IDs with ALL available box variation IDs so every
-    // box variation is pre-checked — including ones added after the last save.
-    $savedBoxIds = $config->get('box_variation_ids') ?: [];
-    $defaultBoxIds = array_values(array_unique(array_merge($savedBoxIds, array_keys($boxVariationOptions))));
-
     // Merge saved config IDs with auto-detected gift IDs so newly enabled
     // variations appear pre-checked without requiring manual admin action.
     $savedItemIds = $config->get('item_variation_ids') ?: [];
@@ -95,11 +90,38 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       '#default_value' => $config->get('currency') ?? '$',
       '#required' => TRUE,
     ];
-    $form['box_variation_ids'] = [
+
+    $form['delivery_section'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Delivery settings'),
+      '#open' => TRUE,
+    ];
+    $saved_slots = $config->get('delivery_slots') ?: ['10AM â 1PM', '1PM â 4PM', '4PM â 6PM', '6PM â 9PM'];
+    $form['delivery_section']['delivery_lead_days'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Earliest delivery'),
+      '#options' => [
+        1 => $this->t('Next day (1 day from today)'),
+        2 => $this->t('2 days from today'),
+        3 => $this->t('3 days from today'),
+      ],
+      '#default_value' => $config->get('delivery_lead_days') ?? 1,
+      '#description' => $this->t('Minimum number of days from today the customer can select as delivery date.'),
+      '#required' => TRUE,
+    ];
+    $form['delivery_section']['delivery_slots'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Delivery time slots'),
+      '#default_value' => implode("\n", $saved_slots),
+      '#description' => $this->t('Enter one time slot per line e.g. 10AM – 1PM. These appear as buttons on the delivery step.'),
+      '#rows' => 6,
+      '#required' => TRUE,
+    ];
+        $form['box_variation_ids'] = [
       '#type' => 'checkboxes',
       '#title' => $this->t('Box product variations'),
       '#options' => $boxVariationOptions,
-      '#default_value' => $defaultBoxIds,
+      '#default_value' => $config->get('box_variation_ids') ?: [],
       '#description' => $this->t('Only variations from the <code>gift_box</code> variation type are listed.'),
     ];
     if (empty($boxVariationOptions)) {
@@ -141,6 +163,8 @@ class BuildBoxSettingsForm extends ConfigFormBase {
       ->set('currency', $form_state->getValue('currency'))
       ->set('box_variation_ids', $cleanIds($form_state->getValue('box_variation_ids')))
       ->set('item_variation_ids', $cleanIds($form_state->getValue('item_variation_ids')))
+      ->set('delivery_lead_days', (int) $form_state->getValue('delivery_lead_days'))
+      ->set('delivery_slots', array_values(array_filter(array_map('trim', explode("\n", $form_state->getValue('delivery_slots'))))))
       ->save();
     parent::submitForm($form, $form_state);
   }
