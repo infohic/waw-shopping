@@ -111,16 +111,27 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
         $file = $fid ? \Drupal::entityTypeManager()->getStorage('file')->load($fid) : NULL;
         if ($file) {
           $file_uri = $file->getFileUri();
-          // Use the image style configured on the View's purchased_entity field
-          // (WebP Product small 130x130 → machine name: webp_product_small_130x130).
-          // Fall back to the raw URL if the style does not exist.
-          $image_style = \Drupal::entityTypeManager()
-            ->getStorage('image_style')
-            ->load('webp_product_small_130x130');
-          if ($image_style) {
-            $image_url = $image_style->buildUrl($file_uri);
+          // Read the image style machine name directly from the View field config
+          // so we always use whatever style the admin has set, with no hardcoding.
+          $image_style_name = NULL;
+          $handler = $view->field['purchased_entity'] ?? NULL;
+          if ($handler) {
+            $options = $handler->options ?? [];
+            // The field formatter settings live under settings.image_style.
+            $image_style_name = $options['settings']['image_style']
+              ?? $options['type_settings']['image_style']
+              ?? NULL;
           }
-          else {
+          if ($image_style_name) {
+            $image_style = \Drupal::entityTypeManager()
+              ->getStorage('image_style')
+              ->load($image_style_name);
+            if ($image_style) {
+              $image_url = $image_style->buildUrl($file_uri);
+            }
+          }
+          // Fallback: raw absolute URL if no style is configured or found.
+          if (empty($image_url)) {
             $image_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file_uri);
           }
         }

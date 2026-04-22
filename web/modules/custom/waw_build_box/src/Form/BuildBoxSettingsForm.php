@@ -65,8 +65,13 @@ class BuildBoxSettingsForm extends ConfigFormBase {
     $defaultItemIds = array_values(array_unique(array_merge($savedItemIds, $autoGiftVariationIds)));
 
     // Pre-select all box variations by default if nothing has been saved yet.
-    $savedBoxIds = $config->get('box_variation_ids') ?: [];
-    $defaultBoxIds = !empty($savedBoxIds) ? $savedBoxIds : array_keys($boxVariationOptions);
+    // Pre-select all box variations when:
+    //   - Config key was never saved (NULL = fresh install), OR
+    //   - Config was saved as empty [] (e.g. first save before any box was checked).
+    // Once the admin explicitly checks/unchecks and saves, their selection is stored
+    // as a non-empty array and respected on all subsequent loads.
+    $savedBoxIds = $config->get('box_variation_ids');
+    $defaultBoxIds = empty($savedBoxIds) ? array_keys($boxVariationOptions) : $savedBoxIds;
 
     $form['store_id'] = [
       '#type' => 'select',
