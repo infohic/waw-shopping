@@ -1421,3 +1421,34 @@ table.waw-cart-header-table th {
   border-collapse: collapse;
   margin-top: 0;
 }
+
+/* ── Cart product cell ───────────────────────────────────────────────── */
+.waw-product-cell { vertical-align: middle; }
+
+.waw-product-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.waw-product-thumb {
+  width: auto;
+  height: auto;
+  max-width: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #f4f4f4;
+  display: block;
+}
+
+.waw-product-thumb--empty {
+  background: #f0f0f0;
+}
+
+.waw-product-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
