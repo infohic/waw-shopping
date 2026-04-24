@@ -13,39 +13,45 @@
   'total_price__number': 'Total'|t,
 } %}
 
+{# Suppressed columns — remove_button is rendered inline inside the product cell #}
+{% set suppressed_cols = ['remove_button', 'field_remove'] %}
+
 {% set thead %}
 <thead>
   <tr>
     {% for key, column in header %}
-      <th class="views-field views-field-{{ key }}">{{ field_labels[key] is defined ? field_labels[key] : column.label }}</th>
+      {% if key not in suppressed_cols %}
+        <th class="views-field views-field-{{ key }}">
+          {{ field_labels[key] is defined ? field_labels[key] : column.label }}
+        </th>
+      {% endif %}
     {% endfor %}
   </tr>
 </thead>
 {% endset %}
 
 {#
-  Macro: render a single row's <td> cells cleanly.
-  - purchased_entity   → thumbnail + product name only
-  - purchased_entity_1 → empty (Discount value comes from unit_price__number column via View)
-  - purchased_entity_2 → empty (Original Price comes from View field, not this column)
-  - show_remove        → true for the gift BOX row (removing the box fires
-                         CartGiftBoxRemovalSubscriber which removes the whole group),
-                         and for regular non-gift rows.
-  All other columns render their normal field_output.
+  Macro: render one table row's <td> cells.
+  show_remove = true  → render the Remove link below the product name (box row & regular rows).
+  show_remove = false → no Remove rendered (gift item rows — the box row Remove removes whole group).
 #}
 {% macro render_row(row, row_index, waw_results, show_remove) %}
   {% set result = waw_results[row_index] ?? null %}
   {% for key, column in row.columns %}
-    {% if column.default_classes %}
-      {% set column_classes = ['views-field'] %}
-      {% for field in column.fields %}{% set column_classes = column_classes|merge(['views-field-' ~ field]) %}{% endfor %}
-    {% endif %}
 
-    {% if key == 'purchased_entity' %}
-      {# Grab the remove button from its own column so we can show it inline
-         below the product name — matching the reference design. #}
+    {# Suppress the standalone remove column — handled inside the product cell #}
+    {% if key == 'remove_button' or key == 'field_remove' %}
+      {# intentionally empty — no <td> output so column count stays correct #}
+
+    {% elseif key == 'purchased_entity' %}
       {% set remove_col = row.columns['remove_button'] ?? row.columns['field_remove'] ?? null %}
-      <td{{ column.attributes.addClass(column_classes).addClass('waw-product-cell') }}>
+      {% if column.default_classes %}
+        {% set col_cls = ['views-field'] %}
+        {% for f in column.fields %}{% set col_cls = col_cls|merge(['views-field-' ~ f]) %}{% endfor %}
+      {% else %}
+        {% set col_cls = [] %}
+      {% endif %}
+      <td{{ column.attributes.addClass(col_cls).addClass('waw-product-cell') }}>
         <div class="waw-product-wrap">
           {% if result and result.waw_product_image %}
             <img src="{{ result.waw_product_image }}" alt="{{ result.waw_product_label }}" class="waw-product-thumb">
@@ -54,10 +60,6 @@
           {% endif %}
           <div class="waw-product-info">
             <span class="waw-product-name">{{ result ? result.waw_product_label : '' }}</span>
-            {# Render the Remove link only on rows where show_remove = true.
-               For gift-item groups this is the last item row only — removing
-               that item fires CartGiftBoxRemovalSubscriber which also removes
-               the gift box and every other item in the same group. #}
             {% if show_remove is same as(true) and remove_col %}
               <span class="waw-inline-remove">
                 {% for content in remove_col.content %}{{ content.field_output }}{% endfor %}
@@ -67,46 +69,57 @@
         </div>
       </td>
 
-    {% elseif key == 'remove_button' or key == 'field_remove' %}
-      {# Remove button is rendered inline inside the product cell above; suppress the standalone column. #}
-      <td{{ column.attributes.addClass(column_classes) }} style="display:none"></td>
-
     {% elseif key == 'purchased_entity_1' or key == 'purchased_entity_2' %}
-      {# These columns were extra formatter fields on the View that dumped junk.
-         Their content has been wiped in preprocess. Render as empty cells. #}
-      <td{{ column.attributes.addClass(column_classes) }}></td>
+      {% if column.default_classes %}
+        {% set col_cls = ['views-field', 'views-field-' ~ key] %}
+      {% else %}
+        {% set col_cls = [] %}
+      {% endif %}
+      <td{{ column.attributes.addClass(col_cls) }}></td>
 
     {% else %}
-      <td{{ column.attributes.addClass(column_classes) }}>{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}</td>
+      {% if column.default_classes %}
+        {% set col_cls = ['views-field'] %}
+        {% for f in column.fields %}{% set col_cls = col_cls|merge(['views-field-' ~ f]) %}{% endfor %}
+      {% else %}
+        {% set col_cls = [] %}
+      {% endif %}
+      <td{{ column.attributes.addClass(col_cls) }}>
+        {% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
+        {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+        {% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
+      </td>
     {% endif %}
+
   {% endfor %}
 {% endmacro %}
 
 {% import _self as self %}
 
+{# ── Gift Box groups ────────────────────────────────────────────────────────
+   One card wrapper per gift group.
+   One flat table inside: box row (with Remove) followed by all item rows (no Remove).
+   Clicking Remove on the box row fires CartGiftBoxRemovalSubscriber which
+   atomically removes the box AND every item in the same group.
+   ─────────────────────────────────────────────────────────────────────────── #}
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
     <div class="waw-cart-gift-group">
       <div class="waw-cart-gift-group-header">
-        🎁 {{ 'Gift Box'|t }}
+        <span class="waw-gift-tag">🎁 {{ 'Gift Box'|t }}</span>
       </div>
       <table class="{{ classes|join(' ') }}">
         {{ thead }}
         <tbody>
+          {# Box row — Remove link here removes the entire group #}
           {% for row_index, row in group.box %}
             <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
-              {#
-                Box row: show the remove button here.
-                Clicking it removes the box order item which fires
-                CartGiftBoxRemovalSubscriber, cascading to remove every gift
-                item in the same group — the entire gift set is removed atomically.
-              #}
               {{ self.render_row(row, row_index, waw_results, true) }}
             </tr>
           {% endfor %}
+          {# Gift item rows — no Remove; box row Remove handles the whole group #}
           {% for row_index, row in group.items %}
             <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
-              {# Item rows: no per-row Remove — the box row Remove above handles the whole group. #}
               {{ self.render_row(row, row_index, waw_results, false) }}
             </tr>
           {% endfor %}
@@ -116,6 +129,9 @@
   {% endfor %}
 {% endif %}
 
+{# ── Regular (non-gift) rows ───────────────────────────────────────────────
+   Normal table with per-row Remove links.
+   ─────────────────────────────────────────────────────────────────────────── #}
 {% if waw_regular_rows %}
   {% if waw_has_gift_box %}
     <h3 class="waw-other-items-heading">{{ 'Other Items'|t }}</h3>
@@ -125,7 +141,7 @@
     <tbody>
       {% for row_index, row in waw_regular_rows %}
         <tr{{ row.attributes }}>
-          {{ self.render_row(row, row_index, waw_results) }}
+          {{ self.render_row(row, row_index, waw_results, true) }}
         </tr>
       {% endfor %}
     </tbody>

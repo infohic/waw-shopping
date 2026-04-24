@@ -1517,31 +1517,33 @@ table.waw-cart-header-table th {
   text-decoration: underline !important;
 }
 
-/* ── Gift-box row Remove button — styled as a bold group-level action ── */
-/* The remove button sits in the box row's product cell and removes the
-   entire gift group via CartGiftBoxRemovalSubscriber. */
+/* ── Gift-box row Remove — plain underlined link, same style as regular rows ── */
+/* Sits below the box product name. Removing the box fires
+   CartGiftBoxRemovalSubscriber which atomically removes the box AND every
+   gift item in the same group — the whole set is gone in one click. */
 tr.waw-gift-box-row .waw-inline-remove input[type="submit"],
 tr.waw-gift-box-row .waw-inline-remove button,
 tr.waw-gift-box-row .waw-inline-remove a {
-  background: #111 !important;
-  color: #fff !important;
-  border: 1.5px solid #111 !important;
-  border-radius: 6px !important;
-  padding: 5px 14px !important;
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
-  letter-spacing: .04em !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0.82rem !important;
+  color: #888 !important;
+  text-decoration: underline !important;
   cursor: pointer !important;
-  display: inline-block !important;
-  margin-top: 6px !important;
-  transition: background .15s, color .15s !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  display: inline !important;
+  min-width: unset !important;
+  min-height: unset !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
 tr.waw-gift-box-row .waw-inline-remove input[type="submit"]:hover,
 tr.waw-gift-box-row .waw-inline-remove button:hover,
 tr.waw-gift-box-row .waw-inline-remove a:hover {
-  background: #c0392b !important;
-  border-color: #c0392b !important;
-  color: #fff !important;
+  color: #c0392b !important;
+  text-decoration: underline !important;
 }
