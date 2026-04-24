@@ -60,52 +60,27 @@ class BuildBoxCartManager {
     $cart = $this->cartProvider->getCart($orderType, $store, $this->currentUser)
       ?: $this->cartProvider->createCart($orderType, $store, $this->currentUser);
 
+    // ✅ Generate group ID
     $group_id = $this->generateGroupId();
 
-    \Drupal::logger('waw_build_box')->debug(
-      'addBuildToCart: generated group_id "@gid" for order @oid.',
-      ['@gid' => $group_id, '@oid' => $cart->id()]
-    );
-
-    // Set group metadata BEFORE addOrderItem so the first DB save already
-    // includes field_build_box_group. addOrderItem() calls $orderItem->save()
-    // internally — if the field isn't set yet that save persists a blank
-    // group ID, and Commerce's order refresh reloads from that stale snapshot.
+    // ✅ Add BOX
+    // combine=FALSE is critical: Commerce's combine=TRUE may merge this item
+    // with an existing cart row for the same variation, creating a new entity
+    // that silently drops field_build_box_group. With combine=FALSE every
+    // Build-a-Box order item is always its own distinct row.
     $box = $variations[$selectedBoxId];
     $orderItem = $this->cartManager->createOrderItem($box, 1);
-    $this->applyFinalPrice($orderItem, $box);
-    $this->mapBuildMetadata($orderItem, $payload, $group_id);
     $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+    $this->mapBuildMetadata($orderItem, $payload, $group_id);
     $orderItem->save();
 
-    \Drupal::logger('waw_build_box')->debug(
-      'addBuildToCart: BOX order item @id saved with group "@gid". has_field=@hf field_value=@fv',
-      [
-        '@id'  => $orderItem->id(),
-        '@gid' => $group_id,
-        '@hf'  => $orderItem->hasField('field_build_box_group') ? 'yes' : 'NO',
-        '@fv'  => $orderItem->hasField('field_build_box_group') ? $orderItem->get('field_build_box_group')->value : 'N/A',
-      ]
-    );
-
+    // ✅ Add ITEMS
     foreach ($itemIds as $id) {
       $variation = $variations[$id];
       $orderItem = $this->cartManager->createOrderItem($variation, 1);
-      $this->applyFinalPrice($orderItem, $variation);
-      $this->mapBuildMetadata($orderItem, $payload, $group_id);
       $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+      $this->mapBuildMetadata($orderItem, $payload, $group_id);
       $orderItem->save();
-
-      \Drupal::logger('waw_build_box')->debug(
-        'addBuildToCart: ITEM order item @id (variation @vid) saved with group "@gid". has_field=@hf field_value=@fv',
-        [
-          '@id'  => $orderItem->id(),
-          '@vid' => $id,
-          '@gid' => $group_id,
-          '@hf'  => $orderItem->hasField('field_build_box_group') ? 'yes' : 'NO',
-          '@fv'  => $orderItem->hasField('field_build_box_group') ? $orderItem->get('field_build_box_group')->value : 'N/A',
-        ]
-      );
     }
 
     $cart->save();
@@ -119,27 +94,12 @@ class BuildBoxCartManager {
     ];
   }
 
-  protected function applyFinalPrice($orderItem, $variation): void {
-    if (!$variation->hasField('field_final_price') || $variation->get('field_final_price')->isEmpty()) {
-      return;
-    }
-    $price_item = $variation->get('field_final_price')->first();
-    if (!$price_item) {
-      return;
-    }
-    $number = $price_item->get('number')->getValue();
-    $currency_code = $price_item->get('currency_code')->getValue();
-    if (!$number || !$currency_code) {
-      return;
-    }
-    $final_price = new \Drupal\commerce_price\Price($number, $currency_code);
-    $orderItem->setUnitPrice($final_price, TRUE);
-  }
-
   protected function mapBuildMetadata($orderItem, array $payload, $group_id): void {
+
     if ($orderItem->hasField('field_build_box_group')) {
       $orderItem->set('field_build_box_group', $group_id);
     }
+
     if ($orderItem->hasField('field_gift_message')) {
       $orderItem->set('field_gift_message', $payload['giftMessage'] ?? '');
     }

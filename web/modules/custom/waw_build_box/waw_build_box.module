@@ -7,7 +7,7 @@ use Drupal\commerce_order\Entity\OrderItemInterface;
  * Implements hook_views_pre_render().
  */
 function waw_build_box_views_pre_render(ViewExecutable $view) {
-  if (!in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary'], TRUE)) {
+  if (!in_array($view->id(), ['commerce_cart_form', 'commerce_checkout_order_summary', 'commerce_cart_block'], TRUE)) {
     return;
   }
   foreach ($view->result as $row) {
@@ -44,18 +44,18 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
       'template' => 'waw-build-box-page',
       'path' => $path . '/templates',
     ],
-    // Cart page — table style view.
-    'views_view_table__commerce_cart_custom' => [
-      'render element' => 'elements',
-      'base hook' => 'views_view_table',
-      'template' => 'views-view-table--commerce-cart-custom',
-      'path' => $path . '/templates',
-    ],
     // Checkout summary — unformatted style view.
     'views_view_unformatted__commerce_checkout_custom' => [
       'render element' => 'elements',
       'base hook' => 'views_view_unformatted',
       'template' => 'views-view-unformatted--commerce-checkout-custom',
+      'path' => $path . '/templates',
+    ],
+    // Cart block — unformatted style view.
+    'views_view_unformatted__commerce_cart_block' => [
+      'render element' => 'elements',
+      'base hook' => 'views_view_unformatted',
+      'template' => 'views-view-unformatted--commerce-cart-block',
       'path' => $path . '/templates',
     ],
   ];
@@ -78,6 +78,9 @@ function waw_build_box_theme_suggestions_views_view_unformatted_alter(array &$su
   $view = $variables['view'] ?? NULL;
   if ($view && $view->id() === 'commerce_checkout_order_summary') {
     $suggestions[] = 'views_view_unformatted__commerce_checkout_custom';
+  }
+  if ($view && $view->id() === 'commerce_cart_block') {
+    $suggestions[] = 'views_view_unformatted__commerce_cart_block';
   }
 }
 
@@ -103,6 +106,7 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
       continue;
     }
     $result->waw_product_label = $variation->label();
+    $result->waw_product_qty   = (int) $order_item->getQuantity();
     $image_url = _waw_build_box_resolve_styled_image_url($variation);
     $result->waw_product_image = $image_url;
   }
@@ -146,7 +150,7 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
  */
 function waw_build_box_preprocess_views_view_unformatted(&$variables) {
   $view = $variables['view'] ?? NULL;
-  if (!$view || $view->id() !== 'commerce_checkout_order_summary') {
+  if (!$view || !in_array($view->id(), ['commerce_checkout_order_summary', 'commerce_cart_block'], TRUE)) {
     return;
   }
   [$groups, $regular] = _waw_build_box_group_rows($view, $variables['rows']);

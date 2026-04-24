@@ -126,6 +126,9 @@
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
+        // Format a numeric price: always 2 decimal places, no space before symbol.
+        const fmt = (amount) => `${esc(state.currency)}${Number(amount).toFixed(2)}`;
+
         const errMsg = (key) =>
           (state.showErrors && errors[key])
             ? `<span class="waw-field-error">${esc(errors[key])}</span>`
@@ -157,7 +160,7 @@
                           <h3>${esc(box.name)}</h3>
                           <p>${esc(box.size)} · ${esc(box.desc)}</p>
                         </div>
-                        <span>${esc(state.currency)} ${esc(box.price)}</span>
+                        <span>${fmt(box.price)}</span>
                       </div>
                     </button>
                   `).join('')}
@@ -192,7 +195,7 @@
                           <h3>${esc(item.name)}</h3>
                           <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
                         </div>
-                        <span>${esc(state.currency)} ${esc(item.price)}</span>
+                        <span>${fmt(item.price)}</span>
                       </div>
                       <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
                     </article>
@@ -284,7 +287,7 @@
                 <div class="waw-giftbox-section-header">
                   <span class="waw-giftbox-badge">🎁 Gift Box</span>
                   <strong>${esc(state.selectedBox?.name || '')}</strong>
-                  <span class="waw-giftbox-section-price">${esc(state.currency)} ${esc(state.selectedBox?.price || 0)}</span>
+                  <span class="waw-giftbox-section-price">${fmt(state.selectedBox?.price || 0)}</span>
                 </div>
                 <div class="waw-giftbox-items-row">
                   ${state.cart.length ? state.cart.map((item, index) => `
@@ -296,7 +299,7 @@
                       </div>
                       <div class="waw-giftbox-item-meta">
                         <span class="waw-giftbox-item-name">${esc(item.name)}</span>
-                        <span class="waw-giftbox-item-price">${esc(state.currency)} ${esc(item.price)}</span>
+                        <span class="waw-giftbox-item-price">${fmt(item.price)}</span>
                       </div>
                     </div>
                   `).join('') : '<p class="waw-empty-note">No items added.</p>'}
@@ -310,7 +313,7 @@
                 </div>
                 <div class="waw-checkout-card">
                   <small>Ready to send</small>
-                  <strong>${esc(state.currency)} ${esc(total())}</strong>
+                  <strong>${fmt(total())}</strong>
                   <button class="waw-button waw-button--light" data-action="proceed-to-checkout">Proceed to Checkout</button>
                 </div>
               </div>
@@ -326,6 +329,10 @@
             <div class="waw-build-box-layout">
               <div class="waw-main-panel">
                 <div class="waw-header">
+                  <div>
+                    <p class="waw-eyebrow">WAW Gifts</p>
+                    <p class="waw-subtitle">Drupal Commerce connected experience</p>
+                  </div>
                   <div class="waw-step-nav">
                     ${state.steps.map((step, index) => `
                       <button class="waw-step-pill ${state.currentStep === index ? 'is-active' : ''} ${index > state.maxReachedStep ? 'is-disabled' : ''}" data-action="goto-step" data-step="${index}" ${index > state.maxReachedStep ? 'disabled' : ''}>${index + 1}. ${esc(step)}</button>
@@ -341,7 +348,7 @@
                       <span>Step ${state.currentStep + 1} of ${state.steps.length}</span>
                       ${state.currentStep < state.steps.length - 1
                         ? `<button class="waw-button waw-button--primary" data-action="next-step">Continue</button>`
-                        : `<button class="waw-button waw-button--primary" data-action="submit-order">Add to Cart</button>`}
+                        : ``}
                     </div>
                   </div>
                 </div>
@@ -385,7 +392,7 @@
                       <div class="waw-summary-giftbox-header">
                         <span class="waw-summary-giftbox-label">🎁 Gift Box</span>
                         <span class="waw-summary-giftbox-name">${esc(state.selectedBox.name)}</span>
-                        <span>${esc(state.currency)} ${esc(state.selectedBox.price)}</span>
+                        <span>${fmt(state.selectedBox.price)}</span>
                       </div>
                       ${state.cart.length ? `
                         <div class="waw-summary-giftbox-items">
@@ -396,7 +403,7 @@
                                 <span class="waw-summary-item-name">${esc(item.name)}</span>
                               </div>
                               <div class="waw-summary-item-right">
-                                <span>${esc(state.currency)} ${esc(item.price)}</span>
+                                <span>${fmt(item.price)}</span>
                                 <button class="waw-summary-remove" data-action="remove-product" data-index="${index}" title="Remove">✕</button>
                               </div>
                             </div>
@@ -408,8 +415,8 @@
                 </div>
 
                 <div class="waw-total-card">
-                  <div class="waw-summary-row"><span>Subtotal</span><span>${esc(state.currency)} ${esc(subtotal())}</span></div>
-                  <div class="waw-summary-row waw-summary-row--total"><span>Total</span><strong>${esc(state.currency)} ${esc(total())}</strong></div>
+                  <div class="waw-summary-row"><span>Subtotal</span><span>${fmt(subtotal())}</span></div>
+                  <div class="waw-summary-row waw-summary-row--total"><span>Total</span><strong>${fmt(total())}</strong></div>
                 </div>
               </aside>
             </div>`;

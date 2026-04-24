@@ -1448,24 +1448,31 @@ table.waw-cart-header-table th {
 }
 
 /* ── Cart product cell ───────────────────────────────────────────────── */
-.waw-product-cell { vertical-align: middle; }
+.waw-product-cell {
+  vertical-align: middle;
+  width: 260px;       /* fixed column width so product name aligns under PRODUCT header */
+  min-width: 200px;
+}
 
 .waw-product-wrap {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
+/* Thumbnail — hard 70x70, !important overrides theme img rules */
 .waw-product-thumb {
-  width: 90px;
-  height: 90px;
-  max-width: 90px;
-  max-height: 90px;
+  width: 70px !important;
+  height: 70px !important;
+  min-width: 70px !important;
+  min-height: 70px !important;
+  max-width: 70px !important;
+  max-height: 70px !important;
   object-fit: contain;
   border-radius: 6px;
   flex-shrink: 0;
   background: #f4f4f4;
-  display: block;
+  display: block !important;
 }
 
 .waw-product-thumb--empty {
@@ -1517,33 +1524,257 @@ table.waw-cart-header-table th {
   text-decoration: underline !important;
 }
 
-/* ── Gift-box row Remove — plain underlined link, same style as regular rows ── */
-/* Sits below the box product name. Removing the box fires
-   CartGiftBoxRemovalSubscriber which atomically removes the box AND every
-   gift item in the same group — the whole set is gone in one click. */
+/* ── Gift-box row Remove button — styled as a bold group-level action ── */
+/* The remove button sits in the box row's product cell and removes the
+   entire gift group via CartGiftBoxRemovalSubscriber. */
 tr.waw-gift-box-row .waw-inline-remove input[type="submit"],
 tr.waw-gift-box-row .waw-inline-remove button,
 tr.waw-gift-box-row .waw-inline-remove a {
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  font-size: 0.82rem !important;
-  color: #888 !important;
-  text-decoration: underline !important;
+  background: #111 !important;
+  color: #fff !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 6px !important;
+  padding: 5px 14px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
   cursor: pointer !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
-  display: inline !important;
-  min-width: unset !important;
-  min-height: unset !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
+  display: inline-block !important;
+  margin-top: 6px !important;
+  transition: background .15s, color .15s !important;
 }
 tr.waw-gift-box-row .waw-inline-remove input[type="submit"]:hover,
 tr.waw-gift-box-row .waw-inline-remove button:hover,
 tr.waw-gift-box-row .waw-inline-remove a:hover {
-  color: #c0392b !important;
-  text-decoration: underline !important;
+  background: #c0392b !important;
+  border-color: #c0392b !important;
+  color: #fff !important;
+}
+
+/* ── Gift item rows — same thumb size as box row ────────────────────────── */
+tr.waw-gift-item-row .waw-product-thumb,
+tr.waw-gift-box-row .waw-product-thumb {
+  width: 70px !important;
+  height: 70px !important;
+  min-width: 70px !important;
+  min-height: 70px !important;
+  max-width: 70px !important;
+  max-height: 70px !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  background: #f4f4f4 !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+/* ── Gift group footer Remove bar ──────────────────────────────────────── */
+/* Sits below the full box+items table, makes it obvious the action          */
+/* removes the entire gift set, not just one row.                            */
+.waw-gift-group-remove-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  background: #fff5f5;
+  border: 1.5px solid #f5c6c6;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.waw-gift-group-remove-label {
+  font-size: 0.82rem;
+  color: #888;
+  font-style: italic;
+}
+
+/* Style the Drupal-rendered remove button/link inside the footer bar */
+/* Proxy Remove button — plain <button type="button"> so no accidental form submit */
+.waw-gift-group-remove-btn {
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 22px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-block;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.waw-gift-group-remove-btn:hover {
+  background: #96281b;
+}
+
+/* Hide the old box-row inline remove styles — remove is now footer-only */
+tr.waw-gift-box-row .waw-inline-remove {
+  display: none !important;
+}
+
+/* ── Gift badges (Gift Box / Gift Item labels under product name) ─────── */
+.waw-gift-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  border-radius: 4px;
+  padding: 2px 7px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.waw-gift-badge--box {
+  background: #fff8e1;
+  color: #b8860b;
+  border: 1px solid #f0d060;
+}
+
+.waw-gift-badge--item {
+  background: #f0f7ff;
+  color: #2563a8;
+  border: 1px solid #bcd4f0;
+}
+
+/* ── Locked quantity cell for gift rows ─────────────────────────────── */
+.waw-qty-static {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  background: #f7f7f7;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  user-select: none;
+  padding: 0 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CART BLOCK — gift group styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Group wrapper */
+.waw-cart-block-gift-group {
+  border: 1.5px solid #f0d060;
+  border-radius: 10px;
+  background: #fffdf0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+/* Group header */
+.waw-cart-block-gift-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #fff8e1;
+  border-bottom: 1px solid #f0d060;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #b8860b;
+  letter-spacing: .03em;
+}
+
+.waw-cart-block-gift-title {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Gift rows inside the block — subtle indent */
+.waw-cart-block-gift-group .cart-item-block {
+  padding-left: 10px;
+  border-bottom: 1px solid #f5f0d0;
+}
+.waw-cart-block-gift-group .cart-item-block:last-of-type {
+  border-bottom: none;
+}
+
+/* ── Lock quantity: hide the +/- widget on gift rows ───────────────────── */
+.waw-gift-box-row .number-wrapper,
+.waw-gift-item-row .number-wrapper {
+  display: none !important;
+}
+
+/* Show "Qty: 1" as a static locked pill where the widget was */
+.waw-gift-box-row .views-field-edit-quantity::before,
+.waw-gift-item-row .views-field-edit-quantity::before {
+  content: "1";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  background: #f7f7f7;
+  color: #555;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0 8px;
+  cursor: not-allowed;
+  user-select: none;
+}
+
+/* ── Hide individual remove buttons on ALL gift rows ───────────────────── */
+.waw-gift-box-row .delete-order-item,
+.waw-gift-item-row .delete-order-item {
+  display: none !important;
+}
+
+/* ── Proxy Remove bar at the bottom of the gift group ─────────────────── */
+.waw-cart-block-gift-remove-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #fff5f5;
+  border-top: 1px solid #f5c6c6;
+  flex-wrap: wrap;
+}
+
+.waw-cart-block-gift-remove-label {
+  font-size: 0.78rem;
+  color: #999;
+  font-style: italic;
+}
+
+.waw-cart-block-gift-remove-btn {
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.waw-cart-block-gift-remove-btn:hover {
+  background: #96281b;
+}
+
+/* ── "Other Items" heading separator ──────────────────────────────────── */
+.waw-cart-block-other-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #888;
+  margin: 16px 0 6px;
+  padding-left: 2px;
 }
