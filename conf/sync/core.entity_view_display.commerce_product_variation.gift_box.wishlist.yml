@@ -15,8 +15,10 @@ dependencies:
     - field.field.commerce_product_variation.gift_box.field_category
     - field.field.commerce_product_variation.gift_box.field_collection
     - field.field.commerce_product_variation.gift_box.field_discount_amount
+    - field.field.commerce_product_variation.gift_box.field_final_price
     - field.field.commerce_product_variation.gift_box.field_image
     - field.field.commerce_product_variation.gift_box.field_out_of_stock
+    - field.field.commerce_product_variation.gift_box.field_price_original
     - field.field.commerce_product_variation.gift_box.field_promo_end_date
     - field.field.commerce_product_variation.gift_box.field_stock
     - field.field.commerce_product_variation.gift_box.imageready
@@ -87,7 +89,9 @@ hidden:
   field_category: true
   field_collection: true
   field_discount_amount: true
+  field_final_price: true
   field_out_of_stock: true
+  field_price_original: true
   field_promo_end_date: true
   field_stock: true
   imageready: true
