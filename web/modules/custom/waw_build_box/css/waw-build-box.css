@@ -158,7 +158,7 @@
 }
 
 .waw-box-visual {
-  height: 120px;
+  height: 220px;
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -173,16 +173,9 @@
   display: block;
 }
 .waw-box-icon {
-  font-size: 48px;
+  font-size: 64px;
   line-height: 1;
 }
-
-/* Product image on step 2 */
-.waw-product-image-wrap {
-  position: relative;
-  height: 160px;
-  border-radius: 16px;
-  overflow: hidden;
   margin-bottom: 12px;
   background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
   display: flex;
@@ -562,7 +555,7 @@
 }
 
 .waw-box-visual {
-  height: 120px;
+  height: 220px;
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -577,7 +570,7 @@
   display: block;
 }
 .waw-box-icon {
-  font-size: 48px;
+  font-size: 64px;
   line-height: 1;
 }
 
@@ -1522,4 +1515,33 @@ table.waw-cart-header-table th {
 .waw-inline-remove a:hover {
   color: #c0392b !important;
   text-decoration: underline !important;
+}
+
+/* ── Gift-box row Remove button — styled as a bold group-level action ── */
+/* The remove button sits in the box row's product cell and removes the
+   entire gift group via CartGiftBoxRemovalSubscriber. */
+tr.waw-gift-box-row .waw-inline-remove input[type="submit"],
+tr.waw-gift-box-row .waw-inline-remove button,
+tr.waw-gift-box-row .waw-inline-remove a {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 6px !important;
+  padding: 5px 14px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  margin-top: 6px !important;
+  transition: background .15s, color .15s !important;
+}
+tr.waw-gift-box-row .waw-inline-remove input[type="submit"]:hover,
+tr.waw-gift-box-row .waw-inline-remove button:hover,
+tr.waw-gift-box-row .waw-inline-remove a:hover {
+  background: #c0392b !important;
+  border-color: #c0392b !important;
+  color: #fff !important;
 }

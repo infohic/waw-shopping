@@ -103,7 +103,7 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
       continue;
     }
     $result->waw_product_label = $variation->label();
-    $image_url = _waw_build_box_resolve_image_url($variation);
+    $image_url = _waw_build_box_resolve_styled_image_url($variation);
     $result->waw_product_image = $image_url;
   }
 
@@ -115,11 +115,21 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
   // purchased_entity_1 and purchased_entity_2 are extra formatter fields
   // the View adds (discount, original price label) that bleed junk text.
   $columns_to_clear = ['purchased_entity', 'purchased_entity_1', 'purchased_entity_2'];
-  foreach ($variables['rows'] as &$row) {
+  foreach ($variables['rows'] as $row_key => &$row) {
     foreach ($columns_to_clear as $col) {
       if (isset($row['columns'][$col])) {
         $row['columns'][$col]['content'] = [];
       }
+    }
+    // Fix price formatting: the default View field renderer outputs raw decimals
+    // (e.g. "$11.1"). Replace with properly formatted prices from the order item.
+    $result     = $view->result[$row_key] ?? NULL;
+    $order_item = $result ? ($result->_relationship_entities['order_items'] ?? NULL) : NULL;
+    if ($order_item instanceof OrderItemInterface) {
+      $unit_price  = $order_item->getUnitPrice();
+      $total_price = $order_item->getTotalPrice();
+      _waw_build_box_set_formatted_price($row, 'unit_price__number',  $unit_price);
+      _waw_build_box_set_formatted_price($row, 'total_price__number', $total_price);
     }
   }
   unset($row);
@@ -147,6 +157,8 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
 
 /**
  * Helper: split view rows into gift groups and regular rows.
+ * Also marks the last gift-item row in each group with waw_is_last_item = TRUE
+ * so the template can place the Remove button there instead of on the box row.
  */
 function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
   $groups  = [];
@@ -172,12 +184,157 @@ function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
       $regular[$key] = $row;
     }
   }
+
+  // (waw_is_last_item is no longer used — the cart template renders one
+  //  Remove link in the group header instead of on the last item row.)
+
   return [$groups, $regular];
 }
 
 /**
- * Resolves the best available image URL for a product variation.
+ * Resolves the image URL for a variation using the image style configured in
+ * the variation type's default Manage Display, so the cart thumbnail matches
+ * exactly what the admin has chosen on the display settings page.
  *
+ * Falls back to 'thumbnail' style, then to the raw URL if no style exists.
+ */
+function _waw_build_box_resolve_styled_image_url($variation): string {
+  $candidate_fields = [
+    'field_image',
+    'field_images',
+    'field_product_image',
+    'field_thumbnail',
+  ];
+
+  // Determine which image style is configured in the variation's display.
+  $image_style_id = 'thumbnail'; // safe default
+  try {
+    $display = \Drupal::entityTypeManager()
+      ->getStorage('entity_view_display')
+      ->load('commerce_product_variation.' . $variation->bundle() . '.default');
+    if ($display) {
+      foreach ($candidate_fields as $field_name) {
+        $component = $display->getComponent($field_name);
+        if (!empty($component['settings']['image_style'])) {
+          $image_style_id = $component['settings']['image_style'];
+          break;
+        }
+      }
+    }
+  }
+  catch (\Exception $e) {
+    // Ignore — fall back to default style.
+  }
+
+  // Resolve the file URI from the variation (or parent product) and apply style.
+  $file_uri = _waw_build_box_resolve_image_uri($variation, $candidate_fields);
+  if (!$file_uri) {
+    return '';
+  }
+
+  $style = \Drupal\image\Entity\ImageStyle::load($image_style_id);
+  if ($style) {
+    return $style->buildUrl($file_uri);
+  }
+
+  // Last resort: generate an absolute URL without any style.
+  return \Drupal::service('file_url_generator')->generateAbsoluteString($file_uri);
+}
+
+/**
+ * Returns the raw file URI (e.g. public://...) for the first resolvable image
+ * field on the variation or its parent product. Returns '' on failure.
+ */
+function _waw_build_box_resolve_image_uri($variation, array $candidate_fields): string {
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  // 1. Check variation fields.
+  foreach ($candidate_fields as $field_name) {
+    if ($variation->hasField($field_name) && !$variation->get($field_name)->isEmpty()) {
+      $uri = _waw_build_box_field_to_file_uri($variation->get($field_name), $entity_type_manager);
+      if ($uri) {
+        return $uri;
+      }
+    }
+  }
+
+  // 2. Fall back to the parent product.
+  if (method_exists($variation, 'getProduct')) {
+    $product = $variation->getProduct();
+    if ($product) {
+      foreach ($candidate_fields as $field_name) {
+        if ($product->hasField($field_name) && !$product->get($field_name)->isEmpty()) {
+          $uri = _waw_build_box_field_to_file_uri($product->get($field_name), $entity_type_manager);
+          if ($uri) {
+            return $uri;
+          }
+        }
+      }
+    }
+  }
+
+  return '';
+}
+
+/**
+ * Extracts the raw file URI from an image or media entity-reference field.
+ */
+function _waw_build_box_field_to_file_uri($field_list, $entity_type_manager): string {
+  $first = $field_list->first();
+  if (!$first) {
+    return '';
+  }
+
+  $field_type = $field_list->getFieldDefinition()->getType();
+
+  // Image field — target_id points directly to a file entity.
+  if ($field_type === 'image') {
+    $fid = $first->get('target_id')->getValue();
+    if ($fid) {
+      $file = $entity_type_manager->getStorage('file')->load($fid);
+      if ($file) {
+        return $file->getFileUri();
+      }
+    }
+    return '';
+  }
+
+  // Entity reference (media) field.
+  if ($field_type === 'entity_reference') {
+    $target_type = $field_list->getFieldDefinition()
+      ->getFieldStorageDefinition()
+      ->getSetting('target_type');
+    $tid = $first->get('target_id')->getValue();
+    if (!$tid) {
+      return '';
+    }
+    if ($target_type === 'media') {
+      $media = $entity_type_manager->getStorage('media')->load($tid);
+      if ($media) {
+        foreach (['field_media_image', 'field_image', 'thumbnail'] as $mf) {
+          if ($media->hasField($mf) && !$media->get($mf)->isEmpty()) {
+            $fid = $media->get($mf)->first()->get('target_id')->getValue();
+            $file = $fid ? $entity_type_manager->getStorage('file')->load($fid) : NULL;
+            if ($file) {
+              return $file->getFileUri();
+            }
+          }
+        }
+      }
+    }
+    elseif ($target_type === 'file') {
+      $file = $entity_type_manager->getStorage('file')->load($tid);
+      if ($file) {
+        return $file->getFileUri();
+      }
+    }
+  }
+
+  return '';
+}
+
+
+ /*
  * Tries, in order:
  *  1. Common image field names on the variation itself
  *     (field_image, field_images, field_product_image, field_thumbnail).
@@ -289,4 +446,50 @@ function _waw_build_box_image_field_to_url($field_list): string {
   }
 
   return '';
+}
+
+/**
+ * Overwrites a price column in a Views table row with a properly formatted
+ * price string, fixing the raw-decimal output of the default field renderer.
+ *
+ * @param array $row
+ *   The Views row array (passed by reference).
+ * @param string $column_key
+ *   The column key to overwrite (e.g. 'unit_price__number').
+ * @param \Drupal\commerce_price\Price|null $price
+ *   The Price value object to format.
+ */
+function _waw_build_box_set_formatted_price(array &$row, string $column_key, $price): void {
+  if (!$price || !isset($row['columns'][$column_key])) {
+    return;
+  }
+
+  $formatted = NULL;
+
+  // Try Commerce's currency formatter service first (Drupal Commerce 2.x+).
+  try {
+    /** @var \Drupal\commerce_price\CurrencyFormatterInterface $fmt */
+    $fmt = \Drupal::service('commerce_price.currency_formatter');
+    $formatted = $fmt->format($price->getNumber(), $price->getCurrencyCode());
+  }
+  catch (\Exception $e) {
+    // Fall back: resolve currency symbol and use number_format().
+    $symbol = '';
+    try {
+      $currency = \Drupal::entityTypeManager()
+        ->getStorage('commerce_currency')
+        ->load($price->getCurrencyCode());
+      if ($currency) {
+        $symbol = $currency->getSymbol();
+      }
+    }
+    catch (\Exception $e2) {}
+    $formatted = $symbol . number_format((float) $price->getNumber(), 2);
+  }
+
+  if ($formatted !== NULL) {
+    $row['columns'][$column_key]['content'] = [
+      ['field_output' => ['#markup' => $formatted], 'separator' => ''],
+    ];
+  }
 }

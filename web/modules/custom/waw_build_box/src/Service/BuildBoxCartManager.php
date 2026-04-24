@@ -64,17 +64,23 @@ class BuildBoxCartManager {
     $group_id = $this->generateGroupId();
 
     // ✅ Add BOX
+    // combine=FALSE is critical: Commerce's combine=TRUE may merge this item
+    // with an existing cart row for the same variation, creating a new entity
+    // that silently drops field_build_box_group. With combine=FALSE every
+    // Build-a-Box order item is always its own distinct row.
     $box = $variations[$selectedBoxId];
     $orderItem = $this->cartManager->createOrderItem($box, 1);
+    $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
     $this->mapBuildMetadata($orderItem, $payload, $group_id);
-    $this->cartManager->addOrderItem($cart, $orderItem, TRUE);
+    $orderItem->save();
 
     // ✅ Add ITEMS
     foreach ($itemIds as $id) {
       $variation = $variations[$id];
       $orderItem = $this->cartManager->createOrderItem($variation, 1);
+      $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
       $this->mapBuildMetadata($orderItem, $payload, $group_id);
-      $this->cartManager->addOrderItem($cart, $orderItem, TRUE);
+      $orderItem->save();
     }
 
     $cart->save();

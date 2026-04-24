@@ -26,6 +26,8 @@ class BuildBoxCatalogBuilder {
       'boxes' => $this->loadVariationData($boxIds),
       'products' => $this->loadVariationData($itemIds),
       'currency' => $config->get('currency') ?: '$',
+      'deliverySlots' => $config->get('delivery_slots') ?: [],
+      'deliveryLeadDays' => (int) ($config->get('delivery_lead_days') ?? 1),
     ];
   }
 

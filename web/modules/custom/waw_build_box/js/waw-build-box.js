@@ -51,7 +51,15 @@
         state.products = catalog.products || [];
         state.selectedBox = state.boxes[0] || null;
         state.currency = catalog.currency || state.currency;
-
+        // Always prefer delivery settings from the live catalog API so that
+        // any change the admin makes in the back-end is immediately reflected
+        // without requiring a page-cache purge.
+        if (Array.isArray(catalog.deliverySlots) && catalog.deliverySlots.length) {
+          state.deliverySlots = catalog.deliverySlots;
+        }
+        if (catalog.deliveryLeadDays != null) {
+          state.deliveryLeadDays = catalog.deliveryLeadDays;
+        }
         const filteredProducts = () => {
           if (state.selectedCategory === 'All') return state.products;
           return state.products.filter((item) =>
@@ -260,12 +268,7 @@
                       ${errMsg('ageConfirmed')}
                     ` : ''}
                   </div>
-                  <div class="waw-side-stack">
-                    <div class="waw-info-box">
-                      <strong>Confirmation</strong>
-                      <p>Photo confirmation and delivery update sent to sender.</p>
-                    </div>
-                  </div>
+
                 </div>
               </section>`;
           }
@@ -323,10 +326,6 @@
             <div class="waw-build-box-layout">
               <div class="waw-main-panel">
                 <div class="waw-header">
-                  <div>
-                    <p class="waw-eyebrow">WAW Gifts</p>
-                    <p class="waw-subtitle">Drupal Commerce connected experience</p>
-                  </div>
                   <div class="waw-step-nav">
                     ${state.steps.map((step, index) => `
                       <button class="waw-step-pill ${state.currentStep === index ? 'is-active' : ''} ${index > state.maxReachedStep ? 'is-disabled' : ''}" data-action="goto-step" data-step="${index}" ${index > state.maxReachedStep ? 'disabled' : ''}>${index + 1}. ${esc(step)}</button>
@@ -483,7 +482,22 @@
 
           root.querySelectorAll('[data-bind]').forEach((el) => {
             el.addEventListener('input', (event) => {
-              state[event.target.dataset.bind] = event.target.value;
+              const key = event.target.dataset.bind;
+              state[key] = event.target.value;
+
+              // Live-update the preview card without a full re-render so the
+              // focused input keeps its cursor position.
+              if (['recipient', 'sender', 'giftMessage'].includes(key)) {
+                const preview = root.querySelector('.waw-card-preview');
+                if (preview) {
+                  const recipientEl = preview.querySelector('p:first-child');
+                  const messageEl   = preview.querySelector('div');
+                  const senderEl    = preview.querySelector('p:last-child');
+                  if (recipientEl) recipientEl.textContent = `To ${state.recipient},`;
+                  if (messageEl)   messageEl.textContent   = state.giftMessage;
+                  if (senderEl)    senderEl.textContent    = `Love, ${state.sender}`;
+                }
+              }
             });
           });
 

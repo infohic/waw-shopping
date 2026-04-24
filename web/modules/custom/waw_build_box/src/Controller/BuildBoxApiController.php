@@ -2,6 +2,8 @@
 
 namespace Drupal\waw_build_box\Controller;
 
+use Drupal\Core\Cache\CacheableJsonResponse;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\waw_build_box\Service\BuildBoxCatalogBuilder;
 use Drupal\waw_build_box\Service\BuildBoxCartManager;
@@ -23,15 +25,23 @@ class BuildBoxApiController extends ControllerBase {
     );
   }
 
-  public function catalog(): JsonResponse {
+  public function catalog(): CacheableJsonResponse {
     try {
-      return new JsonResponse($this->catalogBuilder->build());
+      $data = $this->catalogBuilder->build();
+      $response = new CacheableJsonResponse($data);
+      // Bust the catalog cache whenever admin saves waw_build_box.settings.
+      $cache_metadata = new CacheableMetadata();
+      $cache_metadata->addCacheTags(['config:waw_build_box.settings']);
+      $cache_metadata->addCacheContexts(['url.query_args']);
+      $response->addCacheableDependency($cache_metadata);
+      return $response;
     }
     catch (\Throwable $e) {
-      return new JsonResponse([
+      $response = new CacheableJsonResponse([
         'status' => 'error',
         'message' => $e->getMessage(),
       ], 500);
+      return $response;
     }
   }
 

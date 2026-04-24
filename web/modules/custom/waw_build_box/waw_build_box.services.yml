@@ -9,6 +9,6 @@ services:
 
   waw_build_box.cart_gift_box_removal_subscriber:
     class: Drupal\waw_build_box\EventSubscriber\CartGiftBoxRemovalSubscriber
-    arguments: ['@commerce_cart.cart_manager']
+    arguments: ['@commerce_cart.cart_manager', '@entity_type.manager']
     tags:
       - { name: event_subscriber }

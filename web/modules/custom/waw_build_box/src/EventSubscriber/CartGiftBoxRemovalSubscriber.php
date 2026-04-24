@@ -3,24 +3,39 @@
 namespace Drupal\waw_build_box\EventSubscriber;
 
 use Drupal\commerce_cart\CartManagerInterface;
-use Drupal\commerce_cart\Event\CartEntityAddEvent;
 use Drupal\commerce_cart\Event\CartEvents;
 use Drupal\commerce_cart\Event\CartOrderItemRemoveEvent;
 use Drupal\commerce_order\Entity\OrderItemInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Removes all gift-box group items when the box itself is removed from the cart.
+ * Removes ALL gift-box group siblings when any item in the group is removed.
  *
- * Every item added via the Build-a-Box wizard shares the same
- * field_build_box_group value.  The box product variation has bundle
- * 'gift_box'.  When the box row is deleted we iterate the order and
- * remove every sibling that carries the same group ID.
+ * Every Build-a-Box order item (box + gift products) shares the same
+ * field_build_box_group value written by BuildBoxCartManager.
+ *
+ * NOTE: BuildBoxCartManager uses combine=FALSE so every gift item is its own
+ * distinct order-item row with field_build_box_group persisted to the DB.
+ * This subscriber queries that field directly, so it is immune to any
+ * in-memory staleness of the order object.
+ *
+ * A static re-entrancy guard prevents the infinite loop that would otherwise
+ * occur because removeOrderItem() dispatches CART_ORDER_ITEM_REMOVE again
+ * for each sibling we delete here.
  */
 class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
 
+  /**
+   * Group IDs currently being processed — prevents recursive re-entry.
+   *
+   * @var array<string, true>
+   */
+  private static array $processing = [];
+
   public function __construct(
     protected CartManagerInterface $cartManager,
+    protected EntityTypeManagerInterface $entityTypeManager,
   ) {}
 
   /**
@@ -33,48 +48,60 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * React to an order-item removal.
-   *
-   * If the removed item is a gift box, find every other order item that
-   * belongs to the same build-box group and remove them from the cart too.
+   * Remove every sibling order item that shares the same build-box group.
    */
   public function onItemRemoved(CartOrderItemRemoveEvent $event): void {
     $removed_item = $event->getOrderItem();
 
-    // Only act when a gift-box variation is the one being removed.
-    if (!$this->isGiftBox($removed_item)) {
-      return;
-    }
-
-    // Guard: the item must carry a group ID.
+    // Only act on items that belong to a build-box group.
     if (!$removed_item->hasField('field_build_box_group') ||
         $removed_item->get('field_build_box_group')->isEmpty()) {
       return;
     }
 
-    $group_id = $removed_item->get('field_build_box_group')->value;
-    $cart     = $event->getCart();
+    $group_id   = (string) $removed_item->get('field_build_box_group')->value;
+    $removed_id = (string) $removed_item->id();
 
-    // Collect siblings that belong to the same group.
-    $to_remove = [];
-    foreach ($cart->getItems() as $item) {
-      // Skip the box itself (already being removed by Commerce).
-      if ($item->id() === $removed_item->id()) {
-        continue;
+    // Re-entrancy guard: removeOrderItem() below fires this event again for
+    // each sibling — bail immediately to avoid an infinite loop.
+    if (isset(self::$processing[$group_id])) {
+      return;
+    }
+    self::$processing[$group_id] = TRUE;
+
+    try {
+      $cart = $event->getCart();
+
+      // Query order_item storage directly by group ID + order ID.
+      // This is reliable because BuildBoxCartManager saves the field to the DB
+      // (combine=FALSE + explicit $orderItem->save() after addOrderItem).
+      $sibling_ids = $this->entityTypeManager
+        ->getStorage('commerce_order_item')
+        ->getQuery()
+        ->accessCheck(FALSE)
+        ->condition('order_id', $cart->id())
+        ->condition('field_build_box_group', $group_id)
+        ->execute();
+
+      if (empty($sibling_ids)) {
+        return;
       }
-      if (!$item->hasField('field_build_box_group') ||
-          $item->get('field_build_box_group')->isEmpty()) {
-        continue;
-      }
-      if ($item->get('field_build_box_group')->value === $group_id) {
-        $to_remove[] = $item;
+
+      /** @var \Drupal\commerce_order\Entity\OrderItemInterface[] $siblings */
+      $siblings = $this->entityTypeManager
+        ->getStorage('commerce_order_item')
+        ->loadMultiple($sibling_ids);
+
+      foreach ($siblings as $sibling) {
+        // Skip the item Commerce is already removing.
+        if ((string) $sibling->id() === $removed_id) {
+          continue;
+        }
+        $this->cartManager->removeOrderItem($cart, $sibling);
       }
     }
-
-    // Remove siblings.  We use removeOrderItem() so Commerce fires the
-    // correct events, recalculates order totals, etc.
-    foreach ($to_remove as $item) {
-      $this->cartManager->removeOrderItem($cart, $item);
+    finally {
+      unset(self::$processing[$group_id]);
     }
   }
 

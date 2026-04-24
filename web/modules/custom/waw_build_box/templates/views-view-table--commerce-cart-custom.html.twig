@@ -28,7 +28,9 @@
   - purchased_entity   → thumbnail + product name only
   - purchased_entity_1 → empty (Discount value comes from unit_price__number column via View)
   - purchased_entity_2 → empty (Original Price comes from View field, not this column)
-  - show_remove        → pass false for gift item rows so only the box row has a Remove link
+  - show_remove        → true for the gift BOX row (removing the box fires
+                         CartGiftBoxRemovalSubscriber which removes the whole group),
+                         and for regular non-gift rows.
   All other columns render their normal field_output.
 #}
 {% macro render_row(row, row_index, waw_results, show_remove) %}
@@ -52,9 +54,11 @@
           {% endif %}
           <div class="waw-product-info">
             <span class="waw-product-name">{{ result ? result.waw_product_label : '' }}</span>
-            {# Only render the Remove link on rows where show_remove is true (box row) or
-               on regular (non-gift-group) rows. Gift item rows pass show_remove=false. #}
-            {% if show_remove is not same as(false) and remove_col %}
+            {# Render the Remove link only on rows where show_remove = true.
+               For gift-item groups this is the last item row only — removing
+               that item fires CartGiftBoxRemovalSubscriber which also removes
+               the gift box and every other item in the same group. #}
+            {% if show_remove is same as(true) and remove_col %}
               <span class="waw-inline-remove">
                 {% for content in remove_col.content %}{{ content.field_output }}{% endfor %}
               </span>
@@ -83,19 +87,26 @@
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
     <div class="waw-cart-gift-group">
-      <div class="waw-cart-gift-group-header">🎁 {{ 'Gift Box'|t }}</div>
+      <div class="waw-cart-gift-group-header">
+        🎁 {{ 'Gift Box'|t }}
+      </div>
       <table class="{{ classes|join(' ') }}">
         {{ thead }}
         <tbody>
           {% for row_index, row in group.box %}
             <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
-              {# show_remove=true: the box row is the single Remove trigger for the whole group #}
+              {#
+                Box row: show the remove button here.
+                Clicking it removes the box order item which fires
+                CartGiftBoxRemovalSubscriber, cascading to remove every gift
+                item in the same group — the entire gift set is removed atomically.
+              #}
               {{ self.render_row(row, row_index, waw_results, true) }}
             </tr>
           {% endfor %}
           {% for row_index, row in group.items %}
             <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
-              {# show_remove=false: gift item rows must not have their own Remove button #}
+              {# Item rows: no per-row Remove — the box row Remove above handles the whole group. #}
               {{ self.render_row(row, row_index, waw_results, false) }}
             </tr>
           {% endfor %}
