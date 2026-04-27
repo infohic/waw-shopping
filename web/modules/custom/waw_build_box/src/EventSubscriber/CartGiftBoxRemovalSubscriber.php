@@ -10,29 +10,20 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * When a gift-box order item is removed, also removes every gift item that
- * belongs to the same group on the same order.
- *
- * Strategy (two-tier, most-specific first):
- *
- * 1. field_build_box_group match — if the removed item has the group field
- *    AND other items on the order share the same value, remove them all.
- *    This is the precise path when the field exists on all order item bundles.
- *
- * 2. Gift-item sweep — if the removed item is a gift_box variation and tier 1
- *    found nothing, remove every order item whose purchased entity has
- *    field_enable_as_gift = TRUE on the same order.
- *    This handles sites where field_build_box_group only exists on the box
- *    bundle (not on regular product order item bundles).
+ * Removes grouped gift items when a gift box is removed.
  */
 class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
 
-  /** @var array<string, true> Re-entrancy guard keyed by group id or order id. */
+  /**
+   * Re-entrancy guard.
+   *
+   * @var array<string, true>
+   */
   private static array $processing = [];
 
   public function __construct(
     protected CartManagerInterface $cartManager,
-    protected EntityTypeManagerInterface $entityTypeManager,
+    protected EntityTypeManagerInterface $entityTypeManager
   ) {}
 
   public static function getSubscribedEvents(): array {
@@ -43,23 +34,25 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
 
   public function onItemRemoved(CartOrderItemRemoveEvent $event): void {
     $removed_item = $event->getOrderItem();
-    $removed_id   = (string) $removed_item->id();
+    $removed_id = (string) $removed_item->id();
 
-    // ── Tier 1: group-field match ─────────────────────────────────────────
-    if ($removed_item->hasField('field_build_box_group') &&
-        !$removed_item->get('field_build_box_group')->isEmpty()) {
+    // ---------------- Tier 1: remove siblings in same build-box group.
+    if (
+      $removed_item->hasField('field_build_box_group') &&
+      !$removed_item->get('field_build_box_group')->isEmpty()
+    ) {
 
       $group_id = (string) $removed_item->get('field_build_box_group')->value;
 
       if (isset(self::$processing[$group_id])) {
         return;
       }
+
       self::$processing[$group_id] = TRUE;
 
       try {
         $cart = $event->getCart();
 
-        // DB query — covers items on any bundle that has the field.
         $sibling_ids = $this->entityTypeManager
           ->getStorage('commerce_order_item')
           ->getQuery()
@@ -69,31 +62,42 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
           ->execute();
 
         $siblings = $sibling_ids
-          ? $this->entityTypeManager->getStorage('commerce_order_item')->loadMultiple($sibling_ids)
+          ? $this->entityTypeManager
+              ->getStorage('commerce_order_item')
+              ->loadMultiple($sibling_ids)
           : [];
 
-        // In-memory fallback (field not yet flushed to DB).
+        // Fallback in case DB query misses unsaved items.
         if (empty($siblings)) {
           foreach ($cart->getItems() as $cart_item) {
-            if (!$cart_item->hasField('field_build_box_group') ||
-                $cart_item->get('field_build_box_group')->isEmpty()) {
+            if (
+              !$cart_item->hasField('field_build_box_group') ||
+              $cart_item->get('field_build_box_group')->isEmpty()
+            ) {
               continue;
             }
+
             if ((string) $cart_item->get('field_build_box_group')->value === $group_id) {
               $siblings[(string) $cart_item->id()] = $cart_item;
             }
           }
         }
 
+        // Only stop here if sibling gifts were actually removed.
+        $removed_siblings = FALSE;
+
         foreach ($siblings as $sibling) {
           if ((string) $sibling->id() === $removed_id) {
             continue;
           }
+
           $this->cartManager->removeOrderItem($cart, $sibling);
+          $removed_siblings = TRUE;
         }
 
-        // If we found and removed siblings, we're done.
-        if (!empty($siblings)) {
+        $cart->save();
+
+        if ($removed_siblings) {
           return;
         }
       }
@@ -102,39 +106,44 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
       }
     }
 
-    // ── Tier 2: gift-box sweep ────────────────────────────────────────────
-    // Runs when: (a) the removed item is a gift_box variation, AND
-    //            (b) tier 1 found no siblings (field missing on item bundles).
+    // ---------------- Tier 2 fallback: remove all gift items.
     if (!$this->isGiftBox($removed_item)) {
       return;
     }
 
     $order_key = 'order_' . $event->getCart()->id();
+
     if (isset(self::$processing[$order_key])) {
       return;
     }
+
     self::$processing[$order_key] = TRUE;
 
     try {
       $cart = $event->getCart();
 
       foreach ($cart->getItems() as $cart_item) {
+
         if ((string) $cart_item->id() === $removed_id) {
           continue;
         }
 
         $purchased = $cart_item->getPurchasedEntity();
+
         if (!$purchased) {
           continue;
         }
 
-        // Remove any item whose variation is marked as a gift item.
-        if ($purchased->hasField('field_enable_as_gift') &&
-            !$purchased->get('field_enable_as_gift')->isEmpty() &&
-            (bool) $purchased->get('field_enable_as_gift')->value) {
+        if (
+          $purchased->hasField('field_enable_as_gift') &&
+          !$purchased->get('field_enable_as_gift')->isEmpty() &&
+          (bool) $purchased->get('field_enable_as_gift')->value
+        ) {
           $this->cartManager->removeOrderItem($cart, $cart_item);
         }
       }
+
+      $cart->save();
     }
     finally {
       unset(self::$processing[$order_key]);
