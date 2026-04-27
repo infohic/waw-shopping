@@ -1,33 +1,18 @@
 {#
-  Cart block (commerce_cart_block) — groups gift box rows with their items.
-
-  Gift groups:
-  - Box row and item rows are rendered with waw-gift-box-row / waw-gift-item-row classes.
-  - Quantity widgets are hidden via CSS (.waw-gift-box-row, .waw-gift-item-row).
-  - A single proxy "Remove" button at the bottom of each group triggers the
-    real Drupal remove button (already inside the rendered row content) by
-    matching its form input name "delete-order-item-{delta}".
-
-  Regular rows are rendered unchanged below.
+  Cart block — gift groups rendered with one group-level remove action.
 #}
 
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
 
-    {# The box's delta in the View result = its key in group.box #}
-    {% set box_delta = group.box|keys|first %}
-
-    {# Unique ID for the hidden real remove button rendered inside the box row #}
-    {% set hidden_id = 'waw-real-remove-' ~ gid %}
-
-    <div class="waw-cart-block-gift-group" data-waw-box-delta="{{ box_delta }}">
+    <div class="waw-cart-block-gift-group" data-waw-group-id="{{ gid }}">
 
       <div class="waw-cart-block-gift-header">
         🎁 <span class="waw-cart-block-gift-title">{{ 'Gift Box'|t }}</span>
       </div>
 
       {% for row_key, row in group.box %}
-        <div{{ row.attributes.addClass('cart-item-block', 'waw-gift-box-row') }} id="{{ hidden_id }}">
+        <div{{ row.attributes.addClass('cart-item-block', 'waw-gift-box-row') }}>
           {{ row.content }}
         </div>
       {% endfor %}
@@ -38,20 +23,13 @@
         </div>
       {% endfor %}
 
-      {#
-        Proxy remove bar — a plain <button type="button"> so it never
-        accidentally submits the form. On click it finds the real Drupal
-        remove submit button inside the box row (by the unique hidden_id)
-        and programmatically clicks it, so the CSRF token stays intact.
-        This mirrors the approach used in views-view-table--commerce-cart-custom.html.twig.
-      #}
       <div class="waw-cart-block-gift-remove-bar">
         <span class="waw-cart-block-gift-remove-label">
           🗑 {{ 'Removes gift box and all items inside'|t }}
         </span>
         <button type="button"
                 class="waw-cart-block-gift-remove-btn"
-                onclick="document.querySelector('#{{ hidden_id }} input[type=submit], #{{ hidden_id }} button[type=submit], #{{ hidden_id }} a').click()">
+                data-waw-group-remove>
           {{ 'Remove'|t }}
         </button>
       </div>
@@ -62,15 +40,12 @@
 {% endif %}
 
 {% if waw_regular_rows %}
-
   {% if waw_has_gift_box %}
     <div class="waw-cart-block-other-heading">{{ 'Other Items'|t }}</div>
   {% endif %}
-
   {% for row in waw_regular_rows %}
     <div{{ row.attributes.addClass('cart-item-block') }}>
       {{ row.content }}
     </div>
   {% endfor %}
-
 {% endif %}

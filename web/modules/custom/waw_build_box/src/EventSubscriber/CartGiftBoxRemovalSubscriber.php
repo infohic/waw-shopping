@@ -6,114 +6,218 @@ use Drupal\commerce_cart\CartManagerInterface;
 use Drupal\commerce_cart\Event\CartEvents;
 use Drupal\commerce_cart\Event\CartOrderItemRemoveEvent;
 use Drupal\commerce_order\Entity\OrderItemInterface;
+use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Removes ALL gift-box group siblings when any item in the group is removed.
- *
- * Every Build-a-Box order item (box + gift products) shares the same
- * field_build_box_group value written by BuildBoxCartManager.
- *
- * NOTE: BuildBoxCartManager uses combine=FALSE so every gift item is its own
- * distinct order-item row with field_build_box_group persisted to the DB.
- * This subscriber queries that field directly, so it is immune to any
- * in-memory staleness of the order object.
- *
- * A static re-entrancy guard prevents the infinite loop that would otherwise
- * occur because removeOrderItem() dispatches CART_ORDER_ITEM_REMOVE again
- * for each sibling we delete here.
+ * Removes ALL gift-group items when any one of them is removed.
  */
 class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
 
-  /**
-   * Group IDs currently being processed — prevents recursive re-entry.
-   *
-   * @var array<string, true>
-   */
   private static array $processing = [];
 
   public function __construct(
     protected CartManagerInterface $cartManager,
     protected EntityTypeManagerInterface $entityTypeManager,
+    protected Connection $database,
   ) {}
 
-  /**
-   * {@inheritdoc}
-   */
   public static function getSubscribedEvents(): array {
     return [
       CartEvents::CART_ORDER_ITEM_REMOVE => ['onItemRemoved', 0],
     ];
   }
 
-  /**
-   * Remove every sibling order item that shares the same build-box group.
-   */
   public function onItemRemoved(CartOrderItemRemoveEvent $event): void {
     $removed_item = $event->getOrderItem();
+    $removed_id   = (string) $removed_item->id();
+    $cart         = $event->getCart();
+    $order_id     = (string) $cart->id();
 
-    // Only act on items that belong to a build-box group.
-    if (!$removed_item->hasField('field_build_box_group') ||
-        $removed_item->get('field_build_box_group')->isEmpty()) {
+    if (!$this->isGiftRelated($removed_item)) {
       return;
     }
 
-    $group_id   = (string) $removed_item->get('field_build_box_group')->value;
-    $removed_id = (string) $removed_item->id();
-
-    // Re-entrancy guard: removeOrderItem() below fires this event again for
-    // each sibling — bail immediately to avoid an infinite loop.
-    if (isset(self::$processing[$group_id])) {
+    $guard = 'order_' . $order_id;
+    if (isset(self::$processing[$guard])) {
       return;
     }
-    self::$processing[$group_id] = TRUE;
+    self::$processing[$guard] = TRUE;
 
     try {
-      $cart = $event->getCart();
-
-      // Query order_item storage directly by group ID + order ID.
-      // This is reliable because BuildBoxCartManager saves the field to the DB
-      // (combine=FALSE + explicit $orderItem->save() after addOrderItem).
-      $sibling_ids = $this->entityTypeManager
-        ->getStorage('commerce_order_item')
-        ->getQuery()
-        ->accessCheck(FALSE)
-        ->condition('order_id', $cart->id())
-        ->condition('field_build_box_group', $group_id)
-        ->execute();
-
-      if (empty($sibling_ids)) {
-        return;
+      // ── Tier 1: field_build_box_group match ──────────────────────────────
+      $group_id = NULL;
+      if ($removed_item->hasField('field_build_box_group') &&
+          !$removed_item->get('field_build_box_group')->isEmpty()) {
+        $group_id = (string) $removed_item->get('field_build_box_group')->value;
       }
 
-      /** @var \Drupal\commerce_order\Entity\OrderItemInterface[] $siblings */
-      $siblings = $this->entityTypeManager
-        ->getStorage('commerce_order_item')
-        ->loadMultiple($sibling_ids);
+      if ($group_id) {
+        $ids = $this->entityTypeManager
+          ->getStorage('commerce_order_item')
+          ->getQuery()
+          ->accessCheck(FALSE)
+          ->condition('order_id', $order_id)
+          ->condition('field_build_box_group', $group_id)
+          ->execute();
 
-      foreach ($siblings as $sibling) {
-        // Skip the item Commerce is already removing.
-        if ((string) $sibling->id() === $removed_id) {
-          continue;
+        if (!empty($ids)) {
+          foreach ($this->entityTypeManager->getStorage('commerce_order_item')->loadMultiple($ids) as $item) {
+            if ((string) $item->id() !== $removed_id) {
+              $this->cartManager->removeOrderItem($cart, $item);
+            }
+          }
+          return;
         }
-        $this->cartManager->removeOrderItem($cart, $sibling);
+      }
+
+      // ── Tier 2: direct DB query — find gift items by purchased entity ─────
+      // We query commerce_order_item for this order, then JOIN to the product
+      // variation table to find rows where the variation bundle is 'gift_box'
+      // OR where field_enable_as_gift = 1. No entity loading needed — avoids
+      // stale entity cache issues with getPurchasedEntity().
+      $gift_item_ids = $this->findGiftItemIdsByDb($order_id, $removed_id);
+
+      foreach ($gift_item_ids as $item_id) {
+        $item = $this->entityTypeManager
+          ->getStorage('commerce_order_item')
+          ->load($item_id);
+        if ($item) {
+          $this->cartManager->removeOrderItem($cart, $item);
+        }
       }
     }
     finally {
-      unset(self::$processing[$group_id]);
+      unset(self::$processing[$guard]);
     }
   }
 
   /**
-   * Returns TRUE if the order item's purchased entity is a gift_box variation.
+   * Queries the DB directly to find order item IDs on this order whose
+   * purchased variation is either bundle=gift_box OR field_enable_as_gift=1.
+   *
+   * Uses raw SQL to avoid entity cache issues that cause getPurchasedEntity()
+   * to return stale or incomplete variation data.
    */
-  protected function isGiftBox(OrderItemInterface $order_item): bool {
+  protected function findGiftItemIdsByDb(string $order_id, string $exclude_id): array {
+    // commerce_order_item base table.
+    // purchased_entity_type = 'commerce_product_variation'
+    // purchased_entity      = variation ID
+
+    // Step 1: get all remaining order item IDs + their variation IDs for this order.
+    $rows = $this->database->select('commerce_order_item', 'oi')
+      ->fields('oi', ['order_item_id', 'purchased_entity'])
+      ->condition('oi.order_id', $order_id)
+      ->condition('oi.purchased_entity_type', 'commerce_product_variation')
+      ->condition('oi.order_item_id', $exclude_id, '!=')
+      ->execute()
+      ->fetchAll();
+
+    if (empty($rows)) {
+      return [];
+    }
+
+    $variation_to_item = [];
+    foreach ($rows as $row) {
+      $variation_to_item[(string) $row->purchased_entity][] = (string) $row->order_item_id;
+    }
+
+    $variation_ids = array_keys($variation_to_item);
+
+    // Step 2: find which variation IDs are gift_box bundle.
+    // commerce_product_variation base table has 'type' column = bundle.
+    $gift_variation_ids = [];
+
+    $box_ids = $this->database->select('commerce_product_variation', 'v')
+      ->fields('v', ['variation_id'])
+      ->condition('v.variation_id', $variation_ids, 'IN')
+      ->condition('v.type', 'gift_box')
+      ->execute()
+      ->fetchCol();
+
+    foreach ($box_ids as $vid) {
+      $gift_variation_ids[(string) $vid] = TRUE;
+    }
+
+    // Step 3: find which variation IDs have field_enable_as_gift = 1.
+    // Field data table: commerce_product_variation__field_enable_as_gift
+    $gift_field_ids = [];
+    try {
+      $gift_field_ids = $this->database
+        ->select('commerce_product_variation__field_enable_as_gift', 'f')
+        ->fields('f', ['entity_id'])
+        ->condition('f.entity_id', $variation_ids, 'IN')
+        ->condition('f.field_enable_as_gift_value', 1)
+        ->execute()
+        ->fetchCol();
+    }
+    catch (\Exception $e) {
+      // Table may not exist if field hasn't been created yet.
+    }
+
+    foreach ($gift_field_ids as $vid) {
+      $gift_variation_ids[(string) $vid] = TRUE;
+    }
+
+    // Step 4: collect order item IDs whose variation matched.
+    $result = [];
+    foreach ($gift_variation_ids as $vid => $_) {
+      if (!empty($variation_to_item[$vid])) {
+        foreach ($variation_to_item[$vid] as $item_id) {
+          $result[] = $item_id;
+        }
+      }
+    }
+
+    return $result;
+  }
+
+  protected function isGiftRelated(OrderItemInterface $order_item): bool {
     $purchased = $order_item->getPurchasedEntity();
     if (!$purchased) {
+      // Fallback: check via DB if entity can't be loaded.
+      return $this->isGiftRelatedByDb($order_item);
+    }
+    if ($purchased->bundle() === 'gift_box') {
+      return TRUE;
+    }
+    return $purchased->hasField('field_enable_as_gift')
+      && !$purchased->get('field_enable_as_gift')->isEmpty()
+      && (bool) $purchased->get('field_enable_as_gift')->value;
+  }
+
+  protected function isGiftRelatedByDb(OrderItemInterface $order_item): bool {
+    $vid = $order_item->get('purchased_entity')->target_id;
+    if (!$vid) {
       return FALSE;
     }
-    return $purchased->bundle() === 'gift_box';
+
+    $is_box = (bool) $this->database->select('commerce_product_variation', 'v')
+      ->fields('v', ['variation_id'])
+      ->condition('v.variation_id', $vid)
+      ->condition('v.type', 'gift_box')
+      ->countQuery()
+      ->execute()
+      ->fetchField();
+
+    if ($is_box) {
+      return TRUE;
+    }
+
+    try {
+      return (bool) $this->database
+        ->select('commerce_product_variation__field_enable_as_gift', 'f')
+        ->fields('f', ['entity_id'])
+        ->condition('f.entity_id', $vid)
+        ->condition('f.field_enable_as_gift_value', 1)
+        ->countQuery()
+        ->execute()
+        ->fetchField();
+    }
+    catch (\Exception $e) {
+      return FALSE;
+    }
   }
 
 }

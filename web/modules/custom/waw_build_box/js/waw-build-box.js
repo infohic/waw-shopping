@@ -581,3 +581,112 @@
     }
   };
 })(Drupal, once, drupalSettings);
+
+/**
+ * Cart block gift-row quantity lock.
+ *
+ * Runs on the commerce_cart_block unformatted view.
+ * For every div.waw-gift-box-row and div.waw-gift-item-row it:
+ *   1. Finds all quantity-related form widgets (number inputs, +/- buttons,
+ *      Commerce quantity widget wrappers).
+ *   2. Reads the current value from the input (actual qty, e.g. 3).
+ *   3. Replaces the widget with a static locked pill showing the real qty.
+ *   4. Hides individual "Remove" / "delete-order-item" buttons — removal
+ *      is handled by the group-level proxy Remove button in the template.
+ */
+(function (Drupal, once) {
+  /**
+   * Cart block gift-row quantity lock.
+   *
+   * Matches the EXACT HTML structure rendered by the maison theme:
+   *
+   *   <div class="number-wrapper">
+   *     <span class="minus" data-once="global quantity-handlers">-</span>
+   *     <input class="number-input" type="number" value="1">
+   *     <span class="plus"  data-once="global quantity-handlers">+</span>
+   *   </div>
+   *
+   * CSS alone hides these elements, but the theme's quantity-handlers JS
+   * re-binds click events after attach. This behavior therefore also sets
+   * inline styles + disabled so even if the CSS is not yet flushed the
+   * widgets are inert.
+   */
+  Drupal.behaviors.wawCartBlockQtyLock = {
+    attach(context) {
+      once(
+        'waw-cart-block-qty-lock',
+        '.waw-gift-box-row, .waw-gift-item-row',
+        context
+      ).forEach((row) => {
+        const qtyInput = row.querySelector('input.number-input, input[type="number"]');
+        const qty = (qtyInput && parseInt(qtyInput.value, 10) > 0)
+          ? parseInt(qtyInput.value, 10)
+          : 1;
+
+        // ── 1. Disable any quantity controls for gift rows ────────────────
+        row.querySelectorAll(
+          '.number-wrapper, .js-form-type-number, .form-type-number, .views-field-edit-quantity, .quantity-price-block .views-field'
+        ).forEach((el) => {
+          el.style.setProperty('display', 'none', 'important');
+        });
+
+        row.querySelectorAll('input.number-input, input[type="number"]').forEach((input) => {
+          input.setAttribute('disabled', 'disabled');
+          input.setAttribute('readonly', 'readonly');
+          input.style.setProperty('display', 'none', 'important');
+        });
+
+        row.querySelectorAll('span.minus, span.plus, button.minus, button.plus').forEach((btn) => {
+          btn.style.setProperty('display', 'none', 'important');
+          btn.style.setProperty('pointer-events', 'none', 'important');
+        });
+
+        // Show one read-only qty indicator per row.
+        if (!row.querySelector('.waw-qty-locked')) {
+          const anchor = row.querySelector('.number-wrapper, .views-field-edit-quantity')
+            || row.querySelector('.cart-item-block__left, .cart-item-block__text')
+            || row.firstElementChild
+            || row;
+          const pill = document.createElement('span');
+          pill.className = 'waw-qty-locked';
+          pill.setAttribute('title', Drupal.t('Quantity cannot be changed for gift items'));
+          pill.textContent = qty;
+          anchor.parentNode.insertBefore(pill, anchor);
+        }
+
+        // ── 2. Hide individual row-level Remove buttons ───────────────────
+        // Exact class from live HTML: "delete-order-item button js-form-submit form-submit"
+        row.querySelectorAll('input.delete-order-item, button.delete-order-item, a.delete-order-item').forEach((el) => {
+          el.style.setProperty('display', 'none', 'important');
+          el.setAttribute('disabled', 'disabled');
+        });
+      });
+
+      once('waw-cart-block-group-remove', '.waw-cart-block-gift-group [data-waw-group-remove]', context)
+        .forEach((btn) => {
+          btn.addEventListener('click', (event) => {
+            event.preventDefault();
+            const group = btn.closest('.waw-cart-block-gift-group');
+            if (!group) {
+              return;
+            }
+
+            const realRemove = group.querySelector(
+              '.waw-gift-box-row input.delete-order-item,' +
+              '.waw-gift-box-row button.delete-order-item,' +
+              '.waw-gift-box-row a.delete-order-item,' +
+              '.waw-gift-box-row input[name*="[remove_button]"],' +
+              '.waw-gift-box-row button[name*="[remove_button]"]'
+            );
+            if (!realRemove) {
+              return;
+            }
+
+            realRemove.removeAttribute('disabled');
+            realRemove.style.setProperty('display', 'none', 'important');
+            realRemove.click();
+          });
+        });
+    }
+  };
+})(Drupal, once);

@@ -94,6 +94,9 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
     return;
   }
 
+  // Ensure gift-group cart styling/behavior is available on the cart form view.
+  $variables['view']->element['#attached']['library'][] = 'waw_build_box/build_box';
+
   // Attach clean product label + image URL to each result row so the twig
   // template can render a tidy product cell instead of the raw field dump.
   foreach ($view->result as $key => $result) {
@@ -153,6 +156,10 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
   if (!$view || !in_array($view->id(), ['commerce_checkout_order_summary', 'commerce_cart_block'], TRUE)) {
     return;
   }
+
+  // Ensure cart-block and checkout grouped gift UI has required CSS/JS.
+  $variables['view']->element['#attached']['library'][] = 'waw_build_box/build_box';
+
   [$groups, $regular] = _waw_build_box_group_rows($view, $variables['rows']);
   $variables['waw_gift_groups']  = $groups;
   $variables['waw_regular_rows'] = $regular;

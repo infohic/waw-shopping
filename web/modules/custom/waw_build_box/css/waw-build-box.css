@@ -1700,17 +1700,43 @@ tr.waw-gift-box-row .waw-inline-remove {
   border-bottom: none;
 }
 
-/* ── Lock quantity: hide the +/- widget on gift rows ───────────────────── */
+/* ══════════════════════════════════════════════════════════════════════════
+   GIFT ROW QUANTITY LOCK & REMOVE BUTTON HIDE
+   Targets exact class/element names found in the live cart block HTML.
+   Every rule uses !important to beat the theme's own specificity.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Hide the entire +/- wrapper (class used by maison theme template) ── */
 .waw-gift-box-row .number-wrapper,
 .waw-gift-item-row .number-wrapper {
   display: none !important;
 }
 
-/* Show "Qty: 1" as a static locked pill where the widget was */
-.waw-gift-box-row .views-field-edit-quantity::before,
-.waw-gift-item-row .views-field-edit-quantity::before {
-  content: "1";
-  display: inline-flex;
+/* ── Also hide the raw number input + its sibling +/- spans just in case ── */
+.waw-gift-box-row input.number-input,
+.waw-gift-item-row input.number-input,
+.waw-gift-box-row input[type="number"],
+.waw-gift-item-row input[type="number"],
+.waw-gift-box-row span.minus,
+.waw-gift-item-row span.minus,
+.waw-gift-box-row span.plus,
+.waw-gift-item-row span.plus {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* ── Hide the whole form-item wrapper that contains the quantity input ── */
+.waw-gift-box-row .js-form-type-number,
+.waw-gift-item-row .js-form-type-number,
+.waw-gift-box-row .form-type-number,
+.waw-gift-item-row .form-type-number {
+  display: none !important;
+}
+
+/* ── Static locked quantity pill (inserted by wawCartBlockQtyLock JS) ── */
+.waw-qty-locked {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   min-width: 28px;
@@ -1726,10 +1752,17 @@ tr.waw-gift-box-row .waw-inline-remove {
   user-select: none;
 }
 
-/* ── Hide individual remove buttons on ALL gift rows ───────────────────── */
-.waw-gift-box-row .delete-order-item,
-.waw-gift-item-row .delete-order-item {
+/* ── Hide individual Remove buttons on ALL gift rows ─────────────────── */
+/* Exact class from live HTML: "delete-order-item button js-form-submit form-submit" */
+.waw-gift-box-row input.delete-order-item,
+.waw-gift-item-row input.delete-order-item,
+.waw-gift-box-row button.delete-order-item,
+.waw-gift-item-row button.delete-order-item,
+.waw-gift-box-row a.delete-order-item,
+.waw-gift-item-row a.delete-order-item {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* ── Proxy Remove bar at the bottom of the gift group ─────────────────── */
@@ -1777,4 +1810,12 @@ tr.waw-gift-box-row .waw-inline-remove {
   color: #888;
   margin: 16px 0 6px;
   padding-left: 2px;
+}
+
+/* ── Gift rows: hide quantity widget and individual remove buttons ── */
+.waw-gift-box-row .quantity-price-block .views-field-edit-quantity,
+.waw-gift-item-row .quantity-price-block .views-field-edit-quantity,
+.waw-gift-box-row input.delete-order-item,
+.waw-gift-item-row input.delete-order-item {
+  display: none !important;
 }
