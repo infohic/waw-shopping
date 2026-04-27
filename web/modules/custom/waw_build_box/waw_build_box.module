@@ -150,6 +150,8 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
 /**
  * Implements hook_preprocess_views_view_unformatted().
  * Groups checkout summary rows into gift box groups and regular items.
+ * Also resolves the final price (field_final_price → unit price fallback)
+ * for each gift row so the cart-block template can display it directly.
  */
 function waw_build_box_preprocess_views_view_unformatted(&$variables) {
   $view = $variables['view'] ?? NULL;
@@ -159,6 +161,68 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
 
   // Ensure cart-block and checkout grouped gift UI has required CSS/JS.
   $variables['view']->element['#attached']['library'][] = 'waw_build_box/build_box';
+
+  // Resolve and attach waw_final_price to every row so the template can
+  // display the same price that is shown on the Build Box step 1 selection.
+  foreach ($view->result as $key => $result) {
+    $order_item = $result->_relationship_entities['order_items'] ?? NULL;
+    if (!$order_item instanceof OrderItemInterface) {
+      continue;
+    }
+    $variation = $order_item->getPurchasedEntity();
+    if (!$variation) {
+      continue;
+    }
+
+    // Mirror BuildBoxCatalogBuilder::normalizeVariation(): prefer
+    // field_final_price, fall back to the standard commerce unit price.
+    $price = NULL;
+    if ($variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $price_item = $variation->get('field_final_price')->first();
+      if ($price_item) {
+        try {
+          $price = new \Drupal\commerce_price\Price(
+            $price_item->get('number')->getValue(),
+            $price_item->get('currency_code')->getValue()
+          );
+        }
+        catch (\Exception $e) {
+          $price = NULL;
+        }
+      }
+    }
+    if ($price === NULL) {
+      $price = $order_item->getUnitPrice();
+    }
+
+    $formatted = '';
+    if ($price) {
+      try {
+        /** @var \Drupal\commerce_price\CurrencyFormatterInterface $fmt */
+        $fmt = \Drupal::service('commerce_price.currency_formatter');
+        $formatted = $fmt->format($price->getNumber(), $price->getCurrencyCode());
+      }
+      catch (\Exception $e) {
+        // Fallback: resolve currency symbol + number_format.
+        $symbol = '';
+        try {
+          $currency = \Drupal::entityTypeManager()
+            ->getStorage('commerce_currency')
+            ->load($price->getCurrencyCode());
+          if ($currency) {
+            $symbol = $currency->getSymbol();
+          }
+        }
+        catch (\Exception $e2) {}
+        $formatted = $symbol . number_format((float) $price->getNumber(), 2);
+      }
+    }
+
+    // Attach the formatted price string to the result so _waw_build_box_group_rows
+    // preserves it inside the grouped row array via the view result reference.
+    $result->waw_final_price = $formatted;
+    $result->waw_item_name   = $variation->label();
+  }
 
   [$groups, $regular] = _waw_build_box_group_rows($view, $variables['rows']);
   $variables['waw_gift_groups']  = $groups;
@@ -179,6 +243,16 @@ function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
       continue;
     }
     $result = $view->result[$key];
+
+    // Attach extra data resolved in preprocess to the row array so
+    // the Twig template can access it as row.waw_final_price etc.
+    if (isset($result->waw_final_price)) {
+      $row['waw_final_price'] = $result->waw_final_price;
+    }
+    if (isset($result->waw_item_name)) {
+      $row['waw_item_name'] = $result->waw_item_name;
+    }
+
     if (!empty($result->waw_group_id)) {
       $gid = $result->waw_group_id;
       if (!isset($groups[$gid])) {
@@ -502,5 +576,39 @@ function _waw_build_box_set_formatted_price(array &$row, string $column_key, $pr
     $row['columns'][$column_key]['content'] = [
       ['field_output' => ['#markup' => $formatted], 'separator' => ''],
     ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view_field().
+ *
+ * Hides the raw unit-price and total-price Views field output on gift rows
+ * inside the cart block. These fields render malformed decimals (e.g. "$11.1")
+ * because the default handler bypasses Commerce's currency formatter.
+ * The correctly formatted price is already injected as waw_final_price by
+ * waw_build_box_preprocess_views_view_unformatted() and displayed via the
+ * .waw-cart-item-price element in the cart-block template.
+ */
+function waw_build_box_preprocess_views_view_field(&$variables) {
+  $view  = $variables['view'] ?? NULL;
+  $field = $variables['field'] ?? NULL;
+  if (!$view || !$field) {
+    return;
+  }
+  if (!in_array($view->id(), ['commerce_cart_block', 'commerce_checkout_order_summary'], TRUE)) {
+    return;
+  }
+  $suppress_fields = ['unit_price__number', 'unit_price', 'total_price__number', 'total_price'];
+  if (!in_array($field->field, $suppress_fields, TRUE)) {
+    return;
+  }
+  $row_index = $variables['row']->index ?? NULL;
+  if ($row_index === NULL) {
+    return;
+  }
+  $result = $view->result[$row_index] ?? NULL;
+  if ($result && !empty($result->waw_group_id)) {
+    // Suppress — waw_final_price is used instead.
+    $variables['output'] = '';
   }
 }

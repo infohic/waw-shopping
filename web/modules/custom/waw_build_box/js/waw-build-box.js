@@ -674,57 +674,64 @@
           el.setAttribute('disabled', 'disabled');
         });
       });
-    once('waw-cart-block-group-remove', '.waw-cart-block-gift-group [data-waw-group-remove]', context)
-    .forEach((btn) => {
+      once('waw-cart-block-group-remove', '.waw-cart-block-gift-group [data-waw-group-remove]', context)
+      .forEach((btn) => {
 
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
 
-        const group = btn.closest('.waw-cart-block-gift-group');
-        if (!group) {
-          return;
-        }
+          const group = btn.closest('.waw-cart-block-gift-group');
+          if (!group) return;
 
-        // Find EVERY hidden Drupal remove button in this gift group.
-        const removeButtons = group.querySelectorAll(
-          'input.delete-order-item,' +
-          'button.delete-order-item,' +
-          'input[name*="[remove_button]"],' +
-          'button[name*="[remove_button]"],' +
-          '.form-submit[value*="Remove"],' +
-          'input[value*="Remove"]'
-        );
+          const removeButtons = group.querySelectorAll(
+            'input.delete-order-item,' +
+            'button.delete-order-item,' +
+            'input[name*="[remove_button]"],' +
+            'button[name*="[remove_button]"],' +
+            '.form-submit[value*="Remove"],' +
+            'input[value*="Remove"]'
+          );
 
-        if (!removeButtons.length) {
-          console.log('No gift remove buttons found');
-          return;
-        }
+          if (!removeButtons.length) return;
 
-        // Prevent double click.
-        btn.disabled = true;
-        btn.textContent = 'Removing...';
+          btn.disabled = true;
+          btn.textContent = 'Removing...';
 
-        // Trigger all order-item removes.
-        removeButtons.forEach((removeBtn, i) => {
+          removeButtons.forEach((removeBtn, i) => {
 
-          removeBtn.disabled = false;
-          removeBtn.removeAttribute('disabled');
-          removeBtn.style.removeProperty('display');
+            removeBtn.disabled = false;
+            removeBtn.removeAttribute('disabled');
+            removeBtn.style.removeProperty('display');
 
+            setTimeout(() => {
+              removeBtn.dispatchEvent(
+                new MouseEvent('click', {
+                  bubbles: true,
+                  cancelable: true,
+                  view: window
+                })
+              );
+            }, i * 250);
+
+          });
+
+          // NEW FIX:
+          // After Drupal AJAX has removed all order-item rows,
           setTimeout(() => {
-            removeBtn.dispatchEvent(
-              new MouseEvent('click', {
-                bubbles: true,
-                cancelable: true,
-                view: window
-              })
-            );
-          }, i * 250); // stagger so Drupal AJAX does not collide
+
+            const remainingItems = [...group.querySelectorAll(
+              '.waw-gift-box-row, .waw-gift-item-row'
+            )].filter(el => el.textContent.trim() !== '');
+
+            if (!remainingItems.length) {
+              group.remove();
+            }
+
+          }, (removeButtons.length * 250) + 1500);
+
         });
 
       });
-
-    });
     }
   };
 })(Drupal, once);

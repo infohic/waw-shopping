@@ -1,7 +1,9 @@
 {#
   Checkout order summary — groups gift box items under a heading,
-  then lists regular items. Row content is rendered exactly as
-  the stock views-view-unformatted.html.twig does it.
+  then lists regular items.
+  Each gift-box and gift-item row shows its final price (field_final_price
+  → unit price fallback), resolved in preprocess and passed as waw_final_price,
+  matching the price shown on Step 1 of the Build Box wizard.
 #}
 
 {% if waw_has_gift_box %}
@@ -10,15 +12,25 @@
     <div class="waw-checkout-gift-group">
       <div class="waw-checkout-gift-header">🎁 {{ 'Gift Box'|t }}</div>
 
-      {% for row in group.box %}
+      {% for row_key, row in group.box %}
         <div{{ row.attributes.addClass('views-row', 'waw-gift-box-row') }}>
           {{ row.content }}
+          {% if row.waw_final_price %}
+            <div class="waw-cart-item-price waw-cart-item-price--box">
+              {{ row.waw_final_price }}
+            </div>
+          {% endif %}
         </div>
       {% endfor %}
 
-      {% for row in group.items %}
+      {% for row_key, row in group.items %}
         <div{{ row.attributes.addClass('views-row', 'waw-gift-item-row') }}>
           {{ row.content }}
+          {% if row.waw_final_price %}
+            <div class="waw-cart-item-price waw-cart-item-price--item">
+              {{ row.waw_final_price }}
+            </div>
+          {% endif %}
         </div>
       {% endfor %}
 

@@ -1819,3 +1819,70 @@ tr.waw-gift-box-row .waw-inline-remove {
 .waw-gift-item-row input.delete-order-item {
   display: none !important;
 }
+
+/* ── Cart block: final price display on gift box and gift item rows ─────── */
+/* Mirrors the price shown on Step 1 (box selection) of the Build Box wizard */
+.waw-cart-item-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #222;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.waw-cart-item-price--box {
+  color: #555;          /* slightly muted — box is a container, not the headline */
+}
+
+.waw-cart-item-price--item {
+  color: #222;
+}
+
+/* ── Cart block: suppress the raw Views unit-price field on gift rows ───── */
+/* The default View field renderer outputs malformed decimals ($11.1).       */
+/* waw_final_price (from field_final_price / unit price fallback) is used    */
+/* instead and is already rendered via .waw-cart-item-price above.           */
+.waw-gift-box-row .views-field-unit-price__number,
+.waw-gift-item-row .views-field-unit-price__number,
+.waw-gift-box-row .views-field-unit-price,
+.waw-gift-item-row .views-field-unit-price,
+.waw-gift-box-row .views-field-total-price__number,
+.waw-gift-item-row .views-field-total-price__number,
+.waw-gift-box-row .views-field-total-price,
+.waw-gift-item-row .views-field-total-price {
+  display: none !important;
+}
+
+/* ── Checkout summary: suppress raw Views price field on gift rows ──────── */
+/* Same issue as cart block — default renderer outputs e.g. "$11.1".        */
+/* waw_final_price is rendered instead via .waw-cart-item-price.            */
+.waw-checkout-gift-group .waw-gift-box-row .views-field-unit-price__number,
+.waw-checkout-gift-group .waw-gift-item-row .views-field-unit-price__number,
+.waw-checkout-gift-group .waw-gift-box-row .views-field-unit-price,
+.waw-checkout-gift-group .waw-gift-item-row .views-field-unit-price,
+.waw-checkout-gift-group .waw-gift-box-row .views-field-total-price__number,
+.waw-checkout-gift-group .waw-gift-item-row .views-field-total-price__number,
+.waw-checkout-gift-group .waw-gift-box-row .views-field-total-price,
+.waw-checkout-gift-group .waw-gift-item-row .views-field-total-price {
+  display: none !important;
+}
+
+/* Position the final-price label correctly inside checkout summary rows.   */
+/* The summary view typically uses flex rows (image + name + price).        */
+.waw-checkout-gift-group .views-row {
+  position: relative;
+}
+
+.waw-checkout-gift-group .waw-cart-item-price {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #222;
+  white-space: nowrap;
+}
+.path-checkout .view-commerce-checkout-order-summary .title-price-section .purchased-entity, .path-checkout .view-commerce-checkout-order-summary .title-price-section .total-price-number {
+    display: none !important;
+}

@@ -1,5 +1,9 @@
 {#
   Cart block — gift groups rendered with one group-level remove action.
+  Each gift-box row and gift-item row shows its final price (the same
+  price shown on Step 1 of the Build Box wizard), resolved in
+  waw_build_box_preprocess_views_view_unformatted() via field_final_price
+  (sale/promo price) with a fallback to the standard unit price.
 #}
 
 {% if waw_has_gift_box %}
@@ -14,12 +18,22 @@
       {% for row_key, row in group.box %}
         <div{{ row.attributes.addClass('cart-item-block', 'waw-gift-box-row') }}>
           {{ row.content }}
+          {% if row.waw_final_price %}
+            <div class="waw-cart-item-price waw-cart-item-price--box">
+              {{ row.waw_final_price }}
+            </div>
+          {% endif %}
         </div>
       {% endfor %}
 
       {% for row_key, row in group.items %}
         <div{{ row.attributes.addClass('cart-item-block', 'waw-gift-item-row') }}>
           {{ row.content }}
+          {% if row.waw_final_price %}
+            <div class="waw-cart-item-price waw-cart-item-price--item">
+              {{ row.waw_final_price }}
+            </div>
+          {% endif %}
         </div>
       {% endfor %}
 
