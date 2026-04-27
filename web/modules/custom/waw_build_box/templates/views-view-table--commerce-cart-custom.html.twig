@@ -25,12 +25,12 @@
 
 {#
   Macro: render a single row's <td> cells.
-  - For gift BOX rows: the real remove button is rendered inside a visually
-    hidden <td> and given a unique ID so the footer proxy button can trigger it.
-  - For gift ITEM rows and regular rows: normal rendering.
+  Data is read directly from the row array (row.waw_product_label etc.)
+  because PHP result objects are not reliably accessible via waw_results[i] in Twig.
+  - hidden_remove_id: set for gift BOX rows so the real remove button is hidden
+    inside the table (correct form context) and triggered by the proxy footer button.
 #}
-{% macro render_row(row, row_index, waw_results, show_remove, hidden_remove_id) %}
-  {% set result = waw_results[row_index] ?? null %}
+{% macro render_row(row, show_remove, hidden_remove_id) %}
   {% for key, column in row.columns %}
     {% if column.default_classes %}
       {% set column_classes = ['views-field'] %}
@@ -40,22 +40,20 @@
     {% if key == 'purchased_entity' %}
       <td{{ column.attributes.addClass(column_classes).addClass('waw-product-cell') }}>
         <div class="waw-product-wrap">
-          {% if result and result.waw_product_image %}
-            <img src="{{ result.waw_product_image }}" alt="{{ result.waw_product_label }}" class="waw-product-thumb">
+          {% if row.waw_product_image %}
+            <img src="{{ row.waw_product_image }}" alt="{{ row.waw_product_label }}" class="waw-product-thumb">
           {% else %}
             <span class="waw-product-thumb waw-product-thumb--empty"></span>
           {% endif %}
           <div class="waw-product-info">
-            <span class="waw-product-name">{{ result ? result.waw_product_label : '' }}</span>
-            {# Gift badge — shows "Gift Box" or "Gift Item" label #}
-            {% if result and result.waw_is_gift %}
-              {% if result.waw_is_box %}
+            <span class="waw-product-name">{{ row.waw_product_label }}</span>
+            {% if row.waw_is_gift %}
+              {% if row.waw_is_box %}
                 <span class="waw-gift-badge waw-gift-badge--box">🎁 {{ 'Gift Box'|t }}</span>
               {% else %}
                 <span class="waw-gift-badge waw-gift-badge--item">{{ 'Gift Item'|t }}</span>
               {% endif %}
             {% endif %}
-            {# Inline remove for regular (non-gift) rows only #}
             {% if show_remove is same as(true) %}
               {% set remove_col = row.columns['remove_button'] ?? row.columns['field_remove'] ?? null %}
               {% if remove_col %}
@@ -70,19 +68,12 @@
 
     {% elseif key == 'remove_button' or key == 'field_remove' %}
       {% if hidden_remove_id %}
-        {#
-          Gift BOX row: render the real Drupal remove button hidden inside the
-          table (correct form context) but wrapped with the unique ID that the
-          footer proxy button uses to trigger it via JavaScript click().
-          Keeping it inside <tbody> preserves the Views/Commerce form token.
-        #}
         <td{{ column.attributes.addClass(column_classes) }} style="display:none">
           <span id="{{ hidden_remove_id }}">
             {% for content in column.content %}{{ content.field_output }}{% endfor %}
           </span>
         </td>
       {% else %}
-        {# Gift ITEM rows and regular rows: suppress standalone column #}
         <td{{ column.attributes.addClass(column_classes) }} style="display:none"></td>
       {% endif %}
 
@@ -90,15 +81,13 @@
       <td{{ column.attributes.addClass(column_classes) }}></td>
 
     {% elseif key == 'edit_quantity' %}
-      {% if result and result.waw_is_gift %}
-        {# Gift rows: quantity is locked — display static number, no editing #}
+      {% if row.waw_is_gift %}
         <td{{ column.attributes.addClass(column_classes).addClass('waw-qty-cell') }}>
           <span class="waw-qty-static" title="{{ 'Quantity cannot be changed for gift items'|t }}">
-            {{- result.waw_product_qty ?? 1 -}}
+            {{- row.waw_product_qty ?? 1 -}}
           </span>
         </td>
       {% else %}
-        {# Regular rows: normal editable quantity widget #}
         <td{{ column.attributes.addClass(column_classes) }}>{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}{% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}</td>
       {% endif %}
 
@@ -112,7 +101,6 @@
 
 {% if waw_has_gift_box %}
   {% for gid, group in waw_gift_groups %}
-    {# Build a unique ID for this group's hidden real remove button #}
     {% set hidden_id = 'waw-real-remove-' ~ gid %}
 
     <div class="waw-cart-gift-group">
@@ -125,28 +113,18 @@
         {{ thead }}
         <tbody>
           {% for row_index, row in group.box %}
-            {#
-              Pass hidden_id so the macro renders the real remove button inside
-              a hidden <td> — correct form context, safely inside <tbody>.
-            #}
             <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
-              {{ self.render_row(row, row_index, waw_results, false, hidden_id) }}
+              {{ self.render_row(row, false, hidden_id) }}
             </tr>
           {% endfor %}
           {% for row_index, row in group.items %}
             <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
-              {{ self.render_row(row, row_index, waw_results, false, null) }}
+              {{ self.render_row(row, false, null) }}
             </tr>
           {% endfor %}
         </tbody>
       </table>
 
-      {#
-        Footer bar with a PROXY button.
-        The proxy button finds the real hidden remove button by ID and clicks it,
-        so the actual Drupal form submission happens from inside the table where
-        the form context and CSRF token are intact.
-      #}
       <div class="waw-gift-group-remove-bar">
         <span class="waw-gift-group-remove-label">
           🗑 {{ 'Removes gift box and all items inside'|t }}
@@ -171,7 +149,7 @@
     <tbody>
       {% for row_index, row in waw_regular_rows %}
         <tr{{ row.attributes }}>
-          {{ self.render_row(row, row_index, waw_results, true, null) }}
+          {{ self.render_row(row, true, null) }}
         </tr>
       {% endfor %}
     </tbody>

@@ -1853,19 +1853,11 @@ tr.waw-gift-box-row .waw-inline-remove {
   display: none !important;
 }
 
-/* ── Checkout summary: suppress raw Views price field on gift rows ──────── */
-/* Same issue as cart block — default renderer outputs e.g. "$11.1".        */
-/* waw_final_price is rendered instead via .waw-cart-item-price.            */
-.waw-checkout-gift-group .waw-gift-box-row .views-field-unit-price__number,
-.waw-checkout-gift-group .waw-gift-item-row .views-field-unit-price__number,
-.waw-checkout-gift-group .waw-gift-box-row .views-field-unit-price,
-.waw-checkout-gift-group .waw-gift-item-row .views-field-unit-price,
-.waw-checkout-gift-group .waw-gift-box-row .views-field-total-price__number,
-.waw-checkout-gift-group .waw-gift-item-row .views-field-total-price__number,
-.waw-checkout-gift-group .waw-gift-box-row .views-field-total-price,
-.waw-checkout-gift-group .waw-gift-item-row .views-field-total-price {
-  display: none !important;
-}
+/* ── Checkout summary: price field suppression intentionally removed ───────
+   The checkout summary renders via row.content (standard Views pipeline).
+   Hiding Views fields via CSS would also suppress product name text.
+   waw_final_price is appended after row.content in the Twig template and
+   the existing row.content already contains correctly formatted prices.     */
 
 /* Position the final-price label correctly inside checkout summary rows.   */
 /* The summary view typically uses flex rows (image + name + price).        */
@@ -1882,7 +1874,4 @@ tr.waw-gift-box-row .waw-inline-remove {
   font-weight: 700;
   color: #222;
   white-space: nowrap;
-}
-.path-checkout .view-commerce-checkout-order-summary .title-price-section .purchased-entity, .path-checkout .view-commerce-checkout-order-summary .title-price-section .total-price-number {
-    display: none !important;
 }

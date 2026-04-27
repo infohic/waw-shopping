@@ -51,6 +51,12 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
       'template' => 'views-view-unformatted--commerce-checkout-custom',
       'path' => $path . '/templates',
     ],
+    'views_view_table__commerce_cart_custom' => [
+      'render element' => 'elements',
+      'base hook'      => 'views_view_table',
+      'template'       => 'views-view-table--commerce-cart-custom',
+      'path'           => $path . '/templates',
+    ],
     // Cart block — unformatted style view.
     'views_view_unformatted__commerce_cart_block' => [
       'render element' => 'elements',
@@ -133,7 +139,22 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
     $result     = $view->result[$row_key] ?? NULL;
     $order_item = $result ? ($result->_relationship_entities['order_items'] ?? NULL) : NULL;
     if ($order_item instanceof OrderItemInterface) {
-      $unit_price  = $order_item->getUnitPrice();
+      // Prefer field_final_price (sale/promo) over unit price, same as cart-block fix.
+      $variation = $order_item->getPurchasedEntity();
+      $final_price = NULL;
+      if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+        $price_item = $variation->get('field_final_price')->first();
+        if ($price_item) {
+          try {
+            $final_price = new \Drupal\commerce_price\Price(
+              $price_item->get('number')->getValue(),
+              $price_item->get('currency_code')->getValue()
+            );
+          }
+          catch (\Exception $e) { $final_price = NULL; }
+        }
+      }
+      $unit_price  = $final_price ?? $order_item->getUnitPrice();
       $total_price = $order_item->getTotalPrice();
       _waw_build_box_set_formatted_price($row, 'unit_price__number',  $unit_price);
       _waw_build_box_set_formatted_price($row, 'total_price__number', $total_price);
@@ -240,17 +261,26 @@ function _waw_build_box_group_rows(ViewExecutable $view, array $rows): array {
   $regular = [];
   foreach ($rows as $key => $row) {
     if (!isset($view->result[$key])) {
+      // Result not found for this row key — pass through as a regular row
+      // rather than dropping it, so content is never lost.
+      $regular[$key] = $row;
       continue;
     }
     $result = $view->result[$key];
 
-    // Attach extra data resolved in preprocess to the row array so
-    // the Twig template can access it as row.waw_final_price etc.
-    if (isset($result->waw_final_price)) {
-      $row['waw_final_price'] = $result->waw_final_price;
-    }
-    if (isset($result->waw_item_name)) {
-      $row['waw_item_name'] = $result->waw_item_name;
+    // Attach ALL result properties to the row array so Twig can access them
+    // directly as row.waw_product_label, row.waw_final_price, etc.
+    // This avoids the waw_results[row_index] lookup in macros which fails
+    // when PHP objects aren't cleanly accessible from Twig.
+    $copy_props = [
+      'waw_final_price', 'waw_item_name',
+      'waw_product_label', 'waw_product_image', 'waw_product_qty',
+      'waw_is_gift', 'waw_is_box', 'waw_group_id',
+    ];
+    foreach ($copy_props as $prop) {
+      if (isset($result->$prop)) {
+        $row[$prop] = $result->$prop;
+      }
     }
 
     if (!empty($result->waw_group_id)) {
@@ -595,7 +625,10 @@ function waw_build_box_preprocess_views_view_field(&$variables) {
   if (!$view || !$field) {
     return;
   }
-  if (!in_array($view->id(), ['commerce_cart_block', 'commerce_checkout_order_summary'], TRUE)) {
+  // Only suppress in views where waw_final_price is rendered by our own template.
+  // commerce_checkout_order_summary uses row.content (standard Views pipeline) so
+  // suppressing fields there removes price text for ALL rows including regular items.
+  if ($view->id() !== 'commerce_cart_block') {
     return;
   }
   $suppress_fields = ['unit_price__number', 'unit_price', 'total_price__number', 'total_price'];
@@ -608,7 +641,7 @@ function waw_build_box_preprocess_views_view_field(&$variables) {
   }
   $result = $view->result[$row_index] ?? NULL;
   if ($result && !empty($result->waw_group_id)) {
-    // Suppress — waw_final_price is used instead.
+    // Suppress — waw_final_price is rendered by the cart-block template instead.
     $variables['output'] = '';
   }
 }
