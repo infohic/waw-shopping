@@ -68,22 +68,18 @@ class BuildBoxCartManager {
     // with an existing cart row for the same variation, creating a new entity
     // that silently drops field_build_box_group. With combine=FALSE every
     // Build-a-Box order item is always its own distinct row.
-    // NOTE: mapBuildMetadata() is called BEFORE addOrderItem() so that
-    // field_build_box_group is set on the entity before Commerce's internal
-    // save fires inside addOrderItem(). If we set it after, the first DB write
-    // persists a blank group ID and the subscriber cannot find siblings.
     $box = $variations[$selectedBoxId];
     $orderItem = $this->cartManager->createOrderItem($box, 1);
-    $this->mapBuildMetadata($orderItem, $payload, $group_id);
     $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+    $this->mapBuildMetadata($orderItem, $payload, $group_id);
     $orderItem->save();
 
     // ✅ Add ITEMS
     foreach ($itemIds as $id) {
       $variation = $variations[$id];
       $orderItem = $this->cartManager->createOrderItem($variation, 1);
-      $this->mapBuildMetadata($orderItem, $payload, $group_id);
       $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
+      $this->mapBuildMetadata($orderItem, $payload, $group_id);
       $orderItem->save();
     }
 

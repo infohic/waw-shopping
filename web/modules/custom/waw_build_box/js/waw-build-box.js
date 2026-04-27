@@ -50,7 +50,15 @@
         state.boxes = catalog.boxes || [];
         state.products = catalog.products || [];
         state.selectedBox = state.boxes[0] || null;
-        state.currency = catalog.currency || state.currency;
+        // Normalise ISO currency codes to their symbols so the UI always
+        // shows e.g. "$" instead of "USD".
+        const currencySymbolMap = {
+          USD: '$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'CA$',
+          AUD: 'A$', CHF: 'CHF', CNY: '¥', INR: '₹', BRL: 'R$',
+          MXN: 'MX$', KRW: '₩', SGD: 'S$', LBP: 'ل.ل',
+        };
+        const rawCurrency = catalog.currency || state.currency;
+        state.currency = currencySymbolMap[rawCurrency] || rawCurrency;
         // Always prefer delivery settings from the live catalog API so that
         // any change the admin makes in the back-end is immediately reflected
         // without requiring a page-cache purge.
@@ -431,6 +439,7 @@
               state.showErrors = false;
               state.currentStep = Number(el.dataset.step);
               render();
+              root.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
           });
 
@@ -465,6 +474,7 @@
             state.showErrors = false;
             if (state.currentStep > 0) state.currentStep -= 1;
             render();
+            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
 
           root.querySelector('[data-action="next-step"]')?.addEventListener('click', () => {
@@ -476,8 +486,11 @@
               if (state.currentStep > state.maxReachedStep) {
                 state.maxReachedStep = state.currentStep;
               }
+              render();
+              root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              render();
             }
-            render();
           });
 
           root.querySelectorAll('[data-action="select-slot"]').forEach((el) => {
