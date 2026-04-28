@@ -70,6 +70,11 @@ class BuildBoxCartManager {
     // Build-a-Box order item is always its own distinct row.
     $box = $variations[$selectedBoxId];
     $orderItem = $this->cartManager->createOrderItem($box, 1);
+    // Apply field_final_price as the actual unit_price so Commerce's own
+    // subtotal / total calculation uses the promo/sale price, not the
+    // catalogue price. Without this the order totals diverge from the
+    // prices shown in the Build Box wizard and the cart display.
+    $this->applyFinalPrice($orderItem, $box);
     $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
     $this->mapBuildMetadata($orderItem, $payload, $group_id);
     $orderItem->save();
@@ -78,6 +83,7 @@ class BuildBoxCartManager {
     foreach ($itemIds as $id) {
       $variation = $variations[$id];
       $orderItem = $this->cartManager->createOrderItem($variation, 1);
+      $this->applyFinalPrice($orderItem, $variation);
       $this->cartManager->addOrderItem($cart, $orderItem, FALSE);
       $this->mapBuildMetadata($orderItem, $payload, $group_id);
       $orderItem->save();
@@ -92,6 +98,42 @@ class BuildBoxCartManager {
       'cart_url' => Url::fromRoute('commerce_cart.page')->toString(),
       'checkout_url' => Url::fromRoute('commerce_checkout.form', ['commerce_order' => $cart->id(), 'step' => 'order_information'])->toString(),
     ];
+  }
+
+  /**
+   * Sets the order item's unit_price to field_final_price when available.
+   *
+   * Commerce calculates the order subtotal and total from unit_price, not
+   * from the display-only field_final_price field. If we leave unit_price
+   * at the catalogue value the cart totals will not match the prices shown
+   * in the Build Box wizard and the checkout summary.
+   */
+  protected function applyFinalPrice($orderItem, $variation): void {
+    if (
+      !$variation->hasField('field_final_price') ||
+      $variation->get('field_final_price')->isEmpty()
+    ) {
+      return;
+    }
+
+    $price_item = $variation->get('field_final_price')->first();
+    if (!$price_item) {
+      return;
+    }
+
+    try {
+      $final_price = new \Drupal\commerce_price\Price(
+        $price_item->get('number')->getValue(),
+        $price_item->get('currency_code')->getValue()
+      );
+      // TRUE = override-locked so Commerce's price resolvers and OrderRefresh
+      // cannot revert it. hook_commerce_order_presave also enforces this on
+      // every order save as a belt-and-suspenders guarantee.
+      $orderItem->setUnitPrice($final_price, TRUE);
+    }
+    catch (\Exception $e) {
+      // Leave the default unit_price intact if the field value is malformed.
+    }
   }
 
   protected function mapBuildMetadata($orderItem, array $payload, $group_id): void {

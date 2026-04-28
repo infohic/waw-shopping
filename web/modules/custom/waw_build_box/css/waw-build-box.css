@@ -1875,3 +1875,17 @@ tr.waw-gift-box-row .waw-inline-remove {
   color: #222;
   white-space: nowrap;
 }
+/* Hide the raw total-price-number rendered inside the Views "nothing" field
+   (title-price-section) on ALL gift rows. The correctly formatted per-unit
+   sale price is already shown via .waw-cart-item-price / waw_final_price. */
+.waw-gift-box-row .total-price-number,
+.waw-gift-item-row .total-price-number {
+  display: none !important;
+}
+
+/* Hide the entire title-price-section wrapper on gift rows in the checkout
+   summary – it duplicates the price already rendered by waw_final_price. */
+.waw-gift-box-row .views-field-nothing.title-price-section,
+.waw-gift-item-row .views-field-nothing.title-price-section {
+  display: none !important;
+}

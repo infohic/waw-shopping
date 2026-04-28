@@ -15,9 +15,9 @@
           selectedCategory: 'All',
           selectedBox: null,
           cart: [],
-          recipient: 'Mom',
-          sender: 'Hani',
-          giftMessage: 'Happy Birthday! Sending you something special with love.',
+          recipient: 'Someone Special',
+          sender: '',
+          giftMessage: 'Sending you something special with love.',
           deliveryDate: '',
           timeSlot: '',
           ageConfirmed: false,
@@ -683,6 +683,8 @@
           const group = btn.closest('.waw-cart-block-gift-group');
           if (!group) return;
 
+          const groupId = group.dataset.wawGroupId;
+
           const removeButtons = group.querySelectorAll(
             'input.delete-order-item,' +
             'button.delete-order-item,' +
@@ -697,8 +699,57 @@
           btn.disabled = true;
           btn.textContent = 'Removing...';
 
-          removeButtons.forEach((removeBtn, i) => {
+          // ── Helper: scrub the group element from the live DOM. ──────────
+          // Called both from MutationObserver and the fallback timeout so
+          // we only need one place to add the fade-out animation.
+          const scrubGroup = () => {
+            // Re-query by data attribute so we handle both the original
+            // element AND any replacement injected by Drupal AJAX.
+            const selector = groupId
+              ? `[data-waw-group-id="${CSS.escape(groupId)}"]`
+              : null;
+            const targets = selector
+              ? [...document.querySelectorAll(selector)]
+              : (group.isConnected ? [group] : []);
 
+            targets.forEach((el) => {
+              el.style.transition = 'opacity 0.3s ease';
+              el.style.opacity = '0';
+              setTimeout(() => el.remove(), 320);
+            });
+          };
+
+          // ── MutationObserver: watch the cart wrapper for AJAX rebuilds. ─
+          // Drupal's AJAX cart commands replace innerHTML of the cart block.
+          // Once that swap lands we check whether our group is gone (backend
+          // removed everything) and remove any leftover wrapper ourselves.
+          const cartWrapper =
+            group.closest('.cart-block--contents__items') ||
+            group.closest('[data-drupal-ajax-container]') ||
+            group.closest('.views-element-container') ||
+            group.parentElement;
+
+          let observer = null;
+          let settled = false;
+
+          const onSettled = () => {
+            if (settled) return;
+            settled = true;
+            if (observer) { observer.disconnect(); observer = null; }
+            scrubGroup();
+          };
+
+          if (cartWrapper) {
+            observer = new MutationObserver(() => {
+              // The AJAX response has touched the cart wrapper.
+              // Give it one microtask to finish writing, then clean up.
+              Promise.resolve().then(onSettled);
+            });
+            observer.observe(cartWrapper, { childList: true, subtree: true });
+          }
+
+          // ── Trigger the hidden per-row remove buttons sequentially. ─────
+          removeButtons.forEach((removeBtn, i) => {
             removeBtn.disabled = false;
             removeBtn.removeAttribute('disabled');
             removeBtn.style.removeProperty('display');
@@ -712,22 +763,12 @@
                 })
               );
             }, i * 250);
-
           });
 
-          // NEW FIX:
-          // After Drupal AJAX has removed all order-item rows,
-          setTimeout(() => {
-
-            const remainingItems = [...group.querySelectorAll(
-              '.waw-gift-box-row, .waw-gift-item-row'
-            )].filter(el => el.textContent.trim() !== '');
-
-            if (!remainingItems.length) {
-              group.remove();
-            }
-
-          }, (removeButtons.length * 250) + 1500);
+          // ── Fallback timeout: covers edge-cases where the MutationObserver
+          //    never fires (e.g. theme disables AJAX on the cart block, or
+          //    the observer target was replaced before attach completed).
+          setTimeout(onSettled, (removeButtons.length * 250) + 2000);
 
         });
 

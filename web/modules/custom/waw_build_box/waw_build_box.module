@@ -4,6 +4,114 @@ use Drupal\views\ViewExecutable;
 use Drupal\commerce_order\Entity\OrderItemInterface;
 
 /**
+ * Implements hook_commerce_order_item_presave().
+ *
+ * Ensures that whenever a gift-box order item is saved (on add, update, or
+ * order recalculation) its unit_price is set to field_final_price when that
+ * field is present and non-empty. This keeps Commerce's own subtotal, VAT,
+ * and total calculations in sync with the price shown in the Build Box wizard
+ * and the cart display, regardless of whether the price resolver runs.
+ *
+ * setUnitPrice($price, TRUE) marks the price as overridden so Commerce's
+ * OrderRefresh does not revert it back to the catalogue price.
+ */
+function waw_build_box_commerce_order_item_presave(OrderItemInterface $order_item): void {
+  // Only act on order items that belong to a build-box group.
+  if (
+    !$order_item->hasField('field_build_box_group') ||
+    $order_item->get('field_build_box_group')->isEmpty()
+  ) {
+    return;
+  }
+
+  $variation = $order_item->getPurchasedEntity();
+  if (!$variation) {
+    return;
+  }
+
+  if (
+    !$variation->hasField('field_final_price') ||
+    $variation->get('field_final_price')->isEmpty()
+  ) {
+    return;
+  }
+
+  $price_item = $variation->get('field_final_price')->first();
+  if (!$price_item) {
+    return;
+  }
+
+  try {
+    $final_price = new \Drupal\commerce_price\Price(
+      $price_item->get('number')->getValue(),
+      $price_item->get('currency_code')->getValue()
+    );
+
+    // Only update if the stored unit_price differs, to avoid unnecessary dirty
+    // flags that could trigger redundant DB writes or order recalculations.
+    $current = $order_item->getUnitPrice();
+    if (!$current || $current->compareTo($final_price) !== 0) {
+      // TRUE = override-locked. This prevents Commerce's OrderRefresh /
+      // price resolvers from reverting the unit_price to the catalogue or
+      // tax-adjusted value during recalculation. The displayed item prices
+      // ($15, $120) must match the subtotal — locking is the only way to
+      // guarantee that when tax-inclusive pricing or promotions are active.
+      $order_item->setUnitPrice($final_price, TRUE);
+    }
+  }
+  catch (\Exception $e) {
+    // Field value is malformed — leave unit_price untouched.
+  }
+}
+
+/**
+ * Implements hook_commerce_order_presave().
+ *
+ * Re-applies field_final_price to unit_price for all build-box gift items
+ * immediately before the order is saved. This runs AFTER OrderRefresh has
+ * recalculated prices, so it overrides any price-resolver or tax-adjustment
+ * values that OrderRefresh may have written back to unit_price.
+ */
+function waw_build_box_commerce_order_presave($order): void {
+  foreach ($order->getItems() as $order_item) {
+    if (
+      !$order_item->hasField('field_build_box_group') ||
+      $order_item->get('field_build_box_group')->isEmpty()
+    ) {
+      continue;
+    }
+
+    $variation = $order_item->getPurchasedEntity();
+    if (
+      !$variation ||
+      !$variation->hasField('field_final_price') ||
+      $variation->get('field_final_price')->isEmpty()
+    ) {
+      continue;
+    }
+
+    $price_item = $variation->get('field_final_price')->first();
+    if (!$price_item) {
+      continue;
+    }
+
+    try {
+      $final_price = new \Drupal\commerce_price\Price(
+        $price_item->get('number')->getValue(),
+        $price_item->get('currency_code')->getValue()
+      );
+      $current = $order_item->getUnitPrice();
+      if (!$current || $current->compareTo($final_price) !== 0) {
+        $order_item->setUnitPrice($final_price, TRUE);
+      }
+    }
+    catch (\Exception $e) {
+      // Malformed field value — leave price untouched.
+    }
+  }
+}
+
+/**
  * Implements hook_views_pre_render().
  */
 function waw_build_box_views_pre_render(ViewExecutable $view) {
@@ -154,8 +262,17 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
           catch (\Exception $e) { $final_price = NULL; }
         }
       }
-      $unit_price  = $final_price ?? $order_item->getUnitPrice();
-      $total_price = $order_item->getTotalPrice();
+      $unit_price = $final_price ?? $order_item->getUnitPrice();
+      // When field_final_price is used, getTotalPrice() returns the wrong amount
+      // because Commerce calculates it from the stored unit_price, not field_final_price.
+      // Recalculate total as field_final_price × quantity so the displayed total
+      // always matches the promo/sale price shown in the Build Box wizard.
+      if ($final_price !== NULL) {
+        $total_price = $final_price->multiply((string) $order_item->getQuantity());
+      }
+      else {
+        $total_price = $order_item->getTotalPrice();
+      }
       _waw_build_box_set_formatted_price($row, 'unit_price__number',  $unit_price);
       _waw_build_box_set_formatted_price($row, 'total_price__number', $total_price);
     }

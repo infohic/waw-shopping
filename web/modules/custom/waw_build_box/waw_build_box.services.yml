@@ -7,6 +7,11 @@ services:
     class: Drupal\waw_build_box\Service\BuildBoxCartManager
     arguments: ['@entity_type.manager', '@commerce_cart.cart_manager', '@commerce_cart.cart_provider', '@current_user', '@config.factory']
 
+  waw_build_box.final_price_resolver:
+    class: Drupal\waw_build_box\Resolver\FinalPriceResolver
+    tags:
+      - { name: commerce_price.price_resolver, priority: 100 }
+
   waw_build_box.cart_gift_box_removal_subscriber:
     class: Drupal\waw_build_box\EventSubscriber\CartGiftBoxRemovalSubscriber
     arguments: ['@commerce_cart.cart_manager', '@entity_type.manager']
