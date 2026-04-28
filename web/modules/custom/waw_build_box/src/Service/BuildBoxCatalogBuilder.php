@@ -72,8 +72,8 @@ class BuildBoxCatalogBuilder {
   }
 
   protected function normalizeVariation(ProductVariationInterface $variation): array {
-    // Use field_final_price (sale/promo price) if available, fall back to base price
     $price = NULL;
+
     if ($variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
       $price_item = $variation->get('field_final_price')->first();
       if ($price_item) {
@@ -83,11 +83,18 @@ class BuildBoxCatalogBuilder {
         );
       }
     }
-    // Fallback to the standard commerce price
+
     if ($price === NULL) {
       $price = $variation->getPrice();
     }
+
     $categories = $this->getCategoryData($variation);
+
+    $product = $variation->getProduct();
+    $url = $product
+      ? $product->toUrl('canonical', ['absolute' => TRUE])->toString() . '?v=' . $variation->id()
+      : '';
+
     return [
       'id' => $variation->id(),
       'sku' => $variation->getSku(),
@@ -96,12 +103,12 @@ class BuildBoxCatalogBuilder {
       'categories' => $categories,
       'price' => round((float) $price?->getNumber(), 2),
       'image' => $this->resolveImageUrl($variation),
+      'url' => $url,
       'icon' => $variation->hasField('field_box_icon') && !$variation->get('field_box_icon')->isEmpty() ? $variation->get('field_box_icon')->value : '🎁',
       'desc' => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty() ? trim(preg_replace('/\s+/', ' ', strip_tags($variation->get('field_short_description')->value))) : '',
       'size' => $variation->hasField('attribute_box_size') && !$variation->get('attribute_box_size')->isEmpty() ? $variation->get('attribute_box_size')->entity->label() : '',
       'is_age_restricted' => $variation->hasField('field_age_restricted') && !$variation->get('field_age_restricted')->isEmpty() ? (bool) $variation->get('field_age_restricted')->value : FALSE,
       'is_box' => $variation->bundle() === 'gift_box',
-      // New fields added to product variation type
       'enable_as_gift' => $variation->hasField('field_enable_as_gift') && !$variation->get('field_enable_as_gift')->isEmpty() ? (bool) $variation->get('field_enable_as_gift')->value : FALSE,
       'volume_unit' => $variation->hasField('field_volume_unit') && !$variation->get('field_volume_unit')->isEmpty() ? (float) $variation->get('field_volume_unit')->value : NULL,
     ];

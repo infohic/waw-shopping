@@ -24,8 +24,6 @@
           currency: settings.currency || '$',
           deliveryLeadDays: settings.deliveryLeadDays || 1,
           deliverySlots: settings.deliverySlots || [],
-          loadingMore: false,
-          visibleProducts: 4,
         };
 
         let catalog = null;
@@ -181,7 +179,7 @@
 
           if (state.currentStep === 1) {
             // Skeleton cards shown while products array is still empty (catalog loading).
-            const skeletonGrid = state.products.length === 0
+            const skeletonGrid = state.isProductsLoading
               ? Array.from({length: 6}).map(() => `
                   <article class="waw-product-card waw-product-card--skeleton">
                     <div class="waw-skeleton waw-skeleton--image"></div>
@@ -207,32 +205,30 @@
                     <button class="waw-pill ${state.selectedCategory === category ? 'is-active' : ''}" data-action="select-category" data-category="${esc(category)}">${esc(category)}</button>
                   `).join('')}
                 </div>
-                <div class="waw-product-grid">
-                  ${filteredProducts().slice(0, state.visibleProducts).map((item) => `
-                    <article class="waw-product-card">
-                      <div class="waw-product-image-wrap">
-                        ${item.image
-                          ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image">`
-                          : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
-                        ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
-                      </div>
-                      <div class="waw-product-head">
-                        <div>
-                          <h3>${esc(item.name)}</h3>
-                          <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
-                        </div>
-                        <span>${fmt(item.price)}</span>
-                      </div>
-                      <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
-                    </article>
+                <div class="waw-product-grid" style="max-height: 500px; overflow-y: auto; overflow-x: hidden;">
+                  ${filteredProducts().map((item) => `
+                <article class="waw-product-card">
+                  <div class="waw-product-image-wrap" style="aspect-ratio: 1 / 1;">
+                    ${item.image
+                      ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image" style="width:100%; height:100%; object-fit:cover;">`
+                      : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
+                    ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
+                  </div>
+
+                  <div class="waw-product-head">
+                    <div>
+                      <h3 style="font-size:14px; font-weight:600;">${esc(item.name)}</h3>
+                      <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
+                    </div>
+                    <span>${fmt(item.price)}</span>
+                  </div>
+
+                  <a href="${esc(item.url || '#')}" target="_blank" class="waw-view-details-link">View details</a>
+
+                  <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
+                </article>
                   `).join('')}
                 </div>
-                ${state.loadingMore ? `
-                <div class="waw-scroll-loader">
-                  <span class="spinner"></span> Loading more products...
-                </div>
-                ` : ''}
-
                 ${errMsg('cart')}
                 `}
               </section>`;
@@ -520,6 +516,16 @@
               if (valid && state.currentStep < state.steps.length - 1) {
                 state.showErrors = false;
                 state.currentStep += 1;
+
+                if (state.currentStep === 1) {
+                  state.isProductsLoading = true;
+                  render();
+
+                  setTimeout(() => {
+                    state.isProductsLoading = false;
+                    render();
+                  }, 800);
+                }
                 if (state.currentStep > state.maxReachedStep) {
                   state.maxReachedStep = state.currentStep;
                 }
@@ -564,36 +570,7 @@
               state[event.target.dataset.bindCheck] = event.target.checked;
             });
           });
-            const productGrid = root.querySelector('.waw-product-grid');
 
-            if (productGrid) {
-
-              productGrid.style.maxHeight = '900px';
-              productGrid.style.overflowY = 'auto';
-
-              productGrid.addEventListener('scroll', function () {
-
-                if (
-                  productGrid.scrollTop + productGrid.clientHeight >=
-                  productGrid.scrollHeight - 100 &&
-                  !state.loadingMore &&
-                  state.visibleProducts < filteredProducts().length
-                ) {
-
-                  state.loadingMore = true;
-                  render();
-
-                  setTimeout(() => {
-                    state.visibleProducts += 4;
-                    state.loadingMore = false;
-                    render();
-                  }, 800);
-
-                }
-
-              });
-
-            }
           const submitToCart = async (el, redirectTo) => {
             if (el.dataset.submitting) return;
             if (!state.selectedBox) { alert('Please select a box before continuing.'); return; }
