@@ -16,7 +16,7 @@
           selectedBox: null,
           cart: [],
           recipient: 'Someone Special',
-          sender: '',
+          sender: 'From special person',
           giftMessage: 'Sending you something special with love.',
           deliveryDate: '',
           timeSlot: '',
@@ -178,12 +178,28 @@
           }
 
           if (state.currentStep === 1) {
+            // Skeleton cards shown while products array is still empty (catalog loading).
+            const skeletonGrid = state.products.length === 0
+              ? Array.from({length: 6}).map(() => `
+                  <article class="waw-product-card waw-product-card--skeleton">
+                    <div class="waw-skeleton waw-skeleton--image"></div>
+                    <div class="waw-skeleton waw-skeleton--title"></div>
+                    <div class="waw-skeleton waw-skeleton--subtitle"></div>
+                    <div class="waw-skeleton waw-skeleton--btn"></div>
+                  </article>`).join('')
+              : null;
+
             return `
               <section class="waw-step-section">
                 <div class="waw-step-head">
                   <h2>Add products</h2>
                   <p>Curate the box with premium items.</p>
                 </div>
+                ${skeletonGrid ? `
+                  <div class="waw-product-grid waw-product-grid--loading">
+                    ${skeletonGrid}
+                  </div>
+                ` : `
                 <div class="waw-filter-row">
                   ${state.categories.map((category) => `
                     <button class="waw-pill ${state.selectedCategory === category ? 'is-active' : ''}" data-action="select-category" data-category="${esc(category)}">${esc(category)}</button>
@@ -210,6 +226,7 @@
                   `).join('')}
                 </div>
                 ${errMsg('cart')}
+                `}
               </section>`;
           }
 
@@ -349,6 +366,15 @@
                 </div>
 
                 <div class="waw-content-card">
+                  ${state.currentStep === 1 ? `
+                    <div class="waw-footer-nav waw-footer-nav--top">
+                      <button class="waw-button waw-button--ghost" data-action="prev-step">Back</button>
+                      <div class="waw-footer-right">
+                        <span>Step ${state.currentStep + 1} of ${state.steps.length}</span>
+                        <button class="waw-button waw-button--primary" data-action="next-step">Continue</button>
+                      </div>
+                    </div>
+                  ` : ''}
                   ${renderStep()}
                   <div class="waw-footer-nav">
                     <button class="waw-button waw-button--ghost" data-action="prev-step" ${state.currentStep === 0 ? 'disabled' : ''}>Back</button>
@@ -470,27 +496,31 @@
             if (chocolate) { state.cart.push(chocolate); render(); }
           });
 
-          root.querySelector('[data-action="prev-step"]')?.addEventListener('click', () => {
-            state.showErrors = false;
-            if (state.currentStep > 0) state.currentStep -= 1;
-            render();
-            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-
-          root.querySelector('[data-action="next-step"]')?.addEventListener('click', () => {
-            state.showErrors = true;
-            const valid = validateStep(state.currentStep);
-            if (valid && state.currentStep < state.steps.length - 1) {
+          root.querySelectorAll('[data-action="prev-step"]').forEach((el) => {
+            el.addEventListener('click', () => {
               state.showErrors = false;
-              state.currentStep += 1;
-              if (state.currentStep > state.maxReachedStep) {
-                state.maxReachedStep = state.currentStep;
-              }
+              if (state.currentStep > 0) state.currentStep -= 1;
               render();
               root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-              render();
-            }
+            });
+          });
+
+          root.querySelectorAll('[data-action="next-step"]').forEach((el) => {
+            el.addEventListener('click', () => {
+              state.showErrors = true;
+              const valid = validateStep(state.currentStep);
+              if (valid && state.currentStep < state.steps.length - 1) {
+                state.showErrors = false;
+                state.currentStep += 1;
+                if (state.currentStep > state.maxReachedStep) {
+                  state.maxReachedStep = state.currentStep;
+                }
+                render();
+                root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else {
+                render();
+              }
+            });
           });
 
           root.querySelectorAll('[data-action="select-slot"]').forEach((el) => {

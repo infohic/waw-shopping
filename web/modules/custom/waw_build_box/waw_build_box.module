@@ -231,50 +231,95 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
   // Expose result rows keyed by index for template lookup.
   $variables['waw_results'] = $view->result;
 
-  // Wipe the raw content from purchased_entity columns in every row so the
-  // twig template can render clean data instead of the View field dump.
-  // purchased_entity_1 and purchased_entity_2 are extra formatter fields
-  // the View adds (discount, original price label) that bleed junk text.
-  $columns_to_clear = ['purchased_entity', 'purchased_entity_1', 'purchased_entity_2'];
+  // Clear the purchased_entity column so the twig template can render a
+  // clean product cell (image + name) instead of the raw entity-formatter dump.
+  // purchased_entity_1 (Discount) and purchased_entity_2 (Original Price) are
+  // now populated with correct values below, so they are NOT cleared here.
   foreach ($variables['rows'] as $row_key => &$row) {
-    foreach ($columns_to_clear as $col) {
-      if (isset($row['columns'][$col])) {
-        $row['columns'][$col]['content'] = [];
-      }
+    if (isset($row['columns']['purchased_entity'])) {
+      $row['columns']['purchased_entity']['content'] = [];
     }
-    // Fix price formatting: the default View field renderer outputs raw decimals
-    // (e.g. "$11.1"). Replace with properly formatted prices from the order item.
+
+    // Resolve prices for this row and populate all four price columns.
     $result     = $view->result[$row_key] ?? NULL;
     $order_item = $result ? ($result->_relationship_entities['order_items'] ?? NULL) : NULL;
-    if ($order_item instanceof OrderItemInterface) {
-      // Prefer field_final_price (sale/promo) over unit price, same as cart-block fix.
-      $variation = $order_item->getPurchasedEntity();
-      $final_price = NULL;
-      if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
-        $price_item = $variation->get('field_final_price')->first();
-        if ($price_item) {
-          try {
-            $final_price = new \Drupal\commerce_price\Price(
-              $price_item->get('number')->getValue(),
-              $price_item->get('currency_code')->getValue()
-            );
-          }
-          catch (\Exception $e) { $final_price = NULL; }
+    if (!$order_item instanceof OrderItemInterface) {
+      continue;
+    }
+
+    $variation = $order_item->getPurchasedEntity();
+
+    // ── Final / unit price ────────────────────────────────────────────────
+    // Prefer field_final_price (sale/promo price) over the stored unit price.
+    $final_price = NULL;
+    if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $price_item = $variation->get('field_final_price')->first();
+      if ($price_item) {
+        try {
+          $final_price = new \Drupal\commerce_price\Price(
+            $price_item->get('number')->getValue(),
+            $price_item->get('currency_code')->getValue()
+          );
+        }
+        catch (\Exception $e) { $final_price = NULL; }
+      }
+    }
+    $unit_price = $final_price ?? $order_item->getUnitPrice();
+
+    // ── Total price ───────────────────────────────────────────────────────
+    // Recalculate using field_final_price × qty so the total always matches
+    // the promo price shown in the Build Box wizard.
+    if ($final_price !== NULL) {
+      $total_price = $final_price->multiply((string) $order_item->getQuantity());
+    }
+    else {
+      $total_price = $order_item->getTotalPrice();
+    }
+
+    // ── Original / list price ─────────────────────────────────────────────
+    // $variation->getPrice() returns the base catalogue price before any
+    // field_final_price override, i.e. the "was" price shown in the cart.
+    $original_price = NULL;
+    if ($variation) {
+      try {
+        $original_price = $variation->getPrice();
+      }
+      catch (\Exception $e) { $original_price = NULL; }
+    }
+    // Fall back to the order-item unit price when no base price is available
+    // (e.g. non-variation entities, custom products without a price field).
+    if (!$original_price) {
+      $original_price = $order_item->getUnitPrice();
+    }
+
+    // ── Discount ──────────────────────────────────────────────────────────
+    // Show a discount only when final < original (i.e. a real reduction).
+    $discount_price = NULL;
+    if ($final_price !== NULL && $original_price) {
+      try {
+        $diff = $original_price->subtract($final_price);
+        if ((float) $diff->getNumber() > 0) {
+          $discount_price = $diff;
         }
       }
-      $unit_price = $final_price ?? $order_item->getUnitPrice();
-      // When field_final_price is used, getTotalPrice() returns the wrong amount
-      // because Commerce calculates it from the stored unit_price, not field_final_price.
-      // Recalculate total as field_final_price × quantity so the displayed total
-      // always matches the promo/sale price shown in the Build Box wizard.
-      if ($final_price !== NULL) {
-        $total_price = $final_price->multiply((string) $order_item->getQuantity());
+      catch (\Exception $e) { $discount_price = NULL; }
+    }
+
+    // Populate all four price columns.  _waw_build_box_set_formatted_price()
+    // is a no-op when the column key doesn't exist in this view.
+    _waw_build_box_set_formatted_price($row, 'unit_price__number',   $unit_price);
+    _waw_build_box_set_formatted_price($row, 'total_price__number',  $total_price);
+    _waw_build_box_set_formatted_price($row, 'purchased_entity_2',   $original_price);
+    if ($discount_price) {
+      _waw_build_box_set_formatted_price($row, 'purchased_entity_1', $discount_price);
+    }
+    else {
+      // No discount: render an em-dash so the cell isn't simply blank.
+      if (isset($row['columns']['purchased_entity_1'])) {
+        $row['columns']['purchased_entity_1']['content'] = [
+          ['field_output' => \Drupal\Core\Render\Markup::create('—'), 'separator' => ''],
+        ];
       }
-      else {
-        $total_price = $order_item->getTotalPrice();
-      }
-      _waw_build_box_set_formatted_price($row, 'unit_price__number',  $unit_price);
-      _waw_build_box_set_formatted_price($row, 'total_price__number', $total_price);
     }
   }
   unset($row);
@@ -747,7 +792,7 @@ function _waw_build_box_set_formatted_price(array &$row, string $column_key, $pr
 
   if ($formatted !== NULL) {
     $row['columns'][$column_key]['content'] = [
-      ['field_output' => ['#markup' => $formatted], 'separator' => ''],
+      ['field_output' => \Drupal\Core\Render\Markup::create($formatted), 'separator' => ''],
     ];
   }
 }

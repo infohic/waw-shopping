@@ -14,7 +14,13 @@
 
       {% for row_key, row in group.box %}
         <div{{ row.attributes.addClass('views-row', 'waw-gift-box-row') }}>
+          {# Image comes from row.content (Views-rendered fields).
+             Name is output explicitly from waw_item_name (variation->label())
+             so it always appears regardless of the View's field configuration. #}
           {{ row.content }}
+          {% if row.waw_item_name %}
+            <span class="waw-gift-item-name">{{ row.waw_item_name }}</span>
+          {% endif %}
           {% if row.waw_final_price %}
             <div class="waw-cart-item-price waw-cart-item-price--box">
               {{ row.waw_final_price }}
@@ -25,13 +31,11 @@
 
       {% for row_key, row in group.items %}
         <div{{ row.attributes.addClass('views-row', 'waw-gift-item-row') }}>
-          {# row.content renders the standard Views fields (image, label, etc.).
-             row.waw_item_name is a plain-text fallback injected by preprocess
-             for cases where the purchased_entity label field is absent or
-             suppressed in the view configuration. #}
-          {% if row.content %}
-            {{ row.content }}
-          {% elseif row.waw_item_name %}
+          {# Image comes from row.content (Views-rendered fields). Output it
+             first so layout is image → name, matching the cart block.
+             Name is output explicitly after so it always appears. #}
+          {{ row.content }}
+          {% if row.waw_item_name %}
             <span class="waw-gift-item-name">{{ row.waw_item_name }}</span>
           {% endif %}
           {% if row.waw_final_price %}
