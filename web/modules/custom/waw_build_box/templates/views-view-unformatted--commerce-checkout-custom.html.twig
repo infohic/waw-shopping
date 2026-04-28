@@ -25,7 +25,15 @@
 
       {% for row_key, row in group.items %}
         <div{{ row.attributes.addClass('views-row', 'waw-gift-item-row') }}>
-          {{ row.content }}
+          {# row.content renders the standard Views fields (image, label, etc.).
+             row.waw_item_name is a plain-text fallback injected by preprocess
+             for cases where the purchased_entity label field is absent or
+             suppressed in the view configuration. #}
+          {% if row.content %}
+            {{ row.content }}
+          {% elseif row.waw_item_name %}
+            <span class="waw-gift-item-name">{{ row.waw_item_name }}</span>
+          {% endif %}
           {% if row.waw_final_price %}
             <div class="waw-cart-item-price waw-cart-item-price--item">
               {{ row.waw_final_price }}

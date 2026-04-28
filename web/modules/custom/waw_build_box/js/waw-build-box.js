@@ -674,6 +674,48 @@
           el.setAttribute('disabled', 'disabled');
         });
       });
+      // ── refreshCartTotals ──────────────────────────────────────────────
+      // After all gift-group items are removed, the order-total summary block
+      // (Subtotal / VAT / Total) is rendered outside the cart-items view so
+      // Drupal's per-item AJAX does NOT refresh it automatically.
+      //
+      // This function fetches the current page silently and swaps the fresh
+      // totals block HTML into the live DOM, covering the common selectors
+      // used by Commerce and popular themes.
+      function refreshCartTotals() {
+        fetch(window.location.href, {
+          method: 'GET',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          credentials: 'same-origin',
+        })
+          .then((res) => res.text())
+          .then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+
+            // Selectors covering Commerce core + common themes.
+            const totalSelectors = [
+              '.cart-block--summary',
+              '.cart-block__summary',
+              '.cart--cart-block .order-total-line',
+              '[data-drupal-selector="edit-order-summary"]',
+              '.order-total-line',
+              '.cart-block--contents__footer',
+            ];
+
+            totalSelectors.forEach((sel) => {
+              const fresh = doc.querySelector(sel);
+              const live  = document.querySelector(sel);
+              if (fresh && live) {
+                live.innerHTML = fresh.innerHTML;
+              }
+            });
+          })
+          .catch(() => {
+            // Silent fail — worst case the user sees stale totals until
+            // they next navigate or refresh the page.
+          });
+      }
+
       once('waw-cart-block-group-remove', '.waw-cart-block-gift-group [data-waw-group-remove]', context)
       .forEach((btn) => {
 
@@ -737,6 +779,11 @@
             settled = true;
             if (observer) { observer.disconnect(); observer = null; }
             scrubGroup();
+            // ── Refresh the order-total summary block. ───────────────────
+            // The subtotal/VAT/total figures live in a separate block that
+            // Drupal's cart-item AJAX does not automatically update. Re-fetch
+            // the current page and swap in the fresh totals.
+            refreshCartTotals();
           };
 
           if (cartWrapper) {
@@ -748,27 +795,89 @@
             observer.observe(cartWrapper, { childList: true, subtree: true });
           }
 
-          // ── Trigger the hidden per-row remove buttons sequentially. ─────
-          removeButtons.forEach((removeBtn, i) => {
-            removeBtn.disabled = false;
-            removeBtn.removeAttribute('disabled');
-            removeBtn.style.removeProperty('display');
+          // ── Trigger hidden remove buttons one-at-a-time. ────────────────
+          // Clicking them all at once (or with staggered timeouts) causes
+          // "An error occurred" because each Drupal AJAX remove refreshes
+          // the cart block HTML — invalidating the form_build_id baked into
+          // every subsequent button's form. We must wait for each AJAX
+          // response to finish before firing the next click.
+          //
+          // Strategy: after each click we listen for Drupal's ajax:success
+          // event (fired on document by drupal.ajax when any AJAX command
+          // completes). On success we re-query the next remove button from
+          // the live DOM using the group data-attribute, so we always have
+          // a fresh reference with a valid form token.
 
-            setTimeout(() => {
-              removeBtn.dispatchEvent(
-                new MouseEvent('click', {
-                  bubbles: true,
-                  cancelable: true,
-                  view: window
-                })
-              );
-            }, i * 250);
-          });
+          let removeIndex = 0;
 
-          // ── Fallback timeout: covers edge-cases where the MutationObserver
-          //    never fires (e.g. theme disables AJAX on the cart block, or
-          //    the observer target was replaced before attach completed).
-          setTimeout(onSettled, (removeButtons.length * 250) + 2000);
+          const clickNext = () => {
+            // Re-query from the live DOM every time — the previous AJAX
+            // response may have replaced the HTML.
+            const liveGroup = groupId
+              ? document.querySelector(`[data-waw-group-id="${CSS.escape(groupId)}"]`)
+              : (group.isConnected ? group : null);
+
+            if (!liveGroup) {
+              // All rows are gone — group already removed by AJAX.
+              onSettled();
+              return;
+            }
+
+            const liveButtons = liveGroup.querySelectorAll(
+              'input.delete-order-item,' +
+              'button.delete-order-item,' +
+              'input[name*="[remove_button]"],' +
+              'button[name*="[remove_button]"],' +
+              '.form-submit[value*="Remove"],' +
+              'input[value*="Remove"]'
+            );
+
+            if (!liveButtons.length || removeIndex >= liveButtons.length) {
+              // No more buttons — AJAX has already removed the remaining rows.
+              onSettled();
+              return;
+            }
+
+            const target = liveButtons[removeIndex];
+            removeIndex++;
+
+            target.disabled = false;
+            target.removeAttribute('disabled');
+            target.style.removeProperty('display');
+
+            // Listen for the next ajax:success to chain the next click.
+            const onAjaxDone = () => {
+              document.removeEventListener('ajax:success', onAjaxDone);
+              // Refresh subtotal/total block after each item removal.
+              refreshCartTotals();
+              // Small delay so Drupal finishes DOM updates before we re-query.
+              setTimeout(clickNext, 100);
+            };
+            document.addEventListener('ajax:success', onAjaxDone);
+
+            // Fallback: if ajax:success never fires (non-AJAX form, network
+            // issue), advance after a timeout so we don't stall forever.
+            const fallback = setTimeout(() => {
+              document.removeEventListener('ajax:success', onAjaxDone);
+              setTimeout(clickNext, 100);
+            }, 4000);
+
+            // Cancel the fallback timer if ajax:success fires first.
+            document.addEventListener('ajax:success', () => clearTimeout(fallback), { once: true });
+
+            target.dispatchEvent(new MouseEvent('click', {
+              bubbles: true,
+              cancelable: true,
+              view: window,
+            }));
+          };
+
+          clickNext();
+
+          // ── Safety-net timeout ───────────────────────────────────────────
+          // If something goes wrong with the chain, force cleanup after a
+          // generous window (4 s per item + 2 s buffer).
+          setTimeout(onSettled, (removeButtons.length * 4000) + 2000);
 
         });
 

@@ -1889,3 +1889,13 @@ tr.waw-gift-box-row .waw-inline-remove {
 .waw-gift-item-row .views-field-nothing.title-price-section {
   display: none !important;
 }
+/* Fallback product label for gift item rows in checkout summary.           */
+/* Shown when the view's purchased_entity field doesn't render the name     */
+/* for non-box gift items (e.g. different bundle display mode).             */
+.waw-gift-item-name-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 2px;
+}
