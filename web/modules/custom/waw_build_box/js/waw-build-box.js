@@ -24,6 +24,8 @@
           currency: settings.currency || '$',
           deliveryLeadDays: settings.deliveryLeadDays || 1,
           deliverySlots: settings.deliverySlots || [],
+          loadingMore: false,
+          visibleProducts: 4,
         };
 
         let catalog = null;
@@ -206,7 +208,7 @@
                   `).join('')}
                 </div>
                 <div class="waw-product-grid">
-                  ${filteredProducts().map((item) => `
+                  ${filteredProducts().slice(0, state.visibleProducts).map((item) => `
                     <article class="waw-product-card">
                       <div class="waw-product-image-wrap">
                         ${item.image
@@ -225,6 +227,12 @@
                     </article>
                   `).join('')}
                 </div>
+                ${state.loadingMore ? `
+                <div class="waw-scroll-loader">
+                  <span class="spinner"></span> Loading more products...
+                </div>
+                ` : ''}
+
                 ${errMsg('cart')}
                 `}
               </section>`;
@@ -556,7 +564,36 @@
               state[event.target.dataset.bindCheck] = event.target.checked;
             });
           });
+            const productGrid = root.querySelector('.waw-product-grid');
 
+            if (productGrid) {
+
+              productGrid.style.maxHeight = '900px';
+              productGrid.style.overflowY = 'auto';
+
+              productGrid.addEventListener('scroll', function () {
+
+                if (
+                  productGrid.scrollTop + productGrid.clientHeight >=
+                  productGrid.scrollHeight - 100 &&
+                  !state.loadingMore &&
+                  state.visibleProducts < filteredProducts().length
+                ) {
+
+                  state.loadingMore = true;
+                  render();
+
+                  setTimeout(() => {
+                    state.visibleProducts += 4;
+                    state.loadingMore = false;
+                    render();
+                  }, 800);
+
+                }
+
+              });
+
+            }
           const submitToCart = async (el, redirectTo) => {
             if (el.dataset.submitting) return;
             if (!state.selectedBox) { alert('Please select a box before continuing.'); return; }
