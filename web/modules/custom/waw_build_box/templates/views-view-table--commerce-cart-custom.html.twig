@@ -2,6 +2,7 @@
   'cols-' ~ header|length,
   responsive ? 'responsive-enabled' : '',
   sticky ? 'sticky-enabled' : '',
+  'waw-cart-table',
 ] -%}
 
 {% set field_labels = {
@@ -13,12 +14,31 @@
   'total_price__number': 'Total'|t,
 } %}
 
+{#
+  Stable waw-col-* classes — added explicitly to every th and td so CSS
+  has a reliable hook regardless of Drupal's underscore/hyphen conversion.
+#}
+{% set col_class_map = {
+  'purchased_entity':    'waw-col-product',
+  'purchased_entity_1':  'waw-col-discount',
+  'purchased_entity_2':  'waw-col-original',
+  'unit_price__number':  'waw-col-final',
+  'edit_quantity':       'waw-col-qty',
+  'total_price__number': 'waw-col-total',
+  'remove_button':       'waw-col-remove',
+  'field_remove':        'waw-col-remove',
+  'nothing':             'waw-col-remove',
+} %}
+
 {% set thead %}
 <thead>
 <tr>
 {% for key, column in header %}
-<th class="views-field views-field-{{ key }}">
-  {{ field_labels[key] is defined ? field_labels[key] : column.label }}
+<th class="views-field views-field-{{ key }} {{ col_class_map[key] ?? '' }}"
+    {% if col_class_map[key] is not defined %}style="width:0;padding:0;border:none;overflow:hidden;max-width:0"{% endif %}>
+  {% if col_class_map[key] is defined %}
+    {{ field_labels[key] is defined ? field_labels[key] : column.label }}
+  {% endif %}
 </th>
 {% endfor %}
 </tr>
@@ -26,20 +46,26 @@
 {% endset %}
 
 {% macro render_row(row, show_remove, hidden_remove_id) %}
-{% for key, column in row.columns %}
+{# Re-declare col_class_map inside macro (macros have their own scope). #}
+{% set col_class_map = {
+  'purchased_entity':    'waw-col-product',
+  'purchased_entity_1':  'waw-col-discount',
+  'purchased_entity_2':  'waw-col-original',
+  'unit_price__number':  'waw-col-final',
+  'edit_quantity':       'waw-col-qty',
+  'total_price__number': 'waw-col-total',
+  'remove_button':       'waw-col-remove',
+  'field_remove':        'waw-col-remove',
+  'nothing':             'waw-col-remove',
+} %}
 
-{% if column.default_classes %}
-  {% set column_classes = ['views-field'] %}
-  {% for field in column.fields %}
-    {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
-  {% endfor %}
-{% endif %}
+{% for key, column in row.columns %}
+{% set extra = col_class_map[key] ?? '' %}
 
 {% if key == 'purchased_entity' %}
 
-<td{{ column.attributes.addClass(column_classes).addClass('waw-product-cell') }}>
+<td{{ column.attributes.addClass('waw-col-product') }}>
   <div class="waw-product-wrap">
-
     {% if row.waw_product_image %}
       <img src="{{ row.waw_product_image }}"
            alt="{{ row.waw_product_label }}"
@@ -47,93 +73,108 @@
     {% else %}
       <span class="waw-product-thumb waw-product-thumb--empty"></span>
     {% endif %}
-
     <div class="waw-product-info">
-      <span class="waw-product-name">
-        {{ row.waw_product_label }}
-      </span>
-
+      <span class="waw-product-name">{{ row.waw_product_label }}</span>
       {% if row.waw_is_gift %}
         {% if row.waw_is_box %}
-          <span class="waw-gift-badge waw-gift-badge--box">
-            🎁 {{ 'Gift Box'|t }}
-          </span>
+          <span class="waw-gift-badge waw-gift-badge--box">🎁 {{ 'Gift Box'|t }}</span>
         {% else %}
-          <span class="waw-gift-badge waw-gift-badge--item">
-            {{ 'Gift Item'|t }}
-          </span>
+          <span class="waw-gift-badge waw-gift-badge--item">{{ 'Gift Item'|t }}</span>
         {% endif %}
       {% endif %}
-
       {% if show_remove is same as(true) %}
         {% set remove_col = row.columns['remove_button'] ?? row.columns['field_remove'] ?? null %}
         {% if remove_col %}
           <span class="waw-inline-remove">
-            {% for content in remove_col.content %}
-              {{ content.field_output }}
-            {% endfor %}
+            {% for content in remove_col.content %}{{ content.field_output }}{% endfor %}
           </span>
         {% endif %}
       {% endif %}
-
     </div>
   </div>
 </td>
 
 
-{% elseif key == 'remove_button' or key == 'field_remove' %}
+{% elseif key == 'remove_button' or key == 'field_remove' or key == 'nothing' %}
 
 {% if hidden_remove_id %}
-<td{{ column.attributes.addClass(column_classes).addClass('waw-hidden-remove-cell') }}>
-  <span id="{{ hidden_remove_id }}"
-        class="waw-hidden-remove-wrap">
-    {% for content in column.content %}
-      {{ content.field_output }}
-    {% endfor %}
+<td{{ column.attributes.addClass('waw-col-remove') }} style="width:0;padding:0;border:none;overflow:hidden">
+  <span id="{{ hidden_remove_id }}" class="waw-hidden-remove-wrap" aria-hidden="true">
+    {% for content in column.content %}{{ content.field_output }}{% endfor %}
   </span>
 </td>
 {% else %}
-<td{{ column.attributes.addClass(column_classes).addClass('waw-hidden-remove-cell') }}></td>
+<td{{ column.attributes.addClass('waw-col-remove') }} style="width:0;padding:0;border:none;overflow:hidden"></td>
 {% endif %}
 
 
-{% elseif key == 'purchased_entity_1' or key == 'purchased_entity_2' %}
+{% elseif key == 'purchased_entity_1' %}
 
-<td{{ column.attributes.addClass(column_classes) }}>
-{% for content in column.content %}
-{{ content.separator }}{{ content.field_output }}
-{% endfor %}
+<td{{ column.attributes.addClass('waw-col-discount') }}>
+  {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+</td>
+
+
+{% elseif key == 'purchased_entity_2' %}
+
+<td{{ column.attributes.addClass('waw-col-original') }}>
+  {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+</td>
+
+
+{% elseif key == 'unit_price__number' %}
+
+<td{{ column.attributes.addClass('waw-col-final') }}>
+  {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
 </td>
 
 
 {% elseif key == 'edit_quantity' %}
 
-{% if row.waw_is_gift %}
-<td{{ column.attributes.addClass(column_classes).addClass('waw-qty-cell') }}>
-  <span class="waw-qty-static"
-        title="{{ 'Quantity cannot be changed for gift items'|t }}">
-    {{ row.waw_product_qty ?? 1 }}
+<td{{ column.attributes.addClass('waw-col-qty') }}>
+  {% if row.waw_is_gift %}
+    <span class="waw-qty-static" title="{{ 'Quantity cannot be changed for gift items'|t }}">
+      {{ row.waw_product_qty ?? 1 }}
+    </span>
+  {% else %}
+    {% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
+    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+    {% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
+  {% endif %}
+</td>
+
+
+{% elseif key == 'total_price__number' %}
+
+<td{{ column.attributes.addClass('waw-col-total') }}>
+  {% if row.waw_is_gift %}
+    {# column.content is populated by preprocess on the cart form page.
+       waw_final_price is the fallback used in cart-block / checkout context. #}
+    {% if column.content|length > 0 %}
+      <span class="waw-gift-total">
+        {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+      </span>
+    {% elseif row.waw_final_price %}
+      <span class="waw-gift-total">{{ row.waw_final_price }}</span>
+    {% else %}
+      <span class="waw-gift-total">—</span>
+    {% endif %}
+  {% else %}
+    {% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
+    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+    {% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
+  {% endif %}
+</td>
+
+
+{% else %}
+
+{# Unknown / action column (e.g. edit_delete, order_item_id, bulk ops).
+   Hide it completely — never render raw field output from these. #}
+<td{{ column.attributes }} style="width:0;padding:0;border:none;overflow:hidden;max-width:0">
+  <span style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
   </span>
-</td>
-{% else %}
-<td{{ column.attributes.addClass(column_classes).addClass('waw-qty-cell') }}>
-{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
-{% for content in column.content %}
-{{ content.separator }}{{ content.field_output }}
-{% endfor %}
-{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
-</td>
-{% endif %}
-
-
-{% else %}
-
-<td{{ column.attributes.addClass(column_classes) }}>
-{% if column.wrapper_element %}<{{ column.wrapper_element }}>{% endif %}
-{% for content in column.content %}
-{{ content.separator }}{{ content.field_output }}
-{% endfor %}
-{% if column.wrapper_element %}</{{ column.wrapper_element }}>{% endif %}
 </td>
 
 {% endif %}
@@ -148,45 +189,48 @@
 
 <div class="waw-cart-gift-group">
 
-<div class="waw-cart-gift-group-header">
-<span class="waw-gift-tag">
-🎁 {{ 'Gift Box'|t }}
-</span>
-</div>
+  <div class="waw-cart-gift-group-header">
+    <span class="waw-gift-tag">🎁 {{ 'Gift Box'|t }}</span>
+  </div>
 
-<table class="{{ classes|join(' ') }}">
-{{ thead }}
+  <table class="{{ classes|join(' ') }}">
+    <thead>
+    <tr>
+    {% for key, column in header %}
+    <th class="views-field views-field-{{ key }} {{ col_class_map[key] ?? '' }}"
+        {% if col_class_map[key] is not defined or key == 'remove_button' or key == 'field_remove' or key == 'nothing' %}style="width:0;padding:0;border:none;overflow:hidden;max-width:0"{% endif %}>
+      {% if col_class_map[key] is defined and key != 'remove_button' and key != 'field_remove' and key != 'nothing' %}
+        {{ field_labels[key] is defined ? field_labels[key] : column.label }}
+      {% endif %}
+    </th>
+    {% endfor %}
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in group.box %}
+    <tr{{ row.attributes.addClass('waw-gift-box-row') }}>
+      {{ self.render_row(row, false, hidden_id) }}
+    </tr>
+    {% endfor %}
+    {% for row in group.items %}
+    <tr{{ row.attributes.addClass('waw-gift-item-row') }}>
+      {{ self.render_row(row, false, null) }}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
 
-<tbody>
-
-{% for row in group.box %}
-<tr{{ row.attributes.addClass('waw-gift-box-row') }}>
-{{ self.render_row(row,false,hidden_id) }}
-</tr>
-{% endfor %}
-
-{% for row in group.items %}
-<tr{{ row.attributes.addClass('waw-gift-item-row') }}>
-{{ self.render_row(row,false,null) }}
-</tr>
-{% endfor %}
-
-</tbody>
-</table>
-
-<div class="waw-gift-group-remove-bar">
-<span class="waw-gift-group-remove-label">
-🗑 {{ 'Removes gift box and all items inside'|t }}
-</span>
-
-<button
- type="button"
- class="waw-gift-group-remove-btn"
- onclick="document.querySelector('#{{ hidden_id }} input[type=submit]').click();">
- {{ 'Remove'|t }}
-</button>
-
-</div>
+  <div class="waw-gift-group-remove-bar">
+    <span class="waw-gift-group-remove-label">
+      🗑 {{ 'Removes gift box and all items inside'|t }}
+    </span>
+    <button type="button"
+            class="waw-gift-group-remove-btn"
+            data-waw-cart-group-remove
+            data-hidden-id="{{ hidden_id }}">
+      {{ 'Remove'|t }}
+    </button>
+  </div>
 
 </div>
 {% endfor %}
@@ -196,22 +240,18 @@
 {% if waw_regular_rows %}
 
 {% if waw_has_gift_box %}
-<h3 class="waw-other-items-heading">
-{{ 'Other Items'|t }}
-</h3>
+<h3 class="waw-other-items-heading">{{ 'Other Items'|t }}</h3>
 {% endif %}
 
 <table class="{{ classes|join(' ') }}">
 {{ thead }}
-
 <tbody>
 {% for row in waw_regular_rows %}
 <tr{{ row.attributes }}>
-{{ self.render_row(row,true,null) }}
+  {{ self.render_row(row, true, null) }}
 </tr>
 {% endfor %}
 </tbody>
-
 </table>
 
 {% endif %}

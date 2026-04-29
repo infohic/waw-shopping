@@ -13,6 +13,8 @@
           boxes: [],
           products: [],
           selectedCategory: 'All',
+          productPage: 1,
+          productPageSize: 8,
           selectedBox: null,
           cart: [],
           recipient: 'Someone Special',
@@ -178,16 +180,46 @@
           }
 
           if (state.currentStep === 1) {
-            // Skeleton cards shown while products array is still empty (catalog loading).
-            const skeletonGrid = state.isProductsLoading
-              ? Array.from({length: 6}).map(() => `
-                  <article class="waw-product-card waw-product-card--skeleton">
-                    <div class="waw-skeleton waw-skeleton--image"></div>
-                    <div class="waw-skeleton waw-skeleton--title"></div>
-                    <div class="waw-skeleton waw-skeleton--subtitle"></div>
-                    <div class="waw-skeleton waw-skeleton--btn"></div>
-                  </article>`).join('')
-              : null;
+            // Skeleton loader while catalog is fetching
+            if (state.isProductsLoading) {
+              return `
+                <section class="waw-step-section">
+                  <div class="waw-step-head"><h2>Add products</h2><p>Curate the box with premium items.</p></div>
+                  <div class="waw-product-grid waw-product-grid--loading">
+                    ${Array.from({length: 8}).map(() => `
+                      <article class="waw-product-card waw-product-card--skeleton">
+                        <div class="waw-skeleton waw-skeleton--image"></div>
+                        <div class="waw-skeleton waw-skeleton--title"></div>
+                        <div class="waw-skeleton waw-skeleton--subtitle"></div>
+                        <div class="waw-skeleton waw-skeleton--btn"></div>
+                      </article>`).join('')}
+                  </div>
+                </section>`;
+            }
+
+            const allVisible = filteredProducts();
+            const pageEnd    = state.productPage * state.productPageSize;
+            const pageItems  = allVisible.slice(0, pageEnd);
+            const hasMore    = pageEnd < allVisible.length;
+
+            const renderCard = (item) => `
+              <article class="waw-product-card">
+                <div class="waw-product-image-wrap">
+                  ${item.image
+                    ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image" loading="lazy">`
+                    : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
+                  ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
+                </div>
+                <div class="waw-product-head">
+                  <div>
+                    <h3>${esc(item.name)}</h3>
+                    <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
+                  </div>
+                  <span>${fmt(item.price)}</span>
+                </div>
+                <a href="${esc(item.url || '#')}" target="_blank" class="waw-view-details-link">View details</a>
+                <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
+              </article>`;
 
             return `
               <section class="waw-step-section">
@@ -195,42 +227,24 @@
                   <h2>Add products</h2>
                   <p>Curate the box with premium items.</p>
                 </div>
-                ${skeletonGrid ? `
-                  <div class="waw-product-grid waw-product-grid--loading">
-                    ${skeletonGrid}
-                  </div>
-                ` : `
                 <div class="waw-filter-row">
-                  ${state.categories.map((category) => `
-                    <button class="waw-pill ${state.selectedCategory === category ? 'is-active' : ''}" data-action="select-category" data-category="${esc(category)}">${esc(category)}</button>
+                  ${state.categories.map((cat) => `
+                    <button class="waw-pill ${state.selectedCategory === cat ? 'is-active' : ''}"
+                            data-action="select-category" data-category="${esc(cat)}">${esc(cat)}</button>
                   `).join('')}
                 </div>
-                <div class="waw-product-grid" style="max-height: 500px; overflow-y: auto; overflow-x: hidden;">
-                  ${filteredProducts().map((item) => `
-                <article class="waw-product-card">
-                  <div class="waw-product-image-wrap" style="aspect-ratio: 1 / 1;">
-                    ${item.image
-                      ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image" style="width:100%; height:100%; object-fit:cover;">`
-                      : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
-                    ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
-                  </div>
-
-                  <div class="waw-product-head">
-                    <div>
-                      <h3 style="font-size:14px; font-weight:600;">${esc(item.name)}</h3>
-                      <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
-                    </div>
-                    <span>${fmt(item.price)}</span>
-                  </div>
-
-                  <a href="${esc(item.url || '#')}" target="_blank" class="waw-view-details-link">View details</a>
-
-                  <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
-                </article>
-                  `).join('')}
+                <div class="waw-product-grid" data-waw-product-grid>
+                  ${pageItems.map(renderCard).join('')}
+                  ${hasMore
+                    ? `<div class="waw-infinite-sentinel" data-waw-sentinel></div>
+                       <div class="waw-infinite-loading" data-waw-loading-more>
+                         <span class="waw-spinner"></span> Loading more…
+                       </div>`
+                    : (allVisible.length === 0
+                        ? `<p class="waw-empty-note" style="grid-column:1/-1">No products found.</p>`
+                        : `<p class="waw-all-loaded" data-waw-all-loaded>All ${allVisible.length} products shown</p>`)}
                 </div>
                 ${errMsg('cart')}
-                `}
               </section>`;
           }
 
@@ -483,6 +497,7 @@
           root.querySelectorAll('[data-action="select-category"]').forEach((el) => {
             el.addEventListener('click', () => {
               state.selectedCategory = el.dataset.category;
+              state.productPage = 1;
               render();
             });
           });
@@ -494,6 +509,21 @@
           root.querySelectorAll('[data-action="remove-product"]').forEach((el) => {
             el.addEventListener('click', () => removeFromCart(Number(el.dataset.index)));
           });
+
+          // ── Infinite scroll: observe the sentinel div at the bottom of
+          // the product grid. When it enters the viewport we increment the
+          // page counter and re-render, appending the next batch of cards.
+          const sentinel = root.querySelector('[data-waw-sentinel]');
+          if (sentinel) {
+            const io = new IntersectionObserver((entries) => {
+              if (entries[0].isIntersecting) {
+                io.disconnect();
+                state.productPage += 1;
+                render();
+              }
+            }, { rootMargin: '200px' });
+            io.observe(sentinel);
+          }
 
           root.querySelector('[data-action="quick-add-chocolate"]')?.addEventListener('click', () => {
             const chocolate = state.products.find((product) => product.name === 'Chocolate');
@@ -926,6 +956,120 @@
         });
 
       });
+    }
+  };
+})(Drupal, once);
+
+/**
+ * Cart PAGE gift-group remove button.
+ *
+ * Works identically to the cart block remove chain: clicks the hidden
+ * Commerce delete buttons one at a time, waiting for each ajax:success
+ * before firing the next, so form tokens stay valid across AJAX rebuilds.
+ */
+(function (Drupal, once) {
+  Drupal.behaviors.wawCartPageGroupRemove = {
+    attach(context) {
+      once('waw-cart-page-group-remove', '[data-waw-cart-group-remove]', context)
+        .forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const hiddenId  = btn.dataset.hiddenId;
+            const group     = btn.closest('.waw-cart-gift-group');
+            if (!group || !hiddenId) return;
+
+            btn.disabled    = true;
+            btn.textContent = Drupal.t('Removing…');
+
+            const getButtons = () => group.querySelectorAll(
+              'input.delete-order-item,' +
+              'button.delete-order-item,' +
+              'input[name*="[remove_button]"],' +
+              'button[name*="[remove_button]"],' +
+              '.form-submit[value*="Remove"],' +
+              'input[value*="Remove"]'
+            );
+
+            let removeIndex = 0;
+            let settled     = false;
+
+            const scrub = () => {
+              if (settled) return;
+              settled = true;
+              group.style.transition = 'opacity 0.3s ease';
+              group.style.opacity    = '0';
+              setTimeout(() => group.remove(), 320);
+              refreshPageTotals();
+            };
+
+            const tableWrapper =
+              group.closest('.views-element-container') ||
+              group.closest('[data-drupal-ajax-container]') ||
+              group.parentElement;
+
+            let observer = null;
+            if (tableWrapper) {
+              observer = new MutationObserver(() => {
+                Promise.resolve().then(() => { if (!settled) scrub(); });
+              });
+              observer.observe(tableWrapper, { childList: true, subtree: true });
+            }
+
+            const clickNext = () => {
+              const buttons = getButtons();
+              if (!buttons.length || removeIndex >= buttons.length) {
+                if (observer) { observer.disconnect(); observer = null; }
+                scrub();
+                return;
+              }
+
+              const target = buttons[removeIndex];
+              removeIndex++;
+              target.disabled = false;
+              target.removeAttribute('disabled');
+              target.style.removeProperty('display');
+
+              const onDone = () => {
+                document.removeEventListener('ajax:success', onDone);
+                refreshPageTotals();
+                setTimeout(clickNext, 120);
+              };
+              document.addEventListener('ajax:success', onDone);
+
+              const fallback = setTimeout(() => {
+                document.removeEventListener('ajax:success', onDone);
+                setTimeout(clickNext, 120);
+              }, 5000);
+              document.addEventListener('ajax:success', () => clearTimeout(fallback), { once: true });
+
+              target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+            };
+
+            clickNext();
+            setTimeout(scrub, (getButtons().length * 5000) + 3000);
+          });
+        });
+
+      function refreshPageTotals() {
+        fetch(window.location.href, {
+          method: 'GET',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          credentials: 'same-origin',
+        })
+          .then((r) => r.text())
+          .then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            [
+              '.cart-block--summary', '.cart-block__summary',
+              '[data-drupal-selector="edit-order-summary"]',
+              '.order-total-line', '.cart-block--contents__footer',
+            ].forEach((sel) => {
+              const fresh = doc.querySelector(sel);
+              const live  = document.querySelector(sel);
+              if (fresh && live) live.innerHTML = fresh.innerHTML;
+            });
+          })
+          .catch(() => {});
+      }
     }
   };
 })(Drupal, once);
