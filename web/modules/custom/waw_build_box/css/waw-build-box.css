@@ -3149,26 +3149,45 @@ table.waw-cart-table tbody td {
    Its text content (order item ID) must not be visible.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Completely collapse the remove column for gift rows — the group Remove bar
-   handles deletion instead. */
+/* Keep the remove td in the DOM layout so JS can dispatch clicks on its
+   inner button, but make it visually invisible. */
 tr.waw-gift-box-row td.waw-col-remove,
 tr.waw-gift-item-row td.waw-col-remove {
-  width: 0 !important;
+  width: 1px !important;
+  max-width: 1px !important;
   padding: 0 !important;
   border: none !important;
   overflow: hidden !important;
+  opacity: 0 !important;
 }
 
-/* The hidden remove wrap must be off-screen so JS can still trigger it
-   but nothing is visible. */
+/* The hidden remove wrap must be invisible but still clickable by JS.
+   Use opacity+overflow rather than pointer-events:none or position:absolute
+   so dispatchEvent('click') still reaches Drupal's AJAX handler. */
 .waw-hidden-remove-wrap {
-  position: absolute !important;
-  left: -9999px !important;
-  top: -9999px !important;
+  display: block !important;
   width: 1px !important;
   height: 1px !important;
   overflow: hidden !important;
-  pointer-events: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Make the actual button inside still interactive for JS click dispatch */
+.waw-hidden-remove-wrap input,
+.waw-hidden-remove-wrap button,
+.waw-hidden-remove-wrap a {
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 0 !important;
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: none !important;
 }
 
 /* Also hide the entire waw-col-remove th/td for the gift-group table header

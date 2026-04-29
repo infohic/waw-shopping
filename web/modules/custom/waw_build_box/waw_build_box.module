@@ -2,114 +2,7 @@
 
 use Drupal\views\ViewExecutable;
 use Drupal\commerce_order\Entity\OrderItemInterface;
-
-/**
- * Implements hook_commerce_order_item_presave().
- *
- * Ensures that whenever a gift-box order item is saved (on add, update, or
- * order recalculation) its unit_price is set to field_final_price when that
- * field is present and non-empty. This keeps Commerce's own subtotal, VAT,
- * and total calculations in sync with the price shown in the Build Box wizard
- * and the cart display, regardless of whether the price resolver runs.
- *
- * setUnitPrice($price, TRUE) marks the price as overridden so Commerce's
- * OrderRefresh does not revert it back to the catalogue price.
- */
-function waw_build_box_commerce_order_item_presave(OrderItemInterface $order_item): void {
-  // Only act on order items that belong to a build-box group.
-  if (
-    !$order_item->hasField('field_build_box_group') ||
-    $order_item->get('field_build_box_group')->isEmpty()
-  ) {
-    return;
-  }
-
-  $variation = $order_item->getPurchasedEntity();
-  if (!$variation) {
-    return;
-  }
-
-  if (
-    !$variation->hasField('field_final_price') ||
-    $variation->get('field_final_price')->isEmpty()
-  ) {
-    return;
-  }
-
-  $price_item = $variation->get('field_final_price')->first();
-  if (!$price_item) {
-    return;
-  }
-
-  try {
-    $final_price = new \Drupal\commerce_price\Price(
-      $price_item->get('number')->getValue(),
-      $price_item->get('currency_code')->getValue()
-    );
-
-    // Only update if the stored unit_price differs, to avoid unnecessary dirty
-    // flags that could trigger redundant DB writes or order recalculations.
-    $current = $order_item->getUnitPrice();
-    if (!$current || $current->compareTo($final_price) !== 0) {
-      // TRUE = override-locked. This prevents Commerce's OrderRefresh /
-      // price resolvers from reverting the unit_price to the catalogue or
-      // tax-adjusted value during recalculation. The displayed item prices
-      // ($15, $120) must match the subtotal — locking is the only way to
-      // guarantee that when tax-inclusive pricing or promotions are active.
-      $order_item->setUnitPrice($final_price, TRUE);
-    }
-  }
-  catch (\Exception $e) {
-    // Field value is malformed — leave unit_price untouched.
-  }
-}
-
-/**
- * Implements hook_commerce_order_presave().
- *
- * Re-applies field_final_price to unit_price for all build-box gift items
- * immediately before the order is saved. This runs AFTER OrderRefresh has
- * recalculated prices, so it overrides any price-resolver or tax-adjustment
- * values that OrderRefresh may have written back to unit_price.
- */
-function waw_build_box_commerce_order_presave($order): void {
-  foreach ($order->getItems() as $order_item) {
-    if (
-      !$order_item->hasField('field_build_box_group') ||
-      $order_item->get('field_build_box_group')->isEmpty()
-    ) {
-      continue;
-    }
-
-    $variation = $order_item->getPurchasedEntity();
-    if (
-      !$variation ||
-      !$variation->hasField('field_final_price') ||
-      $variation->get('field_final_price')->isEmpty()
-    ) {
-      continue;
-    }
-
-    $price_item = $variation->get('field_final_price')->first();
-    if (!$price_item) {
-      continue;
-    }
-
-    try {
-      $final_price = new \Drupal\commerce_price\Price(
-        $price_item->get('number')->getValue(),
-        $price_item->get('currency_code')->getValue()
-      );
-      $current = $order_item->getUnitPrice();
-      if (!$current || $current->compareTo($final_price) !== 0) {
-        $order_item->setUnitPrice($final_price, TRUE);
-      }
-    }
-    catch (\Exception $e) {
-      // Malformed field value — leave price untouched.
-    }
-  }
-}
+use Drupal\commerce_order\Entity\OrderInterface;
 
 /**
  * Implements hook_views_pre_render().
@@ -172,7 +65,64 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
       'template' => 'views-view-unformatted--commerce-cart-block',
       'path' => $path . '/templates',
     ],
+    // Admin order item table — separates regular rows from gift box/item rows.
+    'views_view_table__commerce_order_item_table_custom' => [
+      'render element' => 'elements',
+      'base hook' => 'views_view_table',
+      'template' => 'views-view-table--commerce-order-item-table-custom',
+      'path' => $path . '/templates',
+    ],
   ];
+}
+
+
+function waw_build_box_preprocess_views_view(&$variables) {
+
+  $view = $variables['view'];
+
+  if ($view->id() !== 'commerce_order_item_table') {
+    return;
+  }
+
+  $gift_boxes    = [];
+  $gift_items    = [];
+  $regular_items = [];
+
+  foreach ($view->result as $row) {
+
+    $order_item = $row->_entity ?? NULL;
+
+    if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+      continue;
+    }
+
+    $title     = $order_item->label();
+    $group_val = $order_item->hasField('field_build_box_group')
+      ? $order_item->get('field_build_box_group')->value
+      : NULL;
+
+    if (empty($group_val)) {
+      // No group ID → regular product, nothing to do with gift boxes.
+      $regular_items[] = $title;
+      continue;
+    }
+
+    // Has a group ID: the box itself has purchased_bundle = 'gift_box',
+    // everything else in the group is a gift item.
+    $purchased        = $order_item->getPurchasedEntity();
+    $purchased_bundle = $purchased ? $purchased->bundle() : NULL;
+
+    if ($purchased_bundle === 'gift_box') {
+      $gift_boxes[] = $title;
+    }
+    else {
+      $gift_items[] = $title;
+    }
+  }
+
+  $variables['gift_boxes']    = $gift_boxes;
+  $variables['gift_items']    = $gift_items;
+  $variables['regular_items'] = $regular_items;
 }
 
 /**
@@ -183,6 +133,11 @@ function waw_build_box_theme_suggestions_views_view_table_alter(array &$suggesti
   if ($view->id() === 'commerce_cart_form') {
     $suggestions[] = 'views_view_table__commerce_cart_custom';
   }
+
+  if ($view->id() === 'commerce_order_item_table') {
+    $suggestions[] = 'views_view_table__commerce_order_item_table_custom';
+  }
+
 }
 
 /**
@@ -204,6 +159,52 @@ function waw_build_box_theme_suggestions_views_view_unformatted_alter(array &$su
  */
 function waw_build_box_preprocess_views_view_table(&$variables) {
   $view = $variables['view'] ?? NULL;
+
+  // ── Admin order item table ─────────────────────────────────────────────────
+  // Split rows into: regular items, gift-box rows, and gift-item rows so the
+  // template can render them in clearly labelled separate sections.
+  if ($view && $view->id() === 'commerce_order_item_table') {
+    $gift_box_rows  = [];
+    $gift_item_rows = [];
+    $regular_rows   = [];
+
+    foreach ($variables['rows'] as $key => $row) {
+      $result     = $view->result[$key] ?? NULL;
+      $order_item = $result ? ($result->_entity ?? NULL) : NULL;
+
+      if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+        $regular_rows[$key] = $row;
+        continue;
+      }
+
+      $group_val = $order_item->hasField('field_build_box_group')
+        ? $order_item->get('field_build_box_group')->value
+        : NULL;
+
+      if (empty($group_val)) {
+        $regular_rows[$key] = $row;
+        continue;
+      }
+
+      $purchased = $order_item->getPurchasedEntity();
+      $bundle    = $purchased ? $purchased->bundle() : NULL;
+
+      if ($bundle === 'gift_box') {
+        $gift_box_rows[$key] = $row;
+      }
+      else {
+        $gift_item_rows[$key] = $row;
+      }
+    }
+
+    $variables['regular_rows']   = $regular_rows;
+    $variables['gift_box_rows']  = $gift_box_rows;
+    $variables['gift_item_rows'] = $gift_item_rows;
+    $variables['has_gift_items'] = !empty($gift_box_rows) || !empty($gift_item_rows);
+    return;
+  }
+
+  // ── Cart form table ────────────────────────────────────────────────────────
   if (!$view || $view->id() !== 'commerce_cart_form') {
     return;
   }
@@ -832,4 +833,48 @@ function waw_build_box_preprocess_views_view_field(&$variables) {
     // Suppress — waw_final_price is rendered by the cart-block template instead.
     $variables['output'] = '';
   }
+}
+/**
+ * Implements hook_preprocess_commerce_order().
+ */
+function waw_build_box_preprocess_commerce_order(&$variables) {
+
+  $order = $variables['elements']['#commerce_order'];
+
+  if (!$order instanceof OrderInterface) {
+    return;
+  }
+
+  $gift_boxes    = [];
+  $gift_items    = [];
+  $regular_items = [];
+
+  foreach ($order->getItems() as $order_item) {
+
+    $title     = $order_item->label();
+    $group_val = $order_item->hasField('field_build_box_group')
+      ? $order_item->get('field_build_box_group')->value
+      : NULL;
+
+    if (empty($group_val)) {
+      // No group ID → regular product.
+      $regular_items[] = $title;
+      continue;
+    }
+
+    // Has a group ID: box = gift_box bundle, everything else = gift item.
+    $purchased        = $order_item->getPurchasedEntity();
+    $purchased_bundle = $purchased ? $purchased->bundle() : NULL;
+
+    if ($purchased_bundle === 'gift_box') {
+      $gift_boxes[] = $title;
+    }
+    else {
+      $gift_items[] = $title;
+    }
+  }
+
+  $variables['gift_boxes']    = $gift_boxes;
+  $variables['gift_items']    = $gift_items;
+  $variables['regular_items'] = $regular_items;
 }

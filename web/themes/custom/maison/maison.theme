@@ -425,7 +425,6 @@ function maison_preprocess_fieldset(&$variables) {
     $variables["legend"]["title"]["#markup"] = new TranslatableMarkup("🇱🇧 Lebanon Shipping information");
   }
 }
-
 function maison_preprocess_commerce_order_total_summary(&$variables) {
   $order_items = $variables["order_entity"]->get('order_items')->getValue();
   $order_item_ids = [];

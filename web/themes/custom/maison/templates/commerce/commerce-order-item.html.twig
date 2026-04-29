@@ -1,0 +1,23 @@
+<div class="gift-wrapper">
+
+  {% if gift_boxes %}
+    <div class="gift-boxes">
+      <h4>Gift Boxes</h4>
+
+      {% for box in gift_boxes %}
+        <div>{{ box }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if gift_items %}
+    <div class="gift-items">
+      <h4>Gift Items</h4>
+
+      {% for item in gift_items %}
+        <div>{{ item }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+</div>

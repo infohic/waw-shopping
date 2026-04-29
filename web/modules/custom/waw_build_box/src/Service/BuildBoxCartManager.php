@@ -107,6 +107,14 @@ class BuildBoxCartManager {
    * from the display-only field_final_price field. If we leave unit_price
    * at the catalogue value the cart totals will not match the prices shown
    * in the Build Box wizard and the checkout summary.
+   *
+   * IMPORTANT: setUnitPrice() is called with override=FALSE (the default).
+   * FinalPriceResolver (priority 100) already tells OrderRefresh to use
+   * field_final_price on every recalculation. Passing TRUE here would lock
+   * the price and prevent Commerce Tax from performing its tax-inclusive
+   * adjustment, causing VAT to be added on top of an already tax-inclusive
+   * price (double-taxation). With override=FALSE, OrderRefresh replaces this
+   * initial value with the correctly tax-adjusted price on the next refresh.
    */
   protected function applyFinalPrice($orderItem, $variation): void {
     if (
@@ -126,10 +134,10 @@ class BuildBoxCartManager {
         $price_item->get('number')->getValue(),
         $price_item->get('currency_code')->getValue()
       );
-      // TRUE = override-locked so Commerce's price resolvers and OrderRefresh
-      // cannot revert it. hook_commerce_order_presave also enforces this on
-      // every order save as a belt-and-suspenders guarantee.
-      $orderItem->setUnitPrice($final_price, TRUE);
+      // Override=FALSE: let Commerce Tax adjust this price correctly during
+      // OrderRefresh. FinalPriceResolver ensures the right base price is
+      // always used, so locking is not needed and causes double-taxation.
+      $orderItem->setUnitPrice($final_price, FALSE);
     }
     catch (\Exception $e) {
       // Leave the default unit_price intact if the field value is malformed.
@@ -144,6 +152,24 @@ class BuildBoxCartManager {
 
     if ($orderItem->hasField('field_gift_message')) {
       $orderItem->set('field_gift_message', $payload['giftMessage'] ?? '');
+    }
+
+    // Persist recipient / sender names so the admin can see who the box is for.
+    if ($orderItem->hasField('field_recipient')) {
+      $orderItem->set('field_recipient', $payload['recipient'] ?? '');
+    }
+
+    if ($orderItem->hasField('field_sender')) {
+      $orderItem->set('field_sender', $payload['sender'] ?? '');
+    }
+
+    // Persist delivery date and time-slot chosen in the build wizard.
+    if ($orderItem->hasField('field_delivery_date')) {
+      $orderItem->set('field_delivery_date', $payload['deliveryDate'] ?? '');
+    }
+
+    if ($orderItem->hasField('field_delivery_time_slot')) {
+      $orderItem->set('field_delivery_time_slot', $payload['timeSlot'] ?? '');
     }
   }
 

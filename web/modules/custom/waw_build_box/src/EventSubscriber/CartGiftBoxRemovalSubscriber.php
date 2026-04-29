@@ -48,6 +48,14 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
         return;
       }
 
+      // Set the guard BEFORE collecting siblings and keep it active for the
+      // entire removal loop. Previously this was inside a try/finally that
+      // unset the guard as soon as the first sub-event's finally block ran —
+      // i.e. after removing sibling B the guard was gone, so the re-entrant
+      // call triggered by removing sibling C would find no guard, re-query
+      // the group (including now-deleted entities) and throw an exception
+      // surfaced to the user as "An error occurred while processing your
+      // request." Moving the unset() to after the full loop prevents this.
       self::$processing[$group_id] = TRUE;
 
       try {
@@ -83,7 +91,6 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
           }
         }
 
-        // Only stop here if sibling gifts were actually removed.
         $removed_siblings = FALSE;
 
         foreach ($siblings as $sibling) {
@@ -96,13 +103,17 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
         }
 
         $cart->save();
-
-        if ($removed_siblings) {
-          return;
-        }
       }
       finally {
+        // Guard released here — after the full loop completes (or on
+        // exception). Every re-entrant event fired during the loop sees the
+        // guard and exits early, preventing crashes on entities that were
+        // already deleted by an earlier loop iteration.
         unset(self::$processing[$group_id]);
+      }
+
+      if ($removed_siblings) {
+        return;
       }
     }
 

@@ -98,13 +98,13 @@
 {% elseif key == 'remove_button' or key == 'field_remove' or key == 'nothing' %}
 
 {% if hidden_remove_id %}
-<td{{ column.attributes.addClass('waw-col-remove') }} style="width:0;padding:0;border:none;overflow:hidden">
-  <span id="{{ hidden_remove_id }}" class="waw-hidden-remove-wrap" aria-hidden="true">
+<td{{ column.attributes.addClass('waw-col-remove') }}>
+  <span id="{{ hidden_remove_id }}" class="waw-hidden-remove-wrap">
     {% for content in column.content %}{{ content.field_output }}{% endfor %}
   </span>
 </td>
 {% else %}
-<td{{ column.attributes.addClass('waw-col-remove') }} style="width:0;padding:0;border:none;overflow:hidden"></td>
+<td{{ column.attributes.addClass('waw-col-remove') }}></td>
 {% endif %}
 
 

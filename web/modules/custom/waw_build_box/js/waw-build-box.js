@@ -966,6 +966,13 @@
  * Works identically to the cart block remove chain: clicks the hidden
  * Commerce delete buttons one at a time, waiting for each ajax:success
  * before firing the next, so form tokens stay valid across AJAX rebuilds.
+ *
+ * FIX: getButtons() now scopes via document.getElementById(hiddenId) so it
+ * always reads the live DOM after each AJAX rebuild — the same strategy used
+ * by wawCartBlockGroupRemove. The old code captured `group` once and searched
+ * it with generic selectors, which broke after Drupal's AJAX replaced the
+ * cart-form HTML (stale reference, invalid form_build_id).
+ * scrub() also re-queries the group from the live DOM before fading it out.
  */
 (function (Drupal, once) {
   Drupal.behaviors.wawCartPageGroupRemove = {
@@ -980,14 +987,13 @@
             btn.disabled    = true;
             btn.textContent = Drupal.t('Removing…');
 
-            const getButtons = () => group.querySelectorAll(
-              'input.delete-order-item,' +
-              'button.delete-order-item,' +
-              'input[name*="[remove_button]"],' +
-              'button[name*="[remove_button]"],' +
-              '.form-submit[value*="Remove"],' +
-              'input[value*="Remove"]'
-            );
+            // Re-query the hidden remove wrap by ID on every call so we always
+            // operate on the live element after Drupal AJAX rebuilds the form.
+            const getButtons = () => {
+              const wrap = document.getElementById(hiddenId);
+              if (!wrap) return [];
+              return Array.from(wrap.querySelectorAll('input, button, a'));
+            };
 
             let removeIndex = 0;
             let settled     = false;
@@ -995,9 +1001,15 @@
             const scrub = () => {
               if (settled) return;
               settled = true;
-              group.style.transition = 'opacity 0.3s ease';
-              group.style.opacity    = '0';
-              setTimeout(() => group.remove(), 320);
+              // Re-query the group from the live DOM — AJAX may have swapped
+              // the element that `group` originally pointed to.
+              const liveGroup =
+                document.querySelector(`.waw-cart-gift-group:has(#${CSS.escape(hiddenId)})`) ||
+                (group.isConnected ? group : null);
+              const target = liveGroup || group;
+              target.style.transition = 'opacity 0.3s ease';
+              target.style.opacity    = '0';
+              setTimeout(() => target.remove(), 320);
               refreshPageTotals();
             };
 
