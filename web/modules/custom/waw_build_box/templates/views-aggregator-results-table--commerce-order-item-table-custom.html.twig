@@ -1,0 +1,194 @@
+{#
+  Admin order view — commerce_order_item_table (Views Aggregator variant).
+
+  Sections:
+    1. Regular items  — plain table
+    2. Gift groups    — one highlighted card per group containing:
+                          • Gift Box product row
+                          • Delivery date / time slot
+                          • Recipient / Sender
+                          • Gift message
+                          • Gift Items table
+
+  PHP variables (waw_build_box_preprocess_views_aggregator_results_table):
+    regular_rows    – rows with no gift group
+    waw_gift_groups – [gid => [box => rows, items => rows, meta => [
+                        gift_message, recipient, sender,
+                        delivery_date, delivery_time_slot ]]]
+    has_gift_items  – boolean
+    header / footer / attributes / classes / rows
+#}
+
+{# ── shared thead ─────────────────────────────────────────────────────────── #}
+{% set shared_thead %}
+  <thead>
+    <tr>
+      {% for key, column in header %}
+        <th{{ column.attributes }}>{{ column.content }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+{% endset %}
+
+{# ── shared tfoot ─────────────────────────────────────────────────────────── #}
+{% set shared_tfoot %}
+  {% if footer %}
+  <tfoot>
+    <tr>
+      {% for key, cell in footer %}
+        <td{{ cell.attributes }}>{{ cell.content }}</td>
+      {% endfor %}
+    </tr>
+  </tfoot>
+  {% endif %}
+{% endset %}
+
+{# ── macro: one table row ──────────────────────────────────────────────────── #}
+{% macro render_row(row) %}
+  <tr{{ row.attributes }}>
+    {% for column in row.columns %}
+      <td{{ column.attributes }}>
+        {% for content in column.content %}
+          {{ content.field_output }}{{ content.separator }}
+        {% endfor %}
+      </td>
+    {% endfor %}
+  </tr>
+{% endmacro %}
+
+{% import _self as self %}
+
+
+{# ══ 1. Regular items ═════════════════════════════════════════════════════════#}
+{% if regular_rows %}
+  <div{{ attributes.addClass(classes) }}>
+    <table class="table cols-{{ header|length }}">
+      {{ shared_thead }}
+      <tbody>
+        {% for key, row in regular_rows %}
+          {{ self.render_row(row) }}
+        {% endfor %}
+      </tbody>
+      {{ shared_tfoot }}
+    </table>
+  </div>
+{% endif %}
+
+{# ══ 2. Gift groups ═══════════════════════════════════════════════════════════#}
+{% if has_gift_items %}
+  <div class="waw-admin-gift-section">
+    <hr class="waw-admin-gift-divider">
+
+    {% for gid, group in waw_gift_groups %}
+      {% set meta = group.meta ?? {} %}
+
+      <div class="waw-admin-gift-group">
+
+        {# Gift Box header + product table #}
+        {% if group.box %}
+          <div class="waw-admin-gift-block waw-admin-gift-block--box">
+
+            <div class="waw-admin-gift-block-header">
+              <span class="waw-admin-gift-icon">🎁</span>
+              <h3 class="waw-admin-gift-heading">{{ 'Gift Box'|t }}</h3>
+            </div>
+
+            <table class="table cols-{{ header|length }} waw-admin-gift-table">
+              {{ shared_thead }}
+              <tbody>
+                {% for key, row in group.box %}
+                  {{ self.render_row(row) }}
+                {% endfor %}
+              </tbody>
+            </table>
+
+            {# ── Delivery / message meta panel ──────────────────────────── #}
+            {% set has_meta = (meta.delivery_date is not empty)
+                           or (meta.delivery_time_slot is not empty)
+                           or (meta.recipient is not empty)
+                           or (meta.sender is not empty)
+                           or (meta.gift_message is not empty) %}
+
+            {% if has_meta %}
+              <div class="waw-admin-gift-meta">
+
+                {% if meta.delivery_date is not empty or meta.delivery_time_slot is not empty %}
+                  <div class="waw-admin-gift-meta-row">
+                    <span class="waw-admin-gift-meta-icon">📅</span>
+                    <span class="waw-admin-gift-meta-label">{{ 'Delivery'|t }}:</span>
+                    <span class="waw-admin-gift-meta-value">
+                      {{- meta.delivery_date -}}
+                      {%- if meta.delivery_date is not empty and meta.delivery_time_slot is not empty %}&nbsp;·&nbsp;{% endif -%}
+                      {{- meta.delivery_time_slot -}}
+                    </span>
+                  </div>
+                {% endif %}
+
+                {% if meta.recipient is not empty %}
+                  <div class="waw-admin-gift-meta-row">
+                    <span class="waw-admin-gift-meta-icon">🎀</span>
+                    <span class="waw-admin-gift-meta-label">{{ 'To'|t }}:</span>
+                    <span class="waw-admin-gift-meta-value">{{ meta.recipient }}</span>
+                  </div>
+                {% endif %}
+
+                {% if meta.sender is not empty %}
+                  <div class="waw-admin-gift-meta-row">
+                    <span class="waw-admin-gift-meta-icon">✍️</span>
+                    <span class="waw-admin-gift-meta-label">{{ 'From'|t }}:</span>
+                    <span class="waw-admin-gift-meta-value">{{ meta.sender }}</span>
+                  </div>
+                {% endif %}
+
+                {% if meta.gift_message is not empty %}
+                  <div class="waw-admin-gift-meta-row waw-admin-gift-meta-row--message">
+                    <span class="waw-admin-gift-meta-icon">💬</span>
+                    <span class="waw-admin-gift-meta-label">{{ 'Message'|t }}:</span>
+                    <span class="waw-admin-gift-meta-value waw-admin-gift-meta-message">{{ meta.gift_message }}</span>
+                  </div>
+                {% endif %}
+
+              </div>{# /.waw-admin-gift-meta #}
+            {% endif %}
+
+          </div>{# /.waw-admin-gift-block--box #}
+        {% endif %}
+
+        {# Gift Items #}
+        {% if group.items %}
+          <div class="waw-admin-gift-block waw-admin-gift-block--items">
+            <div class="waw-admin-gift-block-header">
+              <span class="waw-admin-gift-icon">🎀</span>
+              <h3 class="waw-admin-gift-heading">{{ 'Gift Items'|t }}</h3>
+            </div>
+            <table class="table cols-{{ header|length }} waw-admin-gift-table">
+              {{ shared_thead }}
+              <tbody>
+                {% for key, row in group.items %}
+                  {{ self.render_row(row) }}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+
+      </div>{# /.waw-admin-gift-group #}
+    {% endfor %}
+
+  </div>{# /.waw-admin-gift-section #}
+{% endif %}
+
+{# Fallback: no grouping data — render all rows plain #}
+{% if not regular_rows and not has_gift_items and rows %}
+  <div{{ attributes.addClass(classes) }}>
+    <table class="table cols-{{ header|length }}">
+      {{ shared_thead }}
+      <tbody>
+        {% for key, row in rows %}
+          {{ self.render_row(row) }}
+        {% endfor %}
+      </tbody>
+      {{ shared_tfoot }}
+    </table>
+  </div>
+{% endif %}

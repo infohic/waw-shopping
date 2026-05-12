@@ -1,7 +1,7 @@
 .waw-build-box-page {
   background: #f7f7f5;
   min-height: 100vh;
-  padding: 32px;
+  padding: 24px 0;
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -10,8 +10,262 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
   gap: 32px;
-  max-width: 1440px;
-  margin: 0 auto;
+  width: 100%;
+}
+ .waw-cart-block-price-summary {
+    display: none !important;
+}
+.waw-cart-block-price-row.waw-cart-block-subtotal {
+    display: none;
+}
+.waw-cart-block-price-row.waw-cart-block-subtotal {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 2 — PRODUCTS PAGE — MOBILE FIX
+   Targets: viewport ≤ 768px
+   Problems fixed:
+     1. "Continue" button overflowing off-screen (inherited width:100% rule)
+     2. waw-footer-nav--top layout breaking/extending beyond card boundary
+     3. Product card sizing and text too large for 2-col grid on narrow screens
+     4. Horizontal overflow on content-card
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* ── 1. Hard-stop horizontal overflow at every container level ── */
+  .waw-build-box-page,
+  .waw-build-box-app,
+  .waw-build-box-layout,
+  .waw-main-panel,
+  .waw-content-card,
+  .waw-step-section {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  /* ── 2. Content card: tighter padding on mobile ── */
+  .waw-content-card {
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+  }
+
+  /* ── 3. Step 2 top-nav bar: keep on ONE row, don't let button go full-width ──
+         The base mobile rule sets `.waw-footer-nav .waw-button { width:100% }`
+         and `.waw-footer-right { width:100% }`. Both must be overridden for
+         the top-nav so the Continue button stays inline next to the step label. */
+  .waw-footer-nav--top {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.875rem;
+  }
+
+  /* Step counter label ("Step 2 of 5") */
+  .waw-footer-nav--top > .waw-footer-right > span,
+  .waw-footer-nav--top span {
+    font-size: 12px;
+    color: #555;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Footer-right inside the top-nav: auto width, don't stretch full-width */
+  .waw-footer-nav--top .waw-footer-right {
+    width: auto !important;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* "Continue" button inside the top-nav: auto width, compact */
+  .waw-footer-nav--top .waw-button {
+    width: auto !important;
+    min-width: 0;
+    padding: 10px 18px !important;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── 4. Bottom footer nav: keep the Back/Continue pair tidy ── */
+  .waw-footer-nav:not(.waw-footer-nav--top) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .waw-footer-nav:not(.waw-footer-nav--top) .waw-footer-right {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .waw-footer-nav:not(.waw-footer-nav--top) .waw-button {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  /* ── 5. Product grid: exactly 2 columns with consistent gap ── */
+  .waw-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* ── 6. Product cards: scale down text and button for 2-col layout ── */
+
+  /* Price */
+  .waw-product-head > span {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Product name */
+  .waw-product-head h3 {
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  /* ADD TO CART button inside card */
+  .waw-product-card .waw-button {
+    padding: 8px 6px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.02em;
+    border-radius: 50px;
+    margin-top: 6px;
+    width: 100% !important;  /* full-width is correct here — inside the card */
+  }
+
+  /* Image wrap: no border-radius to match site style */
+  .waw-product-image-wrap {
+    border-radius: 0;
+  }
+
+  /* ── 7. Gift / OOS badges: scale down for narrow cards ── */
+  .waw-gift-badge {
+    font-size: 9px !important;
+    padding: 3px 5px !important;
+    top: 4px;
+    left: 4px;
+  }
+
+  .waw-oos-badge {
+    font-size: 9px !important;
+    padding: 3px 5px !important;
+    top: 4px;
+    right: 4px;
+  }
+
+  /* ── 8. Filter pill row: horizontal scroll, compact pills ── */
+  .waw-filter-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 6px;
+    /* Extend past the card padding so pills scroll edge-to-edge */
+    margin-left: -2px;
+    margin-right: -2px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .waw-filter-row::-webkit-scrollbar { display: none; }
+
+  .waw-filter-row .waw-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  /* ── 9. Step nav pills: horizontal scroll ── */
+  .waw-step-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .waw-step-nav::-webkit-scrollbar { display: none; }
+
+  .waw-step-pill {
+    flex-shrink: 0 !important;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  /* ── 10. Step head (title + subtitle) ── */
+  .waw-step-head {
+    margin-bottom: 12px;
+  }
+
+  .waw-step-head h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .waw-step-head p {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  /* ── 11. Infinite scroll / loading row ── */
+  .waw-infinite-loading {
+    font-size: 13px;
+    padding: 14px 0;
+  }
+
+  .waw-all-loaded {
+    font-size: 12px;
+    padding: 12px 0 2px;
+  }
+}
+
+/* Extra-narrow screens (< 400px) */
+@media (max-width: 400px) {
+  .waw-build-box-page {
+    padding: 8px !important;
+  }
+
+  .waw-content-card {
+    padding: 12px 10px 14px !important;
+    border-radius: 14px;
+  }
+
+  .waw-product-grid {
+    gap: 8px !important;
+  }
+
+  .waw-product-head > span {
+    font-size: 12px;
+  }
+
+  .waw-product-head h3 {
+    font-size: 9px;
+  }
+
+  .waw-product-card .waw-button {
+    padding: 7px 4px !important;
+    font-size: 9px !important;
+  }
+
+  .waw-footer-nav--top .waw-button {
+    padding: 8px 14px !important;
+    font-size: 11px;
+  }
 }
 
 .waw-header,
@@ -26,11 +280,7 @@
   display: grid;
   gap: 16px;
 }
-/* Only on Step 2 (Products) */
-.waw-build-box-layout:has(.waw-step-pill.is-active[data-step="1"]) 
-.waw-footer-nav--top button[data-action="prev-step"]{
-display:none !important;
-}
+
 .waw-scroll-loader{
 text-align:center;
 padding:20px;
@@ -52,10 +302,6 @@ margin-right:8px;
 to{transform:rotate(360deg);}
 }
 
-.waw-build-box-layout:has(.waw-step-pill.is-active[data-step="1"]) 
-.waw-footer-nav:not(.waw-footer-nav--top) button[data-action="next-step"]{
-display:none !important;
-}
 .waw-header {
   grid-template-columns: 1fr;
   margin-bottom: 24px;
@@ -72,8 +318,8 @@ display:none !important;
 .waw-header h1,
 .waw-step-head h2 {
   margin: 0;
-  font-size: 42px;
-  line-height: 1.05;
+  font-size: 24px;
+  line-height: 1.2;
 }
 
 .waw-subtitle,
@@ -95,7 +341,6 @@ display:none !important;
 .waw-pill,
 .waw-slot,
 .waw-button,
-.waw-box-card,
 .waw-summary-item {
   border-radius: 18px;
   border: 1px solid #dedede;
@@ -114,7 +359,6 @@ display:none !important;
 .waw-step-pill.is-active,
 .waw-pill.is-active,
 .waw-slot.is-active,
-.waw-box-card.is-active,
 .waw-button--primary {
   background: #111;
   color: #fff;
@@ -142,18 +386,18 @@ display:none !important;
 }
 
 .waw-box-grid,
-.waw-product-grid,
-.waw-review-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.waw-product-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.waw-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.waw-review-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .waw-review-grid, .waw-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .waw-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .waw-preview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-.waw-box-card,
-.waw-product-card,
+/* ── Shared card base (review, checkout, info, toggle, card-preview) ── */
 .waw-review-card,
 .waw-checkout-card,
 .waw-info-box,
@@ -164,74 +408,253 @@ display:none !important;
   min-width: 0;
 }
 
-/* Product card — flex column so button always sits at bottom */
-.waw-product-card {
+/* ══════════════════════════════════════════════════════════════
+   BOX CARD  — matches site product card style
+   Large image area → price left-aligned → name centered → pill btn
+   ══════════════════════════════════════════════════════════════ */
+.waw-box-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid #ececec;
-  border-radius: 20px;
-}
-.waw-product-card .waw-product-head {
-  flex: 1;
-  align-items: flex-start;
-}
-.waw-product-card .waw-button {
-  margin-top: 12px;
-  width: 100%;
-}
-
-.waw-box-visual,
-.waw-preview-box {
-  background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
-  border-radius: 20px;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity .2s ease;
+  min-width: 0;
+  box-sizing: border-box;
+  /* active state handled by outline below */
 }
 
+.waw-box-card.is-active {
+  background: transparent;
+  color: inherit;
+  border-color: transparent;
+}
+
+.waw-box-card:hover { opacity: .88; }
+
+/* ── BOX IMAGE AREA — identical to .waw-product-image-wrap ── */
 .waw-box-visual {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
-}
-.waw-box-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 16px;
-  display: block;
-  padding: 12px;
-  box-sizing: border-box;
-}
-.waw-box-icon {
-  font-size: 64px;
-  line-height: 1;
-}
-.waw-product-image-wrap {
-  width: 100%;
   aspect-ratio: 1 / 1;
-  margin-bottom: 12px;
-  background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
+  margin-bottom: 0;
+  background: #fff;
+  border: 1px solid #e8e8e8;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
+  position: relative;
 }
+
+/* Active selection outline */
+.waw-box-card.is-active .waw-box-visual {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+
+/* ── BOX IMAGE — identical to .waw-product-image ── */
+.waw-box-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.waw-box-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* ── BOX BODY — identical to .waw-product-head ── */
+.waw-box-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 4px 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Price — left-aligned bold, identical to product price */
+.waw-box-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.2;
+  text-align: left;
+}
+
+/* Name — centered uppercase small, identical to product name */
+.waw-box-card h3 {
+  font-size: 11px;
+  font-weight: 400;
+  color: #333;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.waw-box-card h3 + p { display: none; }
+
+/* Override old meta layout */
+.waw-box-meta { display: none; }
+
+/* ── SELECT BUTTON — identical to .waw-product-card .waw-button ── */
+.waw-box-card .waw-box-select-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  border: 1px solid #c8c8c8;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  transition: all .2s ease;
+  text-align: center;
+}
+
+.waw-box-card.is-active .waw-box-select-btn,
+.waw-box-card .waw-box-select-btn:hover {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PRODUCT CARD  — matches site product card style exactly
+   Large image → price → name (uppercase centered) → ADD TO CART pill
+   ══════════════════════════════════════════════════════════════ */
+.waw-product-card {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Image area — no border, clean white background like site */
+.waw-product-image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0;
+  background: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
 .waw-product-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  padding: 12px;
+  box-sizing: border-box;
 }
+
 .waw-product-icon-fallback {
   font-size: 48px;
   line-height: 1;
 }
+
+/* Text body below image */
+.waw-product-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0 0;
+  flex: 1;
+}
+
+.waw-product-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Price — left-aligned, bold, larger */
+.waw-product-head > span {
+  order: -1;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.2;
+  text-align: left;
+}
+
+/* Product name — left-aligned, uppercase small */
+.waw-product-head h3 {
+  font-size: 11px;
+  font-weight: 400;
+  color: #333;
+  margin: 0;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Category/meta — hide */
+.waw-product-head p { display: none; }
+
+/* View details link — hide */
+.waw-view-details-link { display: none; }
+
+/* ADD TO CART — white with dark border, black on hover */
+.waw-product-card .waw-button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  transition: all .2s ease;
+  text-align: center;
+}
+
+.waw-product-card .waw-button:hover,
+.waw-product-card .waw-button--primary:hover {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.waw-product-card .waw-button--primary {
+  background: #fff;
+  color: #111;
+  border-color: #111;
+}
+
+/* Out of stock card */
+.waw-product-card--oos { opacity: .65; }
 
 /* Gift eligible badge */
 .waw-gift-badge {
@@ -255,6 +678,10 @@ display:none !important;
   margin-bottom: 8px;
 }
 
+.waw-box-card h3 { font-size: 11px; margin: 0; }
+.waw-box-card h3 + p { font-size: 11px; margin: 0; }
+.waw-box-card > .waw-box-meta > span { font-size: 13px; }
+
 .waw-box-meta,
 .waw-product-head,
 .waw-preview-meta,
@@ -275,10 +702,40 @@ display:none !important;
   border-top: 1px solid #ececec;
 }
 
+/* 3-column layout: left / center / right */
+.waw-footer-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.waw-footer-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.waw-footer-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  color: #888;
+  font-size: 13px;
+}
+
 .waw-footer-right {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
+}
+
+/* Bottom nav has slightly less top margin since it follows step content */
+.waw-footer-nav--bottom {
+  margin-top: 20px;
 }
 
 .waw-form-stack,
@@ -347,8 +804,60 @@ display:none !important;
 }
 
 .waw-checkout-card {
+  background: transparent;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.waw-checkout-total-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.waw-checkout-total-row small {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.waw-checkout-total-row strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.waw-checkout-btn-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.waw-button--checkout {
+  background: #fff;
+  color: #111;
+  border: 2px solid #111;
+  padding: 12px 28px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.waw-button--checkout:hover {
   background: #111;
   color: #fff;
+}
+
+/* Centered "Proceed to Checkout" in the bottom footer nav */
+.waw-button--checkout-center {
+  min-width: 220px;
 }
 
 .waw-button--ghost {
@@ -368,39 +877,40 @@ display:none !important;
 @media (max-width: 1100px) {
   .waw-build-box-layout { grid-template-columns: 1fr; }
   .waw-side-panel { position: static; }
-  .waw-box-grid,
-  .waw-product-grid,
+  .waw-box-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .waw-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .waw-review-grid,
   .waw-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
   .waw-build-box-page { padding: 12px; }
-  .waw-header h1, .waw-step-head h2 { font-size: 26px; }
+  .waw-header h1, .waw-step-head h2 { font-size: 20px; }
   .waw-header { margin-bottom: 16px; }
 
-  /* Tighter card padding on mobile */
-  .waw-content-card { padding: 16px; border-radius: 20px; }
-
-  .waw-box-grid,
-  .waw-product-grid,
+  /* Box grid: 2 columns on mobile (matching site design) */
+  .waw-box-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Product grid: 2 columns on mobile for proper card layout */
+  .waw-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .waw-review-grid,
-  .waw-form-grid,
+  .waw-form-grid { grid-template-columns: 1fr; }
   .waw-slot-grid,
-  .waw-preview-grid { grid-template-columns: 1fr; }
+  .waw-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Footer nav stacks nicely on mobile */
   .waw-footer-nav {
     margin-top: 20px;
     padding-top: 16px;
-    flex-wrap: wrap;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .waw-footer-nav .waw-button { width: 100%; text-align: center; justify-content: center; }
-  .waw-footer-right {
-    width: 100%;
-    justify-content: space-between;
+  .waw-footer-center {
+    grid-column: 1 / -1;
+    order: -1;
+    justify-content: center;
   }
+  .waw-footer-left { justify-content: flex-start; }
+  .waw-footer-right { justify-content: flex-end; }
 
   /* Horizontal scrollable step nav on mobile */
   .waw-step-nav {
@@ -430,9 +940,6 @@ display:none !important;
   .waw-filter-row .waw-pill {
     flex-shrink: 0;
   }
-
-  /* Product image shorter on mobile */
-  .waw-product-image-wrap { height: 120px; }
 }
 
 /* ── Validation errors ─────────────────────────────────────────── */
@@ -462,12 +969,58 @@ display:none !important;
   background: #fff5f5;
 }
 
-.waw-build-box-layout {
+/* ── Cart step error — full-width red banner matching site style ── */
+.waw-cart-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  box-sizing: border-box;
+  letter-spacing: .01em;
+}
+
+.waw-cart-error-banner::before {
+  content: "✕";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  background: rgba(255,255,255,0.22);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* The inline .waw-field-error for 'cart' key — override to show as banner */
+.waw-field-error.waw-field-error--cart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  margin-top: 0;
+  margin-bottom: 14px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
   gap: 32px;
-  max-width: 1440px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .waw-header,
@@ -499,8 +1052,8 @@ display:none !important;
 .waw-header h1,
 .waw-step-head h2 {
   margin: 0;
-  font-size: 42px;
-  line-height: 1.05;
+  font-size: 24px;
+  line-height: 1.2;
 }
 
 .waw-subtitle,
@@ -522,7 +1075,6 @@ display:none !important;
 .waw-pill,
 .waw-slot,
 .waw-button,
-.waw-box-card,
 .waw-summary-item {
   border-radius: 18px;
   border: 1px solid #dedede;
@@ -541,7 +1093,6 @@ display:none !important;
 .waw-step-pill.is-active,
 .waw-pill.is-active,
 .waw-slot.is-active,
-.waw-box-card.is-active,
 .waw-button--primary {
   background: #111;
   color: #fff;
@@ -567,18 +1118,18 @@ display:none !important;
 }
 
 .waw-box-grid,
-.waw-product-grid,
-.waw-review-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.waw-product-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.waw-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.waw-review-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .waw-review-grid, .waw-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .waw-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .waw-preview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-.waw-box-card,
-.waw-product-card,
+/* review-card, checkout-card, info-box keep their padding */
 .waw-review-card,
 .waw-checkout-card,
 .waw-info-box,
@@ -587,59 +1138,10 @@ display:none !important;
   padding: 20px;
 }
 
-.waw-box-visual,
+/* preview-box background */
 .waw-preview-box {
   background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
   border-radius: 20px;
-}
-
-.waw-box-visual {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 20px;
-}
-.waw-box-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 16px;
-  display: block;
-  padding: 12px;
-  box-sizing: border-box;
-}
-.waw-box-icon {
-  font-size: 64px;
-  line-height: 1;
-}
-
-/* Product image on step 2 */
-.waw-product-image-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, #efefef 0%, #dcdcdc 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.waw-product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  border-radius: 20px;
-}
-.waw-product-icon-fallback {
-  font-size: 48px;
-  line-height: 1;
 }
 
 /* Gift eligible badge */
@@ -664,8 +1166,6 @@ display:none !important;
   margin-bottom: 8px;
 }
 
-.waw-box-meta,
-.waw-product-head,
 .waw-preview-meta,
 .waw-summary-row,
 .waw-footer-nav,
@@ -742,6 +1242,53 @@ display:none !important;
 }
 
 .waw-checkout-card {
+  background: transparent;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.waw-checkout-total-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.waw-checkout-total-row small {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.waw-checkout-total-row strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.waw-checkout-btn-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.waw-button--checkout {
+  background: #fff;
+  color: #111;
+  border: 2px solid #111;
+  padding: 12px 28px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.waw-button--checkout:hover {
   background: #111;
   color: #fff;
 }
@@ -763,21 +1310,23 @@ display:none !important;
 @media (max-width: 1100px) {
   .waw-build-box-layout { grid-template-columns: 1fr; }
   .waw-side-panel { position: static; }
-  .waw-box-grid,
-  .waw-product-grid,
+  .waw-box-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .waw-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .waw-review-grid,
   .waw-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
   .waw-build-box-page { padding: 16px; }
-  .waw-header h1, .waw-step-head h2 { font-size: 30px; }
-  .waw-box-grid,
-  .waw-product-grid,
+  .waw-header h1, .waw-step-head h2 { font-size: 20px; }
+  /* Box grid: 2 columns on mobile (matching site design) */
+  .waw-box-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Product grid: 2 columns on mobile for proper card layout */
+  .waw-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .waw-review-grid,
-  .waw-form-grid,
-  .waw-slot-grid,
-  .waw-preview-grid { grid-template-columns: 1fr; }
+  .waw-form-grid { grid-template-columns: 1fr; }
+  .waw-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .waw-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Horizontal scrollable step nav on mobile */
   .waw-step-nav {
@@ -839,8 +1388,8 @@ display:none !important;
 /* ── Gift Box Section — Review Step (full width) ─────────────────── */
 .waw-giftbox-section {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
-  border: 1.5px solid #f5d98a;
+  background: linear-gradient(135deg, #eef6ff 0%, #ddeeff 100%);
+  border: 1.5px solid #9ac4f0;
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 4px;
@@ -853,7 +1402,7 @@ display:none !important;
   gap: 12px;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #f0d080;
+  border-bottom: 1px solid #7ab5e8;
   flex-wrap: wrap;
 }
 
@@ -890,7 +1439,7 @@ display:none !important;
   flex-direction: column;
   width: 130px;
   background: #fff;
-  border: 1px solid #ece8d8;
+  border: 1px solid #c5dff5;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,.05);
@@ -942,20 +1491,20 @@ display:none !important;
 
 /* ── Summary sidebar — Gift Box group ─────────────────────────────── */
 .waw-summary-giftbox-group {
-  border: 1.5px solid #f5d98a;
+  border: 1.5px solid #9ac4f0;
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 4px;
-  background: #fffdf4;
+  background: #f0f8ff;
 }
 
 .waw-summary-giftbox-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(90deg, #fffbee 0%, #fff5cc 100%);
+  background: linear-gradient(90deg, #eef6ff 0%, #d6ecff 100%);
   padding: 10px 14px;
-  border-bottom: 1px solid #f0d880;
+  border-bottom: 1px solid #88bde8;
   flex-wrap: wrap;
 }
 
@@ -965,7 +1514,7 @@ display:none !important;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: #9a7a00;
-  background: #ffeea3;
+  background: #c2e0ff;
   padding: 2px 8px;
   border-radius: 10px;
   white-space: nowrap;
@@ -1099,8 +1648,8 @@ display:none !important;
 
 /* ── Shared gift-group wrapper (cart) ───────────────────────────────────── */
 .waw-cart-gift-group {
-  background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
-  border: 1.5px solid #f5d98a;
+  background: linear-gradient(135deg, #eef6ff 0%, #ddeeff 100%);
+  border: 1.5px solid #9ac4f0;
   border-radius: 16px;
   padding: 20px;
   margin-bottom: 20px;
@@ -1113,7 +1662,7 @@ display:none !important;
   gap: 14px;
   margin-bottom: 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #f0d080;
+  border-bottom: 1px solid #7ab5e8;
   flex-wrap: wrap;
 }
 
@@ -1147,7 +1696,7 @@ display:none !important;
 /* Gift box container row — slightly bolder weight */
 tr.waw-gift-box-row td {
   font-weight: 600;
-  background: rgba(255, 245, 200, 0.45);
+  background: rgba(200, 225, 255, 0.45);
 }
 
 /* "Box Items" sub-header divider */
@@ -1157,16 +1706,20 @@ td.waw-cart-gift-items-label {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #9a7a00;
-  border-top: 1px dashed #f0d080;
+  color: #1a5a99;
+  border-top: 1px dashed #88bde8;
 }
 
 /* Gift item rows — indented feel */
 tr.waw-gift-item-row td {
   font-size: 13px;
-  padding-left: 12px;
   color: #444;
   border-top: none;
+}
+
+/* Indent only the product cell — keeps all other columns aligned with the header */
+tr.waw-gift-item-row td.waw-col-product {
+  padding-left: 12px;
 }
 
 /* Regular-items table (cart) — sits below the gift group as normal */
@@ -1177,7 +1730,7 @@ table.waw-cart-regular-items {
 /* ── Checkout order-summary gift group ──────────────────────────────────── */
 .waw-checkout-gift-group {
   background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
-  border: 1.5px solid #f5d98a;
+  border: 1.5px solid #88bde8;
   border-radius: 14px;
   padding: 16px;
   margin-bottom: 16px;
@@ -1233,7 +1786,7 @@ table.waw-checkout-gift-table {
 /* Gift box container row */
 tr.waw-checkout-gift-box-row td {
   font-weight: 600;
-  background: rgba(255, 245, 200, 0.4);
+  background: rgba(200, 225, 255, 0.4);
   padding: 8px 6px;
 }
 
@@ -1244,8 +1797,8 @@ tr.waw-checkout-gift-items-label-row td.waw-checkout-gift-items-label {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #9a7a00;
-  border-top: 1px dashed #f0d080;
+  color: #1a5a99;
+  border-top: 1px dashed #88bde8;
 }
 
 /* Individual gift item rows */
@@ -1326,8 +1879,8 @@ tr.waw-cart-gift-items-label-row td.waw-cart-gift-items-label {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #9a7a00;
-  border-top: 1px dashed #f0d080;
+  color: #1a5a99;
+  border-top: 1px dashed #88bde8;
 }
 
 .waw-cart-gift-group{margin:20px 0;border:1px solid #ddd;border-radius:8px;background:#fafafa}
@@ -1357,7 +1910,7 @@ tr.waw-gift-item-row td.views-field-remove-button input.delete-order-item {
 
 /* Gift group wrapper — subtle gold left border only, no background disruption */
 .waw-checkout-gift-group {
-  border-left: 3px solid #c8a84b;
+  border-left: 3px solid #3d8fd6;
   margin-bottom: 16px;
   padding-left: 0;
 }
@@ -1368,7 +1921,7 @@ tr.waw-gift-item-row td.views-field-remove-button input.delete-order-item {
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #9a7a00;
+  color: #1a5a99;
   padding: 4px 8px 4px 10px;
   margin-bottom: 0;
 }
@@ -1674,9 +2227,9 @@ tr.waw-gift-box-row .waw-inline-remove {
 }
 
 .waw-gift-badge--box {
-  background: #fff8e1;
-  color: #b8860b;
-  border: 1px solid #f0d060;
+  background: #deeeff;
+  color: #1a5a99;
+  border: 1px solid #88bde8;
 }
 
 .waw-gift-badge--item {
@@ -1709,9 +2262,9 @@ tr.waw-gift-box-row .waw-inline-remove {
 
 /* Group wrapper */
 .waw-cart-block-gift-group {
-  border: 1.5px solid #f0d060;
+  border: 1.5px solid #88bde8;
   border-radius: 10px;
-  background: #fffdf0;
+  background: #eef7ff;
   margin-bottom: 16px;
   overflow: hidden;
 }
@@ -1722,11 +2275,11 @@ tr.waw-gift-box-row .waw-inline-remove {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  background: #fff8e1;
-  border-bottom: 1px solid #f0d060;
+  background: #d6ecff;
+  border-bottom: 1px solid #88bde8;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #b8860b;
+  color: #1a5a99;
   letter-spacing: .03em;
 }
 
@@ -1738,7 +2291,7 @@ tr.waw-gift-box-row .waw-inline-remove {
 /* Gift rows inside the block — subtle indent */
 .waw-cart-block-gift-group .cart-item-block {
   padding-left: 10px;
-  border-bottom: 1px solid #f5f0d0;
+  border-bottom: 1px solid #c5dff5;
 }
 .waw-cart-block-gift-group .cart-item-block:last-of-type {
   border-bottom: none;
@@ -1780,20 +2333,7 @@ tr.waw-gift-box-row .waw-inline-remove {
 
 /* ── Static locked quantity pill (inserted by wawCartBlockQtyLock JS) ── */
 .waw-qty-locked {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 6px;
-  background: #f7f7f7;
-  color: #555;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0 8px;
-  cursor: not-allowed;
-  user-select: none;
+  display: none !important;
 }
 
 /* ── Hide individual Remove buttons on ALL gift rows ─────────────────── */
@@ -2154,8 +2694,8 @@ td.views-field-nothing,
   justify-content: space-between;
   margin-top: 12px;
   padding: 10px 14px;
-  background: #fff8e6;
-  border: 1px solid #f5d98a;
+  background: #eef6ff;
+  border: 1px solid #9ac4f0;
   border-radius: 8px;
   gap: 12px;
 }
@@ -2185,7 +2725,7 @@ td.views-field-nothing,
 
 /* Gift group wrapper — subtle gold left border only, no background disruption */
 .waw-checkout-gift-group {
-  border-left: 3px solid #c8a84b;
+  border-left: 3px solid #3d8fd6;
   margin-bottom: 16px;
   padding-left: 0;
 }
@@ -2196,7 +2736,7 @@ td.views-field-nothing,
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #9a7a00;
+  color: #1a5a99;
   padding: 4px 8px 4px 10px;
   margin-bottom: 0;
 }
@@ -2502,9 +3042,9 @@ tr.waw-gift-box-row .waw-inline-remove {
 }
 
 .waw-gift-badge--box {
-  background: #fff8e1;
-  color: #b8860b;
-  border: 1px solid #f0d060;
+  background: #deeeff;
+  color: #1a5a99;
+  border: 1px solid #88bde8;
 }
 
 .waw-gift-badge--item {
@@ -2537,9 +3077,9 @@ tr.waw-gift-box-row .waw-inline-remove {
 
 /* Group wrapper */
 .waw-cart-block-gift-group {
-  border: 1.5px solid #f0d060;
+  border: 1.5px solid #88bde8;
   border-radius: 10px;
-  background: #fffdf0;
+  background: #eef7ff;
   margin-bottom: 16px;
   overflow: hidden;
 }
@@ -2550,11 +3090,11 @@ tr.waw-gift-box-row .waw-inline-remove {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  background: #fff8e1;
-  border-bottom: 1px solid #f0d060;
+  background: #d6ecff;
+  border-bottom: 1px solid #88bde8;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #b8860b;
+  color: #1a5a99;
   letter-spacing: .03em;
 }
 
@@ -2566,7 +3106,7 @@ tr.waw-gift-box-row .waw-inline-remove {
 /* Gift rows inside the block — subtle indent */
 .waw-cart-block-gift-group .cart-item-block {
   padding-left: 10px;
-  border-bottom: 1px solid #f5f0d0;
+  border-bottom: 1px solid #c5dff5;
 }
 .waw-cart-block-gift-group .cart-item-block:last-of-type {
   border-bottom: none;
@@ -2606,23 +3146,6 @@ tr.waw-gift-box-row .waw-inline-remove {
   display: none !important;
 }
 
-/* ── Static locked quantity pill (inserted by wawCartBlockQtyLock JS) ── */
-.waw-qty-locked {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 6px;
-  background: #f7f7f7;
-  color: #555;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0 8px;
-  cursor: not-allowed;
-  user-select: none;
-}
 
 /* ── Hide individual Remove buttons on ALL gift rows ─────────────────── */
 /* Exact class from live HTML: "delete-order-item button js-form-submit form-submit" */
@@ -2984,8 +3507,8 @@ table.cols-7 tbody td {
   justify-content: space-between;
   margin-top: 12px;
   padding: 10px 12px;
-  background: #fff8e6;
-  border: 1px solid #f5d98a;
+  background: #eef6ff;
+  border: 1px solid #9ac4f0;
   border-radius: 8px;
   gap: 12px;
 }
@@ -3196,3 +3719,872 @@ tr.waw-gift-item-row td.waw-col-remove {
 .waw-cart-gift-group table td.waw-col-remove {
   display: none !important;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Admin order detail — gift box / gift items separation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.waw-admin-gift-divider {
+  margin: 1.5rem 0 1rem;
+  border: none;
+  border-top: 2px dashed #3d8fd6;
+}
+
+.waw-admin-gift-section {
+  margin-top: 0.5rem;
+}
+
+.waw-admin-gift-block {
+  margin-bottom: 1.25rem;
+}
+
+.waw-admin-gift-block-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.waw-admin-gift-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.waw-admin-gift-heading {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1a3a6a;
+}
+
+/* Box row highlight */
+.waw-admin-gift-block--box .waw-admin-gift-table {
+  border-left: 4px solid #3d8fd6;
+  background: #eef6ff;
+}
+
+/* Gift items row highlight */
+.waw-admin-gift-block--items .waw-admin-gift-table {
+  border-left: 4px solid #d48cbc;
+  background: #fff8fc;
+}
+
+.waw-admin-gift-table thead tr {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Subtotal / Total summary — cart block + checkout order summary
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.waw-checkout-price-summary,
+.waw-cart-block-price-summary {
+  margin-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 0.75rem;
+}
+
+.waw-checkout-price-row,
+.waw-cart-block-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+}
+
+.waw-checkout-subtotal .waw-checkout-price-label,
+.waw-cart-block-subtotal .waw-cart-block-price-label {
+  color: #555;
+}
+
+.waw-checkout-total,
+.waw-cart-block-total {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.waw-checkout-total .waw-checkout-price-value,
+.waw-cart-block-total .waw-cart-block-price-value {
+  color: #1a1a1a;
+}
+
+/* ── Out of Stock: product card ─────────────────────────────────────────── */
+.waw-product-card--oos {
+  opacity: .72;
+}
+
+.waw-oos-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Disabled "Out of Stock" button */
+.waw-product-card .waw-button--primary:disabled,
+.waw-product-card .waw-button--primary[aria-disabled="true"] {
+  background: #b0b0b0;
+  color: #fff;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 1; /* override any inherited opacity so text stays readable */
+}
+
+/* ── Gift box admin meta panel (delivery, message, recipient) ─────────────── */
+.waw-admin-gift-meta {
+  margin: 8px 0 14px 0;
+  padding: 10px 14px;
+  background: #eef6ff;
+  border: 1px solid #3d8fd6;
+  border-left: 4px solid #3d8fd6;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.waw-admin-gift-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.waw-admin-gift-meta-row--message {
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.waw-admin-gift-meta-icon {
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+}
+
+.waw-admin-gift-meta-label {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #1a3a6a;
+  min-width: 68px;
+}
+
+.waw-admin-gift-meta-value {
+  color: #222;
+}
+
+.waw-admin-gift-meta-message {
+  font-style: italic;
+  white-space: pre-wrap;
+  color: #444;
+  border-left: 3px solid #3d8fd6;
+  padding-left: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CART PAGE COLUMN ALIGNMENT FIX
+   Ensures gift-group table and regular-items table share identical column
+   widths so headers and body cells always line up.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Both tables use fixed layout so column widths are driven by thead */
+.waw-cart-gift-group table.waw-cart-table,
+.view-commerce-cart-form table.waw-cart-table {
+  table-layout: fixed !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+/* 2. Remove column: keep in layout flow (no display:none) so column count
+      stays consistent between thead and tbody — just make it invisible */
+.waw-cart-gift-group table.waw-cart-table th.waw-col-remove,
+.waw-cart-gift-group table.waw-cart-table td.waw-col-remove {
+  display: table-cell !important;
+  width: 1px !important;
+  max-width: 1px !important;
+  min-width: 1px !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 3. Gift item row product cell indent — set via the base rule near
+      tr.waw-gift-item-row td (padding-left: 12px on waw-col-product only) */
+
+/* 4. Gift item row product wrap: image + name in a flex row, same as box row */
+tr.waw-gift-item-row .waw-product-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* 5. Broken/missing image: give empty thumb the same fixed size so product
+      name column width stays stable even when src fails to load */
+tr.waw-gift-item-row .waw-product-thumb--empty,
+tr.waw-gift-item-row img.waw-product-thumb[src=""] {
+  display: block !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  height: 70px !important;
+  background: #f4f4f4 !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 6. Kill earlier conflicting auto table-layout rules scoped to the cart */
+.waw-cart-gift-group table,
+.waw-cart-gift-group ~ table,
+.view-commerce-cart-form table {
+  table-layout: fixed !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEUTRALISE DRUPAL'S RESPONSIVE-TABLE & STICKY-HEADER BEHAVIOURS
+   on waw-cart-table so column alignment is never broken after JS runs.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * tableresponsive.js hides low-priority columns by setting display:none on
+ * th/td.  We force every cell visible so column counts always stay equal.
+ */
+table.waw-cart-table th,
+table.waw-cart-table td {
+  display: table-cell !important;
+}
+
+/*
+ * tableheader.js wraps the table in .sticky-table-wrapper and floats a cloned
+ * thead inside .sticky-header > table.  The clone has no col-width constraints
+ * so its widths drift from the body.  Hide the clone entirely — our fixed
+ * table-layout + waw-col-* widths keep the real thead always visible.
+ */
+.sticky-header table.waw-cart-table,
+.sticky-table-wrapper .sticky-header {
+  display: none !important;
+}
+
+/*
+ * tableresponsive.js also adds a toggle button (.tableresponsive-toggle) next
+ * to the table.  It is not useful here — hide it.
+ */
+.tableresponsive-toggle-columns {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Volume Unit (VU) Progress Bar — Task #1099
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Container ─────────────────────────────────────────────────────────── */
+.waw-vu-bar-wrap {
+  margin: 12px 0 8px;
+  padding: 12px 14px;
+  background: #f8f8f8;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.waw-vu-bar-wrap--over {
+  background: #fff5f5;
+  border-color: #f5a0a0;
+  animation: waw-vu-shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.waw-vu-bar-wrap--compact {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+}
+
+/* ── Label row ─────────────────────────────────────────────────────────── */
+.waw-vu-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.waw-vu-bar-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.waw-vu-bar-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Track & fill ──────────────────────────────────────────────────────── */
+.waw-vu-track {
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.waw-vu-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #4caf8a 0%, #27ae78 100%);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.25s;
+}
+
+.waw-vu-fill.waw-vu-bar--warning {
+  background: linear-gradient(90deg, #3d8fd6 0%, #1a5a99 100%);
+}
+
+.waw-vu-fill.waw-vu-bar--overflow {
+  background: linear-gradient(90deg, #e53935 0%, #b71c1c 100%);
+  animation: waw-vu-pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* ── Upgrade call-to-action ────────────────────────────────────────────── */
+.waw-vu-upgrade {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #eef6ff;
+  border: 1px solid #3d8fd6;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #1a5a99;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.waw-vu-upgrade:hover {
+  background: #d6ecff;
+}
+
+.waw-vu-upgrade--animating {
+  transform: scale(1.03);
+  background: #b3d9ff;
+}
+
+.waw-vu-upgrade-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.waw-vu-upgrade span:not(.waw-vu-upgrade-icon) {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.waw-vu-upgrade-btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  background: #e65100;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.waw-vu-upgrade-btn:hover {
+  background: #bf360c;
+}
+
+/* ── Overflow note (no upgrade available) ──────────────────────────────── */
+.waw-vu-over-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #c62828;
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes waw-vu-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+@keyframes waw-vu-pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.65; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   VOLUME UNIT (VU) SPATIAL ENGINE
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Capacity bar in side panel ────────────────────────────────────────── */
+.waw-vu-bar-wrap {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 8px;
+}
+.waw-vu-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.waw-vu-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #666;
+}
+.waw-vu-fraction {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+.waw-vu-track {
+  height: 10px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.waw-vu-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #66bb6a);
+  border-radius: 99px;
+  transition: width 0.45s cubic-bezier(0.34,1.2,0.64,1);
+  min-width: 2px;
+}
+.waw-vu-fill--warn {
+  background: linear-gradient(90deg, #ff9800, #ffb74d);
+}
+.waw-vu-fill--full {
+  background: linear-gradient(90deg, #f44336, #ef5350);
+  animation: waw-vu-pulse 0.8s ease-in-out infinite alternate;
+}
+.waw-vu-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 0.62rem;
+  color: #999;
+}
+
+/* ── Box upgrade toast ─────────────────────────────────────────────────── */
+.waw-vu-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  animation: waw-vu-toast-in 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+.waw-vu-toast--upgrade {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #ffd700;
+  border-left: 4px solid #ffd700;
+}
+.waw-vu-toast--warn {
+  background: #fff3cd;
+  color: #856404;
+  border-left: 4px solid #ffc107;
+}
+.waw-vu-toast-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  animation: waw-vu-bounce 0.6s ease-in-out infinite alternate;
+}
+
+/* ── VU badge on product cards ─────────────────────────────────────────── */
+.waw-vu-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ── VU capacity label on box cards ────────────────────────────────────── */
+.waw-box-vu-cap {
+  font-size: 0.72rem;
+  color: #888;
+  margin: 2px 0 4px;
+  font-weight: 500;
+}
+
+/* ── View details link on product cards ─────────────────────────────────── */
+.waw-view-details {
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.waw-view-details:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes waw-vu-toast-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes waw-vu-bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+@keyframes waw-vu-pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.65; }
+}
+
+/* ── Box Upgrade Confirmation Dialog ────────────────────────────────────── */
+.waw-upgrade-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: waw-overlay-in 0.18s ease;
+}
+@keyframes waw-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.waw-upgrade-dialog {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  padding: 36px 32px 28px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  animation: waw-dialog-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes waw-dialog-in {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.waw-upgrade-dialog-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.waw-upgrade-dialog h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.waw-upgrade-dialog p {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+.waw-upgrade-suggestion {
+  background: #f0fdf4;
+  border: 1px solid #a7f3c0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #166534 !important;
+  font-size: 0.9rem !important;
+  margin-bottom: 22px !important;
+}
+
+.waw-upgrade-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waw-upgrade-dialog-actions .waw-button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Product card VU hint (grey, below title) ───────────────────────────── */
+.waw-product-vu-hint {
+  font-size: 0.75rem;
+  color: #999;
+  font-weight: 500;
+  margin-top: 3px;
+  letter-spacing: 0.01em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GIFT ITEM ROW — DEFINITIVE LAYOUT FIX
+   Ensures gift item rows inside .waw-cart-table render with the same
+   column alignment as the gift box row and regular rows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Gift item rows: same font and spacing as gift box row */
+table.waw-cart-table tr.waw-gift-item-row td {
+  font-size: 14px !important;
+  color: #333 !important;
+  vertical-align: middle !important;
+  padding: 12px 8px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  border-top: none !important;
+}
+
+/* Light alternating background for gift item rows */
+table.waw-cart-table tr.waw-gift-item-row td {
+  background: rgba(240, 248, 255, 0.3) !important;
+}
+
+/* Product cell: flex image+name layout, slight indent */
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-product {
+  width: 28% !important;
+  padding-left: 20px !important;
+}
+
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-product .waw-product-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-product .waw-product-thumb {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  max-width: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  background: #f4f4f4 !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-product .waw-product-name {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #1a1a1a !important;
+  line-height: 1.4 !important;
+  word-break: break-word !important;
+}
+
+/* Price columns aligned right — match header columns exactly */
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-original,
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-discount,
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-final,
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-total {
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+/* Quantity cell centred */
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-qty {
+  text-align: center !important;
+}
+
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-qty .waw-qty-static {
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #555 !important;
+  background: #fff !important;
+}
+
+/* Remove cell: hidden for gift rows */
+table.waw-cart-table tr.waw-gift-item-row td.waw-col-remove {
+  width: 1px !important;
+  max-width: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  border: none !important;
+}
+
+/* Hide any unknown zero-width columns completely */
+table.waw-cart-table tr.waw-gift-item-row td[style*="width:0"],
+table.waw-cart-table tr.waw-gift-item-row td[style*="max-width:0"] {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WAW BUILD BOX — CUSTOM UPDATES
+   ══════════════════════════════════════════════════════════════ */
+
+/* Back button — top-left of content card */
+.waw-back-btn-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.waw-button--back-top {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 8px 16px !important;
+  border-radius: 50px;
+  border: 1px solid #555;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.waw-button--back-top:hover {
+  background: #555;
+  color: #fff;
+  border-color: #555;
+}
+
+/* Continue button — wider with more padding */
+.waw-button--primary[data-action="next-step"],
+.waw-button--continue-bottom {
+  min-width: 160px;
+  padding: 12px 32px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  background: #444 !important;
+  color: #fff !important;
+  border-color: #444 !important;
+}
+
+.waw-button--primary[data-action="next-step"]:hover,
+.waw-button--continue-bottom:hover {
+  background: #222 !important;
+  border-color: #222 !important;
+}
+
+/* Dark grey for primary button (instead of #111 black) */
+.waw-button--primary {
+  background: #444 !important;
+  border-color: #444 !important;
+  color: #fff !important;
+}
+
+.waw-button--primary:hover {
+  background: #222 !important;
+  border-color: #222 !important;
+}
+
+/* Step pill active — dark grey */
+.waw-step-pill.is-active,
+.waw-pill.is-active,
+.waw-slot.is-active {
+  background: #444 !important;
+  border-color: #444 !important;
+  color: #fff !important;
+}
+
+/* Checkout card strong total */
+.waw-checkout-total-row strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Hide old waw-checkout-card strong override that assumed white text */
+.waw-checkout-card strong {
+  color: #333 !important;
+}
+
+/* waw-footer-nav--bottom: consistent with top nav, used on all steps */
+.waw-footer-nav--bottom {
+  margin-top: 20px;
+  border-top: 1px solid #ececec;
+  padding-top: 20px;
+}
+
+/* Add to cart — white bg, dark border, goes dark on hover */
+.waw-product-card .waw-button--primary {
+  background: #fff !important;
+  color: #111 !important;
+  border-color: #111 !important;
+}
+
+.waw-product-card .waw-button--primary:hover:not([disabled]):not([aria-disabled="true"]) {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+}
+
+
+/* ── Top nav row: Back (left) + Step counter + Continue (right) on one line ── */
+.waw-footer-nav--top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 12px;
+  border-top: none !important;
+  border-bottom: 1px solid #e5e7eb;
+  margin: 0 0 1.5rem 0 !important;
+  padding: 0 0 1.25rem 0 !important;
+}
+
+.waw-footer-nav--top .waw-footer-left {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+
+.waw-footer-nav--top .waw-footer-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px;
+  width: auto !important;
+  flex-shrink: 0;
+  justify-content: flex-end !important;
+}
+
+.waw-footer-nav--top .waw-button {
+  width: auto !important;
+  white-space: nowrap;
+}
+.waw-gift-badge.waw-gift-badge--box { visibility: hidden !important; }
+.waw-gift-badge.waw-gift-badge--item { visibility: hidden !important; }

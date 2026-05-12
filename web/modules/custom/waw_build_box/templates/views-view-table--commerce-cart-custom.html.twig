@@ -1,9 +1,15 @@
 {%- set classes = [
   'cols-' ~ header|length,
-  responsive ? 'responsive-enabled' : '',
-  sticky ? 'sticky-enabled' : '',
   'waw-cart-table',
 ] -%}
+{#
+  NOTE: 'responsive-enabled' and 'sticky-enabled' are intentionally omitted.
+  Drupal's tableresponsive.js (responsive-enabled) hides columns by toggling
+  display:none on th/td, which breaks the fixed-layout column alignment.
+  Drupal's tableheader.js (sticky-enabled) clones the thead into a separate
+  floating <table> whose column widths diverge from the body after JS runs,
+  causing the gift item row shift visible after full page load.
+#}
 
 {% set field_labels = {
   'purchased_entity':    'Product'|t,
@@ -106,6 +112,15 @@
 {% else %}
 <td{{ column.attributes.addClass('waw-col-remove') }}></td>
 {% endif %}
+
+
+{% elseif key == 'order_item_id' %}
+
+<td{{ column.attributes.addClass('views-field-order-item-id', 'views-field-order_item_id') }} style="width:0;padding:0;border:none;overflow:hidden;max-width:0">
+  <span style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+    {% for content in column.content %}{{ content.separator }}{{ content.field_output }}{% endfor %}
+  </span>
+</td>
 
 
 {% elseif key == 'purchased_entity_1' %}

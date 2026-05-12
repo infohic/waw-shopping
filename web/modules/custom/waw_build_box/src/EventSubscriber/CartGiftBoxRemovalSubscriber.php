@@ -61,21 +61,32 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
       try {
         $cart = $event->getCart();
 
-        $sibling_ids = $this->entityTypeManager
-          ->getStorage('commerce_order_item')
+        $storage = $this->entityTypeManager->getStorage('commerce_order_item');
+
+        $sibling_ids = $storage
           ->getQuery()
           ->accessCheck(FALSE)
           ->condition('order_id', $cart->id())
           ->condition('field_build_box_group', $group_id)
           ->execute();
 
-        $siblings = $sibling_ids
-          ? $this->entityTypeManager
-              ->getStorage('commerce_order_item')
-              ->loadMultiple($sibling_ids)
-          : [];
+        // FIX: load without access checks by querying individually via storage,
+        // so a permission gap on one item never silently skips the whole group.
+        // loadMultiple() respects entity access and can drop items the current
+        // user cannot view (e.g. during an anonymous/session cart edge case),
+        // leaving orphan rows in the cart and causing a stale-token AJAX error
+        // on the next remove attempt ("Unable to remove item").
+        $siblings = [];
+        if ($sibling_ids) {
+          foreach ($sibling_ids as $id) {
+            $item = $storage->loadUnchanged($id);
+            if ($item instanceof OrderItemInterface) {
+              $siblings[(string) $id] = $item;
+            }
+          }
+        }
 
-        // Fallback in case DB query misses unsaved items.
+        // Fallback in case DB query misses unsaved (new, not-yet-persisted) items.
         if (empty($siblings)) {
           foreach ($cart->getItems() as $cart_item) {
             if (
@@ -91,15 +102,12 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
           }
         }
 
-        $removed_siblings = FALSE;
-
         foreach ($siblings as $sibling) {
           if ((string) $sibling->id() === $removed_id) {
             continue;
           }
 
           $this->cartManager->removeOrderItem($cart, $sibling);
-          $removed_siblings = TRUE;
         }
 
         $cart->save();
@@ -112,12 +120,17 @@ class CartGiftBoxRemovalSubscriber implements EventSubscriberInterface {
         unset(self::$processing[$group_id]);
       }
 
-      if ($removed_siblings) {
-        return;
-      }
+      // Tier 1 handled the group (field_build_box_group was set) — skip Tier 2
+      // regardless of whether any siblings were found. Falling through to Tier 2
+      // here would attempt a second cascade removal on the same cart save, which
+      // can trigger a "token mismatch / unable to remove item" AJAX error when
+      // Commerce's form token has already been refreshed by the Tier 1 save above.
+      return;
     }
 
-    // ---------------- Tier 2 fallback: remove all gift items.
+    // ---------------- Tier 2 fallback: remove all gift items when a gift_box
+    // variation is removed but was NOT tagged with field_build_box_group
+    // (e.g. items added before the group-ID feature was deployed).
     if (!$this->isGiftBox($removed_item)) {
       return;
     }

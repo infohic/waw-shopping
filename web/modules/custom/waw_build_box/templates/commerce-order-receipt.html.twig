@@ -1,24 +1,25 @@
 {#
 /**
  * @file
- * Template for the order receipt.
+ * Template for the order receipt email.
  *
- * Available variables:
- * - order_entity: The order entity.
- * - billing_information: The billing information.
- * - shipping_information: The shipping information.
- * - payment_method: The payment method.
- * - totals: An array of order totals values with the following keys:
- *   - subtotal: The order subtotal price.
- *   - adjustments: An array of adjustment totals.
- *   - total: The order total price.
+ * Variables from Commerce core:
+ * - order_entity:        The order entity.
+ * - billing_information: Rendered billing address block.
+ * - shipping_information: Rendered shipping address block.
+ * - payment_method:      Rendered payment method block.
+ * - totals:              subtotal, adjustments[], total (Price objects).
  *
- * Variables populated by waw_build_box_preprocess_commerce_order():
- * - regular_items: Array of order item labels for regular products.
- * - gift_boxes:    Array of order item labels for gift box products.
- * - gift_items:    Array of order item labels for gift items.
+ * Variables injected by waw_build_box_preprocess_commerce_order_receipt():
+ * - regular_items : array of enriched item arrays (no gift group).
+ * - gift_groups   : array keyed by group ID, each with:
+ *                     'box'   => enriched item array for the gift box itself.
+ *                     'items' => array of enriched item arrays for gift items.
+ * - gift_boxes    : flat list (existence check compat).
+ * - gift_items    : flat list (existence check compat).
  *
- * @ingroup themeable
+ * Each enriched item array has:
+ *   label, sku, qty, unit_price, total_price, image_url, entity.
  */
 #}
 
@@ -45,152 +46,232 @@
 
 {% set full_name = (first_name ~ ' ' ~ last_name)|trim %}
 
-<table style="margin: 15px auto 0 auto; max-width: 768px; font-family: arial,sans-serif">
+{# ── Reusable macro: renders one product row ─────────────────────────────── #}
+{% macro item_row(item) %}
+  <tr>
+    <td style="padding: 6px 4px; vertical-align: middle; width: 48px;">
+      {% if item.image_url %}
+        <img height="40" width="40" src="{{ item.image_url }}" alt="{{ item.label }}"
+             style="display:block; border-radius:3px;">
+      {% endif %}
+    </td>
+    <td style="padding: 6px 4px; vertical-align: middle; width: 30px; color: #555555;">
+      {{ item.qty }} x
+    </td>
+    <td style="padding: 6px 4px; vertical-align: middle;">
+      <span style="font-weight: bold;">{{ item.label }}</span><br>
+      <span style="font-size: 12px; color: #888888;">{{ item.sku }}</span>
+    </td>
+    <td style="padding: 6px 4px; vertical-align: middle; text-align: right; font-weight: bold; white-space: nowrap;">
+      {{ item.total_price }}
+    </td>
+  </tr>
+{% endmacro %}
+
+{% import _self as self %}
+
+<table style="margin: 15px auto 0 auto; max-width: 768px; font-family: arial,sans-serif;">
   <tbody>
   <tr>
     <td>
+
+      {# ── Store name ────────────────────────────────────────────────────── #}
       <table style="margin-left: auto; margin-right: auto; max-width: 768px; text-align: center;">
         <tbody>
         <tr>
           <td>
-            <a href="{{ url('<front>') }}" style="color: #0e69be; text-decoration: none; font-weight: bold; margin-top: 15px;">{{ order_entity.getStore.label }}</a>
+            <a href="{{ url('<front>') }}"
+               style="color: #0e69be; text-decoration: none; font-weight: bold; margin-top: 15px;">
+              {{ order_entity.getStore.label }}
+            </a>
           </td>
         </tr>
         </tbody>
       </table>
-      <table style="text-align: center; min-width: 450px; margin: 5px auto 0 auto; border: 1px solid #cccccc; border-radius: 5px; padding: 40px 15px 30px 15px;">
+
+      {# ── Main card ─────────────────────────────────────────────────────── #}
+      <table style="text-align: center; min-width: 450px; margin: 5px auto 0 auto;
+                    border: 1px solid #cccccc; border-radius: 5px;
+                    padding: 40px 15px 30px 15px;">
         <tbody>
+
         <tr>
-          <td style="font-size: 30px; padding-bottom: 30px">{{ 'Order Confirmation'|t }}</td>
-        </tr>
-        <tr>
-          <td style="font-weight: bold; padding-top:15px; padding-bottom: 15px; text-align: left; border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc">
-            <p>{{ "Dear @name,"|t({'@name': full_name}) }}<br>
-            {{ "Thank you for choosing WAW SHOPPING for your needs! Your order is confirmed, and we're already working diligently to prepare your treasures for a journey to your doorstep."|t }}<br><br>
-            {{ 'Order #@number details:'|t({'@number': order_entity.getOrderNumber}) }}</p>
+          <td style="font-size: 30px; padding-bottom: 30px;">
+            {{ 'Order Confirmation'|t }}
           </td>
         </tr>
 
-        {# ── Regular order items ─────────────────────────────────────────── #}
+        <tr>
+          <td style="font-weight: bold; padding-top:15px; padding-bottom: 15px;
+                     text-align: left;
+                     border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc;">
+            <p>
+              {{ "Dear @name,"|t({'@name': full_name}) }}<br>
+              {{ "Thank you for choosing WAW SHOPPING for your needs! Your order is confirmed, and we're already working diligently to prepare your treasures for a journey to your doorstep."|t }}
+              <br><br>
+              {{ 'Order #@number details:'|t({'@number': order_entity.getOrderNumber}) }}
+            </p>
+          </td>
+        </tr>
+
+        {# ════════════════════════════════════════════════════════════════════
+           Regular (non-gift) items
+           ════════════════════════════════════════════════════════════════════ #}
         {% block order_items %}
+        {% if regular_items is not empty %}
         <tr>
           <td>
-            {% if regular_items is not empty %}
-              <table style="padding-top: 15px; padding-bottom: 15px; width: 100%">
-                <tbody style="text-align: left;">
-                {% for order_item in order_entity.getItems %}
-                  {% set purchased = order_item.getPurchasedEntity %}
-                  {% set is_gift_box  = purchased and purchased.bundle == 'gift_box' %}
-                  {% set is_gift_item = purchased and purchased.hasField('field_enable_as_gift')
-                                        and not purchased.get('field_enable_as_gift').isEmpty
-                                        and purchased.get('field_enable_as_gift').value %}
-                  {% if not is_gift_box and not is_gift_item %}
-                    <tr>
-                      <td>
-                        <img height="40" width="40"
-                             src="{{ file_url(order_item.getPurchasedEntity.field_image[0].entity.fileuri) }}" alt="{{ order_item.label }}">
-                      </td>
-                      <td>
-                        {{ order_item.getQuantity|number_format }} x
-                      </td>
-                      <td>
-                        <span>{{ order_item.label }}</span>
-                        <br>
-                        <span>{{ order_item.getPurchasedEntity.getSku }}</span>
-                      </td>
-                      <td>
-                        <span style="float: right; font-weight: bold;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
-                      </td>
-                    </tr>
-                  {% endif %}
-                {% endfor %}
-                </tbody>
-              </table>
-            {% endif %}
-          </td>
-        </tr>
-        {% endblock %}
-
-        {# ── Gift boxes & gift items ──────────────────────────────────────── #}
-        {% if gift_boxes is not empty or gift_items is not empty %}
-        <tr>
-          <td>
-            <table style="width: 100%; padding-top: 15px; padding-bottom: 15px; border-top: 1px solid #cccccc;">
-              <tbody style="text-align: left;">
-
-              {% if gift_boxes is not empty %}
-              <tr>
-                <td colspan="4" style="font-weight: bold; font-size: 16px; padding-bottom: 8px; color: #555555;">
-                  🎁 {{ 'Gift Boxes'|t }}
-                </td>
-              </tr>
-              {% for order_item in order_entity.getItems %}
-                {% set purchased = order_item.getPurchasedEntity %}
-                {% if purchased and purchased.bundle == 'gift_box' %}
-                <tr>
-                  <td>
-                    <img height="40" width="40"
-                         src="{{ file_url(order_item.getPurchasedEntity.field_image[0].entity.fileuri) }}" alt="{{ order_item.label }}">
-                  </td>
-                  <td>
-                    {{ order_item.getQuantity|number_format }} x
-                  </td>
-                  <td>
-                    <span>{{ order_item.label }}</span>
-                    <br>
-                    <span>{{ order_item.getPurchasedEntity.getSku }}</span>
-                  </td>
-                  <td>
-                    <span style="float: right; font-weight: bold;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
-                  </td>
-                </tr>
-                {% endif %}
+            <table style="padding-top: 15px; padding-bottom: 15px; width: 100%;">
+              <tbody>
+              {% for item in regular_items %}
+                {{ self.item_row(item) }}
               {% endfor %}
-              {% endif %}
-
-              {% if gift_items is not empty %}
-              <tr>
-                <td colspan="4" style="font-weight: bold; font-size: 16px; padding-top: 12px; padding-bottom: 8px; color: #555555;">
-                  🎀 {{ 'Gift Items'|t }}
-                </td>
-              </tr>
-              {% for order_item in order_entity.getItems %}
-                {% set purchased = order_item.getPurchasedEntity %}
-                {% set is_gift_item = purchased and purchased.hasField('field_enable_as_gift')
-                                      and not purchased.get('field_enable_as_gift').isEmpty
-                                      and purchased.get('field_enable_as_gift').value %}
-                {% if is_gift_item %}
-                <tr>
-                  <td>
-                    <img height="40" width="40"
-                         src="{{ file_url(order_item.getPurchasedEntity.field_image[0].entity.fileuri) }}" alt="{{ order_item.label }}">
-                  </td>
-                  <td>
-                    {{ order_item.getQuantity|number_format }} x
-                  </td>
-                  <td>
-                    <span>{{ order_item.label }}</span>
-                    <br>
-                    <span>{{ order_item.getPurchasedEntity.getSku }}</span>
-                  </td>
-                  <td>
-                    <span style="float: right; font-weight: bold;">{{ order_item.getTotalPrice|commerce_price_format }}</span>
-                  </td>
-                </tr>
-                {% endif %}
-              {% endfor %}
-              {% endif %}
-
               </tbody>
             </table>
           </td>
         </tr>
         {% endif %}
+        {% endblock %}
 
+        {# ════════════════════════════════════════════════════════════════════
+           Gift groups — each gift box + its items in one highlighted card.
+           Rendered AFTER regular items, clearly separated.
+           ════════════════════════════════════════════════════════════════════ #}
+        {% if gift_groups is not empty %}
+        <tr>
+          <td style="padding-top: 4px;">
+
+            {% for gid, group in gift_groups %}
+
+              {# ── Gift group card: amber border + warm background ───────── #}
+              <table width="100%" cellpadding="0" cellspacing="0"
+                     style="margin-bottom: 16px;
+                            border: 2px solid #f5a623; border-radius: 6px;
+                            background-color: #fffdf5;">
+                <tbody>
+
+                  {# Header banner #}
+                  <tr>
+                    <td colspan="4"
+                        style="padding: 9px 12px; border-radius: 4px 4px 0 0;
+                               background-color: #f5a623;
+                               font-weight: bold; font-size: 15px; color: #ffffff;">
+                      🎁 {{ 'Gift Box'|t }}
+                    </td>
+                  </tr>
+
+                  {# Gift Box product row #}
+                  {% if group.box %}
+                  <tr>
+                    <td colspan="4" style="padding: 8px 12px 4px 12px;">
+                      <table width="100%" cellpadding="0" cellspacing="0">
+                        <tbody>{{ self.item_row(group.box) }}</tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  {% endif %}
+
+                  {# ── Gift meta: delivery date/time + message ──────────── #}
+                  {% set meta = group.meta ?? {} %}
+                  {% if meta.delivery_date or meta.delivery_time_slot or meta.gift_message or meta.recipient or meta.sender %}
+                  <tr>
+                    <td colspan="4"
+                        style="padding: 8px 12px 8px 12px;
+                               border-top: 1px dashed #f5a623;
+                               background-color: #fff9ed;">
+                      <table width="100%" cellpadding="0" cellspacing="0">
+                        <tbody>
+
+                          {% if meta.delivery_date or meta.delivery_time_slot %}
+                          <tr>
+                            <td style="padding: 4px 0; font-size: 13px; color: #6b4a00;">
+                              <strong>📅 {{ 'Delivery'|t }}:</strong>
+                              {% if meta.delivery_date %}
+                                <span style="color: #333333;">{{ meta.delivery_date }}</span>
+                              {% endif %}
+                              {% if meta.delivery_time_slot %}
+                                <span style="color: #555555;">
+                                  &nbsp;·&nbsp;{{ meta.delivery_time_slot }}
+                                </span>
+                              {% endif %}
+                            </td>
+                          </tr>
+                          {% endif %}
+
+                          {% if meta.recipient or meta.sender %}
+                          <tr>
+                            <td style="padding: 4px 0; font-size: 13px; color: #6b4a00;">
+                              {% if meta.recipient %}
+                                <strong>{{ 'To'|t }}:</strong>
+                                <span style="color: #333333;">{{ meta.recipient }}</span>
+                              {% endif %}
+                              {% if meta.sender %}
+                                &nbsp;&nbsp;
+                                <strong>{{ 'From'|t }}:</strong>
+                                <span style="color: #333333;">{{ meta.sender }}</span>
+                              {% endif %}
+                            </td>
+                          </tr>
+                          {% endif %}
+
+                          {% if meta.gift_message %}
+                          <tr>
+                            <td style="padding: 6px 10px; margin-top: 4px; font-size: 13px;
+                                       background-color: #ffffff;
+                                       border-left: 3px solid #f5a623;
+                                       border-radius: 3px;
+                                       color: #444444; font-style: italic;">
+                              💬 <em>{{ meta.gift_message }}</em>
+                            </td>
+                          </tr>
+                          {% endif %}
+
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  {% endif %}
+
+                  {# Gift items sub-section #}
+                  {% if group.items is not empty %}
+                  <tr>
+                    <td colspan="4"
+                        style="padding: 6px 12px 4px 12px;
+                               font-size: 12px; font-weight: bold; color: #b07d10;
+                               border-top: 1px dashed #f5a623; text-transform: uppercase;
+                               letter-spacing: 0.5px;">
+                      🎀 {{ 'Included Gift Items'|t }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4" style="padding: 0 12px 10px 12px;">
+                      <table width="100%" cellpadding="0" cellspacing="0">
+                        <tbody>
+                        {% for item in group.items %}
+                          {{ self.item_row(item) }}
+                        {% endfor %}
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  {% endif %}
+
+                </tbody>
+              </table>
+
+            {% endfor %}
+
+          </td>
+        </tr>
+        {% endif %}
+
+        {# ── Shipping / Billing / Payment ───────────────────────────────── #}
         <tr>
           <td>
-            {% if (billing_information or shipping_information) %}
-            <table style="width: 100%; padding-top:15px; padding-bottom: 15px; text-align: left; border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc">
+            {% if billing_information or shipping_information %}
+            <table style="width: 100%; padding-top:15px; padding-bottom: 15px;
+                          text-align: left;
+                          border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc;">
               <tbody>
               <tr>
                 {% if shipping_information %}
@@ -202,18 +283,10 @@
               </tr>
               <tr>
                 {% if shipping_information %}
-                  <td>
-                    {% block shipping_information %}
-                      {{ shipping_information }}
-                    {% endblock %}
-                  </td>
+                  <td>{% block shipping_information %}{{ shipping_information }}{% endblock %}</td>
                 {% endif %}
                 {% if billing_information %}
-                  <td>
-                    {% block billing_information %}
-                      {{ billing_information }}
-                    {% endblock %}
-                  </td>
+                  <td>{% block billing_information %}{{ billing_information }}{% endblock %}</td>
                 {% endif %}
               </tr>
               {% if payment_method %}
@@ -221,11 +294,7 @@
                   <td style="font-weight: bold; margin-top: 10px;">{{ 'Payment Method'|t }}</td>
                 </tr>
                 <tr>
-                  <td>
-                    {% block payment_method %}
-                      {{ payment_method }}
-                    {% endblock %}
-                  </td>
+                  <td>{% block payment_method %}{{ payment_method }}{% endblock %}</td>
                 </tr>
               {% endif %}
               </tbody>
@@ -233,6 +302,8 @@
             {% endif %}
           </td>
         </tr>
+
+        {# ── Order totals ───────────────────────────────────────────────── #}
         <tr>
           <td>
             <p style="margin-bottom: 0;">
@@ -252,26 +323,37 @@
         <tr>
           <td>
             <p style="font-size: 24px; padding-top: 15px; padding-bottom: 5px;">
-              {{ 'Order Total: @total'|t({'@total': order_entity.getTotalPrice|commerce_price_format}) }}
+              {{ 'Order Total: @total'|t({'@total': totals.total ? totals.total|commerce_price_format : order_entity.getTotalPrice|commerce_price_format}) }}
             </p>
           </td>
         </tr>
+
+        {# ── Footer ─────────────────────────────────────────────────────── #}
         <tr>
           <td>
             {% block additional_information %}
               <p>
                 Contact Us:<br><br>
-                If you have any questions, concerns, or special requests regarding your order, please feel free to reach out to our customer support team at wawshopping@hicmedia.com or WhatsApp +961 70 416 736. We're here to make your shopping experience as smooth and enjoyable as possible.<br>
+                If you have any questions, concerns, or special requests regarding your order,
+                please feel free to reach out to our customer support team at
+                wawshopping@hicmedia.com or WhatsApp +961 70 416 736.
+                We're here to make your shopping experience as smooth and enjoyable as possible.<br>
                 Once again, thank you for entrusting us with your needs. We can't wait to see you glow!<br>
-                P.S: Follow us on <a href="https://www.instagram.com/waw.beautyshop/" target="_blank"><font color="#1155cc">Instagram</font></a><font color="#222222">, </font><a href="https://www.facebook.com/people/Waw-Beauty-Shop/100094541921646/" target="_blank"><font color="#1155cc">Facebook</font></a><font color="#222222">, </font><a href="https://www.tiktok.com/@waw.beautyshop?lang=en" target="_blank"><font color="#1155cc">TikTok</font></a> for beauty tips, product updates, and more.<br><br>
+                P.S: Follow us on
+                <a href="https://www.instagram.com/waw.beautyshop/" target="_blank"><font color="#1155cc">Instagram</font></a><font color="#222222">, </font>
+                <a href="https://www.facebook.com/people/Waw-Beauty-Shop/100094541921646/" target="_blank"><font color="#1155cc">Facebook</font></a><font color="#222222">, </font>
+                <a href="https://www.tiktok.com/@waw.beautyshop?lang=en" target="_blank"><font color="#1155cc">TikTok</font></a>
+                for beauty tips, product updates, and more.<br><br>
                 Warmest regards,<br>
                 WAW SHOPPING TEAM
               </p>
             {% endblock %}
           </td>
         </tr>
+
         </tbody>
       </table>
+
     </td>
   </tr>
   </tbody>

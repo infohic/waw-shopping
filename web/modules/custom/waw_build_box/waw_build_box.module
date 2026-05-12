@@ -72,6 +72,23 @@ function waw_build_box_theme($existing, $type, $theme, $path) {
       'template' => 'views-view-table--commerce-order-item-table-custom',
       'path' => $path . '/templates',
     ],
+    // Admin order item table rendered via Views Aggregator module.
+    'views_aggregator_results_table__commerce_order_item_table_custom' => [
+      'render element' => 'elements',
+      'base hook'      => 'views_aggregator_results_table',
+      'template'       => 'views-aggregator-results-table--commerce-order-item-table-custom',
+      'path'           => $path . '/templates',
+    ],
+    // Order confirmation email receipt — overrides Commerce's default template
+    // so gift boxes are visually separated from regular items, and delivery
+    // date/time + gift message are shown inside each gift group card.
+    // Registered as a suggestion ('__waw' suffix); pushed via
+    // hook_theme_suggestions_commerce_order_receipt_alter() below.
+    'commerce_order_receipt__waw' => [
+      'base hook' => 'commerce_order_receipt',
+      'template'  => 'commerce-order-receipt--waw',
+      'path'      => $path . '/templates',
+    ],
   ];
 }
 
@@ -154,6 +171,17 @@ function waw_build_box_theme_suggestions_views_view_unformatted_alter(array &$su
 }
 
 /**
+ * Implements hook_theme_suggestions_commerce_order_receipt_alter().
+ *
+ * Pushes the 'commerce_order_receipt__waw' suggestion so Drupal renders
+ * our custom template (commerce-order-receipt--waw.html.twig) for every
+ * order confirmation email, instead of Commerce's default template.
+ */
+function waw_build_box_theme_suggestions_commerce_order_receipt_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'commerce_order_receipt__waw';
+}
+
+/**
  * Implements hook_preprocess_views_view_table().
  * Groups cart rows into gift box groups and regular items.
  */
@@ -168,9 +196,22 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
     $gift_item_rows = [];
     $regular_rows   = [];
 
+    // Build an ordered list of result entities so we can match them to rows
+    // by position rather than by key. This is safer than $view->result[$key]
+    // because Views can renumber row keys after paging/filtering, causing
+    // $variables['rows'] and $view->result to have different numeric keys.
+    $result_entities = [];
+    foreach ($view->result as $result_row) {
+      $result_entities[] = ($result_row->_entity instanceof \Drupal\commerce_order\Entity\OrderItemInterface)
+        ? $result_row->_entity
+        : NULL;
+    }
+    $row_index = 0;
+
     foreach ($variables['rows'] as $key => $row) {
-      $result     = $view->result[$key] ?? NULL;
-      $order_item = $result ? ($result->_entity ?? NULL) : NULL;
+      // Match by sequential position, then fall back to direct key lookup.
+      $order_item = $result_entities[$row_index] ?? ($view->result[$key]->_entity ?? NULL);
+      $row_index++;
 
       if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
         $regular_rows[$key] = $row;
@@ -246,6 +287,9 @@ function waw_build_box_preprocess_views_view_table(&$variables) {
     $order_item = $result ? ($result->_relationship_entities['order_items'] ?? NULL) : NULL;
     if (!$order_item instanceof OrderItemInterface) {
       continue;
+    }
+    if (isset($row['attributes']) && method_exists($row['attributes'], 'setAttribute')) {
+      $row['attributes']->setAttribute('data-order-item-id', (string) $order_item->id());
     }
 
     $variation = $order_item->getPurchasedEntity();
@@ -346,6 +390,11 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
   // Ensure cart-block and checkout grouped gift UI has required CSS/JS.
   $variables['view']->element['#attached']['library'][] = 'waw_build_box/build_box';
 
+  // Pass the canonical cart URL so refreshCartTotals() always fetches the
+  // right page for totals, regardless of which page the cart popup is open on.
+  $cart_url = \Drupal\Core\Url::fromRoute('commerce_cart.page')->toString();
+  $variables['view']->element['#attached']['drupalSettings']['wawBuildBox']['cartUrl'] = $cart_url;
+
   // Resolve and attach waw_final_price to every row so the template can
   // display the same price that is shown on the Build Box step 1 selection.
   foreach ($view->result as $key => $result) {
@@ -376,7 +425,28 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
       }
     }
     if ($price === NULL) {
-      $price = $order_item->getUnitPrice();
+      // Prefer the variation's own list price (getPrice()) over getUnitPrice()
+      // because getUnitPrice() reflects Commerce's internal adjusted price
+      // (post-promotion, tax-inclusive adjustments) which won't match what
+      // is displayed on the storefront for the gift box.
+      if ($variation->hasField('price') && !$variation->get('price')->isEmpty()) {
+        $list_price_item = $variation->get('price')->first();
+        if ($list_price_item) {
+          try {
+            $price = new \Drupal\commerce_price\Price(
+              $list_price_item->get('number')->getValue(),
+              $list_price_item->get('currency_code')->getValue()
+            );
+          }
+          catch (\Exception $e) {
+            $price = NULL;
+          }
+        }
+      }
+      // Final fallback to unit price if list price is also unavailable.
+      if ($price === NULL) {
+        $price = $order_item->getUnitPrice();
+      }
     }
 
     $formatted = '';
@@ -404,8 +474,9 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
 
     // Attach the formatted price string to the result so _waw_build_box_group_rows
     // preserves it inside the grouped row array via the view result reference.
-    $result->waw_final_price = $formatted;
-    $result->waw_item_name   = $variation->label();
+    $result->waw_final_price        = $formatted;
+    $result->waw_final_price_object = $price; // raw Price object for subtotal sum
+    $result->waw_item_name          = $variation->label();
 
     // Inject the product label directly into the row's rendered content as a
     // fallback. Some view configurations render the purchased_entity field
@@ -438,6 +509,119 @@ function waw_build_box_preprocess_views_view_unformatted(&$variables) {
   $variables['waw_gift_groups']  = $groups;
   $variables['waw_regular_rows'] = $regular;
   $variables['waw_has_gift_box'] = !empty($groups);
+
+  // ── Subtotal / Total from final prices ──────────────────────────────────
+  // Use the waw_final_price_object already resolved per-row above (which
+  // correctly prefers field_final_price over getUnitPrice). This avoids
+  // any entity/relationship key mismatch and guarantees the same price
+  // that is displayed per row is what gets summed.
+  $subtotal_amount = '0';
+  $currency_code   = NULL;
+  $consistent      = TRUE;
+
+  foreach ($view->result as $result) {
+    /** @var \Drupal\commerce_price\Price|null $price */
+    $price = $result->waw_final_price_object ?? NULL;
+    if (!$price instanceof \Drupal\commerce_price\Price) {
+      continue;
+    }
+
+    // Get qty from the order item.
+    $order_item = $result->_relationship_entities['order_items']
+      ?? ($result->_entity instanceof OrderItemInterface ? $result->_entity : NULL);
+    $qty = $order_item instanceof OrderItemInterface
+      ? (string) $order_item->getQuantity()
+      : '1';
+
+    if ($currency_code === NULL) {
+      $currency_code = $price->getCurrencyCode();
+    }
+    elseif ($price->getCurrencyCode() !== $currency_code) {
+      $consistent = FALSE;
+      continue;
+    }
+
+    $row_total       = $price->multiply($qty);
+    $subtotal_amount = bcadd($subtotal_amount, $row_total->getNumber(), 6);
+  }
+
+  // Format subtotal + derive order-level total (subtotal + adjustments).
+  $variables['waw_subtotal']      = '';
+  $variables['waw_order_total']   = '';
+
+  if ($currency_code && $consistent) {
+    try {
+      $fmt = \Drupal::service('commerce_price.currency_formatter');
+
+      $subtotal_price = new \Drupal\commerce_price\Price(
+        // Round to 2 dp for display; bcmath kept 6 for precision above.
+        number_format((float) $subtotal_amount, 2, '.', ''),
+        $currency_code
+      );
+      $variables['waw_subtotal'] = $fmt->format(
+        $subtotal_price->getNumber(),
+        $subtotal_price->getCurrencyCode()
+      );
+
+      // For the order Total, use Commerce's own getTotalPrice() so that tax,
+      // shipping, discounts and any other adjustments are included exactly as
+      // Commerce calculates them — avoiding any mismatch with isIncluded() tax
+      // semantics. We only override the *Subtotal* with our final-price sum.
+      $order = NULL;
+      foreach ($view->result as $result) {
+        $oi = $result->_relationship_entities['order_items']
+          ?? ($result->_entity instanceof OrderItemInterface ? $result->_entity : NULL);
+        if ($oi instanceof OrderItemInterface) {
+          $order = $oi->getOrder();
+          break;
+        }
+      }
+
+      if ($order instanceof OrderInterface) {
+        // Reload from storage to bypass the static entity cache.
+        // After CartGiftBoxRemovalSubscriber removes the box (and siblings) and
+        // calls $cart->save(), Commerce's OrderRefresh writes correct totals to
+        // the DB — but the in-memory $order object still holds the pre-removal
+        // values. loadUnchanged() fetches the post-refresh numbers so the delta
+        // calculation below uses the right Commerce subtotal and does not inflate
+        // the displayed total by the price of the just-removed box.
+        $fresh_order = \Drupal::entityTypeManager()
+          ->getStorage('commerce_order')
+          ->loadUnchanged($order->id());
+        if (!$fresh_order instanceof OrderInterface) {
+          $fresh_order = $order; // graceful fallback
+        }
+        $order_total_price = $fresh_order->getTotalPrice();
+        if ($order_total_price) {
+          // Recalculate: Commerce total - Commerce subtotal + our final-price subtotal.
+          // This preserves taxes/shipping/discounts while swapping in final prices.
+          $commerce_subtotal = $fresh_order->getSubtotalPrice();
+          if ($commerce_subtotal && $commerce_subtotal->getCurrencyCode() === $currency_code) {
+            $diff = $order_total_price->getNumber() - $commerce_subtotal->getNumber();
+            $corrected_total = (float) $subtotal_amount + $diff;
+            $corrected_price = new \Drupal\commerce_price\Price(
+              number_format($corrected_total, 2, '.', ''),
+              $currency_code
+            );
+            $variables['waw_order_total'] = $fmt->format(
+              $corrected_price->getNumber(),
+              $corrected_price->getCurrencyCode()
+            );
+          }
+          else {
+            // Fallback: just use Commerce's total as-is.
+            $variables['waw_order_total'] = $fmt->format(
+              $order_total_price->getNumber(),
+              $order_total_price->getCurrencyCode()
+            );
+          }
+        }
+      }
+    }
+    catch (\Exception $e) {
+      // Silently degrade — templates check for empty string.
+    }
+  }
 }
 
 /**
@@ -877,4 +1061,849 @@ function waw_build_box_preprocess_commerce_order(&$variables) {
   $variables['gift_boxes']    = $gift_boxes;
   $variables['gift_items']    = $gift_items;
   $variables['regular_items'] = $regular_items;
+
+  // ── Correct the email totals to use field_final_price ────────────────────
+  // Commerce's own preprocess_commerce_order() builds $variables['totals']
+  // from getTotalPrice()/getSubtotalPrice() which ignores field_final_price.
+  // We recalculate here so the email subtotal and total match the checkout UI.
+  try {
+    $subtotal_amount = '0';
+    $currency_code   = NULL;
+
+    foreach ($order->getItems() as $order_item) {
+      $variation = $order_item->getPurchasedEntity();
+      $qty       = (string) $order_item->getQuantity();
+      $price     = NULL;
+
+      if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+        $pi = $variation->get('field_final_price')->first();
+        if ($pi) {
+          try {
+            $price = new \Drupal\commerce_price\Price(
+              $pi->get('number')->getValue(),
+              $pi->get('currency_code')->getValue()
+            );
+          }
+          catch (\Exception $e) { $price = NULL; }
+        }
+      }
+      if ($price === NULL) {
+        $price = $order_item->getUnitPrice();
+      }
+      if (!$price) {
+        continue;
+      }
+      if ($currency_code === NULL) {
+        $currency_code = $price->getCurrencyCode();
+      }
+      elseif ($price->getCurrencyCode() !== $currency_code) {
+        $currency_code = NULL;
+        break;
+      }
+      $subtotal_amount = bcadd($subtotal_amount, $price->multiply($qty)->getNumber(), 6);
+    }
+
+    if ($currency_code) {
+      $corrected_subtotal = new \Drupal\commerce_price\Price(
+        number_format((float) $subtotal_amount, 2, '.', ''),
+        $currency_code
+      );
+      if (isset($variables['totals']['subtotal'])) {
+        $variables['totals']['subtotal'] = $corrected_subtotal;
+      }
+
+      // Use the same delta method: Commerce's total + (our_subtotal - commerce_subtotal).
+      // This avoids any manual inclusive/exclusive VAT math.
+      $commerce_total    = $order->getTotalPrice();
+      $commerce_subtotal = $order->getSubtotalPrice();
+
+      if ($commerce_total && $commerce_subtotal
+        && $commerce_total->getCurrencyCode() === $currency_code
+        && $commerce_subtotal->getCurrencyCode() === $currency_code
+      ) {
+        $delta        = bcsub($subtotal_amount, $commerce_subtotal->getNumber(), 6);
+        $total_amount = bcadd($commerce_total->getNumber(), $delta, 6);
+
+        $corrected_total = new \Drupal\commerce_price\Price(
+          number_format((float) $total_amount, 2, '.', ''),
+          $currency_code
+        );
+        if (isset($variables['totals']['total'])) {
+          $variables['totals']['total'] = $corrected_total;
+        }
+      }
+    }
+  }
+  catch (\Exception $e) {
+    // Silently degrade — Commerce's own totals remain untouched.
+  }
 }
+/**
+ * Implements hook_preprocess_commerce_order_total_summary().
+ *
+ * The FinalPriceResolver (waw_build_box.services.yml, priority 100) already
+ * feeds field_final_price into Commerce as the unit price during order refresh.
+ * This means Commerce's own getTotalPrice() and getSubtotalPrice() are already
+ * based on field_final_price — so we must NOT recalculate the total ourselves.
+ *
+ * This hook only corrects the DISPLAYED subtotal if the order is stale, then
+ * shifts the total by the same delta so all Commerce adjustments (tax, shipping,
+ * discounts) remain exactly as Commerce computed them.
+ */
+function waw_build_box_preprocess_commerce_order_total_summary(&$variables) {
+  $order = $variables['order_entity'] ?? NULL;
+  if (!$order instanceof OrderInterface) {
+    return;
+  }
+
+  // Always reload from storage first to bypass the static entity cache.
+  // $variables['order_entity'] is the in-memory object passed by Commerce's
+  // render pipeline. After CartGiftBoxRemovalSubscriber removes items and
+  // saves the cart, Commerce's OrderRefresh writes correct totals to the DB —
+  // but the in-memory object still holds pre-removal items and totals.
+  // Using loadUnchanged() here means BOTH the item loop below AND the
+  // delta calculation use the same authoritative post-refresh data, so the
+  // subtotal is never inflated by items that have already been deleted.
+  $fresh_order = \Drupal::entityTypeManager()
+    ->getStorage('commerce_order')
+    ->loadUnchanged($order->id());
+  if (!$fresh_order instanceof OrderInterface) {
+    $fresh_order = $order; // graceful fallback
+  }
+
+  // Sum field_final_price × qty using the FRESH order items only.
+  $subtotal_amount = '0';
+  $currency_code   = NULL;
+
+  foreach ($fresh_order->getItems() as $order_item) {
+    $variation = $order_item->getPurchasedEntity();
+    $qty       = (string) $order_item->getQuantity();
+    $price     = NULL;
+
+    if ($variation
+      && $variation->hasField('field_final_price')
+      && !$variation->get('field_final_price')->isEmpty()
+    ) {
+      $pi = $variation->get('field_final_price')->first();
+      if ($pi) {
+        try {
+          $price = new \Drupal\commerce_price\Price(
+            $pi->get('number')->getValue(),
+            $pi->get('currency_code')->getValue()
+          );
+        }
+        catch (\Exception $e) { $price = NULL; }
+      }
+    }
+    if ($price === NULL) {
+      $price = $order_item->getUnitPrice();
+    }
+    if (!$price) {
+      continue;
+    }
+    if ($currency_code === NULL) {
+      $currency_code = $price->getCurrencyCode();
+    }
+    elseif ($price->getCurrencyCode() !== $currency_code) {
+      return;
+    }
+    $subtotal_amount = bcadd($subtotal_amount, $price->multiply($qty)->getNumber(), 6);
+  }
+
+  if (!$currency_code) {
+    return;
+  }
+
+  try {
+    // ── Correct subtotal display ──────────────────────────────────────────
+    $corrected_subtotal = new \Drupal\commerce_price\Price(
+      number_format((float) $subtotal_amount, 2, '.', ''),
+      $currency_code
+    );
+    $variables['totals']['subtotal'] = $corrected_subtotal;
+
+    // ── Correct total display ─────────────────────────────────────────────
+    // Trust Commerce's getTotalPrice() — the FinalPriceResolver already
+    // feeds field_final_price into it, so tax/shipping/discounts are correct.
+    // If the order is stale (Commerce subtotal != our subtotal), shift the
+    // total by the delta so adjustments remain intact.
+    // Both $fresh_order values and $subtotal_amount now use the same set of
+    // items, so the delta is zero when prices are in sync and only non-zero
+    // when field_final_price genuinely differs from the unit_price Commerce
+    // stored (e.g. before the first OrderRefresh after an add-to-cart).
+    $commerce_subtotal = $fresh_order->getSubtotalPrice();
+    $commerce_total    = $fresh_order->getTotalPrice();
+
+    if ($commerce_total
+      && $commerce_subtotal
+      && $commerce_total->getCurrencyCode() === $currency_code
+      && $commerce_subtotal->getCurrencyCode() === $currency_code
+    ) {
+      $delta        = (float) $subtotal_amount - (float) $commerce_subtotal->getNumber();
+      $total_amount = (float) $commerce_total->getNumber() + $delta;
+
+      $variables['totals']['total'] = new \Drupal\commerce_price\Price(
+        number_format($total_amount, 2, '.', ''),
+        $currency_code
+      );
+    }
+    else {
+      $variables['totals']['total'] = $corrected_subtotal;
+    }
+  }
+  catch (\Exception $e) {
+    // Silently degrade — Commerce's own totals remain untouched.
+  }
+}
+
+ /* Adds a custom template suggestion for the commerce_order_item_table view
+ * when it is rendered via the Views Aggregator module, so our Gift Box /
+ * Gift Items separation still works in that render path.
+ */
+function waw_build_box_theme_suggestions_views_aggregator_results_table_alter(array &$suggestions, array $variables) {
+  $view = $variables['view'] ?? NULL;
+  if ($view && $view->id() === 'commerce_order_item_table') {
+    $suggestions[] = 'views_aggregator_results_table__commerce_order_item_table_custom';
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_aggregator_results_table().
+ *
+ * Groups rows of the commerce_order_item_table view into:
+ *   - regular_rows    (no gift group)
+ *   - waw_gift_groups (per-group map keyed by group ID, each with 'box' and
+ *                      'items' sub-arrays, mirroring the checkout/cart layout)
+ *   - gift_box_rows   (flat list for legacy template compat — all box rows)
+ *   - gift_item_rows  (flat list for legacy template compat — all item rows)
+ *
+ * Also corrects individual row prices (Selling Price / Cost Price / Profit)
+ * using field_final_price so they match the prices shown on checkout and other
+ * pages. Views Aggregator renders the raw storage values, so we overwrite the
+ * relevant column cells for every row with properly formatted values.
+ *
+ * Finally, corrects the footer (aggregator sum) totals for the price columns.
+ * Views Aggregator sums the raw price storage values (in cents/minor units)
+ * rather than the formatted dollar amounts, producing values that are 100×
+ * too large.  We replace the footer cells with properly formatted sums
+ * computed directly from the order items.
+ */
+function waw_build_box_preprocess_views_aggregator_results_table(&$variables) {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || $view->id() !== 'commerce_order_item_table') {
+    return;
+  }
+
+  // ── 1. Build sequential entity map (robust against key misalignment) ────────
+  $result_entities = [];
+  foreach ($view->result as $result_row) {
+    $result_entities[] = ($result_row->_entity instanceof \Drupal\commerce_order\Entity\OrderItemInterface)
+      ? $result_row->_entity
+      : NULL;
+  }
+
+  // ── 2. Fix individual row prices + split rows into per-group sections ────────
+  // For every row we resolve field_final_price (the promo/sale price shown
+  // on Step 1 of the Build Box wizard and on checkout) and overwrite the
+  // rendered Selling Price, Cost Price ex VAT, Total Selling Price ex VAT,
+  // Total Cost Price ex VAT, and Profit cells so the admin order view is
+  // consistent with all other pages.
+  //
+  // Column field keys used by the commerce_order_item_table Views display:
+  //   nothing_1  → Selling price ex VAT (unit)
+  //   nothing_2  → Cost price ex VAT (unit)    [or Total cost, depending on view]
+  //   nothing    → Profit
+  // The exact keys depend on the View configuration; we overwrite the same
+  // keys that the footer-correction block uses below.
+
+  $gift_groups    = [];  // ['gid' => ['box' => [...], 'items' => [...]]]
+  $gift_box_rows  = [];  // flat — all box rows (legacy compat)
+  $gift_item_rows = [];  // flat — all item rows (legacy compat)
+  $regular_rows   = [];
+
+  $row_index = 0;
+
+  foreach ($variables['rows'] as $key => &$row) {
+    $order_item = $result_entities[$row_index] ?? ($view->result[$key]->_entity ?? NULL);
+    $row_index++;
+
+    if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+      $regular_rows[$key] = $row;
+      continue;
+    }
+
+    $variation = $order_item->getPurchasedEntity();
+    $qty       = (float) $order_item->getQuantity();
+
+    // ── Resolve selling price: prefer field_final_price ──────────────────
+    $sell_price_obj = NULL;
+    if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $pi = $variation->get('field_final_price')->first();
+      if ($pi) {
+        try {
+          $sell_price_obj = new \Drupal\commerce_price\Price(
+            $pi->get('number')->getValue(),
+            $pi->get('currency_code')->getValue()
+          );
+        }
+        catch (\Exception $e) { $sell_price_obj = NULL; }
+      }
+    }
+    if ($sell_price_obj === NULL) {
+      $sell_price_obj = $order_item->getUnitPrice();
+    }
+
+    // ── Resolve cost price: field_cost_price on the variation ────────────
+    $cost_number = 0.0;
+    $currency_code_row = $sell_price_obj ? $sell_price_obj->getCurrencyCode() : 'USD';
+    if ($variation && $variation->hasField('field_cost_price') && !$variation->get('field_cost_price')->isEmpty()) {
+      $cp = $variation->get('field_cost_price')->first();
+      if ($cp) {
+        try {
+          $cost_number       = (float) $cp->get('number')->getValue();
+          $currency_code_row = $cp->get('currency_code')->getValue() ?: $currency_code_row;
+        }
+        catch (\Exception $e) { $cost_number = 0.0; }
+      }
+    }
+    $cost_price_obj = new \Drupal\commerce_price\Price(number_format($cost_number, 2, '.', ''), $currency_code_row);
+
+    // ── Compute totals ────────────────────────────────────────────────────
+    $sell_number       = $sell_price_obj ? (float) $sell_price_obj->getNumber() : 0.0;
+    $total_sell_number = $sell_number * $qty;
+    $total_cost_number = $cost_number * $qty;
+    $profit_number     = $total_sell_number - $total_cost_number;
+
+    // ── Currency symbol ───────────────────────────────────────────────────
+    $symbol = '$';
+    try {
+      $currency_entity = \Drupal::entityTypeManager()
+        ->getStorage('commerce_currency')
+        ->load($currency_code_row);
+      if ($currency_entity) {
+        $symbol = $currency_entity->getSymbol();
+      }
+    }
+    catch (\Exception $e) {}
+
+    $fmt = function(float $n) use ($symbol): string {
+      return $symbol . number_format($n, 4, '.', '');
+    };
+
+    // ── Overwrite rendered cells with corrected values ────────────────────
+    // Map of Views field key => corrected value string.
+    // These keys must match the field machine names in the View display.
+    $cell_map = [
+      'unit_price__number'  => $fmt($sell_number),        // Selling price ex VAT (unit)
+      'nothing_1'           => $fmt($cost_number),        // Cost price ex VAT (unit)
+      'nothing_2'           => $fmt($total_cost_number),  // Total cost price ex VAT
+      'total_price__number' => $fmt($total_sell_number),  // Total selling price ex VAT
+      'nothing'             => $fmt($profit_number),       // Profit
+    ];
+    foreach ($cell_map as $field_key => $value) {
+      if (isset($row['columns'][$field_key])) {
+        $row['columns'][$field_key]['content'] = [
+          ['field_output' => \Drupal\Core\Render\Markup::create($value), 'separator' => ''],
+        ];
+      }
+    }
+
+    // ── Clean the SKU column — show only the raw SKU string ──────────────
+    // The debug dump confirmed there is no dedicated 'sku' column in this
+    // View display.  Instead, the 'purchased_entity' column renders the full
+    // product variation entity (title, SKU, stock status, price, etc.) which
+    // is why the SKU cell shows all that extra text.
+    // We overwrite 'purchased_entity' with just the plain SKU string, and
+    // also cover the legacy key names as a safety net.
+    if ($variation && method_exists($variation, 'getSku')) {
+      $raw_sku     = $variation->getSku();
+      $sku_markup  = \Drupal\Core\Render\Markup::create(
+        htmlspecialchars($raw_sku, ENT_QUOTES, 'UTF-8')
+      );
+      $sku_content = [['field_output' => $sku_markup, 'separator' => '']];
+
+      foreach (['purchased_entity', 'sku', 'variation_sku'] as $sku_key) {
+        if (isset($row['columns'][$sku_key])) {
+          $row['columns'][$sku_key]['content'] = $sku_content;
+          break; // Only one column holds the SKU — stop after first match.
+        }
+      }
+    }
+
+    // ── Classify into groups ──────────────────────────────────────────────
+    $group_val = $order_item->hasField('field_build_box_group')
+      ? $order_item->get('field_build_box_group')->value
+      : NULL;
+
+    if (empty($group_val)) {
+      $regular_rows[$key] = $row;
+      continue;
+    }
+
+    $purchased = $order_item->getPurchasedEntity();
+    $bundle    = $purchased ? $purchased->bundle() : NULL;
+
+    // Initialise per-group bucket.
+    $gid = $group_val;
+
+    if (!isset($gift_groups[$gid])) {
+      // Read gift/delivery metadata from the order item's 'data' blob.
+      // mapBuildMetadata() stores these via $orderItem->setData('waw_*')
+      // because the order item entity has no dedicated schema fields for them.
+      $meta = [
+        'gift_message'       => (string) ($order_item->getData('waw_gift_message')      ?? ''),
+        'recipient'          => (string) ($order_item->getData('waw_recipient')          ?? ''),
+        'sender'             => (string) ($order_item->getData('waw_sender')             ?? ''),
+        'delivery_date'      => (string) ($order_item->getData('waw_delivery_date')      ?? ''),
+        'delivery_time_slot' => (string) ($order_item->getData('waw_delivery_time_slot') ?? ''),
+      ];
+      $gift_groups[$gid] = ['box' => [], 'items' => [], 'meta' => $meta];
+    }
+    else {
+      // Group bucket exists — fill any still-empty meta keys from this item.
+      // (Handles the case where a gift item row is processed before the box row.)
+      $data_map = [
+        'gift_message'       => 'waw_gift_message',
+        'recipient'          => 'waw_recipient',
+        'sender'             => 'waw_sender',
+        'delivery_date'      => 'waw_delivery_date',
+        'delivery_time_slot' => 'waw_delivery_time_slot',
+      ];
+      foreach ($data_map as $meta_key => $data_key) {
+        if (empty($gift_groups[$gid]['meta'][$meta_key])) {
+          $val = $order_item->getData($data_key);
+          if (!empty($val)) {
+            $gift_groups[$gid]['meta'][$meta_key] = (string) $val;
+          }
+        }
+      }
+    }
+
+    if ($bundle === 'gift_box') {
+      $gift_groups[$gid]['box'][$key] = $row;
+      $gift_box_rows[$key]            = $row;  // flat compat
+    }
+    else {
+      $gift_groups[$gid]['items'][$key] = $row;
+      $gift_item_rows[$key]              = $row;  // flat compat
+    }
+  }
+  unset($row);
+
+  // Expose all grouping variables to Twig.
+  $variables['regular_rows']    = $regular_rows;
+  $variables['waw_gift_groups'] = $gift_groups;   // per-group (new)
+  $variables['gift_box_rows']   = $gift_box_rows;  // flat compat
+  $variables['gift_item_rows']  = $gift_item_rows; // flat compat
+  $variables['has_gift_items']  = !empty($gift_groups);
+
+  // ── 2. Correct footer totals ───────────────────────────────────────────────
+  // Views Aggregator sums the raw rendered field text, which for price fields
+  // expressed via "nothing" (custom text) fields contains formatted strings
+  // like "$89.18". The aggregator strips non-numeric characters except "." and
+  // sums them correctly IF the field value is a plain number — but when it
+  // reads the raw price storage (number in minor units, e.g. 8918 for $89.18)
+  // it produces totals that are 100× too large.
+  //
+  // The safest fix is to recompute the footer totals ourselves from the actual
+  // order item entities and inject them back into $variables['footer'].
+  $total_cost     = '0.00';
+  $total_selling  = '0.00';
+  $total_profit   = '0.00';
+  $currency_code  = NULL;
+
+  foreach ($view->result as $result_row) {
+    $order_item = $result_row->_entity ?? NULL;
+    if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+      continue;
+    }
+
+    $qty        = (float) $order_item->getQuantity();
+    $variation  = $order_item->getPurchasedEntity();
+
+    // ── Selling price: prefer field_final_price, fall back to unit price ──
+    $sell_price = NULL;
+    if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $pi = $variation->get('field_final_price')->first();
+      if ($pi) {
+        try {
+          $sell_price = (float) $pi->get('number')->getValue();
+          if ($currency_code === NULL) {
+            $currency_code = $pi->get('currency_code')->getValue();
+          }
+        }
+        catch (\Exception $e) { $sell_price = NULL; }
+      }
+    }
+    if ($sell_price === NULL) {
+      $unit = $order_item->getUnitPrice();
+      if ($unit) {
+        $sell_price    = (float) $unit->getNumber();
+        $currency_code = $currency_code ?? $unit->getCurrencyCode();
+      }
+    }
+
+    // ── Cost price: field_cost_price on the variation ─────────────────────
+    $cost_price = 0.0;
+    if ($variation && $variation->hasField('field_cost_price') && !$variation->get('field_cost_price')->isEmpty()) {
+      $cp = $variation->get('field_cost_price')->first();
+      if ($cp) {
+        try { $cost_price = (float) $cp->get('number')->getValue(); }
+        catch (\Exception $e) { $cost_price = 0.0; }
+      }
+    }
+
+    $row_sell    = ($sell_price ?? 0.0) * $qty;
+    $row_cost    = $cost_price * $qty;
+    $row_profit  = $row_sell - $row_cost;
+
+    $total_cost    = number_format((float) $total_cost    + $row_cost,   2, '.', '');
+    $total_selling = number_format((float) $total_selling + $row_sell,   2, '.', '');
+    $total_profit  = number_format((float) $total_profit  + $row_profit, 2, '.', '');
+  }
+
+  // Format with currency symbol via NumberFormatter if available.
+  $symbol = '$'; // fallback
+  try {
+    if ($currency_code) {
+      /** @var \Drupal\commerce_price\Entity\CurrencyInterface $currency */
+      $currency = \Drupal::entityTypeManager()
+        ->getStorage('commerce_currency')
+        ->load($currency_code);
+      if ($currency) {
+        $symbol = $currency->getSymbol();
+      }
+    }
+  }
+  catch (\Exception $e) {}
+
+  // Inject corrected footer totals.
+  // Views Aggregator builds $variables['footer'] as an array keyed by field
+  // machine name. Each cell may be a plain array with a 'content' key (string)
+  // or a render array. We overwrite 'content' directly; if the key doesn't
+  // exist we set it so the Twig template can render it.
+  $footer_map = [
+    'nothing_1' => $symbol . $total_cost,    // Total cost price ex VAT
+    'nothing_2' => $symbol . $total_selling, // Total selling price ex VAT
+    'nothing'   => $symbol . $total_profit,  // Profit
+  ];
+
+  if (!empty($variables['footer'])) {
+    foreach ($footer_map as $field_key => $formatted_value) {
+      if (array_key_exists($field_key, $variables['footer'])) {
+        // Overwrite whatever the aggregator computed with our corrected value.
+        if (is_array($variables['footer'][$field_key])) {
+          $variables['footer'][$field_key]['content'] = $formatted_value;
+        }
+        else {
+          $variables['footer'][$field_key] = ['content' => $formatted_value];
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_commerce_order_receipt().
+ *
+ * Populates the email receipt template with:
+ *  - regular_items  : OrderItem entities for normal products.
+ *  - gift_boxes     : OrderItem entities whose purchased variation is 'gift_box'.
+ *  - gift_items     : OrderItem entities that belong to a gift group but are
+ *                     not the box itself.
+ *  - order_item_images : Indexed array of image URLs (or NULL) matching
+ *                        order_entity.getItems() order, used by the template.
+ *
+ * The email Twig template (commerce-order-receipt.html.twig) already contains
+ * the separate Gift Boxes / Gift Items sections — it just needs these variables
+ * injected at render time.  The hook_preprocess_commerce_order() hook above
+ * targets the *rendered order entity* (admin view), not the email receipt;
+ * this hook targets the email specifically.
+ */
+function waw_build_box_preprocess_commerce_order_receipt(array &$variables) {
+  /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+  $order = $variables['order_entity'];
+
+  if (!$order instanceof \Drupal\commerce_order\Entity\OrderInterface) {
+    return;
+  }
+
+  // ── Helper: resolve the correct unit price for an order item ─────────────
+  // Commerce stores the catalogue price as unit_price on the order item.
+  // field_final_price on the variation holds the Build Box wizard price
+  // (after any promotions/discounts applied at box-build time).
+  // FinalPriceResolver feeds this into order refresh, but getTotalPrice()
+  // on the order item still reflects the stored unit_price × qty which may
+  // be stale if the order was placed before a refresh. We always prefer
+  // field_final_price so the email matches checkout exactly.
+  // $resolve_price is intentionally not used — see item_data construction below.
+  // We use getTotalPrice() and getUnitPrice() directly on the order item.
+
+  // ── Helper: resolve image URL for an order item ───────────────────────────
+  $resolve_image = function(\Drupal\commerce_order\Entity\OrderItemInterface $order_item): ?string {
+    $variation = $order_item->getPurchasedEntity();
+    $file      = NULL;
+
+    if ($variation && method_exists($variation, 'getProduct')) {
+      $product = $variation->getProduct();
+      if ($product && $product->hasField('field_image') && !$product->get('field_image')->isEmpty()) {
+        $file = $product->get('field_image')->first()->entity;
+      }
+    }
+    if (!$file && $variation && $variation->hasField('field_image') && !$variation->get('field_image')->isEmpty()) {
+      $file = $variation->get('field_image')->first()->entity;
+    }
+    if (!$file instanceof \Drupal\file\Entity\File) {
+      return NULL;
+    }
+    $style = \Drupal\image\Entity\ImageStyle::load('thumbnail');
+    if ($style) {
+      return $style->buildUrl($file->getFileUri());
+    }
+    return \Drupal::service('file_url_generator')
+      ->generateAbsoluteString($file->getFileUri());
+  };
+
+  // ── Helper: format a Price object as a plain string ("$12.00") ───────────
+  $fmt_price = function(?\Drupal\commerce_price\Price $price): string {
+    if (!$price) {
+      return '';
+    }
+    try {
+      // Use Commerce's own currency formatter — same service used everywhere
+      // else in the module — so formatting is consistent with the storefront.
+      /** @var \Drupal\commerce_price\CurrencyFormatterInterface $formatter */
+      $formatter = \Drupal::service('commerce_price.currency_formatter');
+      return $formatter->format($price->getNumber(), $price->getCurrencyCode());
+    }
+    catch (\Exception $e) {
+      // Fallback if service unavailable.
+      return $price->getCurrencyCode() . number_format((float) $price->getNumber(), 2, '.', ',');
+    }
+  };
+
+  // ── Classify items and build enriched data arrays ─────────────────────────
+  // regular_items  : plain products (no gift group).
+  // gift_groups    : keyed by group ID, each entry has 'box' and 'items'.
+  //                  Used by the Twig template to render each gift box with
+  //                  its items visually grouped together.
+  // gift_boxes     : flat list (existence check / legacy compat).
+  // gift_items     : flat list (existence check / legacy compat).
+  //
+  // Each enriched item array contains:
+  //   'entity'       => OrderItemInterface
+  //   'label'        => string
+  //   'sku'          => string
+  //   'qty'          => int
+  //   'unit_price'   => string  (formatted, from field_final_price)
+  //   'total_price'  => string  (formatted, unit × qty)
+  //   'image_url'    => string|null
+
+  $regular_items = [];
+  $gift_groups   = [];  // ['group_id' => ['box' => item_data|null, 'items' => [item_data, ...]]]
+  $gift_boxes    = [];
+  $gift_items    = [];
+
+  foreach ($order->getItems() as $order_item) {
+    if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+      continue;
+    }
+
+    $variation = $order_item->getPurchasedEntity();
+    $qty       = (int) $order_item->getQuantity();
+
+    // Prefer field_final_price (the sale/promo price set by the Build Box wizard)
+    // over the stored unit_price, exactly as the admin and cart views do.
+    // field_final_price stores the ex-VAT price; we use it as unit_price and
+    // multiply by qty to get the total — matching what the customer saw at checkout.
+    // Fall back to Commerce's own getTotalPrice() / getUnitPrice() if not present.
+    $final_price_obj = NULL;
+    if ($variation && $variation->hasField('field_final_price') && !$variation->get('field_final_price')->isEmpty()) {
+      $price_item = $variation->get('field_final_price')->first();
+      if ($price_item) {
+        try {
+          $final_price_obj = new \Drupal\commerce_price\Price(
+            $price_item->get('number')->getValue(),
+            $price_item->get('currency_code')->getValue()
+          );
+        }
+        catch (\Exception $e) {
+          $final_price_obj = NULL;
+        }
+      }
+    }
+    $unit_price_obj  = $final_price_obj ?? $order_item->getUnitPrice();
+    $total_price_obj = $final_price_obj !== NULL
+      ? $final_price_obj->multiply((string) $qty)
+      : $order_item->getTotalPrice();
+
+    $item_data = [
+      'entity'      => $order_item,
+      'label'       => $order_item->label(),
+      'sku'         => ($variation && method_exists($variation, 'getSku')) ? $variation->getSku() : '',
+      'qty'         => $qty,
+      'unit_price'  => $fmt_price($unit_price_obj),
+      'total_price' => $fmt_price($total_price_obj),
+      'image_url'   => $resolve_image($order_item),
+    ];
+
+    $group_val = $order_item->hasField('field_build_box_group')
+      ? $order_item->get('field_build_box_group')->value
+      : NULL;
+
+    $bundle = $variation ? $variation->bundle() : NULL;
+
+    if (empty($group_val)) {
+      if ($bundle === 'gift_box') {
+        // Gift box variation with no group ID (e.g. standalone purchase or
+        // legacy order placed before field_build_box_group was populated).
+        // Still render it in its own amber gift card rather than flat.
+        $group_val = 'standalone_' . $order_item->id();
+      }
+      else {
+        $regular_items[] = $item_data;
+        continue;
+      }
+    }
+
+    if (!isset($gift_groups[$group_val])) {
+      // Read gift/delivery metadata from the order item's 'data' blob.
+      // mapBuildMetadata() stores these via $orderItem->setData('waw_*').
+      $meta = [
+        'gift_message'       => (string) ($order_item->getData('waw_gift_message')      ?? ''),
+        'recipient'          => (string) ($order_item->getData('waw_recipient')          ?? ''),
+        'sender'             => (string) ($order_item->getData('waw_sender')             ?? ''),
+        'delivery_date'      => (string) ($order_item->getData('waw_delivery_date')      ?? ''),
+        'delivery_time_slot' => (string) ($order_item->getData('waw_delivery_time_slot') ?? ''),
+      ];
+      $gift_groups[$group_val] = ['box' => NULL, 'items' => [], 'meta' => $meta];
+    }
+    else {
+      // Group bucket exists — fill any still-empty meta keys from this item.
+      $data_map = [
+        'gift_message'       => 'waw_gift_message',
+        'recipient'          => 'waw_recipient',
+        'sender'             => 'waw_sender',
+        'delivery_date'      => 'waw_delivery_date',
+        'delivery_time_slot' => 'waw_delivery_time_slot',
+      ];
+      foreach ($data_map as $meta_key => $data_key) {
+        if (empty($gift_groups[$group_val]['meta'][$meta_key])) {
+          $val = $order_item->getData($data_key);
+          if (!empty($val)) {
+            $gift_groups[$group_val]['meta'][$meta_key] = (string) $val;
+          }
+        }
+      }
+    }
+
+    if ($bundle === 'gift_box') {
+      $gift_groups[$group_val]['box'] = $item_data;
+      $gift_boxes[]                   = $item_data;
+    }
+    else {
+      $gift_groups[$group_val]['items'][] = $item_data;
+      $gift_items[]                       = $item_data;
+    }
+  }
+
+  $variables['regular_items'] = $regular_items;
+  $variables['gift_groups']   = $gift_groups;   // primary variable for template
+  $variables['gift_boxes']    = $gift_boxes;     // existence check compat
+  $variables['gift_items']    = $gift_items;     // existence check compat
+
+  // ── Correct subtotal and order total to use field_final_price ────────────
+  // Commerce's own preprocess builds $variables['totals'] from
+  // getSubtotalPrice() / getTotalPrice() which may be stale (catalogue price)
+  // if the order was placed before an order refresh, or if field_final_price
+  // differs from the stored unit_price. We recalculate using field_final_price
+  // (same logic as waw_build_box_preprocess_commerce_order for the admin view)
+  // and apply a delta so all Commerce adjustments (VAT, shipping, discounts)
+  // stay exactly as Commerce computed them.
+  try {
+    $subtotal_amount = '0';
+    $currency_code   = NULL;
+
+    foreach ($order->getItems() as $oi) {
+      if (!$oi instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+        continue;
+      }
+      $var   = $oi->getPurchasedEntity();
+      $qty   = (string) $oi->getQuantity();
+      $price = NULL;
+
+      if ($var && $var->hasField('field_final_price') && !$var->get('field_final_price')->isEmpty()) {
+        $pi = $var->get('field_final_price')->first();
+        if ($pi) {
+          try {
+            $price = new \Drupal\commerce_price\Price(
+              $pi->get('number')->getValue(),
+              $pi->get('currency_code')->getValue()
+            );
+          }
+          catch (\Exception $e) { $price = NULL; }
+        }
+      }
+      if ($price === NULL) {
+        $price = $oi->getUnitPrice();
+      }
+      if (!$price) {
+        continue;
+      }
+      if ($currency_code === NULL) {
+        $currency_code = $price->getCurrencyCode();
+      }
+      elseif ($price->getCurrencyCode() !== $currency_code) {
+        $currency_code = NULL;
+        break;
+      }
+      $subtotal_amount = bcadd($subtotal_amount, $price->multiply($qty)->getNumber(), 6);
+    }
+
+    if ($currency_code) {
+      $corrected_subtotal = new \Drupal\commerce_price\Price(
+        number_format((float) $subtotal_amount, 2, '.', ''),
+        $currency_code
+      );
+      if (isset($variables['totals']['subtotal'])) {
+        $variables['totals']['subtotal'] = $corrected_subtotal;
+      }
+
+      // Shift the order total by the same delta so tax/shipping/discounts
+      // computed by Commerce remain untouched.
+      $commerce_total    = $order->getTotalPrice();
+      $commerce_subtotal = $order->getSubtotalPrice();
+
+      if ($commerce_total && $commerce_subtotal
+        && $commerce_total->getCurrencyCode() === $currency_code
+        && $commerce_subtotal->getCurrencyCode() === $currency_code
+      ) {
+        $delta        = bcsub($subtotal_amount, $commerce_subtotal->getNumber(), 6);
+        $total_amount = bcadd($commerce_total->getNumber(), $delta, 6);
+
+        $corrected_total = new \Drupal\commerce_price\Price(
+          number_format((float) $total_amount, 2, '.', ''),
+          $currency_code
+        );
+        if (isset($variables['totals']['total'])) {
+          $variables['totals']['total'] = $corrected_total;
+        }
+      }
+    }
+  }
+  catch (\Exception $e) {
+    // Silently degrade — Commerce's own totals remain untouched.
+  }
+
+  // ── Legacy order_item_images array (index-aligned with getItems()) ────────
+  $order_item_images = [];
+  foreach ($order->getItems() as $order_item) {
+    if (!$order_item instanceof \Drupal\commerce_order\Entity\OrderItemInterface) {
+      $order_item_images[] = NULL;
+      continue;
+    }
+    $order_item_images[] = $resolve_image($order_item);
+  }
+  $variables['order_item_images'] = $order_item_images;
+}
+

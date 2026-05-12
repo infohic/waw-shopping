@@ -150,27 +150,17 @@ class BuildBoxCartManager {
       $orderItem->set('field_build_box_group', $group_id);
     }
 
-    if ($orderItem->hasField('field_gift_message')) {
-      $orderItem->set('field_gift_message', $payload['giftMessage'] ?? '');
-    }
-
-    // Persist recipient / sender names so the admin can see who the box is for.
-    if ($orderItem->hasField('field_recipient')) {
-      $orderItem->set('field_recipient', $payload['recipient'] ?? '');
-    }
-
-    if ($orderItem->hasField('field_sender')) {
-      $orderItem->set('field_sender', $payload['sender'] ?? '');
-    }
-
-    // Persist delivery date and time-slot chosen in the build wizard.
-    if ($orderItem->hasField('field_delivery_date')) {
-      $orderItem->set('field_delivery_date', $payload['deliveryDate'] ?? '');
-    }
-
-    if ($orderItem->hasField('field_delivery_time_slot')) {
-      $orderItem->set('field_delivery_time_slot', $payload['timeSlot'] ?? '');
-    }
+    // The order item entity type does not have dedicated fields for gift
+    // metadata (field_gift_message, field_recipient, etc. do not exist in
+    // the schema).  We store all build-wizard metadata in the order item's
+    // built-in 'data' blob, which is a serialized key-value store designed
+    // for exactly this purpose.  Values written here survive order saves and
+    // can be read back with $orderItem->getData('waw_*').
+    $orderItem->setData('waw_gift_message',       $payload['giftMessage']  ?? '');
+    $orderItem->setData('waw_recipient',           $payload['recipient']   ?? '');
+    $orderItem->setData('waw_sender',              $payload['sender']      ?? '');
+    $orderItem->setData('waw_delivery_date',       $payload['deliveryDate'] ?? '');
+    $orderItem->setData('waw_delivery_time_slot',  $payload['timeSlot']    ?? '');
   }
 
 }

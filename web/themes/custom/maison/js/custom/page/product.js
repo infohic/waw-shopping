@@ -67,11 +67,45 @@
           if (!$row.length) {
             $row = $button.closest('.cart-item-block');
           }
-          var orderItemId = $row.find('.views-field-order-item-id').text().trim();
+          var orderItemId = $row.attr('data-order-item-id') || '';
+          var rowAttrMatch = String(orderItemId).match(/\d+/);
+          orderItemId = rowAttrMatch ? rowAttrMatch[0] : '';
+          var idSelectors = [
+            '.views-field-order-item-id',
+            '.views-field-order_item_id',
+            '.views-field-order-item-id .field-content',
+            '.views-field-order_item_id .field-content',
+            '[class*="views-field-order-item-id"]',
+            '[class*="views-field-order_item_id"]'
+          ];
+          idSelectors.forEach(function(selector) {
+            if (orderItemId) {
+              return;
+            }
+            var raw = $row.find(selector).first().text().trim();
+            var match = raw.match(/\d+/);
+            if (match) {
+              orderItemId = match[0];
+            }
+          });
+          if (!orderItemId) {
+            var attrId = $button.attr('data-order-item-id') || $button.data('order-item-id');
+            if (attrId) {
+              var attrMatch = String(attrId).match(/\d+/);
+              if (attrMatch) {
+                orderItemId = attrMatch[0];
+              }
+            }
+          }
 
           // Show throbber while processing AJAX request.
           var throbber = $('<div class="ajax-progress ajax-progress-throbber remove-from-cart-ajax"><div class="throbber" style="position: absolute; right: 10px;">&nbsp;</div></div>');
           $button.after(throbber);
+          if (!orderItemId) {
+            throbber.remove();
+            alert('Unable to identify cart item for removal.');
+            return;
+          }
 
           // Handle the remove action via AJAX.
           $.ajax({

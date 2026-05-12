@@ -60,15 +60,84 @@ class BuildBoxCatalogBuilder {
   }
 
   protected function loadVariationData(array $variationIds): array {
-    return array_map(fn(ProductVariationInterface $variation) => $this->normalizeVariation($variation), $this->loadVariationEntities($variationIds));
+    return array_map(
+      fn(ProductVariationInterface $variation) => $this->normalizeVariation($variation),
+      $this->loadVariationEntities($variationIds)
+    );
   }
 
   protected function loadVariationEntities(array $variationIds): array {
     if (!$variationIds) {
       return [];
     }
-    $entities = $this->entityTypeManager->getStorage('commerce_product_variation')->loadMultiple($variationIds);
-    return array_values(array_filter($entities, fn($entity) => $entity instanceof ProductVariationInterface));
+    $entities = $this->entityTypeManager
+      ->getStorage('commerce_product_variation')
+      ->loadMultiple($variationIds);
+
+    return array_values(array_filter($entities, function ($entity) {
+      if (!$entity instanceof ProductVariationInterface) {
+        return FALSE;
+      }
+      // Exclude unpublished/inactive variations.
+      // ProductVariationCustom (mdm_rest) exposes isPublished() rather than
+      // isActive(), so use that — it is defined on EntityPublishedInterface
+      // which all publishable entities implement.
+      if (method_exists($entity, 'isPublished') && !$entity->isPublished()) {
+        return FALSE;
+      }
+      // Exclude variations whose parent product is unpublished or missing.
+      $product = $entity->getProduct();
+      if (!$product || !$product->isPublished()) {
+        return FALSE;
+      }
+      return TRUE;
+    }));
+  }
+
+  /**
+   * Resolves whether a variation is in stock.
+   *
+   * Resolution order:
+   *  1. field_out_of_stock — set directly by the import plugin to 'Out of stock'
+   *     when Quantity = 0.  Most reliable single field to check.
+   *  2. commerce_stock.service_manager->getStockLevel($variation) — called on
+   *     the manager directly, matching exactly how the import plugin reads and
+   *     writes stock levels.  No getService() / getLocationList() indirection
+   *     that can fail or be confused by the always_in_stock flag.
+   *  3. "quantity" decimal field — fallback when the service is unavailable.
+   *  4. No info — assume in-stock so nothing is wrongly hidden.
+   */
+  protected function resolveStockStatus(ProductVariationInterface $variation): bool {
+
+    // 1. field_out_of_stock — written by the import when Quantity = 0.
+    if ($variation->hasField('field_out_of_stock')
+      && !$variation->get('field_out_of_stock')->isEmpty()
+    ) {
+      return $variation->get('field_out_of_stock')->value !== 'Out of stock';
+    }
+
+    // 2. commerce_stock service manager — same call the import plugin uses.
+    if (\Drupal::hasService('commerce_stock.service_manager')) {
+      try {
+        /** @var \Drupal\commerce_stock\StockServiceManagerInterface $manager */
+        $manager = \Drupal::service('commerce_stock.service_manager');
+        return (float) $manager->getStockLevel($variation) > 0;
+      }
+      catch (\Throwable $e) {
+        // Method unavailable on this version — fall through.
+      }
+    }
+
+    // 3. "quantity" decimal field — simple numeric fallback.
+    if ($variation->hasField('quantity') && !$variation->get('quantity')->isEmpty()) {
+      $raw = $variation->get('quantity')->getValue();
+      if (isset($raw[0]['value']) && is_numeric($raw[0]['value'])) {
+        return (float) $raw[0]['value'] > 0;
+      }
+    }
+
+    // 4. No stock info found — assume in-stock so nothing is wrongly hidden.
+    return TRUE;
   }
 
   protected function normalizeVariation(ProductVariationInterface $variation): array {
@@ -96,21 +165,36 @@ class BuildBoxCatalogBuilder {
       : '';
 
     return [
-      'id' => $variation->id(),
-      'sku' => $variation->getSku(),
-      'name' => $variation->label(),
-      'category' => !empty($categories) ? $categories[0]['name'] : 'Extras',
-      'categories' => $categories,
-      'price' => round((float) $price?->getNumber(), 2),
-      'image' => $this->resolveImageUrl($variation),
-      'url' => $url,
-      'icon' => $variation->hasField('field_box_icon') && !$variation->get('field_box_icon')->isEmpty() ? $variation->get('field_box_icon')->value : '🎁',
-      'desc' => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty() ? trim(preg_replace('/\s+/', ' ', strip_tags($variation->get('field_short_description')->value))) : '',
-      'size' => $variation->hasField('attribute_box_size') && !$variation->get('attribute_box_size')->isEmpty() ? $variation->get('attribute_box_size')->entity->label() : '',
-      'is_age_restricted' => $variation->hasField('field_age_restricted') && !$variation->get('field_age_restricted')->isEmpty() ? (bool) $variation->get('field_age_restricted')->value : FALSE,
-      'is_box' => $variation->bundle() === 'gift_box',
-      'enable_as_gift' => $variation->hasField('field_enable_as_gift') && !$variation->get('field_enable_as_gift')->isEmpty() ? (bool) $variation->get('field_enable_as_gift')->value : FALSE,
-      'volume_unit' => $variation->hasField('field_volume_unit') && !$variation->get('field_volume_unit')->isEmpty() ? (float) $variation->get('field_volume_unit')->value : NULL,
+      'id'                => $variation->id(),
+      'sku'               => $variation->getSku(),
+      'name'              => $variation->label(),
+      'category'          => !empty($categories) ? $categories[0]['name'] : 'Extras',
+      'categories'        => $categories,
+      'price'             => round((float) $price?->getNumber(), 2),
+      'image'             => $this->resolveImageUrl($variation),
+      'url'               => $url,
+      'icon'              => $variation->hasField('field_box_icon') && !$variation->get('field_box_icon')->isEmpty()
+                               ? $variation->get('field_box_icon')->value : '🎁',
+      'desc'              => $variation->hasField('field_short_description') && !$variation->get('field_short_description')->isEmpty()
+                               ? trim(preg_replace('/\s+/', ' ', strip_tags($variation->get('field_short_description')->value))) : '',
+      'size'              => $variation->hasField('attribute_box_size') && !$variation->get('attribute_box_size')->isEmpty()
+                               ? $variation->get('attribute_box_size')->entity->label() : '',
+      'is_age_restricted' => $variation->hasField('field_age_restricted') && !$variation->get('field_age_restricted')->isEmpty()
+                               ? (bool) $variation->get('field_age_restricted')->value : FALSE,
+      'is_box'            => $variation->bundle() === 'gift_box',
+      'in_stock'          => $this->resolveStockStatus($variation),
+      'enable_as_gift'    => $variation->hasField('field_enable_as_gift') && !$variation->get('field_enable_as_gift')->isEmpty()
+                               ? (bool) $variation->get('field_enable_as_gift')->value : FALSE,
+      'volume_unit'       => (function() use ($variation): ?float {
+                               // Products use field_volume_unit; gift_box variations use volumeunit.
+                               if ($variation->hasField('field_volume_unit') && !$variation->get('field_volume_unit')->isEmpty()) {
+                                 return (float) $variation->get('field_volume_unit')->value;
+                               }
+                               if ($variation->hasField('volumeunit') && !$variation->get('volumeunit')->isEmpty()) {
+                                 return (float) $variation->get('volumeunit')->value;
+                               }
+                               return NULL;
+                             })(),
     ];
   }
 

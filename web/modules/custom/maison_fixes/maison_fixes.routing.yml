@@ -8,7 +8,7 @@ maison_fixes.ajax_add:
 maison_fixes.ajax_remove:
   path: '/maison_fixes/ajax/remove'
   defaults:
-    _controller: '\Drupal\maison_fixes\Controller\AjaxRemoveFromCartController:remove'
+    _controller: '\Drupal\maison_fixes\Controller\AjaxRemoveFromCartController::remove'
     _title: 'Remove item from cart'
   requirements:
     _permission: 'access content'

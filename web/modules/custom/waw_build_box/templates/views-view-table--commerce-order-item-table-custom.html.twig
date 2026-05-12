@@ -1,60 +1,116 @@
-<div{{ attributes.addClass(classes) }}>
+{#
+  Admin order view template: commerce_order_item_table
+  Splits rows into three clearly-labelled sections:
+    1. Regular items  — normal table (always shown if present)
+    2. Gift Box       — highlighted header + rows from gift_box_rows
+    3. Gift Items     — rows from gift_item_rows, nested under the box section
+  All sections reuse the same <thead> so column widths are consistent.
 
-{% if rows %}
-<table>
-  {% if header %}
-    <thead>
-      <tr>
-        {% for key, column in header %}
-          <th{{ column.attributes }}>
-            {{ column.content }}
-          </th>
-        {% endfor %}
-      </tr>
-    </thead>
-  {% endif %}
+  PHP variables injected by waw_build_box_preprocess_views_view_table():
+    rows            – all rows (keyed by index)
+    regular_rows    – rows with no field_build_box_group value
+    gift_box_rows   – rows whose purchased entity bundle === 'gift_box'
+    gift_item_rows  – rows with a group ID but not the box itself
+    has_gift_items  – boolean shortcut
+    header          – column headers from the View
+    attributes      – wrapper attributes
+    classes         – wrapper classes array
+#}
 
-  <tbody>
-    {% for key, row in rows %}
-      <tr{{ row.attributes }}>
-        {% for column in row.columns %}
-          <td{{ column.attributes }}>
-            {% for content in column.content %}
-              {{ content.field_output }}{{ content.separator }}
-            {% endfor %}
-          </td>
+{# ── shared thead ─────────────────────────────────────────────────────────── #}
+{% set shared_thead %}
+  <thead>
+    <tr>
+      {% for key, column in header %}
+        <th{{ column.attributes }}>{{ column.content }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+{% endset %}
+
+{# ── macro: render a single <tbody> row ───────────────────────────────────── #}
+{% macro render_row(row) %}
+  <tr{{ row.attributes }}>
+    {% for column in row.columns %}
+      <td{{ column.attributes }}>
+        {% for content in column.content %}
+          {{ content.field_output }}{{ content.separator }}
         {% endfor %}
-      </tr>
+      </td>
     {% endfor %}
-  </tbody>
+  </tr>
+{% endmacro %}
 
-</table>
+{% import _self as self %}
+
+{# ══ 1. Regular items ════════════════════════════════════════════════════════ #}
+{% if regular_rows %}
+  <div{{ attributes.addClass(classes) }}>
+    <table class="views-table cols-{{ header|length }}">
+      {{ shared_thead }}
+      <tbody>
+        {% for key, row in regular_rows %}
+          {{ self.render_row(row) }}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% endif %}
 
-</div>
+{# ══ 2. Gift Box + Gift Items ════════════════════════════════════════════════ #}
+{% if has_gift_items %}
+  <div class="waw-admin-gift-section">
+    <hr class="waw-admin-gift-divider">
 
-{% if gift_boxes or gift_items %}
-<hr class="order-item-section__divider">
+    {# ── Gift Box rows ──────────────────────────────────────────────────── #}
+    {% if gift_box_rows %}
+      <div class="waw-admin-gift-block waw-admin-gift-block--box">
+        <div class="waw-admin-gift-block-header">
+          <span class="waw-admin-gift-icon">🎁</span>
+          <h3 class="waw-admin-gift-heading">{{ 'Gift Box'|t }}</h3>
+        </div>
+        <table class="views-table cols-{{ header|length }} waw-admin-gift-table">
+          {{ shared_thead }}
+          <tbody>
+            {% for key, row in gift_box_rows %}
+              {{ self.render_row(row) }}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
 
-<div class="gift-admin-section">
+    {# ── Gift Item rows ─────────────────────────────────────────────────── #}
+    {% if gift_item_rows %}
+      <div class="waw-admin-gift-block waw-admin-gift-block--items">
+        <div class="waw-admin-gift-block-header">
+          <span class="waw-admin-gift-icon">🎀</span>
+          <h3 class="waw-admin-gift-heading">{{ 'Gift Items'|t }}</h3>
+        </div>
+        <table class="views-table cols-{{ header|length }} waw-admin-gift-table">
+          {{ shared_thead }}
+          <tbody>
+            {% for key, row in gift_item_rows %}
+              {{ self.render_row(row) }}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
 
-  {% if gift_boxes %}
-    <div class="order-item-section order-item-section--gift-boxes">
-      <h3>{{ 'Gift Boxes'|t }}</h3>
-      {% for box in gift_boxes %}
-        <div>{{ box }}</div>
-      {% endfor %}
-    </div>
-  {% endif %}
+  </div>
+{% endif %}
 
-  {% if gift_items %}
-    <div class="order-item-section order-item-section--gift-items">
-      <h3>{{ 'Gift Items'|t }}</h3>
-      {% for item in gift_items %}
-        <div>{{ item }}</div>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-</div>
+{# Fallback: neither section populated — render all rows unmodified #}
+{% if not regular_rows and not has_gift_items and rows %}
+  <div{{ attributes.addClass(classes) }}>
+    <table class="views-table cols-{{ header|length }}">
+      {{ shared_thead }}
+      <tbody>
+        {% for key, row in rows %}
+          {{ self.render_row(row) }}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% endif %}

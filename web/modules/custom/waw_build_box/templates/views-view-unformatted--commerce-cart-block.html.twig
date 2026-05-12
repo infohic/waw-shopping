@@ -63,3 +63,19 @@
     </div>
   {% endfor %}
 {% endif %}
+
+{# ── Subtotal / Total (calculated from final prices) ───────────────────── #}
+{% if waw_subtotal %}
+  <div class="waw-cart-block-price-summary">
+    <div class="waw-cart-block-price-row waw-cart-block-subtotal">
+      <span class="waw-cart-block-price-label">{{ 'Subtotal'|t }}</span>
+      <span class="waw-cart-block-price-value">{{ waw_subtotal }}</span>
+    </div>
+    {% if waw_order_total and waw_order_total != waw_subtotal %}
+      <div class="waw-cart-block-price-row waw-cart-block-total">
+        <span class="waw-cart-block-price-label">{{ 'Total'|t }}</span>
+        <span class="waw-cart-block-price-value">{{ waw_order_total }}</span>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,4 +1,3 @@
-
 (function (Drupal, once, drupalSettings) {
   Drupal.behaviors.wawBuildBox = {
     attach(context) {
@@ -26,6 +25,8 @@
           currency: settings.currency || '$',
           deliveryLeadDays: settings.deliveryLeadDays || 1,
           deliverySlots: settings.deliverySlots || [],
+          boxUpgradeAnimation: false,
+          boxUpgradeMessage: '',
         };
 
         let catalog = null;
@@ -52,6 +53,11 @@
         state.boxes = catalog.boxes || [];
         state.products = catalog.products || [];
         state.selectedBox = state.boxes[0] || null;
+        console.log('[waw-build-box] Catalog loaded:', {
+          boxes: state.boxes.length,
+          products: state.products.length,
+          boxVU: state.boxes.map((b) => ({ name: b.name, vu: b.volume_unit })),
+        });
         // Normalise ISO currency codes to their symbols so the UI always
         // shows e.g. "$" instead of "USD".
         const currencySymbolMap = {
@@ -83,9 +89,43 @@
         const total = () => subtotal();
         const hasRestrictedItems = () => [state.selectedBox, ...state.cart].filter(Boolean).some((item) => !!item.is_age_restricted);
 
+        // ── Volume Unit (VU) Spatial Engine ───────────────────────────────
+        const getBoxCapacity = (box) => (box && box.volume_unit != null) ? Number(box.volume_unit) : Infinity;
+        const getItemVU      = (item) => (item && item.volume_unit != null) ? Number(item.volume_unit) : 0;
+        const usedVU         = () => state.cart.reduce((sum, item) => sum + getItemVU(item), 0);
+        const boxCapacity    = () => getBoxCapacity(state.selectedBox);
+        const vuPercent      = () => {
+          const cap = boxCapacity();
+          if (!isFinite(cap) || cap === 0) return 0;
+          return Math.round((usedVU() / cap) * 100); 
+        };
+
+        const findUpgradeBox = (requiredVU) => {
+          return [...state.boxes]
+            .filter((b) => isFinite(getBoxCapacity(b)) && getBoxCapacity(b) >= requiredVU)
+            .sort((a, b) => getBoxCapacity(a) - getBoxCapacity(b))[0] || null;
+        };
+
+        // Pending upgrade state — holds { item, upgrade } while the alert is shown
+        state.pendingDialog = null;
+
         const addToCart = (id) => {
           const item = state.products.find((product) => String(product.id) === String(id));
-          if (item) { state.cart.push(item); render(); }
+          if (!item) return;
+          const newUsed = usedVU() + getItemVU(item);
+          const cap = boxCapacity();
+          if (isFinite(cap) && newUsed > cap) {
+            const upgrade = findUpgradeBox(newUsed);
+            if (upgrade && String(upgrade.id) !== String(state.selectedBox?.id)) {
+              state.pendingDialog = { type: 'upgrade', item, upgrade };
+            } else {
+              state.pendingDialog = { type: 'overcapacity', item };
+            }
+            render();
+            return;
+          }
+          state.cart.push(item);
+          render();
         };
 
         const removeFromCart = (index) => {
@@ -112,6 +152,7 @@
           }
           if (step === 1) {
             if (!state.cart.length) { errors.cart = 'Please add at least one product to your box.'; valid = false; }
+            if (vuPercent() > 100) { errors.cart = 'Your box is over capacity. Please remove some items before continuing.'; valid = false; }
           }
           if (step === 2) {
             if (!state.recipient.trim()) { errors.recipient = 'Recipient name is required.'; valid = false; }
@@ -139,10 +180,14 @@
         // Format a numeric price: always 2 decimal places, no space before symbol.
         const fmt = (amount) => `${esc(state.currency)}${Number(amount).toFixed(2)}`;
 
-        const errMsg = (key) =>
-          (state.showErrors && errors[key])
-            ? `<span class="waw-field-error">${esc(errors[key])}</span>`
-            : '';
+        const errMsg = (key) => {
+          if (!(state.showErrors && errors[key])) return '';
+          // Cart error: full-width red banner matching site style
+          if (key === 'cart') {
+            return `<div class="waw-cart-error-banner">${esc(errors[key])}</div>`;
+          }
+          return `<span class="waw-field-error">${esc(errors[key])}</span>`;
+        };
 
         const errClass = (key) =>
           (state.showErrors && errors[key]) ? 'waw-field--error' : '';
@@ -158,22 +203,28 @@
                   <p>Select the style and size for the gift presentation.</p>
                 </div>
                 <div class="waw-box-grid">
-                  ${state.boxes.map((box) => `
-                    <button class="waw-box-card ${state.selectedBox && String(state.selectedBox.id) === String(box.id) ? 'is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
+                  ${state.boxes.length === 0 ? `
+                    <div style="grid-column:1/-1;padding:32px;text-align:center;">
+                      <p><strong>No boxes configured.</strong></p>
+                      <p>Go to <a href="/admin/commerce/config/waw-build-box" target="_blank">Build Box settings</a> and make sure at least one gift_box variation is checked.</p>
+                    </div>` : ''}
+                  ${state.boxes.map((box) => {
+                    const isActive = state.selectedBox && String(state.selectedBox.id) === String(box.id);
+                    return `
+                    <button class="waw-box-card ${isActive ? 'is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
                       <div class="waw-box-visual">
-                        <div class="waw-box-icon">
-                          ${box.image ? `<img src="${esc(box.image)}" alt="${esc(box.name)}" class="waw-box-image">` : esc(box.icon)}
-                        </div>
+                        ${box.image
+                          ? `<img src="${esc(box.image)}" alt="${esc(box.name)}" class="waw-box-image">`
+                          : `<div class="waw-box-icon">${esc(box.icon)}</div>`}
                       </div>
-                      <div class="waw-box-meta">
-                        <div>
-                          <h3>${esc(box.name)}</h3>
-                          <p>${esc(box.size)} · ${esc(box.desc)}</p>
-                        </div>
-                        <span>${fmt(box.price)}</span>
+                      <div class="waw-box-body">
+                        <span class="waw-box-price">${fmt(box.price)}</span>
+                        <h3>${esc(box.name)}</h3>
+                        ${isFinite(getBoxCapacity(box)) ? `<div class="waw-box-vu-cap">Holds up to ${getBoxCapacity(box)} VU</div>` : ''}
+                        <div class="waw-box-select-btn">${isActive ? 'Selected' : 'Select'}</div>
                       </div>
-                    </button>
-                  `).join('')}
+                    </button>`;
+                  }).join('')}
                 </div>
                 ${errMsg('selectedBox')}
               </section>`;
@@ -202,24 +253,27 @@
             const pageItems  = allVisible.slice(0, pageEnd);
             const hasMore    = pageEnd < allVisible.length;
 
-            const renderCard = (item) => `
-              <article class="waw-product-card">
+            const renderCard = (item) => {
+              const outOfStock = item.in_stock === false;
+              return `
+              <article class="waw-product-card${outOfStock ? ' waw-product-card--oos' : ''}">
                 <div class="waw-product-image-wrap">
                   ${item.image
                     ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="waw-product-image" loading="lazy">`
                     : `<div class="waw-product-icon-fallback">${esc(item.icon)}</div>`}
-                  ${item.enable_as_gift ? `<span class="waw-gift-badge">🎁 Gift</span>` : ''}
                 </div>
                 <div class="waw-product-head">
-                  <div>
-                    <h3>${esc(item.name)}</h3>
-                    <p>${esc(item.category)}${item.is_age_restricted ? ' · 18+' : ''}${item.volume_unit ? ` · ${esc(item.volume_unit)} ml` : ''}</p>
-                  </div>
                   <span>${fmt(item.price)}</span>
+                  <div>
+                    <h3>${esc(item.name)}${item.is_age_restricted ? ' · 18+' : ''}</h3>
+                  </div>
+                  ${getItemVU(item) > 0 ? `<div class="waw-product-vu-hint">${getItemVU(item)} VU</div>` : ''}
                 </div>
-                <a href="${esc(item.url || '#')}" target="_blank" class="waw-view-details-link">View details</a>
-                <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}">Add to Box</button>
-              </article>`;
+                ${item.url ? `<a class="waw-view-details" href="${esc(item.url)}" target="_blank" rel="noopener">View details</a>` : ''}
+                <button class="waw-button waw-button--primary" data-action="add-product" data-product-id="${esc(item.id)}"${outOfStock ? ' disabled aria-disabled="true"' : ''}>
+                  ${outOfStock ? 'Out of Stock' : 'ADD TO CART'}
+                </button>
+              </article>`;};
 
             return `
               <section class="waw-step-section">
@@ -227,6 +281,7 @@
                   <h2>Add products</h2>
                   <p>Curate the box with premium items.</p>
                 </div>
+                ${errMsg('cart')}
                 <div class="waw-filter-row">
                   ${state.categories.map((cat) => `
                     <button class="waw-pill ${state.selectedCategory === cat ? 'is-active' : ''}"
@@ -244,7 +299,6 @@
                         ? `<p class="waw-empty-note" style="grid-column:1/-1">No products found.</p>`
                         : `<p class="waw-all-loaded" data-waw-all-loaded>All ${allVisible.length} products shown</p>`)}
                 </div>
-                ${errMsg('cart')}
               </section>`;
           }
 
@@ -355,9 +409,10 @@
                   <div><small>Delivery</small><p>${esc(state.deliveryDate)} · ${esc(state.timeSlot)}</p></div>
                 </div>
                 <div class="waw-checkout-card">
-                  <small>Ready to send</small>
-                  <strong>${fmt(total())}</strong>
-                  <button class="waw-button waw-button--light" data-action="proceed-to-checkout">Proceed to Checkout</button>
+                  <div class="waw-checkout-total-row">
+                    <small>Total</small>
+                    <strong>${fmt(total())}</strong>
+                  </div>
                 </div>
               </div>
             </section>`;
@@ -369,13 +424,48 @@
           validateStep(state.currentStep);
 
           root.innerHTML = `
+            ${(state.boxUpgradeAnimation || state.boxUpgradeMessage) ? `
+            <div class="waw-vu-toast ${state.boxUpgradeAnimation ? 'waw-vu-toast--upgrade' : 'waw-vu-toast--warn'}">
+              <span class="waw-vu-toast-icon">${state.boxUpgradeAnimation ? '⬆' : '⚠'}</span>
+              ${esc(state.boxUpgradeMessage)}
+            </div>` : ''}
+
+            ${state.pendingDialog ? `
+            <div class="waw-upgrade-overlay" role="dialog" aria-modal="true" aria-labelledby="waw-upgrade-title">
+              <div class="waw-upgrade-dialog">
+                <div class="waw-upgrade-dialog-icon">${state.pendingDialog.type === 'overcapacity' ? '⚠️' : '📦'}</div>
+                <h3 id="waw-upgrade-title">${state.pendingDialog.type === 'overcapacity' ? 'Box is full' : 'Box capacity exceeded'}</h3>
+                <p>
+                  Adding <strong>${esc(state.pendingDialog.item.name)}</strong> would exceed your current box capacity
+                  (${usedVU() + getItemVU(state.pendingDialog.item)} VU needed, ${boxCapacity()} VU available).
+                </p>
+                ${state.pendingDialog.type === 'upgrade' ? `
+                <p class="waw-upgrade-suggestion">
+                  Upgrade to <strong>${esc(state.pendingDialog.upgrade.name)}</strong>
+                  (${esc(String(getBoxCapacity(state.pendingDialog.upgrade)))} VU) to fit this item.
+                </p>
+                <div class="waw-upgrade-dialog-actions">
+                  <button class="waw-button waw-button--primary" data-action="confirm-upgrade">
+                    ⬆ Upgrade box &amp; add item
+                  </button>
+                  <button class="waw-button waw-button--ghost" data-action="cancel-upgrade">
+                    Cancel
+                  </button>
+                </div>` : `
+                <p class="waw-upgrade-suggestion" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412 !important;">
+                  No larger box is available. Please remove some items from your box to make space.
+                </p>
+                <div class="waw-upgrade-dialog-actions">
+                  <button class="waw-button waw-button--ghost" data-action="cancel-upgrade">
+                    OK, I'll remove items
+                  </button>
+                </div>`}
+              </div>
+            </div>` : ''}
+
             <div class="waw-build-box-layout">
               <div class="waw-main-panel">
                 <div class="waw-header">
-                  <div>
-                    <p class="waw-eyebrow">WAW Gifts</p>
-                    <p class="waw-subtitle">Drupal Commerce connected experience</p>
-                  </div>
                   <div class="waw-step-nav">
                     ${state.steps.map((step, index) => `
                       <button class="waw-step-pill ${state.currentStep === index ? 'is-active' : ''} ${index > state.maxReachedStep ? 'is-disabled' : ''}" data-action="goto-step" data-step="${index}" ${index > state.maxReachedStep ? 'disabled' : ''}>${index + 1}. ${esc(step)}</button>
@@ -384,23 +474,37 @@
                 </div>
 
                 <div class="waw-content-card">
-                  ${state.currentStep === 1 ? `
-                    <div class="waw-footer-nav waw-footer-nav--top">
-                      <button class="waw-button waw-button--ghost" data-action="prev-step">Back</button>
-                      <div class="waw-footer-right">
-                        <span>Step ${state.currentStep + 1} of ${state.steps.length}</span>
-                        <button class="waw-button waw-button--primary" data-action="next-step">Continue</button>
-                      </div>
+                  <div class="waw-footer-nav waw-footer-nav--top">
+                    <div class="waw-footer-left">
+                      ${state.currentStep > 0 ? `
+                        <button class="waw-button waw-button--ghost waw-button--back-top" data-action="prev-step">← Back</button>
+                      ` : '<span></span>'}
                     </div>
-                  ` : ''}
-                  ${renderStep()}
-                  <div class="waw-footer-nav">
-                    <button class="waw-button waw-button--ghost" data-action="prev-step" ${state.currentStep === 0 ? 'disabled' : ''}>Back</button>
-                    <div class="waw-footer-right">
+                    <div class="waw-footer-center">
                       <span>Step ${state.currentStep + 1} of ${state.steps.length}</span>
-                      ${state.currentStep < state.steps.length - 1
-                        ? `<button class="waw-button waw-button--primary" data-action="next-step">Continue</button>`
-                        : ``}
+                    </div>
+                    <div class="waw-footer-right">
+                      ${state.currentStep < state.steps.length - 1 ? `
+                        <button class="waw-button waw-button--primary" data-action="next-step">Continue →</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  ${renderStep()}
+                  <div class="waw-footer-nav waw-footer-nav--bottom">
+                    <div class="waw-footer-left">
+                      ${state.currentStep > 0 ? `
+                        <button class="waw-button waw-button--ghost" data-action="prev-step">← Back</button>
+                      ` : '<span></span>'}
+                    </div>
+                    <div class="waw-footer-center">
+                      ${state.currentStep === state.steps.length - 1 ? `
+                        <button class="waw-button waw-button--checkout waw-button--checkout-center" data-action="proceed-to-checkout">Proceed to Checkout</button>
+                      ` : ''}
+                    </div>
+                    <div class="waw-footer-right">
+                      ${state.currentStep < state.steps.length - 1 ? `
+                        <button class="waw-button waw-button--primary" data-action="next-step">Continue →</button>
+                      ` : ''}
                     </div>
                   </div>
                 </div>
@@ -422,6 +526,19 @@
                         <strong>${esc(state.selectedBox?.name || '')}</strong>
                         <span>${esc(state.selectedBox?.size || '')}</span>
                       </div>
+                      ${isFinite(boxCapacity()) ? `
+                      <div class="waw-vu-bar-wrap">
+                        <div class="waw-vu-bar-header">
+                          <span class="waw-vu-label">Box Capacity</span>
+                          <span class="waw-vu-fraction">${usedVU()} / ${boxCapacity()} VU</span>
+                        </div>
+                        <div class="waw-vu-track" role="progressbar" aria-valuenow="${vuPercent()}" aria-valuemin="0" aria-valuemax="100">
+                          <div class="waw-vu-fill ${vuPercent() >= 100 ? 'waw-vu-fill--full' : vuPercent() >= 80 ? 'waw-vu-fill--warn' : ''}" style="width:${Math.min(100, vuPercent())}%"></div>
+                        </div>
+                        <div class="waw-vu-ticks">
+                          <span>0</span><span>25%</span><span>50%</span><span>75%</span><span>Full</span>
+                        </div>
+                      </div>` : ''}
                       <div class="waw-preview-grid">
                         ${state.cart.length
                           ? state.cart.slice(0, 6).map((item, index) => `
@@ -494,6 +611,24 @@
             });
           });
 
+          // ── Upgrade confirmation dialog ──────────────────────────────────
+          root.querySelector('[data-action="confirm-upgrade"]')?.addEventListener('click', () => {
+            if (!state.pendingDialog) return;
+            const { item, upgrade } = state.pendingDialog;
+            state.pendingDialog = null;
+            state.cart.push(item);
+            state.selectedBox = upgrade;
+            state.boxUpgradeAnimation = true;
+            state.boxUpgradeMessage = `⬆ Box upgraded to "${upgrade.name}" — it fits perfectly!`;
+            render();
+            setTimeout(() => { state.boxUpgradeAnimation = false; state.boxUpgradeMessage = ''; render(); }, 3500);
+          });
+
+          root.querySelector('[data-action="cancel-upgrade"]')?.addEventListener('click', () => {
+            state.pendingDialog = null;
+            render();
+          });
+
           root.querySelectorAll('[data-action="select-category"]').forEach((el) => {
             el.addEventListener('click', () => {
               state.selectedCategory = el.dataset.category;
@@ -503,7 +638,14 @@
           });
 
           root.querySelectorAll('[data-action="add-product"]').forEach((el) => {
-            el.addEventListener('click', () => addToCart(el.dataset.productId));
+            el.addEventListener('click', () => {
+              // Double-guard: disabled attr is set for OOS but programmatic
+              // clicks could still fire the handler.
+              if (el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+              const product = state.products.find(p => String(p.id) === String(el.dataset.productId));
+              if (product && product.in_stock === false) return;
+              addToCart(el.dataset.productId);
+            });
           });
 
           root.querySelectorAll('[data-action="remove-product"]').forEach((el) => {
@@ -756,38 +898,218 @@
       // This function fetches the current page silently and swaps the fresh
       // totals block HTML into the live DOM, covering the common selectors
       // used by Commerce and popular themes.
-      function refreshCartTotals() {
-        fetch(window.location.href, {
-          method: 'GET',
-          headers: { 'X-Requested-With': 'XMLHttpRequest' },
-          credentials: 'same-origin',
-        })
-          .then((res) => res.text())
-          .then((html) => {
-            const doc = new DOMParser().parseFromString(html, 'text/html');
+      // Check if a parsed (fetched) document has no cart items at all.
+      function _cartDocIsEmpty(doc) {
+        const hasGiftGroups   = !!doc.querySelector('.waw-cart-block-gift-group');
+        const allCartItems    = Array.from(doc.querySelectorAll('.cart-item-block'));
+        const hasRegularItems = allCartItems.some((el) => !el.closest('.waw-cart-block-gift-group'));
+        const hasNativeRows   = (
+          !!doc.querySelector('.cart-block--contents__items .views-row') ||
+          !!doc.querySelector('.cart--cart-block .views-row')
+        );
+        return !hasGiftGroups && !hasRegularItems && !hasNativeRows;
+      }
 
-            // Selectors covering Commerce core + common themes.
-            const totalSelectors = [
-              '.cart-block--summary',
-              '.cart-block__summary',
-              '.cart--cart-block .order-total-line',
-              '[data-drupal-selector="edit-order-summary"]',
-              '.order-total-line',
-              '.cart-block--contents__footer',
-            ];
+      // Count ONLY the regular (non-gift-group) cart items visible right now.
+      // Gift-group rows are .cart-item-block elements too, so we must
+      // explicitly exclude anything inside a .waw-cart-block-gift-group.
+      function _countLiveRegularItems() {
+        return Array.from(document.querySelectorAll('.cart-item-block')).filter(
+          (el) => !el.closest('.waw-cart-block-gift-group')
+        ).length;
+      }
 
-            totalSelectors.forEach((sel) => {
-              const fresh = doc.querySelector(sel);
-              const live  = document.querySelector(sel);
-              if (fresh && live) {
-                live.innerHTML = fresh.innerHTML;
-              }
-            });
+      // refreshCartTotals(delay)
+      //   delay — optional ms to wait before fetching, so Drupal's session
+      //   has time to commit the last deletion before we read the page.
+      //
+      // Redirect logic: use the LIVE DOM item count at call time, not a
+      // stale pre-removal snapshot.  By the time this runs, Drupal's own
+      // AJAX has already removed the item row from the DOM — so
+      // _countLiveRegularItems() returns the true post-removal count.
+      // If that is 0 AND the server fetch also says empty, the cart is
+      // genuinely empty and we redirect.  This avoids the old infinite-
+      // retry loop where preRemovalCount=1 was passed forever and the
+      // redirect branch was never reached.
+      function refreshCartTotals(delay) {
+        // Capture the live count RIGHT NOW (after Drupal AJAX updated DOM).
+        const liveCountAtCallTime = _countLiveRegularItems();
+
+        // Always fetch /cart, NOT window.location.href.
+        // The cart block popup can be open on ANY page (e.g. /shop, /home).
+        // Fetching the current page on a non-cart URL returns HTML that does
+        // not contain .waw-cart-block-price-summary, causing the subtotal to
+        // be hidden. The /cart page always renders the full cart block with
+        // freshly calculated totals.
+        const cartPageUrl = (typeof drupalSettings !== 'undefined' && drupalSettings.wawBuildBox && drupalSettings.wawBuildBox.cartUrl)
+          ? drupalSettings.wawBuildBox.cartUrl
+          : '/cart';
+
+        const doFetch = () => {
+          fetch(cartPageUrl, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
           })
-          .catch(() => {
-            // Silent fail — worst case the user sees stale totals until
-            // they next navigate or refresh the page.
+            .then((res) => res.text())
+            .then((html) => {
+              const doc = new DOMParser().parseFromString(html, 'text/html');
+
+              // Selectors covering Commerce core + common themes + waw custom block.
+              const totalSelectors = [
+                '.waw-cart-block-price-summary',
+                '.cart-block--summary',
+                '.cart-block__summary',
+                '.cart--cart-block .order-total-line',
+                '[data-drupal-selector="edit-order-summary"]',
+                '.order-total-line',
+                '.cart-block--contents__footer',
+              ];
+
+              const fetchSaysEmpty = _cartDocIsEmpty(doc);
+
+              // ── Empty-cart redirect ──────────────────────────────────────
+              // Redirect only when BOTH the live DOM and the server agree the
+              // cart is empty.  Using both guards prevents a redirect when:
+              //  • the fetch races a slow session write (server not yet updated), or
+              //  • Drupal's AJAX temporarily empties the DOM during a rebuild.
+              if (fetchSaysEmpty && liveCountAtCallTime === 0) {
+                const shopUrl = (typeof drupalSettings !== 'undefined' && drupalSettings.wawBuildBox && drupalSettings.wawBuildBox.shopUrl)
+                  ? drupalSettings.wawBuildBox.shopUrl
+                  : '/shop';
+                setTimeout(() => { window.location.href = shopUrl; }, 400);
+                return;
+              }
+
+              // ── Cart has items — update totals block only ────────────────
+              // Only swap elements that exist in BOTH the fetched doc and the
+              // live DOM.  Do NOT hide live elements when they are absent from
+              // the fetched doc — the fetched page structure may differ from
+              // the popup structure (e.g. different cart block region/theme).
+              totalSelectors.forEach((sel) => {
+                const fresh = doc.querySelector(sel);
+                const live  = document.querySelector(sel);
+                if (fresh && live) {
+                  live.innerHTML = fresh.innerHTML;
+                }
+                // Intentionally no `else` — never hide a live element just
+                // because the selector is absent on the fetched /cart page.
+              });
+
+              // \u2500\u2500 Checkout page: refresh order summary pane \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+              // When the cart block popup is open on a /checkout/* page,
+              // the order summary pane is rendered server-side inside the
+              // Drupal checkout form and is NOT present in the /cart fetch
+              // above. We do a second fetch of the live checkout URL so the
+              // prices stay in sync immediately after a cart-block removal.
+              if (/\/checkout\//.test(window.location.pathname)) {
+                fetch(window.location.href, {
+                  method: 'GET',
+                  headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                  credentials: 'same-origin',
+                })
+                  .then((r) => r.text())
+                  .then((checkoutHtml) => {
+                    const checkoutDoc = new DOMParser().parseFromString(checkoutHtml, 'text/html');
+                    [
+                      '[data-drupal-selector="edit-order-summary"]',
+                      '.checkout-pane--order-summary',
+                      '.checkout__sidebar',
+                      '.layout-region--checkout-secondary',
+                      '.waw-checkout-order-summary',
+                    ].forEach((sel) => {
+                      const fresh = checkoutDoc.querySelector(sel);
+                      const live  = document.querySelector(sel);
+                      if (fresh && live) { live.innerHTML = fresh.innerHTML; }
+                    });
+                  })
+                  .catch(() => {});
+              }
+            })
+            .catch(() => {
+              // Silent fail — worst case the user sees stale totals until
+              // they next navigate or refresh the page.
+            });
+        }; // end doFetch
+
+        if (delay) {
+          setTimeout(doFetch, delay);
+        } else {
+          doFetch();
+        }
+      }
+
+      // ── Refresh totals after native (non-gift-group) item removal ─────────
+      // When a regular cart item's "Remove" button (delete-order-item) is
+      // clicked, Drupal's built-in AJAX updates the cart rows but does NOT
+      // include the .waw-cart-block-price-summary / .cart-block--summary
+      // totals block in its response — so Subtotal/VAT/Total stays stale.
+      //
+      // We attach ONE document-level delegated listener (guarded by a flag so
+      // it is only registered once globally, not once per attach() call).
+      // Using document avoids the once()-on-container trap: Drupal replaces
+      // the cart block innerHTML on each AJAX remove, which would orphan any
+      // listener attached to the container element itself.
+      if (!window._wawRegularRemoveListenerAttached) {
+        window._wawRegularRemoveListenerAttached = true;
+
+        document.addEventListener('click', function (e) {
+          const btn = e.target.closest(
+            'input.delete-order-item, button.delete-order-item, a.delete-order-item'
+          );
+          // Only act on regular (non-gift-group) remove buttons.
+          if (!btn || btn.closest('.waw-cart-block-gift-group')) return;
+
+          // Each click sets a pending flag tied to THIS button element.
+          // When ajax:success fires we check the flag belongs to the button
+          // that is currently being processed, so rapid multi-item removals
+          // do not cross-fire and miss the subtotal/checkout refresh.
+          //
+          // Strategy: use a module-level debounced refresh.
+          // Every ajax:success after a delete-order-item click schedules a
+          // refreshCartTotals(). If the user clicks Remove on several items
+          // in quick succession each ajax:success re-schedules, so we run
+          // exactly once after the last AJAX settles — never zero times.
+          if (window._wawRemoveRefreshTimer) {
+            clearTimeout(window._wawRemoveRefreshTimer);
+          }
+
+          // Mark that a removal is pending so the global ajax:success handler
+          // below knows to schedule a refresh.
+          window._wawPendingRemove = true;
+
+          // Safety fallback — if ajax:success never fires, still refresh.
+          const fallback = setTimeout(() => {
+            window._wawPendingRemove = false;
+            refreshCartTotals();
+          }, 5000);
+          // Store fallback so a successful ajax:success can cancel it.
+          btn._wawFallback = fallback;
+        });
+
+        // ONE global ajax:success handler that debounces refreshCartTotals.
+        // Fires for every Drupal AJAX completion, but only acts when a remove
+        // is pending. Uses a short debounce (80 ms) so rapid sequential
+        // removals coalesce into a single refresh call.
+        if (!window._wawAjaxSuccessRefreshAttached) {
+          window._wawAjaxSuccessRefreshAttached = true;
+          document.addEventListener('ajax:success', function () {
+            if (!window._wawPendingRemove) return;
+            // Reset flag immediately so we don’t double-fire.
+            window._wawPendingRemove = false;
+            // Debounce: if another ajax:success arrives within 80 ms
+            // (e.g. Drupal fires multiple commands), only the last one runs.
+            if (window._wawRemoveRefreshTimer) {
+              clearTimeout(window._wawRemoveRefreshTimer);
+            }
+            window._wawRemoveRefreshTimer = setTimeout(() => {
+              window._wawRemoveRefreshTimer = null;
+              // Re-arm the flag in case more items are still being removed
+              // (user clicked several Remove buttons back-to-back).
+              refreshCartTotals();
+            }, 80);
           });
+        }
       }
 
       once('waw-cart-block-group-remove', '.waw-cart-block-gift-group [data-waw-group-remove]', context)
@@ -853,10 +1175,17 @@
             settled = true;
             if (observer) { observer.disconnect(); observer = null; }
             scrubGroup();
-            // ── Refresh the order-total summary block. ───────────────────
-            // The subtotal/VAT/total figures live in a separate block that
-            // Drupal's cart-item AJAX does not automatically update. Re-fetch
-            // the current page and swap in the fresh totals.
+            // After all gift group items are removed we always call
+            // refreshCartTotals() so:
+            //  1. The subtotal/VAT/Total in the cart block is correct when
+            //     2+ other items remain (Drupal AJAX only removes gift rows
+            //     and does NOT rebuild .waw-cart-block-price-summary in that
+            //     case, leaving it stale).
+            //  2. The checkout page order summary is updated simultaneously
+            //     (refreshCartTotals does a second fetch of the checkout URL
+            //     when window.location.pathname contains /checkout/).
+            //
+            // Empty-cart redirect is handled inside refreshCartTotals itself.
             refreshCartTotals();
           };
 
@@ -922,10 +1251,8 @@
             // Listen for the next ajax:success to chain the next click.
             const onAjaxDone = () => {
               document.removeEventListener('ajax:success', onAjaxDone);
-              // Refresh subtotal/total block after each item removal.
-              refreshCartTotals();
               // Small delay so Drupal finishes DOM updates before we re-query.
-              setTimeout(clickNext, 100);
+              setTimeout(clickNext, 50);
             };
             document.addEventListener('ajax:success', onAjaxDone);
 
@@ -963,16 +1290,20 @@
 /**
  * Cart PAGE gift-group remove button.
  *
- * Works identically to the cart block remove chain: clicks the hidden
- * Commerce delete buttons one at a time, waiting for each ajax:success
- * before firing the next, so form tokens stay valid across AJAX rebuilds.
+ * Clicks the hidden Commerce delete-order-item buttons one at a time,
+ * waiting for each ajax:success before firing the next, so form tokens
+ * (form_build_id) stay valid across Drupal AJAX rebuilds.
  *
- * FIX: getButtons() now scopes via document.getElementById(hiddenId) so it
- * always reads the live DOM after each AJAX rebuild — the same strategy used
- * by wawCartBlockGroupRemove. The old code captured `group` once and searched
- * it with generic selectors, which broke after Drupal's AJAX replaced the
- * cart-form HTML (stale reference, invalid form_build_id).
- * scrub() also re-queries the group from the live DOM before fading it out.
+ * Key fixes applied here:
+ *  1. getButtons() uses document.getElementById(hiddenId) on every call so
+ *     it always reads the live DOM after each AJAX rebuild — stale references
+ *     to the original `group` element had invalid form_build_id tokens.
+ *  2. scrub() finds the live group via getElementById + .closest() instead of
+ *     the CSS :has() selector (limited browser support pre-Firefox 121).
+ *  3. clearTimeout(fallback) is called inside onDone so the fallback timer is
+ *     cancelled as soon as ajax:success fires — the old second { once:true }
+ *     listener could fire for an unrelated AJAX request and cancel the timer
+ *     prematurely, stalling the removal chain.
  */
 (function (Drupal, once) {
   Drupal.behaviors.wawCartPageGroupRemove = {
@@ -980,15 +1311,15 @@
       once('waw-cart-page-group-remove', '[data-waw-cart-group-remove]', context)
         .forEach((btn) => {
           btn.addEventListener('click', function () {
-            const hiddenId  = btn.dataset.hiddenId;
-            const group     = btn.closest('.waw-cart-gift-group');
+            const hiddenId = btn.dataset.hiddenId;
+            const group    = btn.closest('.waw-cart-gift-group');
             if (!group || !hiddenId) return;
 
             btn.disabled    = true;
-            btn.textContent = Drupal.t('Removing…');
+            btn.textContent = Drupal.t('Removing\u2026');
 
-            // Re-query the hidden remove wrap by ID on every call so we always
-            // operate on the live element after Drupal AJAX rebuilds the form.
+            // FIX 1: Always re-query from the live DOM after each AJAX rebuild
+            // so we never hold a reference with a stale form_build_id token.
             const getButtons = () => {
               const wrap = document.getElementById(hiddenId);
               if (!wrap) return [];
@@ -998,18 +1329,35 @@
             let removeIndex = 0;
             let settled     = false;
 
+            // FIX 2: Find the live group via getElementById + .closest() —
+            // avoids :has() which is unsupported in Firefox < 121 / older Safari.
             const scrub = () => {
               if (settled) return;
               settled = true;
-              // Re-query the group from the live DOM — AJAX may have swapped
-              // the element that `group` originally pointed to.
-              const liveGroup =
-                document.querySelector(`.waw-cart-gift-group:has(#${CSS.escape(hiddenId)})`) ||
-                (group.isConnected ? group : null);
+
+              let liveGroup = null;
+              const wrap = document.getElementById(hiddenId);
+              if (wrap) {
+                liveGroup = wrap.closest('.waw-cart-gift-group');
+              }
+              // :has() as a secondary fallback for browsers that support it.
+              if (!liveGroup) {
+                try {
+                  liveGroup = document.querySelector(
+                    `.waw-cart-gift-group:has(#${CSS.escape(hiddenId)})`
+                  );
+                }
+                catch (e) { /* :has() not supported — ignore */ }
+              }
+              if (!liveGroup) {
+                liveGroup = group.isConnected ? group : null;
+              }
+
               const target = liveGroup || group;
               target.style.transition = 'opacity 0.3s ease';
               target.style.opacity    = '0';
               setTimeout(() => target.remove(), 320);
+              // Delay so Drupal fully commits the last deletion before fetching.
               refreshPageTotals();
             };
 
@@ -1040,20 +1388,25 @@
               target.removeAttribute('disabled');
               target.style.removeProperty('display');
 
+              // FIX 3: Call clearTimeout(fallback) directly inside onDone so
+              // the fallback is cancelled exactly when ajax:success fires —
+              // not via a separate { once:true } listener that could cancel it
+              // when an unrelated AJAX request completes first.
               const onDone = () => {
                 document.removeEventListener('ajax:success', onDone);
-                refreshPageTotals();
-                setTimeout(clickNext, 120);
+                clearTimeout(fallback);
+                setTimeout(clickNext, 50);
               };
               document.addEventListener('ajax:success', onDone);
 
               const fallback = setTimeout(() => {
                 document.removeEventListener('ajax:success', onDone);
-                setTimeout(clickNext, 120);
+                setTimeout(clickNext, 50);
               }, 5000);
-              document.addEventListener('ajax:success', () => clearTimeout(fallback), { once: true });
 
-              target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+              target.dispatchEvent(
+                new MouseEvent('click', { bubbles: true, cancelable: true, view: window })
+              );
             };
 
             clickNext();
@@ -1062,25 +1415,48 @@
         });
 
       function refreshPageTotals() {
-        fetch(window.location.href, {
-          method: 'GET',
-          headers: { 'X-Requested-With': 'XMLHttpRequest' },
-          credentials: 'same-origin',
-        })
-          .then((r) => r.text())
-          .then((html) => {
-            const doc = new DOMParser().parseFromString(html, 'text/html');
-            [
-              '.cart-block--summary', '.cart-block__summary',
-              '[data-drupal-selector="edit-order-summary"]',
-              '.order-total-line', '.cart-block--contents__footer',
-            ].forEach((sel) => {
-              const fresh = doc.querySelector(sel);
-              const live  = document.querySelector(sel);
-              if (fresh && live) live.innerHTML = fresh.innerHTML;
-            });
+        // Drupal's own AJAX already updates .order-total-line values correctly
+        // after cart item deletion. Overwriting them from a page fetch causes
+        // a race condition (fetch returns stale totals before the server finishes).
+        //
+        // Step 1: immediately restore visibility of all order-total-line rows
+        // in case a previous run set display:none on them.
+        document.querySelectorAll('.order-total-line').forEach(function (el) {
+          el.style.removeProperty('display');
+        });
+
+        // Step 2: fetch only the non-total summary blocks that Drupal AJAX
+        // does not automatically update. Use a short delay so the server has
+        // had time to commit the deletion before we read the page.
+        setTimeout(function () {
+          fetch(window.location.href, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
           })
-          .catch(() => {});
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+              var doc = new DOMParser().parseFromString(html, 'text/html');
+              // Never include .order-total-line here: Drupal AJAX already set
+              // the correct values and we must not overwrite them.
+              [
+                '.waw-cart-block-price-summary',
+                '.cart-block--summary',
+                '.cart-block__summary',
+                '[data-drupal-selector="edit-order-summary"]',
+                '.cart-block--contents__footer',
+              ].forEach(function (sel) {
+                var fresh = doc.querySelector(sel);
+                var live  = document.querySelector(sel);
+                // Only swap when both sides have the element. Never hide a
+                // live element just because it is absent from the fetched page.
+                if (fresh && live) {
+                  live.innerHTML = fresh.innerHTML;
+                }
+              });
+            })
+            .catch(function () {});
+        }, 150);
       }
     }
   };

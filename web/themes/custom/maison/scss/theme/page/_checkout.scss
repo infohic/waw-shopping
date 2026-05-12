@@ -639,7 +639,7 @@ input.form-text{
     position: relative;
     // right: 10%;
     align-items: center;
-    display: flex;
+    // display: flex;
     justify-content: center;
     width: 100%;
   }
@@ -650,8 +650,24 @@ input.form-text{
     left: 0;
   }
 
-}
 
+}
+@media (max-width: 768px) {
+  .checkout-pane-shipping-information {
+    display: block !important;
+
+    /* reset flex junk */
+    -webkit-box-align: initial !important;
+    -webkit-align-items: initial !important;
+    -ms-flex-align: initial !important;
+    align-items: initial !important;
+
+    -webkit-box-pack: initial !important;
+    -webkit-justify-content: initial !important;
+    -ms-flex-pack: initial !important;
+    justify-content: initial !important;
+  }
+}
 @media (max-width: 576px) {
   .path-checkout {
     .link--previous {
