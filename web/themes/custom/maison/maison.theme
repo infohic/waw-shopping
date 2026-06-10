@@ -451,6 +451,12 @@ function maison_preprocess_commerce_order_total_summary(&$variables) {
 }
 
 function maison_preprocess_commerce_invoice(array &$variables) {
+$logo_path = \Drupal::service('file_system')
+  ->realpath('public://wawshopping.png');
+
+    $variables['logo_url'] = $logo_path;
+
+   
   $invoice = $variables['elements']['#commerce_invoice'];
   if ($invoice->getBillingProfile()) {
     $invoice = $variables['invoice_entity'];

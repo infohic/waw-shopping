@@ -1,12 +1,10 @@
 bootstrap:
-  version: 5.3.8
+  version: '5.3.8'
   css:
-    base:
-      bootstrap/dist/css/bootstrap.min.css: { weight: 0 }
+    theme: # Changed from 'base' to 'theme' to align cascading priorities
+      bootstrap/dist/css/bootstrap.min.css: { weight: -100 } # Loaded very early
   js:
-    bootstrap/dist/js/bootstrap.bundle.min.js:
-      minified: true
-      preprocess: false
+    bootstrap/dist/js/bootstrap.bundle.min.js: { minified: true } # Removed preprocess: false
   dependencies:
     - core/drupal
     - maison/global-styling
@@ -28,7 +26,7 @@ global-styling:
     js/custom/components/variationAjaxFix.js: {}
   css:
     theme:
-      css/style.css: {}
+      css/style.css: { weight: 10 } # Loaded after bootstrap
   dependencies:
     - core/jquery
     - core/drupal
@@ -36,6 +34,7 @@ global-styling:
     - core/drupal.ajax
 
 cart_js:
+  version: VERSION
   js:
     js/custom/components/pop_up.js: {}
   dependencies:
@@ -46,6 +45,7 @@ cart_js:
     - core/drupal.ajax
 
 shop_js:
+  version: VERSION
   js:
     js/custom/page/shop.js: {}
   dependencies:
@@ -54,15 +54,13 @@ shop_js:
 
 slick:
   remote: https://kenwheeler.github.io/slick/
-  version: 1.8.1
+  version: '1.8.1'
   license:
     name: MIT
     url: https://github.com/kenwheeler/slick/blob/master/LICENSE
     gpl-compatible: true
   js:
-    /libraries/slick/slick/slick.min.js:
-      minified: true
-      preprocess: false
+    /libraries/slick/slick/slick.min.js: { minified: true }
   css:
     theme:
       /libraries/slick/slick/slick.css: {}
@@ -72,31 +70,27 @@ slick:
 
 font-awesome:
   remote: https://github.com/FortAwesome/Font-Awesome
-  version: 5.15.1
+  version: '5.15.1'
   license:
     name: MIT
     url: https://github.com/FortAwesome/Font-Awesome/blob/master/LICENSE.txt
     gpl-compatible: true
   js:
-    /libraries/font-awesome/js/fontawesome.min.js:
-      minified: true
-      preprocess: false
+    /libraries/font-awesome/js/fontawesome.min.js: { minified: true }
   css:
-    base:
+    theme:
       /libraries/font-awesome/css/fontawesome.min.css: {}
   dependencies:
     - core/jquery
     - core/drupal
 
 slideout:
-  version: 0.1.12
+  version: '0.1.12'
   css:
     component:
       js/slideout/slideout.css: { weight: 0 }
   js:
-    js/slideout/slideout.min.js:
-      minified: true
-      preprocess: false
+    js/slideout/slideout.min.js: { minified: true }
   dependencies:
     - core/jquery
 
@@ -108,21 +102,17 @@ slideout-init:
     - maison/slideout
 
 imagesloaded:
-  version: 3.2.0
+  version: '3.2.0'
   js:
-    js/imagesloaded/imagesloaded.pkgd.min.js:
-      minified: true
-      preprocess: false
+    js/imagesloaded/imagesloaded.pkgd.min.js: { minified: true }
   dependencies:
     - core/jquery
     - core/drupal
 
 isotope:
-  version: 2.2.2
+  version: '2.2.2'
   js:
-    js/isotope/isotope.pkgd.min.js:
-      minified: true
-      preprocess: false
+    js/isotope/isotope.pkgd.min.js: { minified: true }
   dependencies:
     - core/jquery
     - core/drupal
@@ -140,8 +130,6 @@ isotope-filters-grid-init:
 axios:
   version: VERSION
   js:
-    /libraries/axios/dist/axios.js:
-      minified: true
-      preprocess: false
+    /libraries/axios/dist/axios.js: { minified: true }
   dependencies:
     - core/drupal
